@@ -25,7 +25,7 @@ button{font-family:inherit;font-weight:850;cursor:pointer;touch-action:manipulat
 .btn.primary{background:#7357ec;color:#fff;border-color:#7357ec;box-shadow:0 3px 0 #4d39af}
 .btn:disabled{opacity:.45}
 .sceneFrame{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
-.frameBorder{display:flex;align-items:center;justify-content:center;max-height:100%;max-width:100%;aspect-ratio:864/1152;border:4px solid #fff;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 7px 0 #7066b929,0 13px 25px #433a821c}
+.frameBorder{display:flex;align-items:center;justify-content:center;max-height:100%;max-width:100%;aspect-ratio:864/1152;border:4px solid #fff;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 7px 0 #7066b929,0 13px 25px #433a821c;box-sizing:content-box}
 #board{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 .found{gap:5px;flex-wrap:nowrap;justify-content:space-around;border-radius:14px;padding:7px 5px;background:#fff;box-shadow:0 3px 10px #463c8b12;overflow:hidden}
 .kitty{position:relative;flex:1;min-width:0;max-width:52px;aspect-ratio:1;border:2px solid #ddd5ef;border-radius:50%;background:#fff8e8;overflow:hidden}
@@ -60,38 +60,38 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2p
 'use strict';
 var SCENES=[
  {id:'forest',name:'Forest Friends',lines:'assets/forest-lines.webp',color:'assets/forest-color.webp',mask:'assets/forest-masks.png',w:864,h:1152,cats:[
-    {id:1,label:"treehouse",x:192,y:130,r:38,bbox:[156,106,210,172]},
-    {id:2,label:"hanging basket",x:85,y:448,r:40,bbox:[58,419,107,452]},
-    {id:3,label:"bridge",x:500,y:378,r:40,bbox:[470,354,514,420]},
-    {id:4,label:"stump",x:665,y:598,r:28,bbox:[644,574,681,625]},
-    {id:5,label:"wagon",x:570,y:650,r:40,bbox:[536,632,592,705]},
-    {id:6,label:"tent",x:250,y:688,r:40,bbox:[215,672,248,733]},
-    {id:7,label:"wheelbarrow",x:145,y:885,r:36,bbox:[116,859,168,930]},
-    {id:8,label:"picnic basket",x:555,y:875,r:44,bbox:[526,853,595,915]}
+    {id:1,label:"treehouse",x:176,y:136,r:31,bbox:[155,106,199,169]},
+    {id:2,label:"hanging basket",x:84,y:435,r:28,bbox:[56,415,112,457]},
+    {id:3,label:"bridge",x:490,y:390,r:33,bbox:[469,353,522,419]},
+    {id:4,label:"stump",x:661,y:604,r:25,bbox:[645,576,682,627]},
+    {id:5,label:"wagon",x:557,y:650,r:34,bbox:[527,617,584,685]},
+    {id:6,label:"tent",x:229,y:704,r:33,bbox:[211,671,247,738]},
+    {id:7,label:"wheelbarrow",x:139,y:895,r:35,bbox:[118,856,160,927]},
+    {id:8,label:"picnic basket",x:566,y:886,r:35,bbox:[533,853,603,919]}
  ]},
  {id:'town',name:'Market Street',lines:'assets/town-lines.webp',color:'assets/town-color.webp',mask:'assets/town-masks.png',w:864,h:1152,cats:[
-    {id:1,label:"tree",x:338,y:175,r:32,bbox:[306,153,356,215]},
-    {id:2,label:"flower box",x:675,y:375,r:38,bbox:[639,346,704,430]},
-    {id:3,label:"window",x:790,y:565,r:40,bbox:[759,536,822,624]},
-    {id:4,label:"barrel house",x:495,y:560,r:36,bbox:[477,533,517,589]},
-    {id:5,label:"well",x:335,y:615,r:42,bbox:[300,585,360,677]},
-    {id:6,label:"flower cart",x:100,y:705,r:48,bbox:[60,683,141,753]},
-    {id:7,label:"barrel left",x:115,y:825,r:40,bbox:[77,798,136,871]},
-    {id:8,label:"street",x:530,y:755,r:56,bbox:[484,728,555,834]},
-    {id:9,label:"bicycle",x:330,y:920,r:56,bbox:[299,884,376,973]},
-    {id:10,label:"yarn basket",x:780,y:820,r:34,bbox:[747,794,805,843]},
-    {id:11,label:"front barrel",x:545,y:980,r:40,bbox:[509,952,578,1040]}
+    {id:1,label:"tree",x:332,y:180,r:32,bbox:[311,151,359,216]},
+    {id:2,label:"flower box",x:667,y:387,r:44,bbox:[637,342,700,431]},
+    {id:3,label:"window",x:789,y:578,r:47,bbox:[757,533,822,627]},
+    {id:4,label:"barrel house",x:498,y:560,r:33,bbox:[475,527,520,593]},
+    {id:5,label:"well",x:332,y:627,r:50,bbox:[299,578,363,679]},
+    {id:6,label:"flower cart",x:99,y:718,r:46,bbox:[54,682,146,755]},
+    {id:7,label:"barrel left",x:111,y:833,r:41,bbox:[79,793,145,875]},
+    {id:8,label:"street",x:525,y:787,r:71,bbox:[477,711,583,853]},
+    {id:9,label:"bicycle",x:349,y:875,r:77,bbox:[285,803,393,957]},
+    {id:10,label:"market stall",x:787,y:790,r:47,bbox:[743,740,838,829]},
+    {id:11,label:"front barrel",x:544,y:992,r:46,bbox:[510,947,579,1039]}
  ]},
  {id:'beach',name:'Seaside Fun',lines:'assets/beach-lines.webp',color:'assets/beach-color.webp',mask:'assets/beach-masks.png',w:864,h:1152,cats:[
-    {id:1,label:"sailboat",x:195,y:298,r:36,bbox:[163,280,204,347]},
-    {id:2,label:"dune grass",x:760,y:165,r:36,bbox:[726,150,784,219]},
-    {id:3,label:"running",x:685,y:265,r:42,bbox:[648,243,716,325]},
-    {id:4,label:"pier",x:515,y:345,r:42,bbox:[477,320,553,406]},
-    {id:5,label:"rowboat",x:235,y:525,r:42,bbox:[211,510,270,575]},
-    {id:6,label:"sandcastle",x:770,y:615,r:38,bbox:[734,596,792,673]},
-    {id:7,label:"bucket",x:145,y:770,r:42,bbox:[115,753,183,832]},
-    {id:8,label:"picnic basket",x:675,y:760,r:40,bbox:[637,740,703,821]},
-    {id:9,label:"sand",x:360,y:905,r:34,bbox:[337,889,393,955]}
+    {id:1,label:"sailboat",x:181,y:312,r:38,bbox:[159,273,209,350]},
+    {id:2,label:"dune grass",x:755,y:186,r:39,bbox:[721,146,791,224]},
+    {id:3,label:"running",x:684,y:281,r:46,bbox:[645,236,721,329]},
+    {id:4,label:"pier",x:516,y:361,r:48,bbox:[473,313,561,409]},
+    {id:5,label:"rowboat",x:236,y:540,r:35,bbox:[204,507,272,578]},
+    {id:6,label:"sandcastle",x:765,y:637,r:46,bbox:[731,589,803,681]},
+    {id:7,label:"bucket",x:146,y:788,r:40,bbox:[111,750,186,831]},
+    {id:8,label:"picnic basket",x:670,y:778,r:44,bbox:[633,737,706,825]},
+    {id:9,label:"sand",x:362,y:925,r:38,bbox:[324,898,400,955]}
  ]}
 ];
 var DEBUG=/\bdebug=1\b/.test(location.search);
@@ -154,15 +154,25 @@ SCENES.forEach(function(s,i){
  assets[i]=pack;
 });
 
-function coords(e){var r=board.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+function viewMetrics(){
+ var r=board.getBoundingClientRect();
+ var cssW=Math.max(1,r.width), cssH=Math.max(1,r.height);
+ var bw=board.width||W, bh=board.height||H;
+ var scale=Math.min(cssW/bw, cssH/bh);
+ return {r:r, scale:scale, ox:(cssW-bw*scale)/2, oy:(cssH-bh*scale)/2};
+}
+function coords(e){
+ var m=viewMetrics();
+ return {x:(e.clientX-m.r.left-m.ox)/m.scale, y:(e.clientY-m.r.top-m.oy)/m.scale};
+}
 function toWorld(p){return {x:(p.x-dx)/zoom,y:(p.y-dy)/zoom}}
 function bounds(){var minX=W-W*zoom,minY=H-H*zoom;dx=Math.max(minX,Math.min(0,dx));dy=Math.max(minY,Math.min(0,dy))}
 function zoomTo(z,cx,cy){var v=Math.max(1,Math.min(3.6,z));var worldX=(cx-dx)/zoom,worldY=(cy-dy)/zoom;dx=cx-worldX*v;dy=cy-worldY*v;zoom=v;bounds()}
 
 function catAt(wx,wy,radius){
  var a=assets[scene]; if(!a||!a.maskData) return -1;
- var list=SCENES[scene].cats, got=found[scene];
- var ix=Math.round(wx), iy=Math.round(wy);
+ var list=SCENES[scene].cats;
+ var ix=Math.floor(wx), iy=Math.floor(wy);
  function idAt(x,y){
   if(x<0||y<0||x>=W||y>=H) return 0;
   return a.maskData[(y*W+x)*4];
@@ -171,7 +181,7 @@ function catAt(wx,wy,radius){
  if(hit>0){
   for(var i=0;i<list.length;i++) if((list[i].id||(i+1))===hit) return i;
  }
- // nearest mask pixel within radius
+ // nearest mask pixel within radius (22 CSS px, converted to world by the caller)
  var r=Math.ceil(radius||16), best=-1, bd=1e9;
  for(var y=iy-r;y<=iy+r;y++){
   for(var x=ix-r;x<=ix+r;x++){
@@ -180,12 +190,7 @@ function catAt(wx,wy,radius){
    for(var i=0;i<list.length;i++) if((list[i].id||(i+1))===v){best=i;bd=d;break;}
   }
  }
- if(best>=0) return best;
- // fallback to center+r
- var near=-1, md=Infinity;
- list.forEach(function(t,i){var d=Math.hypot(wx-t.x,wy-t.y); if(d<md){md=d;near=i;}});
- if(near>=0 && md<=Math.max(radius, list[near].r)) return near;
- return -1;
+ return best;
 }
 
 function drawWorld(){
@@ -320,7 +325,7 @@ function release(e){
  if(!pointers.has(e.pointerId))return;var p=coords(e);pointers.delete(e.pointerId);
  if(!pointers.size&&down&&!down.moved&&$('overlay').classList.contains('hidden')){
   var w=toWorld(p),got=found[scene],list=SCENES[scene].cats;
-  var box=board.getBoundingClientRect(),cssPerWorld=(box.width/W)*zoom,hitR=cssPerWorld>0?22/cssPerWorld:40;
+  var vm=viewMetrics(),cssPerWorld=vm.scale*zoom,hitR=cssPerWorld>0?22/cssPerWorld:40;
   var near=catAt(w.x,w.y,hitR);
   if(near>=0&&got.indexOf(near)<0){
    got.push(near);save();updateHud();sfx('good');
@@ -338,12 +343,18 @@ window.addEventListener('keydown',function(e){
  if(e.key==='Escape'){if(!active)return;$('overlay').classList.add('hidden')}
 });
 function resize(){
- var f=frame.getBoundingClientRect(),maxW=f.width,maxH=f.height;
- var width=Math.min(maxW,maxH*(W/H)),height=width*H/W;
- border.style.width=width+'px';border.style.height=height+'px';
+ var f=frame.getBoundingClientRect(),maxW=f.width,maxH=f.height,bw=8;
+ var contentW=Math.min(Math.max(1,maxW-bw), Math.max(1,maxH-bw)*(W/H));
+ var contentH=contentW*H/W;
+ border.style.boxSizing='content-box';
+ border.style.width=contentW+'px';
+ border.style.height=contentH+'px';
+ board.style.width=contentW+'px';
+ board.style.height=contentH+'px';
 }
 window.addEventListener('resize',resize);
 if(window.ResizeObserver)new ResizeObserver(resize).observe(frame);
+window.__wkDebug=function(){return {zoom:zoom,dx:dx,dy:dy,W:W,H:H,scene:scene,found:(found[scene]||[]).slice(),cats:SCENES[scene].cats,scenes:SCENES.map(function(s){return {id:s.id,cats:s.cats};}),ready:!!(assets[scene]&&assets[scene].maskData)};};
 
 function onReady(){
  choose(0);active=false;$('overlay').classList.remove('hidden');resize();requestAnimationFrame(paint);

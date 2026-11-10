@@ -13,14 +13,20 @@ header{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .back,.topbtn{background:#fff;color:#5549a7;text-decoration:none;border:2px solid #e8e3fa;font-weight:900;border-radius:13px;min-height:39px;padding:8px 11px;font:inherit;font-size:13px}
 h1{margin:0;color:#7153e6;text-align:center;font-size:clamp(20px,5.2vw,30px);letter-spacing:-.8px;text-shadow:1px 2px #ddd6ff}
 .toolbar,.palette,.bottom,.templates,.selectors{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.toolbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;max-width:420px;margin:0 auto;align-items:stretch;justify-content:center}
+.iconbtn{width:100%;min-width:0;min-height:56px;height:auto;padding:4px 2px 3px;border:2px solid #ded7f7;background:#fff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#3d3568}
+.iconbtn .glyph{font-size:24px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.iconbtn .lbl{font-size:10px;font-weight:800;letter-spacing:0;line-height:1.1}
+.iconbtn.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.iconbtn.active .lbl{color:#fff}
+.iconbtn:disabled{opacity:.35;cursor:default}
+.iconbtn svg{display:none}
+
 button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 .template,.pill,.action{border:2px solid #ded7f7;background:#fff;border-radius:13px;color:#514a75;font-weight:850;min-height:36px}
 .template{flex:1;max-width:125px;padding:7px 4px;font-size:12px}
 .template.active{color:#fff;background:var(--purple);border-color:var(--purple)}
-.iconbtn{width:56px;height:56px;min-width:56px;min-height:56px;padding:0;border:2px solid #ded7f7;background:#fff;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;color:#3d3568}
-.iconbtn svg{width:32px;height:32px;display:block}
-.iconbtn.active{background:var(--purple);border-color:var(--purple);color:#fff}
-.iconbtn:disabled{opacity:.35;cursor:default}
+
 .swatch{width:36px;height:36px;min-width:36px;min-height:36px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #bfb7db}
 .swatch.active{outline:3px solid #5444c6;outline-offset:1px}
 .palette{min-height:40px;gap:6px;align-items:center}
@@ -30,7 +36,7 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 .sizebox{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:900;white-space:nowrap}
 .sizebox input{width:70px;accent-color:var(--purple)}
 .workspace{min-height:0;flex:1;display:flex;align-items:center;justify-content:center;position:relative}
-.paper{height:100%;max-height:100%;max-width:100%;border:3px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 #7066b929,0 10px 24px #433a821c;background:#fff;display:flex}
+.paper{height:100%;max-height:100%;max-width:100%;border:3px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 #7066b929,0 10px 24px #433a821c;background:#fff;display:flex;box-sizing:content-box}
 canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .action{padding:9px 13px;font-size:14px;min-height:43px}
 .action.primary{background:#7357ec;border-color:#7357ec;color:#fff;box-shadow:0 3px 0 #4d39af}
@@ -61,24 +67,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f6a8
 <button type="button" class="template" data-cat="curious">Curious</button>
 </div>
 <div class="toolbar" role="group" aria-label="Coloring tools">
-<button type="button" class="iconbtn active" data-tool="fill" aria-label="Fill">
-<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M8 18.5l7.2-7.2 7.6 7.6c.7.7.7 1.8 0 2.5l-3.3 3.3c-.7.7-1.8.7-2.5 0L8 18.5z"/><path fill="currentColor" d="M6.8 19.2c-1.6 1.8-3.3 4-3.3 5.8 0 2.4 2 3.5 4.2 3.5 2.7 0 4.8-1.8 4.8-4.2 0-1.2-.7-2.6-1.8-3.9l-3.9-1.2z"/><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M17.2 9.6l3-3c.7-.7 1.8-.7 2.5 0l1.2 1.2"/></svg>
-</button>
-<button type="button" class="iconbtn" data-tool="pencil" aria-label="Pencil">
-<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M7 25.2l1.8-6.3 14-14c.7-.7 1.8-.7 2.5 0l2 2c.7.7.7 1.8 0 2.5l-14 14-6.3 1.8zm3.2-5.3l12.7-12.7 2.2 2.2-12.7 12.7-3.2.9.9-3.1z"/></svg>
-</button>
-<button type="button" class="iconbtn" data-tool="marker" aria-label="Marker">
-<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M12 6h8l1.5 8h-11L12 6zm-1.6 9.2h11.2L23 26.5c.1.8-.5 1.5-1.3 1.5H10.3c-.8 0-1.4-.7-1.3-1.5L10.4 15.2zM14 8.2v2.4h4V8.2h-4z"/></svg>
-</button>
-<button type="button" class="iconbtn" data-tool="eraser" aria-label="Eraser">
-<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M6.8 17.6l8.5-8.5c.7-.7 1.8-.7 2.5 0l7.3 7.3c.7.7.7 1.8 0 2.5l-8.5 8.5c-.7.7-1.8.7-2.5 0l-7.3-7.3c-.7-.7-.7-1.8 0-2.5zm10.4 7.3l6.6-6.6-5.4-5.4-6.6 6.6 5.4 5.4z"/><path fill="currentColor" d="M8 27h16v2.2H8z"/></svg>
-</button>
-<button type="button" class="iconbtn" id="undo" aria-label="Undo" disabled>
-<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 14H6.2a11 11 0 1 1 1.8 9"/><path fill="currentColor" d="M9 7.2v8.2H17z"/></svg>
-</button>
-<button type="button" class="iconbtn" id="redo" aria-label="Redo" disabled>
-<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M23 14h2.8A11 11 0 1 0 24 23"/><path fill="currentColor" d="M23 7.2v8.2H15z"/></svg>
-</button>
+<button type="button" class="iconbtn active" data-tool="fill" aria-label="Fill"><span class="glyph" aria-hidden="true">🪣</span><span class="lbl">Fill</span></button>
+<button type="button" class="iconbtn" data-tool="pencil" aria-label="Pencil"><span class="glyph" aria-hidden="true">✏️</span><span class="lbl">Pencil</span></button>
+<button type="button" class="iconbtn" data-tool="marker" aria-label="Marker"><span class="glyph" aria-hidden="true">🖍️</span><span class="lbl">Marker</span></button>
+<button type="button" class="iconbtn" data-tool="eraser" aria-label="Eraser"><span class="glyph" aria-hidden="true">🧽</span><span class="lbl">Eraser</span></button>
+<button type="button" class="iconbtn" id="undo" aria-label="Undo" disabled><span class="glyph" aria-hidden="true">↩️</span><span class="lbl">Undo</span></button>
+<button type="button" class="iconbtn" id="redo" aria-label="Redo" disabled><span class="glyph" aria-hidden="true">↪️</span><span class="lbl">Redo</span></button>
 </div>
 <div class="palette" id="palette" aria-label="Choose a color"></div>
 <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap">
@@ -181,7 +175,17 @@ function floodFill(px,py,hex){
  pc.putImageData(img,0,0);return true;
 }
 
-function coords(e){var r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+function viewMetrics(){
+ var r=canvas.getBoundingClientRect();
+ var cssW=Math.max(1,r.width), cssH=Math.max(1,r.height);
+ var bw=canvas.width||W, bh=canvas.height||H;
+ var scale=Math.min(cssW/bw, cssH/bh);
+ return {r:r, scale:scale, ox:(cssW-bw*scale)/2, oy:(cssH-bh*scale)/2};
+}
+function coords(e){
+ var m=viewMetrics();
+ return {x:(e.clientX-m.r.left-m.ox)/m.scale, y:(e.clientY-m.r.top-m.oy)/m.scale};
+}
 function toWorld(p){return {x:(p.x-dx)/zoom,y:(p.y-dy)/zoom}}
 function bounds(){var minX=W-W*zoom,minY=H-H*zoom;dx=Math.max(minX,Math.min(0,dx));dy=Math.max(minY,Math.min(0,dy))}
 function zoomTo(z,cx,cy){var v=Math.max(1,Math.min(4,z));var wx=(cx-dx)/zoom,wy=(cy-dy)/zoom;dx=cx-wx*v;dy=cy-wy*v;zoom=v;bounds()}
