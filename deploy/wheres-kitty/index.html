@@ -20,6 +20,7 @@ button{font-family:inherit;font-weight:850;cursor:pointer;touch-action:manipulat
 .hud strong{color:#7357ec}
 .actions{justify-content:flex-end}
 .btn{min-height:37px;padding:6px 10px}
+#zoomIn,#zoomOut{min-width:44px;min-height:44px;padding:0;font-size:22px;line-height:1}
 .btn.primary{background:#7357ec;color:#fff;border-color:#7357ec;box-shadow:0 3px 0 #4d39af}
 .btn:disabled{opacity:.45}
 .sceneFrame{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
@@ -29,7 +30,8 @@ button{font-family:inherit;font-weight:850;cursor:pointer;touch-action:manipulat
 .kitty{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;flex:1;max-width:46px;border:2px solid #ddd5ef;border-radius:11px;background:#fff8e8;height:41px}
 .kitty svg{width:33px;height:34px;max-width:95%}
 .kitty.done{background:#d8f9e9;border-color:#8fd0b2}
-.kitty.done:after{content:'×';position:absolute;inset:0;color:#ba294b;font-size:39px;font-weight:1000;text-align:center;line-height:34px;text-shadow:0 1px #fff}
+.kitty.done svg path:first-child{fill:#f4b67a}
+.kitty.done:after{content:'';position:absolute;right:4px;bottom:6px;width:6px;height:11px;border:solid #1c8a4a;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none}
 .hint{text-align:center;margin:0;color:#78708f;font-size:11px;font-weight:750;min-height:15px}
 .overlay{position:absolute;inset:0;background:#221e48bd;display:flex;align-items:center;justify-content:center;border-radius:18px;z-index:10;padding:15px}
 .overlay.hidden{display:none}
@@ -38,7 +40,7 @@ button{font-family:inherit;font-weight:850;cursor:pointer;touch-action:manipulat
 .card p{font-weight:750;line-height:1.4;margin:0 0 13px;font-size:14px}
 .card button{background:#7357ec;color:#fff;border:0;border-radius:13px;padding:12px 18px;font-size:16px}
 button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2px}
-@media(max-height:690px){.app{gap:4px}.tab,.btn,.back{min-height:32px!important;padding:5px 8px!important}.kitty{height:34px}.kitty svg{height:27px}.kitty.done:after{font-size:33px;line-height:27px}.found{padding:4px 3px}}
+@media(max-height:690px){.app{gap:4px}.tab,.btn:not(#zoomIn):not(#zoomOut),.back{min-height:32px!important;padding:5px 8px!important}#zoomIn,#zoomOut{min-width:44px!important;min-height:44px!important;padding:0!important}.kitty{height:34px}.kitty svg{height:27px}.kitty.done:after{width:5px;height:9px;right:3px;bottom:5px}.found{padding:4px 3px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style></head><body><div class="app">
 <header><a class="back" href="/">&larr; Kitty Arcade</a><h1>Where's Kitty?</h1><button type="button" data-sfx-toggle></button></header>
@@ -56,7 +58,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2p
 var W=720,H=900,board=document.getElementById('board'),c=board.getContext('2d');
 var frame=document.getElementById('frame'),border=document.getElementById('border');
 var scene=0,zoom=1,dx=0,dy=0,found=[[],[],[]],reveal=0,hintAt=-1,hintTime=0,active=false,won=false;
-var pointers=new Map(),down=null,lastDist=0,animating=false,sceneBW=null,sceneColor=null;
+var pointers=new Map(),down=null,lastDist=0,animating=false,sceneBW=null,sceneColor=null,lastPaint=0;
 var scenes=[['Kitty Town','town'],['Playful Park','park'],['Seaside Fun','pier']];
 var locations=[
  [[69,174],[185,389],[278,236],[368,585],[473,366],[573,174],[629,605],[102,749],[324,798],[608,807]],
@@ -208,7 +210,13 @@ function drawWorld(){
  c.restore();
  if(!won&&got.length===10){won=true;startWin();}
 }
-function paint(){drawWorld();if(animating){reveal=Math.min(1,reveal+.015);if(reveal>=1){animating=false;var completed=scene;setTimeout(function(){if(scene===completed)showWin();},900)}}requestAnimationFrame(paint);}
+function paint(ts){
+ // Keep the 60fps step (.015 per frame) even on faster screens.
+ if(lastPaint){var dt=Math.min(50,ts-lastPaint);if(animating)reveal=Math.min(1,reveal+.015*(dt/(1000/60)));}lastPaint=ts||lastPaint;
+ drawWorld();
+ if(animating&&reveal>=1){animating=false;var completed=scene;setTimeout(function(){if(scene===completed)showWin();},900);}
+ requestAnimationFrame(paint);
+}
 function bounds(){
  var minX=W-W*zoom,minY=H-H*zoom;
  dx=Math.max(minX,Math.min(0,dx));dy=Math.max(minY,Math.min(0,dy));
@@ -254,11 +262,13 @@ board.addEventListener('pointermove',function(e){
 });
 function release(e){if(!pointers.has(e.pointerId))return;var p=coords(e);pointers.delete(e.pointerId);
  if(!pointers.size&&down&&!down.moved&&$('overlay').classList.contains('hidden')){
-  var w=toWorld(p),got=found[scene],near=-1,md=100;
+  var w=toWorld(p),got=found[scene],near=-1,md=Infinity;
   locations[scene].forEach(function(t,i){var d=Math.hypot(w.x-t[0],w.y-t[1]);if(d<md){md=d;near=i}});
-  if(near>=0&&md<31&&got.indexOf(near)<0){
+  // 22 CSS pixels on screen at the current zoom, so the target stays about 44px across and does not grow when zoomed in.
+  var box=board.getBoundingClientRect(),cssPerWorld=(box.width/W)*zoom,hit=cssPerWorld>0?22/cssPerWorld:31;
+  if(near>=0&&md<=hit&&got.indexOf(near)<0){
    got.push(near);save();updateHud();sfx('good');$('status').textContent='Great job! '+got.length+' out of 10 kitties found!';
-  }else if(near>=0&&md<31){sfx('tap');}
+  }else if(near>=0&&md<=hit){sfx('tap');}
  }
  if(!pointers.size){down=null;lastDist=0;}else {down=null;lastDist=0;}
 }
@@ -267,7 +277,7 @@ board.addEventListener('wheel',function(e){e.preventDefault();var p=coords(e);zo
 window.addEventListener('keydown',function(e){
  if(e.key==='+'||e.key==='=')zoomTo(zoom*1.2,W/2,H/2);
  if(e.key==='-')zoomTo(zoom/1.2,W/2,H/2);
- if(e.key==='Escape'){$('overlay').classList.add('hidden');}
+ if(e.key==='Escape'){if(!active)return;$('overlay').classList.add('hidden');}
 });
 function resize(){
  var f=frame.getBoundingClientRect(),maxW=f.width,maxH=f.height;

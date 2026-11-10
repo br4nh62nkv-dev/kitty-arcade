@@ -20,7 +20,7 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 .pill{padding:7px 10px;font-size:13px}
 .pill.active,.template.active{color:#fff;background:var(--purple);border-color:var(--purple)}
 .pill:disabled{opacity:.35;cursor:default}
-.swatch{width:30px;height:30px;min-height:30px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #bfb7db}
+.swatch{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #bfb7db}
 .swatch.active{outline:3px solid #5444c6;outline-offset:1px}
 .palette{min-height:35px;gap:7px}
 .sizebox{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:900;white-space:nowrap}
@@ -38,7 +38,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
 #showtools .selectors{gap:6px}
 #showtools .pill{min-height:35px;padding:6px 9px;font-size:12px}
 button:focus-visible,input:focus-visible{outline:3px solid #f6a800;outline-offset:2px}
-@media(max-height:690px){.app{gap:4px}.back,.topbtn{min-height:33px;padding:5px 8px}.template,.pill{min-height:33px;padding:5px 8px}.action{min-height:37px;padding:6px 9px}.swatch{width:26px;height:26px;min-height:26px}.hint{font-size:10px}}
+@media(max-height:690px){.app{gap:4px}.back,.topbtn{min-height:33px;padding:5px 8px}.template,.pill{min-height:33px;padding:5px 8px}.action{min-height:37px;padding:6px 9px}.palette{gap:5px}.swatch{width:40px;height:40px;min-width:40px;min-height:40px}.hint{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style></head><body>
 <div class="app">
@@ -75,7 +75,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #f6a800;outline-offse
 var W=420,H=500, canvas=document.getElementById('art'),c=canvas.getContext('2d');
 var paint=document.createElement('canvas');paint.width=W;paint.height=H;
 var pc=paint.getContext('2d'),template='tabby',mode='edit',tool='fill',color='#f6a04d',brush=12,scene='garden',dance='wiggle',tick=0;
-var dragging=false,activeStroke=null,undo=[],redo=[],dirty=true;
+var dragging=false,activeStroke=null,undo=[],redo=[],dirty=true,lastTs=0;
 var M={tabby:null,fluffy:null,curious:null},reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var palette=['#ffffff','#2b2947','#f6a04d','#ffe27d','#ff7aa2','#f24c54','#a771e8','#7357ec','#69b7ee','#53bead','#82c96d','#a57955','#d1b5ff','#8f9bab'];
 var partOrder=['tail','legL','legR','body','armL','armR','head'];
@@ -187,8 +187,10 @@ function drawPiece(name,ang){
  var path=paths[name];c.fillStyle=data().fills[name]||'#fff';c.strokeStyle='#2d2941';c.lineWidth=3.2;c.lineJoin='round';c.fill(path);
  c.save();c.clip(path);c.drawImage(paint,0,0);c.restore();c.stroke(path);details(name);c.restore();
 }
-function render(){
- tick+=.016;c.clearRect(0,0,W,H);renderPaint();
+function render(ts){
+ // Keep the 60fps step (.016 per frame) even on faster screens.
+ if(lastTs){var dt=Math.min(50,(ts||lastTs)-lastTs);tick+=.016*(dt/(1000/60));}lastTs=ts||lastTs;
+ c.clearRect(0,0,W,H);renderPaint();
  if(mode==='edit')bgEdit();else background();
  c.save();
  if(mode==='show'&&!reduced){
