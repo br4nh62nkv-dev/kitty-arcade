@@ -1,5 +1,5 @@
 (function(){
-var COLS=10,ROWS=20,S=24,W=360,H=480,A,grid,cur,next,lines,lvl,dropT,flash=[],hold={},das={};
+var COLS=10,ROWS=20,S=24,W=360,H=480,A,grid,cur,next,lines,lvl,dropT,flash=[],held=null,canHold=true,diff="normal",das={};
 var SH={I:[[0,1],[1,1],[2,1],[3,1]],O:[[1,0],[2,0],[1,1],[2,1]],T:[[1,0],[0,1],[1,1],[2,1]],S:[[1,0],[2,0],[0,1],[1,1]],Z:[[0,0],[1,0],[1,1],[2,1]],J:[[0,0],[0,1],[1,1],[2,1]],L:[[2,0],[0,1],[1,1],[2,1]]};
 var CL={I:'#7cc8ff',O:'#ffe27d',T:'#b79cff',S:'#7ee0b5',Z:'#ff8fab',J:'#6f8cff',L:'#ffb86b'};
 var bag=[];
@@ -12,15 +12,22 @@ function rot(p){if(p.t==='O')return;var n=p.t==='I'?3:2;var c=p.c.map(function(q
 function move(dx){var t={x:cur.x+dx,y:cur.y};if(fits(t,cur.c)){cur.x+=dx;return true;}return false;}
 function down(){var t={x:cur.x,y:cur.y+1};if(fits(t,cur.c)){cur.y++;return true;}lock();return false;}
 function hard(){var n=0;while(fits({x:cur.x,y:cur.y+1},cur.c)){cur.y++;n++;}A.add(n*2);lock();}
-function speed(){return Math.max(0.07,0.8*Math.pow(0.85,lvl-1));}
+function speed(){return diff==="easy"?Math.max(0.16,1.15*Math.pow(0.92,lvl-1)):Math.max(0.07,0.8*Math.pow(0.85,lvl-1));}
 function lock(){var over=false;cells(cur).forEach(function(q){if(q[1]<0)over=true;else grid[q[1]][q[0]]=cur.t;});
   if(over){A.over('Blocks reached the top');return;}
   var cleared=[];for(var y=0;y<ROWS;y++)if(grid[y].every(Boolean))cleared.push(y);
   if(cleared.length){cleared.forEach(function(y){grid.splice(y,1);grid.unshift(new Array(COLS).fill(null));});
     lines+=cleared.length;A.add([0,100,300,500,800][cleared.length]*lvl);flash=[cleared,0.25];
     var nl=Math.floor(lines/10)+1;if(nl>lvl){lvl=nl;A.sfx('sparkle');}else A.sfx('match');}else A.sfx('step');
-  cur=next;cur.y=-1;next=rnd();dropT=0;A.hud();if(!fits(cur,cur.c))A.over('Blocks reached the top');}
-function reset(){grid=[];for(var y=0;y<ROWS;y++)grid.push(new Array(COLS).fill(null));bag=[];cur=rnd();cur.y=-1;next=rnd();lines=0;lvl=1;dropT=0;flash=[];}
+  cur=next;cur.y=-1;next=rnd();canHold=true;dropT=0;A.hud();if(!fits(cur,cur.c))A.over('Blocks reached the top');}
+function holdPiece(){
+  if(!canHold||A.state!=='play')return;
+  var swap=held;held={t:cur.t,c:SH[cur.t].map(function(p){return p.slice();}),x:3,y:0};
+  if(swap){cur=swap;cur.x=3;cur.y=-1;if(!fits(cur,cur.c)){cur.x=2;if(!fits(cur,cur.c))cur.x=4;}}
+  else{cur=next;cur.y=-1;next=rnd();}
+  canHold=false;A.sfx('flip');
+}
+function reset(d){diff=d||"normal";grid=[];for(var y=0;y<ROWS;y++)grid.push(new Array(COLS).fill(null));bag=[];cur=rnd();cur.y=-1;next=rnd();held=null;canHold=true;lines=0;lvl=1;dropT=0;flash=[];}
 function update(dt){
   ['ArrowLeft','ArrowRight','ArrowDown'].forEach(function(k){if(A.keys[k]){das[k]=(das[k]||0)+dt;var first=k==='ArrowDown'?0.05:0.17,rep=k==='ArrowDown'?0.04:0.05;
       while(das[k]>first){das[k]-=rep;if(k==='ArrowDown'){if(down())A.add(1);}else move(k==='ArrowLeft'?-1:1);if(A.state!=='play')return;}}else das[k]=0;});
@@ -46,14 +53,17 @@ function draw(c){c.fillStyle='#2c2552';c.fillRect(0,0,W,H);
   c.fillText('NEXT',cx,26);KRR(c,px+12,36,W-px-24,74,10);c.fillStyle='#3a3168';c.fill();
   var mnx=9,mxx=0,mny=9,mxy=0;next.c.forEach(function(q){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1]);});
   var s=20,ox=cx-(mxx-mnx+1)*s/2,oy=73-(mxy-mny+1)*s/2;next.c.forEach(function(q){block(c,ox+(q[0]-mnx)*s,oy+(q[1]-mny)*s,s,next.t);});
-  c.fillStyle='#ffe27d';c.fillText('LINES',cx,150);c.fillText('LEVEL',cx,215);
-  c.fillStyle='#fff';c.font='bold 26px system-ui';c.fillText(lines,cx,180);c.fillText(lvl,cx,245);
-  KCat(c,cx,H-60,32,'#f6a04d',{stripes:'#d97a28',look:(cur.x-4)/3});
+  c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.fillText('HOLD',cx,128);KRR(c,px+12,136,W-px-24,58,10);c.fillStyle='#3a3168';c.fill();
+  if(held){var hnx=9,hxx=0,hny=9,hxy=0;held.c.forEach(function(q){hnx=Math.min(hnx,q[0]);hxx=Math.max(hxx,q[0]);hny=Math.min(hny,q[1]);hxy=Math.max(hxy,q[1]);});var hs=16,hox=cx-(hxx-hnx+1)*hs/2,hoy=165-(hxy-hny+1)*hs/2;held.c.forEach(function(q){block(c,hox+(q[0]-hnx)*hs,hoy+(q[1]-hny)*hs,hs,held.t);});}
+  c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.fillText('LINES',cx,214);c.fillText('LEVEL',cx,270);
+  c.fillStyle='#fff';c.font='bold 26px system-ui';c.fillText(lines,cx,244);c.fillText(lvl,cx,300);
+  KCat(c,cx,H-48,26,'#f6a04d',{stripes:'#d97a28',look:(cur.x-4)/3});
 }
-A=new Arcade({id:'blocks',title:'Kitty Blocks',w:W,h:H,help:'Stack the falling kitty blocks and fill whole rows to clear them. Every 10 lines the blocks fall faster.',
-  reset:reset,update:update,draw:draw,info:function(){return 'Lvl <b>'+lvl+'</b>';},
+A=new Arcade({id:'blocks',title:'Kitty Blocks',w:W,h:H,legacyOpt:'normal',options:[{label:'Normal',value:'normal'},{label:'Easy',value:'easy'}],
+  help:'Stack the falling kitty blocks and fill whole rows to clear them. Every 10 lines the blocks fall faster. Press C or Hold to save one piece and swap it later. Easy falls more slowly. Each level keeps its own high score.',
+  reset:reset,update:update,draw:draw,info:function(){return (diff==='easy'?'Easy':'Normal')+' · Lvl <b>'+lvl+'</b>';},
   key:function(k){if(k==='ArrowLeft')move(-1);else if(k==='ArrowRight')move(1);else if(k==='ArrowUp'||k==='x'||k==='w')rot(cur);
-    else if(k==='ArrowDown'){if(down())A.add(1);}else if(k===' ')hard();das[k]=0;}});
+    else if(k==='ArrowDown'){if(down())A.add(1);}else if(k===' ')hard();else if(k==='c'||k==='C'||k==='Shift')holdPiece();das[k]=0;}});
 // touch: swipe sideways moves one column per step, tap rotates, quick swipe down hard-drops, slow drag down soft-drops
 var t0=null;
 A.canvas.addEventListener('pointerdown',function(e){if(A.state!=='play')return;var p=A.pt(e);t0={x:p.x,y:p.y,sx:p.x,sy:p.y,time:performance.now(),moved:false};A.canvas.setPointerCapture&&A.canvas.setPointerCapture(e.pointerId);});

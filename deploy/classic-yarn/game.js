@@ -1,12 +1,12 @@
 (function(){
-var W=360,H=480,A,P,ball,bricks,lives,level,parts=[];
+var W=360,H=480,A,P,ball,bricks,lives,level,parts=[],diff="normal";
 var COLS=['#ff8fab','#ffb86b','#ffe27d','#7ee0b5','#7cc8ff','#b79cff'];
 function build(){bricks=[];var rows=Math.min(4+level,8),cols=8,bw=40,bh=16,ox=(W-cols*bw)/2+1;
   for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){if(level%3===0&&(r+c)%5===0)continue;
     var hp=(level>=2&&r<Math.floor(level/2))?2:1;bricks.push({x:ox+c*bw,y:60+r*(bh+4),w:bw-4,h:bh,hp:hp,col:COLS[r%COLS.length]});}}
-function serve(){ball={x:P.x,y:P.y-16,vx:0,vy:0,r:8,stuck:true,spin:0};}
-function launch(){if(!ball.stuck)return;var sp=250+level*22;var a=-Math.PI/2+(Math.random()-0.5)*0.8;ball.vx=Math.cos(a)*sp;ball.vy=Math.sin(a)*sp;ball.stuck=false;}
-function reset(){P={x:W/2,y:H-36,w:72,h:14};lives=3;level=1;build();serve();parts=[];}
+function serve(){ball={x:P.x,y:P.y-16,vx:0,vy:0,r:diff==="easy"?10:8,stuck:true,spin:0};}
+function launch(){if(!ball.stuck)return;var sp=(diff==="easy"?180:250)+level*(diff==="easy"?12:22);var a=-Math.PI/2+(Math.random()-0.5)*0.8;ball.vx=Math.cos(a)*sp;ball.vy=Math.sin(a)*sp;ball.stuck=false;}
+function reset(d){diff=d||"normal";P={x:W/2,y:H-36,w:diff==="easy"?108:72,h:diff==="easy"?18:14};lives=diff==="easy"?4:3;level=1;build();serve();parts=[];}
 function update(dt){
   var k=A.keys,sp=380;if(k.ArrowLeft||k.a)P.x-=sp*dt;if(k.ArrowRight||k.d)P.x+=sp*dt;
   P.x=Math.max(P.w/2,Math.min(W-P.w/2,P.x));
@@ -49,8 +49,9 @@ function draw(c){
   drawYarn(c,ball.x,ball.y,ball.r,ball.spin);
   if(ball.stuck&&A.state==='play'){c.fillStyle='#fff';c.textAlign='center';c.font='bold 15px system-ui';c.fillText('Tap or press Space to launch',W/2,H/2+60);}
 }
-A=new Arcade({id:'yarn',title:'Yarn Breaker',w:W,h:H,help:'Bounce the yarn ball with your paw and break every brick. Hit the ball with the edge of the paw to aim. You have 3 lives.',
-  reset:reset,update:update,draw:draw,info:function(){return 'Lives <b>'+lives+'</b>';},
+A=new Arcade({id:'yarn',title:'Yarn Breaker',w:W,h:H,legacyOpt:'normal',options:[{label:'Normal',value:'normal'},{label:'Easy',value:'easy'}],
+  help:'Bounce the yarn ball with your paw and break every brick. Hit the ball with the edge of the paw to aim. Easy uses a bigger paw and a slower ball. Each level keeps its own high score.',
+  reset:reset,update:update,draw:draw,info:function(){return (diff==='easy'?'Easy':'Normal')+' · Lives <b>'+lives+'</b>';},
   key:function(k){if(k===' '||k==='ArrowUp')launch();}});
 var drag=false;
 A.canvas.addEventListener('pointerdown',function(e){if(A.state!=='play')return;drag=true;P.x=A.pt(e).x;launch();});
