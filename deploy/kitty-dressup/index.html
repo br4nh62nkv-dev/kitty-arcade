@@ -6,22 +6,23 @@
 <title>Kitty Dress-Up</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100svh;background:radial-gradient(circle at 20% 10%,#ffe0f0 0,transparent 40%),radial-gradient(circle at 80% 80%,#fff0d0 0,transparent 40%),#fff5f8;font-family:ui-rounded,system-ui,sans-serif;display:flex;justify-content:center;padding:10px 12px calc(14px + env(safe-area-inset-bottom));color:#3b2a3f}
-.app{width:min(100%,520px);display:flex;flex-direction:column;gap:10px;align-items:center}
-nav{align-self:stretch;position:relative;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px}nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:15px;background:#fff;color:#162b48;font-weight:800;text-decoration:none;box-shadow:0 3px 12px #10243c22;border:2px solid #e4eaf5}
-h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#e84393}
-.room{width:100%;display:flex;justify-content:center;background:linear-gradient(#fff 0,#fff 78%,#ffe3ef 78%);border-radius:28px;box-shadow:0 8px 0 #ffb8d9;padding:8px 0 10px;overflow:hidden}
+html,body{height:100%;max-height:100svh}
+body{margin:0;min-height:100svh;max-height:100svh;overflow:hidden;background:radial-gradient(circle at 20% 10%,#ffe0f0 0,transparent 40%),radial-gradient(circle at 80% 80%,#fff0d0 0,transparent 40%),#fff5f8;font-family:ui-rounded,system-ui,sans-serif;display:flex;justify-content:center;padding:10px 12px calc(14px + env(safe-area-inset-bottom));color:#3b2a3f}
+.app{width:min(100%,520px);display:flex;flex-direction:column;gap:10px;align-items:center;height:100%;max-height:100%;min-height:0;overflow:hidden}
+nav{align-self:stretch;flex-shrink:0;position:relative;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px}nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:15px;background:#fff;color:#162b48;font-weight:800;text-decoration:none;box-shadow:0 3px 12px #10243c22;border:2px solid #e4eaf5}
+h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#e84393;flex-shrink:0}
+.room{width:100%;flex-shrink:0;display:flex;justify-content:center;background:linear-gradient(#fff 0,#fff 78%,#ffe3ef 78%);border-radius:28px;box-shadow:0 8px 0 #ffb8d9;padding:8px 0 10px;overflow:hidden}
 .stage{--sw:min(50vw,230px,25svh);position:relative;width:var(--sw);margin-top:calc(var(--sw) * .4);aspect-ratio:480/780}
 .layer{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;transform:translate(-50%,calc(var(--ay) * -100%)) rotate(var(--r,0deg));transform-origin:50% 50%;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:opacity .15s}
 .base{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
-.tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex-shrink:0}
 .tab{min-height:44px;padding:8px 10px;border-radius:99px;border:2px solid #ffc8dd;background:#fff;font:inherit;font-size:14px;font-weight:800;color:#b03c78;cursor:pointer}
 .tab.active{background:#e84393;border-color:#e84393;color:#fff}
-.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;width:100%}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;width:100%;flex:1 1 auto;min-height:0;overflow-y:auto;align-content:start}
 .choice{aspect-ratio:1;background:#fff;border:3px solid #ffc8dd;border-radius:16px;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #ff8fab;padding:6px;font:inherit;font-weight:800;color:#b03c78}
 .choice img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .choice.active{border-color:#e84393;background:#ffe0f0;box-shadow:0 0 0 3px #e8439355,0 3px 0 #ff8fab}
-.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;flex-shrink:0}
 .btn{background:#ff7675;color:#fff;border:0;border-radius:14px;padding:13px 22px;min-height:50px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #d63031;cursor:pointer;font-family:inherit}
 .btn.alt{background:#fff;color:#d63a7f;border:2px solid #ffc8dd;box-shadow:0 4px 0 #ffd6e6}
 .btn:active,.choice:active,.tab:active{transform:translateY(3px)}
@@ -38,6 +39,12 @@ h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#e84393}
 .cele h2{margin:10px 0 2px;color:#e84393}
 .dname{position:absolute;left:0;right:0;bottom:2px;text-align:center;color:#fff;font-weight:800;font-size:13px;opacity:.92;z-index:3}
 .cele p{margin:2px 0 10px;font-weight:700;color:#6d5a73}
+@media(max-width:420px), (max-height:720px){
+  h1{font-size:22px}
+  .stage{--sw:min(42vw,170px,20svh)}
+  .actions{flex-wrap:nowrap;width:100%}
+  .actions .btn{padding:10px 8px;font-size:14px;min-height:44px;flex:1;min-width:0}
+}
 @media(prefers-reduced-motion:reduce){.dance,.star{animation:none}}
 </style>
 </head>

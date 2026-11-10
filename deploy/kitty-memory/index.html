@@ -81,7 +81,7 @@ const $=id=>document.getElementById(id);
 const FACES=['cat-orange','cat-black','cat-white','cat-calico','yarn','fish','mouse','milk','bow','paw','bell','box'];
 const LABELS={'cat-orange':'orange kitty','cat-black':'black kitty','cat-white':'white kitty','cat-calico':'calico kitty',yarn:'ball of yarn',fish:'blue fish',mouse:'toy mouse',milk:'bowl of milk',bow:'pink bow',paw:'paw print',bell:'bell collar',box:'kitty in a box'};
 FACES.forEach(f=>{const i=new Image();i.src='assets/'+f+'.webp';});
-let pairs=6,cards=[],flipped=[],matches=0,moves=0,lock=false;
+let pairs=6,cards=[],flipped=[],matches=0,moves=0,lock=false,round=0;
 const board=$('board');
 const atlas=new Image();atlas.src='../assets/kitty-celebrations-v4.png';
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -99,6 +99,7 @@ function layout(){
 }
 window.addEventListener('resize',layout);
 function newGame(p){
+  round++;
   pairs=p||pairs;matches=0;moves=0;flipped=[];lock=false;
   $('matches').textContent=0;$('moves').textContent=0;$('total').textContent=pairs;
   $('win').classList.remove('show');$('pick').classList.remove('show');
@@ -127,12 +128,15 @@ function flip(i,el){
       cards[a.i].matched=cards[b.i].matched=true;
       a.el.classList.add('matched');b.el.classList.add('matched');
       matches++;$('matches').textContent=matches;
-      setTimeout(()=>SFX('match'),180);
+      const r=round;
+      setTimeout(()=>{if(r===round)SFX('match')},180);
       flipped=[];lock=false;
-      if(matches===pairs)setTimeout(showWin,700);
+      if(matches===pairs)setTimeout(()=>{if(r===round)showWin()},700);
     }else{
-      setTimeout(()=>SFX('oops'),500);
+      const r=round;
+      setTimeout(()=>{if(r===round)SFX('oops')},500);
       setTimeout(()=>{
+        if(r!==round)return;
         a.el.classList.remove('flipped');b.el.classList.remove('flipped');
         a.el.setAttribute('aria-label','Hidden card');b.el.setAttribute('aria-label','Hidden card');
         cards[a.i].flipped=cards[b.i].flipped=false;
@@ -154,6 +158,7 @@ document.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>newGame(+b.dataset.pa
 $('again').onclick=()=>{stopCele();newGame();};
 $('change').onclick=showPicker;
 $('level').onclick=showPicker;
+window.__kittyMemory={newGame,getRound:()=>round,getMatches:()=>matches,getLock:()=>lock,getFlipped:()=>flipped.slice(),getCards:()=>cards,flip:(i)=>{const el=board.children[i];if(el)el.click()}};
 })();
 </script>
 </body>

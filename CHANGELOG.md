@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-11-10 — Phase 1 phone and play fixes (preview only)
+
+These changes are on the preview site only. They have not been merged to the live site.
+
+### Fixed
+- **Kitty Maze**: the maze and arrow buttons now fit on one phone screen. Setup hides once a maze starts, with a New Maze button to bring it back. The GitHub Pages footer and the house/title emojis are gone.
+- **Feed the Kitty**: the board locks as soon as the 5th good food is caught, so the score cannot go past 5. Good foods are fish, chicken, cooked egg, and cat food. Foods that are not for kitties are onion, chocolate, and grapes. Each food has a short name under the picture. The "no thanks" reaction is gentler.
+- **Kitty Memory**: starting a new game or a new level now cancels any leftover mismatch timer from the previous round.
+- **Fish Catch**: Pause and Resume (button and the P key), plus auto-pause when you leave the tab. The timer and new fish do not keep going while paused, in both game modes.
+- **Dress-Up**: Surprise Me, Take All Off, and Show Off stay on the screen on a phone even when the Hats tab is open.
+- **Racing and Classic games**: pause, sound, and help buttons are at least 44 pixels so they are easier to tap. Racing's Home link no longer uses a house emoji.
+- **Landscape**: Classic games, Fish Catch, Racing, and Kitty Maze now fit the board plus the important controls or Start button on short landscape phone screens.
+
+### Tests
+- Added `tools/test_phase1.py` for the fixes above, including a Memory test that restarts right after a mismatch.
+
+
 ## 2026-11-10 — Color Kitty and Where's Kitty go live
 
 ### Added

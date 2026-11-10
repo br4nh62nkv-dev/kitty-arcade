@@ -7,19 +7,23 @@
 <style>
 :root{--ink:#273149;--purple:#8172de}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100svh;background:radial-gradient(circle at 20% 10%,#d4f1ff 0,transparent 40%),radial-gradient(circle at 80% 80%,#ffe8c8 0,transparent 40%),#e8f7ff;font-family:ui-rounded,system-ui,sans-serif;display:flex;justify-content:center;padding:10px 12px calc(12px + env(safe-area-inset-bottom));color:var(--ink)}
-.app{width:min(100%,480px);display:flex;flex-direction:column;gap:10px}
-nav{position:relative;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px}
+html,body{height:100%;max-height:100svh}
+body{margin:0;min-height:100svh;max-height:100svh;overflow:hidden;background:radial-gradient(circle at 20% 10%,#d4f1ff 0,transparent 40%),radial-gradient(circle at 80% 80%,#ffe8c8 0,transparent 40%),#e8f7ff;font-family:ui-rounded,system-ui,sans-serif;display:flex;justify-content:center;padding:10px 12px calc(12px + env(safe-area-inset-bottom));color:var(--ink)}
+.app{width:min(100%,480px);display:flex;flex-direction:column;gap:10px;height:100%;max-height:100%;min-height:0;overflow:hidden}
+nav{position:relative;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.pausebtn{border:0;background:#5a49c9;color:#fff;border-radius:11px;font:inherit;font-weight:900;padding:8px 14px;cursor:pointer;min-width:72px;min-height:44px;box-shadow:0 3px 0 #3d3394}
+.pausebtn[hidden]{display:none}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:15px;background:#fff;color:#162b48;font-weight:800;text-decoration:none;box-shadow:0 3px 12px #10243c22;border:2px solid #e4eaf5}
-h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#2d6aa0}
-.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#2d6aa0;flex-shrink:0}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0}
 .stat{background:#fff;padding:8px 6px;border-radius:16px;font-weight:800;box-shadow:0 4px 12px #0001;text-align:center;border:3px solid transparent;transition:border-color .2s}
 .stat small{display:block;font-size:12px;color:#6b7591;letter-spacing:.4px;text-transform:uppercase}
 .stat strong{font-size:24px;line-height:1.1}
 .stat.fish strong{color:#00a383}.stat.mess strong{color:#e0573a}.stat.time strong{color:#5a49c9}
 .stat.flash{border-color:#ff7b5c}
-.wrap{position:relative}
-canvas#game{display:block;width:100%;height:min(60svh,118vw);background:linear-gradient(#7ecbff,#b3e5ff 60%,#4fb3e8 60%,#2f8fd0);border-radius:20px;touch-action:none;box-shadow:0 8px 0 #5aa8d8}
+.wrap{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+canvas#game{display:block;width:100%;height:min(60svh,118vw);flex:1 1 auto;min-height:0;background:linear-gradient(#7ecbff,#b3e5ff 60%,#4fb3e8 60%,#2f8fd0);border-radius:20px;touch-action:none;box-shadow:0 8px 0 #5aa8d8}
 .panel{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:#ffffffe8;border-radius:20px;text-align:center}
 .panel.show{display:flex}
 .panel h2{margin:0;font-size:24px;color:#2d6aa0}
@@ -42,11 +46,22 @@ canvas#game{display:block;width:100%;height:min(60svh,118vw);background:linear-g
 .cele h2{margin:10px 0 4px;color:#2d6aa0}
 .cele p{margin:4px 0;font-weight:700;color:#59627d}
 .endbtns{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+
+@media(orientation:landscape) and (max-height:500px){
+  body{padding:6px 8px}
+  .app{gap:4px;width:min(100%,920px)}
+  h1{font-size:18px}
+  .hud{gap:4px}
+  .stat{padding:4px 6px}
+  .stat strong{font-size:18px}
+  canvas#game{height:100%;max-height:100%}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
-<nav><a href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<nav><a href="../index.html">&larr; Kitty Arcade</a><div class="nav-actions"><button type="button" class="pausebtn" id="pauseBtn" hidden>Pause</button><button type="button" data-sfx-toggle></button></div></nav>
 <h1>Kitty Fish Catch</h1>
 <div class="hud" aria-live="polite">
 <div class="stat fish"><small>Fish</small><strong id="score">0</strong></div>
@@ -87,7 +102,7 @@ const JUNK=['boot','can','seaweed','duck','sock','bottle','tire','kettle'];
 const img={};
 [...FISH,...JUNK].forEach(n=>{const i=new Image();i.src='assets/'+n+'.webp';img[n]=i;});
 const atlas=new Image();atlas.src='../assets/kitty-celebrations-v4.png';
-let W=400,H=500,mode=null,running=false,items=[],pops=[],last=0,spawn=0,elapsed=0;
+let W=400,H=500,mode=null,running=false,paused=false,items=[],pops=[],last=0,spawn=0,elapsed=0;
 let fish=0,mess=0,raf=0,happyT=0,oopsT=0,catIndex=Math.floor(Math.random()*4);
 function resize(){
   const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
@@ -132,8 +147,24 @@ function draw(){
   });
   pops.forEach(p=>{ctx.globalAlpha=Math.max(0,1-p.t);ctx.font='900 26px ui-rounded,system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.strokeText(p.text,p.x,p.y-p.t*40);ctx.fillStyle=p.color;ctx.fillText(p.text,p.x,p.y-p.t*40);ctx.globalAlpha=1;});
 }
+function updatePauseBtn(){
+  const b=$('pauseBtn');if(!b)return;
+  b.hidden=!running;
+  b.textContent=paused?'Resume':'Pause';
+  b.setAttribute('aria-pressed',paused?'true':'false');
+}
+function pauseGame(){
+  if(!running||paused)return;
+  paused=true;cancelAnimationFrame(raf);draw();updatePauseBtn();
+}
+function resumeGame(){
+  if(!running||!paused)return;
+  paused=false;last=performance.now();updatePauseBtn();raf=requestAnimationFrame(loop);
+}
+function togglePause(){if(!running)return;if(paused)resumeGame();else pauseGame();}
 function loop(t){
   if(!running)return;
+  if(paused){last=t;draw();return;}
   const dt=Math.min(0.05,(t-last)/1000||0.016);last=t;
   elapsed+=dt;spawn+=dt;happyT=Math.max(0,happyT-dt);oopsT=Math.max(0,oopsT-dt);
   const every=Math.max(0.5,0.85-elapsed*0.005);
@@ -147,7 +178,7 @@ function loop(t){
   raf=requestAnimationFrame(loop);
 }
 c.addEventListener('pointerdown',e=>{
-  if(!running)return;
+  if(!running||paused)return;
   e.preventDefault();
   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);
   let best=null,bd=1e9;
@@ -171,10 +202,10 @@ function start(m){
   catIndex=Math.floor(Math.random()*4);
   $('picker').classList.remove('show');$('win').classList.remove('show');
   if(dancer)dancer.stop();
-  resize();hud();running=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  paused=false;resize();hud();running=true;last=performance.now();updatePauseBtn();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
 function end(why){
-  running=false;cancelAnimationFrame(raf);draw();
+  running=false;paused=false;cancelAnimationFrame(raf);updatePauseBtn();draw();
   const t=$('endTitle'),a=$('winText'),b=$('winText2');
   if(why==='win'){t.textContent='Purr-fect Catch!';a.textContent='You caught all '+GOAL+' fish!';b.textContent='Mess-ups: '+mess+' of '+MAX_MESS+' | Time: '+fmt(elapsed);}
   else if(why==='lose'){t.textContent='Oh no, too much junk!';a.textContent='That was mess-up number '+mess+'.';b.textContent='You caught '+fish+' of '+GOAL+' fish. Try again!';}
@@ -184,7 +215,7 @@ function end(why){
 $('modeA').onclick=()=>start('goal');
 $('modeB').onclick=()=>start('timed');
 $('again').onclick=()=>start(mode);
-$('change').onclick=()=>{$('win').classList.remove('show');if(dancer)dancer.stop();if(window.KittyCelebrate)KittyCelebrate.stop();items=[];pops=[];mode=null;fish=0;mess=0;elapsed=0;$('score').textContent=0;$('mess').textContent=0;$('time').textContent='0:00';$('timeLabel').textContent='Time';draw();$('picker').classList.add('show');};
+$('change').onclick=()=>{running=false;paused=false;cancelAnimationFrame(raf);updatePauseBtn();$('win').classList.remove('show');if(dancer)dancer.stop();if(window.KittyCelebrate)KittyCelebrate.stop();items=[];pops=[];mode=null;fish=0;mess=0;elapsed=0;$('score').textContent=0;$('mess').textContent=0;$('time').textContent='0:00';$('timeLabel').textContent='Time';draw();$('picker').classList.add('show');};
 function startCele(happy){
   if(dancer)dancer.stop();
   const cv=$('cele'),r=cv.getBoundingClientRect(),KC=window.KittyCelebrate;
@@ -196,7 +227,13 @@ function startCele(happy){
 atlas.onload=()=>{if(!running)draw();};
 resize();hud();
 // test hook for automated checks (harmless for players)
-window.__kittyCatch={state:()=>({mode,fish,mess,elapsed,running,items:items.map(i=>({x:i.x,y:i.y,isFish:i.isFish,name:i.name}))}),setElapsed:t=>{elapsed=t;}};
+$('pauseBtn').onclick=togglePause;
+document.addEventListener('keydown',e=>{
+  if(e.key==='p'||e.key==='P'){if(e.repeat)return;e.preventDefault();togglePause();}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame();});
+window.addEventListener('blur',()=>pauseGame());
+window.__kittyCatch={state:()=>({mode,fish,mess,elapsed,running,paused,items:items.map(i=>({x:i.x,y:i.y,isFish:i.isFish,name:i.name}))}),setElapsed:t=>{elapsed=t;},pause:pauseGame,resume:resumeGame,togglePause};
 })();
 </script>
 </body>

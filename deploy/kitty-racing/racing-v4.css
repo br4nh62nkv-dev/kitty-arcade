@@ -8,3 +8,41 @@
 @media(max-width:700px) and (max-height:750px){.finish-card #celebration{width:165px}.finish-card .finish-actions>button{min-height:72px}.finish-card{padding:10px 14px}.finish-card h2{font-size:21px}.finish-card p{font-size:10px}.emote-buttons button{min-height:36px;min-width:42px}.finish-extras button{min-height:40px}.finish-card .reward-announcement{padding:5px}.pickup-tracker{left:8px;gap:9px;padding:7px 8px}.garage-open{margin-top:9px}}
 @media(orientation:landscape) and (max-height:600px){.finish-card{grid-template-columns:135px minmax(0,1fr)}.finish-card #celebration{width:135px;grid-row:2/5}.finish-card .emote-buttons{grid-row:5}.finish-card .finish-extras{grid-column:2;grid-row:5;margin:0}.finish-card .finish-actions{grid-column:1/-1;grid-row:6;margin-top:7px}.finish-card .finish-actions>button{min-height:55px;flex-direction:row;font-size:12px}.finish-card .finish-actions #new-adventure{font-size:12px}.garage-open{min-height:36px;margin-top:6px;padding:5px;font-size:10px}.garage-open strong{display:inline;font-size:9px;margin-left:5px}.garage-open #closet-count{font-size:7px}.menu .reward-ready{min-height:35px;margin-top:5px;font-size:10px}.pickup-tracker{bottom:10px;padding:5px 8px}.kitty-reaction{bottom:49px}}
 @media(prefers-reduced-motion:reduce){.reward-ball.shaking{animation:none}}
+
+/* Phase 1: 44px tap targets for sound, help, and pause. */
+header .icon-btn#sound,
+header .icon-btn#help,
+.header-buttons .icon-btn#sound,
+.header-buttons .icon-btn#help,
+.top-right .icon-btn#pause,
+.game-top #pause.icon-btn{
+  width:44px;height:44px;min-width:44px;min-height:44px;box-sizing:border-box;
+}
+@media(max-width:700px){
+  header .icon-btn#sound,
+  header .icon-btn#help,
+  .header-buttons .icon-btn,
+  .top-right .icon-btn#pause,
+  .game-top #pause.icon-btn{
+    width:44px;height:44px;min-width:44px;min-height:44px;
+  }
+}
+/* Phase 1: short landscape — fit the board, Start, and essential controls. */
+@media(orientation:landscape) and (max-height:600px){
+  html,body{height:100%;max-height:100svh;overflow:hidden}
+  .app{height:100%;max-height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:4px 10px 6px;box-sizing:border-box}
+  .app>nav{flex-shrink:0;padding:4px 8px 0!important}
+  header{flex-shrink:0;padding-bottom:4px}
+  main{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding-top:0!important}
+  .game-shell{flex:1 1 auto;min-height:0;max-width:none;display:flex;flex-direction:column}
+  .viewport,.racing .viewport{flex:1 1 auto;height:auto!important;min-height:0!important;max-height:none!important}
+  #menu.menu{justify-content:flex-start;overflow:hidden;padding:6px 8px;box-sizing:border-box}
+  #menu.menu .menu-heading,#menu.menu .picker-label,#menu.menu .worlds,
+  #menu.menu #start,#menu.menu .garage-open,#menu.menu .reward-ready{flex-shrink:0}
+  #menu.menu .mini-eyebrow{display:none}
+  #menu.menu h2{font-size:16px;margin:2px 0 6px}
+  #menu.menu .cats{flex:1 1 auto;min-height:0;overflow:auto}
+  #menu.menu .picker-label{margin:4px 0}
+  #start.start-btn{margin-top:6px;min-height:44px;min-width:0;width:min(100%,280px)}
+  .garage-open,.menu .reward-ready{margin-top:4px}
+}

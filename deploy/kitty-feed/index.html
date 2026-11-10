@@ -14,13 +14,17 @@ h1{font-size:clamp(28px,6vw,36px);margin:0;text-align:center;color:#00b894}
 .kitty-area img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .kitty-area.bump img{animation:bump .35s}
 @keyframes bump{50%{transform:scale(1.06)}}
-.kitty-area.shake img{animation:shake .4s}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-.mood.minus{color:#d63031}
+.kitty-area.shake img{animation:shake .35s ease-in-out}
+@keyframes shake{20%,60%{transform:translateX(-2px)}40%,80%{transform:translateX(2px)}}
+.mood.minus{color:#b8873a}
 .mood{position:absolute;bottom:-10px;font-size:28px;font-weight:900;background:#fff;padding:4px 12px;border-radius:20px}
 .foods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
-.food{background:#fff;border:3px solid #b8f2e6;border-radius:16px;padding:16px;font-size:48px;text-align:center;cursor:pointer;box-shadow:0 4px 0 #55efc4}
-.food:active{transform:translateY(3px)}
+.food{background:#fff;border:3px solid #b8f2e6;border-radius:16px;padding:10px 8px 8px;text-align:center;cursor:pointer;box-shadow:0 4px 0 #55efc4;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit}
+.food .pic{font-size:40px;line-height:1;height:48px;display:flex;align-items:center;justify-content:center}
+.food .pic svg{width:44px;height:44px;display:block}
+.food .fname{font-size:12px;font-weight:800;color:#0b6b54;line-height:1.2}
+.food:disabled{opacity:.55;cursor:default;transform:none}
+.food:active:not(:disabled){transform:translateY(3px)}
 .hud{font-weight:800;background:#fff;padding:10px 20px;border-radius:16px}
 .overlay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;flex-direction:column}
 .overlay.show{display:flex}
@@ -52,10 +56,21 @@ h1{font-size:clamp(28px,6vw,36px);margin:0;text-align:center;color:#00b894}
 <script src="../assets/celebrate.js"></script>
 <script>
 (()=>{
-const good=['🐟','🥛','🍗','🧀','🥚'];
-const bad=['🍋','🌶️','🥦','🧅'];
-const all=[...good,...bad];
-let points=0,dancer=null;
+const SVG={
+kibble:'<svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="22" cy="30" rx="16" ry="7" fill="#c4a574" stroke="#8a6a3c" stroke-width="1.5"/><path d="M8 28c0-8 6-16 14-16s14 8 14 16" fill="#e8d3a8" stroke="#8a6a3c" stroke-width="1.5"/><circle cx="15" cy="24" r="2.2" fill="#7a4e24"/><circle cx="22" cy="22" r="2.4" fill="#6b3f18"/><circle cx="28" cy="25" r="2.1" fill="#7a4e24"/><circle cx="20" cy="27" r="1.8" fill="#8a5620"/></svg>',
+chocolate:'<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="10" width="28" height="24" rx="3" fill="#6b3a24" stroke="#3d2114" stroke-width="1.5"/><path d="M8 18h28M8 26h28M17 10v24M27 10v24" stroke="#3d2114" stroke-width="1.2"/><rect x="10" y="12" width="6" height="5" rx="1" fill="#8a5233" opacity=".5"/></svg>',
+grapes:'<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M26 6c2 4 1 7-2 9" fill="none" stroke="#3d7a3a" stroke-width="2" stroke-linecap="round"/><circle cx="18" cy="20" r="5" fill="#7b3ea0" stroke="#4a2068" stroke-width="1"/><circle cx="26" cy="20" r="5" fill="#8a4bb3" stroke="#4a2068" stroke-width="1"/><circle cx="22" cy="26" r="5" fill="#6c338f" stroke="#4a2068" stroke-width="1"/><circle cx="15" cy="27" r="4.5" fill="#7b3ea0" stroke="#4a2068" stroke-width="1"/><circle cx="29" cy="27" r="4.5" fill="#8a4bb3" stroke="#4a2068" stroke-width="1"/></svg>'
+};
+const FOODS=[
+  {id:'fish',name:'Fish',good:true,pic:'🐟'},
+  {id:'chicken',name:'Chicken',good:true,pic:'🍗'},
+  {id:'egg',name:'Cooked egg',good:true,pic:'🥚'},
+  {id:'kibble',name:'Cat food',good:true,svg:SVG.kibble},
+  {id:'onion',name:'Onion',good:false,pic:'🧅'},
+  {id:'chocolate',name:'Chocolate',good:false,svg:SVG.chocolate},
+  {id:'grapes',name:'Grapes',good:false,svg:SVG.grapes},
+];
+let points=0,won=false,dancer=null;
 const SFX=n=>{if(window.KittySFX)KittySFX.play(n);};
 const atlas=new Image();atlas.src='../assets/kitty-celebrations-v4.png';
 const FACES={hungry:['assets/kitty-hungry.webp','Hungry kitty'],yum:['assets/kitty-yum.webp','Happy kitty licking its lips'],yuck:['assets/kitty-yuck.webp','Kitty making a yucky face']};
@@ -66,31 +81,35 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function showFoods(){
   const foods=document.getElementById('foods');
   foods.innerHTML='';
-  shuffle([...all]).slice(0,6).forEach(f=>{
+  shuffle(FOODS.slice()).forEach(f=>{
     const b=document.createElement('button');
-    b.className='food';b.textContent=f;
+    b.className='food';b.type='button';b.disabled=won;
+    b.setAttribute('aria-label',f.name);
+    b.innerHTML='<span class="pic">'+(f.svg||f.pic)+'</span><span class="fname">'+f.name+'</span>';
     b.onclick=()=>feed(f);
     foods.appendChild(b);
   });
 }
 function feed(f){
-  if(good.includes(f)){
-    points++;document.getElementById('points').textContent=points;
-    SFX('good');if(points<5)setTimeout(()=>SFX('meow'),160);
+  if(won)return;
+  if(f.good){
+    points=Math.min(5,points+1);document.getElementById('points').textContent=points;
+    SFX('good');
     clearTimeout(faceTimer);setFace('yum','bump');
     document.getElementById('mood').classList.remove('minus');
     document.getElementById('mood').textContent='Yum!';
-    if(points>=5)setTimeout(showWin,500);
+    if(points>=5){won=true;points=5;document.getElementById('points').textContent=5;document.querySelectorAll('.food').forEach(b=>b.disabled=true);setTimeout(showWin,400);}
+    else setTimeout(()=>SFX('meow'),160);
   }else{
     const lost=points>0;
     points=Math.max(0,points-1);document.getElementById('points').textContent=points;
     setFace('yuck','shake');SFX('oops');
     const mood=document.getElementById('mood');
-    mood.textContent=lost?'Yuck! -1':'Yuck!';mood.classList.add('minus');
+    mood.textContent=lost?'No thanks, -1':'No thanks';mood.classList.add('minus');
     clearTimeout(faceTimer);
     faceTimer=setTimeout(()=>{setFace('hungry');mood.classList.remove('minus');mood.textContent='Hungry!';},800);
   }
-  showFoods();
+  if(!won)showFoods();
 }
 function showWin(){
   document.getElementById('win').classList.add('show');
@@ -101,13 +120,14 @@ function showWin(){
 document.getElementById('again').onclick=()=>{
   document.getElementById('win').classList.remove('show');
   if(dancer)dancer.stop();if(window.KittyCelebrate)KittyCelebrate.stop();
-  points=0;document.getElementById('points').textContent=0;
+  points=0;won=false;document.getElementById('points').textContent=0;
   clearTimeout(faceTimer);setFace('hungry');
   document.getElementById('mood').classList.remove('minus');
   document.getElementById('mood').textContent='Hungry!';
   showFoods();
 };
 showFoods();
+window.__kittyFeed={getPoints:()=>points,isWon:()=>won,feed,FOODS,showFoods};
 })();
 </script>
 </body>
