@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2p
 var W=720,H=900,board=document.getElementById('board'),c=board.getContext('2d');
 var frame=document.getElementById('frame'),border=document.getElementById('border');
 var scene=0,zoom=1,dx=0,dy=0,found=[[],[],[]],reveal=0,hintAt=-1,hintTime=0,active=false,won=false;
-var pointers=new Map(),down=null,lastDist=0,animating=false;
+var pointers=new Map(),down=null,lastDist=0,animating=false,sceneBW=null,sceneColor=null;
 var scenes=[['Kitty Town','town'],['Playful Park','park'],['Seaside Fun','pier']];
 var locations=[
  [[69,174],[185,389],[278,236],[368,585],[473,366],[573,174],[629,605],[102,749],[324,798],[608,807]],
@@ -185,11 +185,21 @@ function drawScene(full){
  colorOn=full;c.lineWidth=2.2;c.strokeStyle='#34303f';c.lineCap='round';c.lineJoin='round';
  if(scene===0)town();else if(scene===1)park();else pier();
 }
+function prepareScene(){
+ // Cache the detailed illustration once per scene; only the found kitties and
+ // optional hint need to redraw each frame while zooming or revealing color.
+ var visible=c;
+ sceneBW=document.createElement('canvas');sceneBW.width=W;sceneBW.height=H;
+ sceneColor=document.createElement('canvas');sceneColor.width=W;sceneColor.height=H;
+ c=sceneBW.getContext('2d');drawScene(false);
+ c=sceneColor.getContext('2d');drawScene(true);
+ c=visible;
+}
 function drawWorld(){
  c.save();c.clearRect(0,0,W,H);
  c.translate(dx,dy);c.scale(zoom,zoom);
- drawScene(false);
- if(reveal>0){c.save();c.globalAlpha=reveal;drawScene(true);c.restore();}
+ c.drawImage(sceneBW,0,0);
+ if(reveal>0){c.save();c.globalAlpha=reveal;c.drawImage(sceneColor,0,0);c.restore();}
  var list=locations[scene],got=found[scene];
  list.forEach(function(p,i){miniCat(p[0],p[1],18+(i%3)*2,i,got.indexOf(i)>=0||reveal>0)});
  if(hintAt>=0&&performance.now()<hintTime&&!got.includes(hintAt)){
@@ -198,7 +208,7 @@ function drawWorld(){
  c.restore();
  if(!won&&got.length===10){won=true;startWin();}
 }
-function paint(){drawWorld();if(animating){reveal=Math.min(1,reveal+.015);if(reveal>=1){animating=false;setTimeout(showWin,900)}}requestAnimationFrame(paint);}
+function paint(){drawWorld();if(animating){reveal=Math.min(1,reveal+.015);if(reveal>=1){animating=false;var completed=scene;setTimeout(function(){if(scene===completed)showWin();},900)}}requestAnimationFrame(paint);}
 function bounds(){
  var minX=W-W*zoom,minY=H-H*zoom;
  dx=Math.max(minX,Math.min(0,dx));dy=Math.max(minY,Math.min(0,dy));
@@ -207,7 +217,7 @@ function zoomTo(z,cx,cy){var v=Math.max(1,Math.min(3.6,z));var worldX=(cx-dx)/zo
 function coords(e){var r=board.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H};}
 function toWorld(p){return {x:(p.x-dx)/zoom,y:(p.y-dy)/zoom};}
 function choose(i){
- scene=i;reveal=found[scene].length===10?1:0;won=found[scene].length===10;animating=false;hintAt=-1;zoom=1;dx=0;dy=0;active=true;
+ scene=i;prepareScene();reveal=found[scene].length===10?1:0;won=found[scene].length===10;animating=false;hintAt=-1;zoom=1;dx=0;dy=0;active=true;
  document.querySelectorAll('[data-scene]').forEach(function(b){b.classList.toggle('active',+b.dataset.scene===scene)});
  updateHud();$('overlay').classList.add('hidden');$('status').textContent=won?'All ten found! Pick another picture, or restart this one.':'Find ten kitties. Tap a kitty to bring it to life!';
 }
@@ -243,7 +253,6 @@ board.addEventListener('pointermove',function(e){
  else if(down){var m=Math.hypot(p.x-down.p.x,p.y-down.p.y);if(m>8)down.moved=true;if(down.moved){dx=down.dx+p.x-down.p.x;dy=down.dy+p.y-down.p.y;bounds();}}
 });
 function release(e){if(!pointers.has(e.pointerId))return;var p=coords(e);pointers.delete(e.pointerId);
- if(!pointers.size&&down&&!down.moved&&!$('overlay').classList.contains('hidden')===false){/* overlay takes precedence */}
  if(!pointers.size&&down&&!down.moved&&$('overlay').classList.contains('hidden')){
   var w=toWorld(p),got=found[scene],near=-1,md=100;
   locations[scene].forEach(function(t,i){var d=Math.hypot(w.x-t[0],w.y-t[1]);if(d<md){md=d;near=i}});
