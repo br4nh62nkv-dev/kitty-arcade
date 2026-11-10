@@ -58,10 +58,11 @@ canvas#game{display:block;width:100%;height:min(60svh,118vw);flex:1 1 auto;min-h
 }
 
 </style>
+<link rel="stylesheet" href="../assets/kitty-ui.css">
 </head>
 <body>
 <div class="app">
-<nav><a href="../index.html">&larr; Kitty Arcade</a><div class="nav-actions"><button type="button" class="pausebtn" id="pauseBtn" hidden>Pause</button><button type="button" data-sfx-toggle></button></div></nav>
+<nav class="ka-nav"><a class="ka-home" href="../index.html#action">&larr; Kitty Arcade</a><div class="nav-actions"><button type="button" class="pausebtn" id="pauseBtn" hidden>Pause</button><button type="button" data-sfx-toggle></button></div></nav>
 <h1>Kitty Fish Catch</h1>
 <div class="hud" aria-live="polite">
 <div class="stat fish"><small>Fish</small><strong id="score">0</strong></div>
@@ -88,7 +89,10 @@ canvas#game{display:block;width:100%;height:min(60svh,118vw);flex:1 1 auto;min-h
 <div class="endbtns"><button class="btn" id="again">Play Again</button><button class="btn alt" id="change">Change Mode</button></div>
 </div>
 </div>
+<script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
+<script src="../assets/kitty-ui.js"></script>
+<script src="../assets/stickers.js"></script>
 <script src="../assets/celebrate.js"></script>
 <script>
 (()=>{
@@ -97,6 +101,7 @@ const SFX=n=>{if(window.KittySFX)KittySFX.play(n);};
 let lastTick=-1,dancer=null;
 const c=$('game'),ctx=c.getContext('2d');
 const GOAL=20,MAX_MESS=5,CHALLENGE_SECS=60;
+const CATCH_BEST={goal:'kittyCatch_best_goal',timed:'kittyCatch_best_timed'};
 const FISH=['fish-gold','fish-tropical','fish-pink','fish-puffer'];
 const JUNK=['boot','can','seaweed','duck','sock','bottle','tire','kettle'];
 const img={};
@@ -104,6 +109,13 @@ const img={};
 const atlas=new Image();atlas.src='../assets/kitty-celebrations-v4.png';
 let W=400,H=500,mode=null,running=false,paused=false,items=[],pops=[],last=0,spawn=0,elapsed=0;
 let fish=0,mess=0,raf=0,happyT=0,oopsT=0,catIndex=Math.floor(Math.random()*4);
+
+function loadCatchBest(m){try{const v=localStorage.getItem(CATCH_BEST[m]);return v==null?null:+v;}catch(e){return null;}}
+function saveCatchBest(m,val,better){
+  const cur=loadCatchBest(m);
+  if(cur==null||better(val,cur)){try{localStorage.setItem(CATCH_BEST[m],String(val));}catch(e){}return true;}
+  return false;
+}
 function resize(){
   const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
   W=r.width;H=r.height;c.width=Math.round(W*d);c.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
@@ -207,9 +219,22 @@ function start(m){
 function end(why){
   running=false;paused=false;cancelAnimationFrame(raf);updatePauseBtn();draw();
   const t=$('endTitle'),a=$('winText'),b=$('winText2');
-  if(why==='win'){t.textContent='Purr-fect Catch!';a.textContent='You caught all '+GOAL+' fish!';b.textContent='Mess-ups: '+mess+' of '+MAX_MESS+' | Time: '+fmt(elapsed);}
+  let nb=false,bestNote='';
+  if(why==='win'){
+    nb=saveCatchBest('goal',elapsed,function(v,c){return v<c;});
+    const best=loadCatchBest('goal');
+    bestNote='Best time: '+fmt(best)+(nb?' (new best!)':'');
+    if(window.KittyStickers){KittyStickers.award('catch-goal');}
+    t.textContent='Purr-fect Catch!';a.textContent='You caught all '+GOAL+' fish!';b.textContent='Mess-ups: '+mess+' of '+MAX_MESS+' | Time: '+fmt(elapsed)+' | '+bestNote;
+  }
   else if(why==='lose'){t.textContent='Oh no, too much junk!';a.textContent='That was mess-up number '+mess+'.';b.textContent='You caught '+fish+' of '+GOAL+' fish. Try again!';}
-  else{t.textContent="Time's up!";a.textContent='Your total: '+fish+' fish';b.textContent='Mess-ups: '+mess+(mess?' (each one took 1 fish away)':'');}
+  else{
+    nb=saveCatchBest('timed',fish,function(v,c){return v>c;});
+    const best=loadCatchBest('timed');
+    bestNote='Best: '+(best==null?fish:best)+' fish'+(nb?' (new best!)':'');
+    if(window.KittyStickers)KittyStickers.award('catch-timed');
+    t.textContent="Time's up!";a.textContent='Your total: '+fish+' fish';b.textContent='Mess-ups: '+mess+(mess?' (each one took 1 fish away)':'')+' | '+bestNote;
+  }
   setTimeout(()=>{$('win').classList.add('show');startCele(why!=='lose');},why==='lose'?400:150);
 }
 $('modeA').onclick=()=>start('goal');
@@ -233,7 +258,7 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame();});
 window.addEventListener('blur',()=>pauseGame());
-window.__kittyCatch={state:()=>({mode,fish,mess,elapsed,running,paused,items:items.map(i=>({x:i.x,y:i.y,isFish:i.isFish,name:i.name}))}),setElapsed:t=>{elapsed=t;},pause:pauseGame,resume:resumeGame,togglePause};
+window.__kittyCatch={state:()=>({mode,fish,mess,elapsed,running,paused,items:items.map(i=>({x:i.x,y:i.y,isFish:i.isFish,name:i.name}))}),setElapsed:t=>{elapsed=t;},pause:pauseGame,resume:resumeGame,togglePause,loadBest:loadCatchBest};
 })();
 </script>
 </body>

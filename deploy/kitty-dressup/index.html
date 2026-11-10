@@ -42,20 +42,21 @@ h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#e84393;flex-
 @media(max-width:420px), (max-height:720px){
   h1{font-size:22px}
   .stage{--sw:min(42vw,170px,20svh)}
-  .actions{flex-wrap:nowrap;width:100%}
-  .actions .btn{padding:10px 8px;font-size:14px;min-height:44px;flex:1;min-width:0}
+  .actions{flex-wrap:wrap;width:100%}
+  .actions .btn{padding:10px 8px;font-size:14px;min-height:44px;flex:1 1 42%;min-width:0}
 }
 @media(prefers-reduced-motion:reduce){.dance,.star{animation:none}}
 </style>
+<link rel="stylesheet" href="../assets/kitty-ui.css">
 </head>
 <body>
 <div class="app">
-<nav><a href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<nav class="ka-nav"><a class="ka-home" href="../index.html#create">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
 <h1>Kitty Dress-Up</h1>
 <div class="room"><div class="stage" id="stage"><img class="base" src="assets/base.webp" alt="Orange tabby kitty ready to dress up" draggable="false"></div></div>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="choices" id="choices"></div>
-<div class="actions"><button class="btn alt" id="surprise">Surprise Me</button><button class="btn alt" id="clear">Take All Off</button><button class="btn" id="done">Show Off!</button></div>
+<div class="actions"><button class="btn alt" id="surprise">Surprise Me</button><button class="btn alt" id="clear">Take All Off</button><button class="btn alt" id="savePic">Save Picture</button><button class="btn" id="done">Show Off!</button></div>
 </div>
 <div class="overlay" id="win">
 <div class="cele">
@@ -65,7 +66,10 @@ h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#e84393;flex-
 <div class="actions"><button class="btn alt" id="newDance">New Dance</button><button class="btn" id="keep">Keep Styling</button><button class="btn alt" id="again">Dress Again</button></div>
 </div>
 </div>
+<script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
+<script src="../assets/kitty-ui.js"></script>
+<script src="../assets/stickers.js"></script>
 <script src="../assets/celebrate.js"></script>
 <script>
 (()=>{
@@ -95,6 +99,40 @@ const ITEMS=[
 ];
 const CATS=['Hats','Glasses','Neck','Outfits','Shoes'];
 const worn={}; // slot -> item id
+
+const OUTFIT_KEY='kitty-dressup-outfit';
+function persist(){try{localStorage.setItem(OUTFIT_KEY,JSON.stringify(worn));}catch(e){}}
+function restore(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(OUTFIT_KEY)||'null');
+    if(raw&&typeof raw==='object'){Object.keys(worn).forEach(k=>delete worn[k]);Object.assign(worn,raw);}
+  }catch(e){}
+}
+function savePicture(){
+  try{
+    const stage=document.getElementById('stage');
+    const w=480,h=780,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    const g=cv.getContext('2d');
+    g.fillStyle='#fff5f8';g.fillRect(0,0,w,h);
+    const base=stage.querySelector('.base');
+    if(base&&base.naturalWidth)g.drawImage(base,0,0,w,h);
+    const layers=[...stage.querySelectorAll('.layer')].sort((a,b)=>(+getComputedStyle(a).zIndex||0)-(+getComputedStyle(b).zIndex||0));
+    layers.forEach(im=>{
+      if(!im.naturalWidth)return;
+      const x=parseFloat(im.style.getPropertyValue('--x'))/100*w;
+      const y=parseFloat(im.style.getPropertyValue('--y'))/100*h;
+      const lw=parseFloat(im.style.getPropertyValue('--w'))/100*w;
+      const ay=parseFloat(im.style.getPropertyValue('--ay'))||0;
+      const r=parseFloat(String(im.style.getPropertyValue('--r')).replace('deg',''))||0;
+      const lh=lw*(im.naturalHeight/im.naturalWidth);
+      g.save();g.translate(x,y);g.rotate(r*Math.PI/180);g.drawImage(im,-lw/2,-ay*lh,lw,lh);g.restore();
+    });
+    const a=document.createElement('a');a.download='my-dress-up-kitty.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+    if(window.KittySFX)KittySFX.play('good');
+    if(window.KittyStickers)KittyStickers.award('dressup-save');
+  }catch(e){if(window.KittyUI)KittyUI.toast('<span>Picture could not be saved on this browser.</span>');}
+}
+
 let cat='Hats';
 ITEMS.forEach(it=>it.parts.forEach(p=>{const i=new Image();i.src='assets/'+p.src+'.webp';}));
 {const i=new Image();i.src='assets/base-nofeet.webp';}
@@ -114,7 +152,7 @@ function render(stage){
 }
 function toggle(it){
   if(worn[it.slot]===it.id)delete worn[it.slot];else worn[it.slot]=it.id;
-  render($('stage'));drawChoices();
+  persist();render($('stage'));drawChoices();
 }
 function drawTabs(){
   const t=$('tabs');t.innerHTML='';
@@ -131,15 +169,16 @@ function drawChoices(){
     box.appendChild(b);
   });
 }
-$('clear').onclick=()=>{Object.keys(worn).forEach(k=>delete worn[k]);render($('stage'));drawChoices();};
+$('clear').onclick=()=>{Object.keys(worn).forEach(k=>delete worn[k]);persist();render($('stage'));drawChoices();};
 $('surprise').onclick=()=>{
   Object.keys(worn).forEach(k=>delete worn[k]);
   const pick=c=>{const l=ITEMS.filter(i=>i.cat===c);return l[Math.floor(Math.random()*l.length)];};
   ['Hats','Glasses','Neck','Shoes'].forEach(c=>{if(Math.random()<0.85){const it=pick(c);worn[it.slot]=it.id;}});
   const o=pick('Outfits');worn[o.slot]=o.id;
-  render($('stage'));drawChoices();
+  persist();render($('stage'));drawChoices();
 };
-$('done').onclick=()=>{
+$('savePic').onclick=savePicture;
+$('done').onclick=()=>{if(window.KittyStickers)KittyStickers.award('dressup-show');
   const spot=$('spot');spot.innerHTML='';
   for(let i=0;i<10;i++){const s=document.createElement('span');s.className='star';s.style.left=(5+Math.random()*90)+'%';s.style.top=(5+Math.random()*80)+'%';s.style.animationDelay=(Math.random()*1.6)+'s';spot.appendChild(s);}
   const floor=document.createElement('div');floor.className='floor';spot.appendChild(floor);
@@ -158,8 +197,8 @@ $('newDance').onclick=()=>{const st=$('showStage');if(!st||!window.KittyCelebrat
   KittyCelebrate.effects({around:$('spot'),duration:2200});if(window.KittySFX){KittySFX.play('sparkle');setTimeout(()=>KittySFX.play('meow'),250);}};
 $('keep').onclick=()=>{$('win').classList.remove('show');if(window.KittyCelebrate)KittyCelebrate.stop();};
 $('again').onclick=()=>{$('win').classList.remove('show');if(window.KittyCelebrate)KittyCelebrate.stop();$('clear').click();};
-drawTabs();drawChoices();render($('stage'));
-window.__kittyDress={wear:ids=>{ids.forEach(id=>{const it=ITEMS.find(i=>i.id===id);worn[it.slot]=it.id;});render($('stage'));drawChoices();},items:ITEMS.map(i=>i.id)};
+restore();drawTabs();drawChoices();render($('stage'));
+window.__kittyDress={wear:ids=>{ids.forEach(id=>{const it=ITEMS.find(i=>i.id===id);worn[it.slot]=it.id;});persist();render($('stage'));drawChoices();},getWorn:()=>Object.assign({},worn),savePicture,items:ITEMS.map(i=>i.id)};
 })();
 </script>
 </body>
