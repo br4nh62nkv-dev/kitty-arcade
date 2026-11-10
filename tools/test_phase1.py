@@ -114,10 +114,10 @@ def test_feed(page):
           };
         }"""
     )
-    rec('feed good foods', info['goods'] == ['fish', 'chicken', 'egg', 'kibble'], str(info['goods']))
+    rec('feed good foods', info['goods'] == ['fish', 'chicken', 'egg', 'kibble', 'turkey', 'shrimp'], str(info['goods']))
     rec('feed bad foods', info['bads'] == ['onion', 'chocolate', 'grapes'], str(info['bads']))
     rec('feed no milk', not info['hasMilk'] and 'milk' not in info['ids'] and not any('milk' in n.lower() for n in info['names']))
-    rec('feed all foods labeled', len(info['names']) == 7 and all(info['names']), str(info['names']))
+    rec('feed three choices labeled', len(info['names']) == 3 and all(info['names']), str(info['names']))
     rec('feed locks at 5', info['points'] == 5 and info['won'] is True, str(info))
     # gentle yuck copy present in source
     src = page.content()

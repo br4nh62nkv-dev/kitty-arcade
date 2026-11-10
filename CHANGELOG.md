@@ -1,5 +1,37 @@
 # Changelog
 
+## 2026-11-10 — Phase 2 gameplay and Phase 3 arcade-wide items (preview only)
+
+These changes are on the preview site only. They have not been merged to the live site.
+
+### Feed the Kitty
+- Cat food is now a drawn bowl of kibble, not a scoop that looked like ice cream.
+- There are 9 foods in all: 6 good (fish, chicken, cooked egg, cat food, turkey, shrimp) and 3 that are not for kitties (onion, chocolate, grapes). Milk is not used.
+- Each turn shows 3 random choices, always including at least one good food. After a pick, a new set of 3 is dealt.
+- All 9 pictures are matching drawn illustrations (no emoji). The game still locks at 5 happy points, with a gentle "No thanks."
+- The kitty has more yum reactions, and a best score is saved (fewest misses, then fastest time).
+
+### Gameplay
+- **Maze Cat**: four different maze layouts rotate as you go up in level. Every treat is reachable. Treats, power-ups, and scoring are unchanged.
+- **Kitty Maze**: a Hint button briefly shows the next step or two along the shortest path. Best step counts are saved for each maze size.
+- **Dress-Up**: the last outfit is remembered on the next visit. A Save Picture button downloads a PNG of the dressed kitty, like Color Kitty.
+- **Saved bests**: Fish Catch (each mode), Memory (fewest moves per difficulty), Feed the Kitty, and Kitty Maze.
+- **Yarn Breaker, Kitty Blocks, and Kitty Invaders**: a new Easy option (slower and gentler; Yarn gets a bigger paw). The existing mode is now called Normal. High scores are kept separately for each difficulty. Older Yarn / Blocks / Invaders scores still count as Normal. Invaders also has a Hard option, plus an occasional one-hit shield bubble.
+- **Kitty Blocks**: Hold Piece is finished (a Hold button and the C or Shift key; one hold per piece).
+- **Paw Pong**: shows the longest rally, and that record is saved.
+
+### Arcade-wide
+- The homepage game cards are built from a shared `games.js` list (name, address, cover, category, and id). The card grid looks the same.
+- A shared `kitty-ui.js` helper gives every game the same Home button (no emoji, pointing back to the right homepage view), the same sound toggle, and Pause (button, P key, and auto-pause when you leave the tab) where a game needs it.
+- A sticker book is saved on the device (`kittyarcade-stickers`). Each game can award 1-3 stickers for easy milestones such as a first win or a new best. A gentle "New sticker!" note appears, and a "Your stickers" section is on the homepage. Stickers are drawn (no emoji). You can play every game without collecting any.
+- Shared titles and control buttons use the homepage purple. Each game keeps its own background colors.
+- Racing only had its header, Home, sound, and pause buttons restyled to match the arcade and stay easy to tap. Racing gameplay, the garage, upgrades, 8-ball, and saved progress were not changed. The extra Racing CSS cleanup was skipped, because the stylesheets overlap and a safe screenshot comparison was not done.
+
+### Tests
+- Added `tools/test_phase2.py` covering every game (load, start, pause where it applies, restart, input, save/load, phone portrait and landscape, desktop, console errors, missing files, and rapid restarts), plus the new Feed, maze, sticker, and homepage checks.
+- Updated `tools/test_phase1.py` for the new Feed foods and 3-choice board.
+
+
 ## 2026-11-10 — Phase 1 phone and play fixes (preview only)
 
 These changes are on the preview site only. They have not been merged to the live site.
