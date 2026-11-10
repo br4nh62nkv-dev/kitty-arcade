@@ -1,4 +1,5 @@
-/* Local sticker book. Play is never locked behind stickers. */
+/* Local sticker book. Play is never locked behind stickers.
+   Storage key and earned records stay compatible: { [id]: { at, title } }. */
 (function(){
 'use strict';
 var KEY='kittyarcade-stickers';
@@ -30,29 +31,227 @@ var CATALOG=[
   {id:'mazecat-first',game:'mazecat',title:'Treat Hunter',hint:'Play Maze Cat'},
   {id:'mazecat-best',game:'mazecat',title:'Maze Master',hint:'Set a new Maze Cat best'}
 ];
+var GAME_NAMES={
+  color:'Color Kitty',racing:'Kitty Racing',maze:'Kitty Maze',
+  catch:'Kitty Fish Catch',memory:'Kitty Memory',dressup:'Kitty Dress-Up',
+  feed:'Feed the Kitty',wheres:"Where's Kitty?",yarn:'Yarn Breaker',
+  pong:'Paw Pong',blocks:'Kitty Blocks',invaders:'Kitty Invaders',mazecat:'Maze Cat'
+};
+/* Unique inner pictures. All sit in a 64x64 viewBox, roughly 16-48. */
+var ICONS={
+  'color-first-save':{bg:'#ffe7a3',shape:'circle',svg:
+    '<ellipse cx="30" cy="34" rx="16" ry="13" fill="#f3d39a" stroke="#b07a32" stroke-width="1.6"/>'+
+    '<circle cx="24" cy="34" r="4.2" fill="#f3d39a" stroke="#b07a32" stroke-width="1.6"/>'+
+    '<circle cx="22" cy="28" r="3.2" fill="#e85d5d"/><circle cx="30" cy="26" r="3.2" fill="#4d8fe8"/>'+
+    '<circle cx="37" cy="30" r="3.2" fill="#f0c12e"/><circle cx="34" cy="38" r="3.2" fill="#3daf6a"/>'+
+    '<path d="M40 18l3 14 4-1-3-14z" fill="#c47a3a" stroke="#7a4a18" stroke-width="1"/><path d="M39 16c4-2 9-1 10 3-4 1-8 2-10 3z" fill="#5aa7e8" stroke="#2a5a8a" stroke-width="1"/>'},
+  'color-finish':{bg:'#fff1b8',shape:'scallop',svg:
+    '<path d="M32 14l5.2 12.2 13.4.8-10.4 8.2 3.6 13-11.8-7.4-11.8 7.4 3.6-13-10.4-8.2 13.4-.8z" fill="#f6c93a" stroke="#c48a08" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<path d="M32 22l3 7.4 7.6.4-6 4.6 2 7.4-6.6-4.2" fill="#ffe98a" opacity=".85"/>'},
+  'racing-first-finish':{bg:'#cce8ff',shape:'square',svg:
+    '<path d="M22 14v36" stroke="#3d2a16" stroke-width="3" stroke-linecap="round"/>'+
+    '<path d="M23 16l28 6v16l-28-6z" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" stroke-linejoin="round"/>'+
+    '<path d="M23 16l7 1.5v8L23 24zm14 3 7 1.5v8l-7-1.5zm-7 9.5 7 1.5v8l-7-1.5zM44 30.5 51 32v8l-7-1.5z" fill="#222"/>'},
+  'racing-new-best':{bg:'#ffe7a8',shape:'shield',svg:
+    '<path d="M22 20h20v8c0 9-5 13-10 13s-10-4-10-13z" fill="#f2c03a" stroke="#a07410" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<path d="M22 24c-8 1-9 12-2 13" fill="none" stroke="#a07410" stroke-width="2.4" stroke-linecap="round"/>'+
+    '<path d="M42 24c8 1 9 12 2 13" fill="none" stroke="#a07410" stroke-width="2.4" stroke-linecap="round"/>'+
+    '<path d="M24 24c4-2 12-2 16 0" fill="none" stroke="#ffe9a0" stroke-width="1.8"/>'+
+    '<rect x="29" y="41" width="6" height="7" fill="#d9a028" stroke="#a07410" stroke-width="1.1"/>'+
+    '<rect x="22" y="48" width="20" height="5" rx="1.5" fill="#c48a14" stroke="#a07410" stroke-width="1.1"/>'},
+  'maze-first-win':{bg:'#d9f3ff',shape:'circle',svg:
+    '<path d="M16 36c2-12 14-18 26-12 8 4 14 12 12 20-2 10-14 16-24 12-10-4-16-12-14-20z" fill="#3aa7d4" stroke="#1a5f7a" stroke-width="1.6"/>'+
+    '<path d="M24 30c6-6 16-6 22 2" fill="none" stroke="#c7f0ff" stroke-width="2" stroke-linecap="round"/>'+
+    '<path d="M48 30l12-8v18L48 38z" fill="#2b88b0" stroke="#1a5f7a" stroke-width="1.4" stroke-linejoin="round"/>'+
+    '<circle cx="26" cy="32" r="2.6" fill="#163848"/><circle cx="25.4" cy="31.4" r=".8" fill="#fff"/>'},
+  'maze-new-best':{bg:'#e4f5d8',shape:'square',svg:
+    '<rect x="16" y="16" width="32" height="32" rx="4" fill="#cfe8b0" stroke="#3d6a22" stroke-width="1.8"/>'+
+    '<path d="M16 28h8v10h8V22h16" fill="none" stroke="#3d6a22" stroke-width="3.2" stroke-linecap="butt"/>'+
+    '<path d="M24 16v6M40 48v-8h8" fill="none" stroke="#3d6a22" stroke-width="3.2"/>'+
+    '<circle cx="20" cy="20" r="2.2" fill="#f0b429"/><circle cx="44" cy="44" r="2.2" fill="#f0b429"/>'},
+  'catch-goal':{bg:'#c8f0ff',shape:'circle',svg:
+    '<path d="M18 34c4-14 18-18 28-8 4 4 8 12 4 18-6 10-22 10-28 0-4-6-6-10-4-10z" fill="#f08a3a" stroke="#a04a12" stroke-width="1.6"/>'+
+    '<path d="M26 28c6-6 14-4 18 4" fill="none" stroke="#ffd2a8" stroke-width="1.8" stroke-linecap="round"/>'+
+    '<path d="M44 28l12-10v20L44 34z" fill="#e07020" stroke="#a04a12" stroke-width="1.3" stroke-linejoin="round"/>'+
+    '<circle cx="28" cy="30" r="2.4" fill="#3a1c08"/><circle cx="27.4" cy="29.4" r=".7" fill="#fff"/>'+
+    '<circle cx="48" cy="48" r="3.2" fill="#9ad8f0" opacity=".8"/><circle cx="54" cy="42" r="2.2" fill="#9ad8f0" opacity=".7"/>'},
+  'catch-timed':{bg:'#ffe0c8',shape:'scallop',svg:
+    '<ellipse cx="32" cy="40" rx="10" ry="8" fill="#e07a32" stroke="#8a3a10" stroke-width="1.5"/>'+
+    '<circle cx="22" cy="26" r="6.5" fill="#e07a32" stroke="#8a3a10" stroke-width="1.5"/>'+
+    '<circle cx="32" cy="22" r="6.5" fill="#e07a32" stroke="#8a3a10" stroke-width="1.5"/>'+
+    '<circle cx="42" cy="26" r="6.5" fill="#e07a32" stroke="#8a3a10" stroke-width="1.5"/>'},
+  'memory-first-win':{bg:'#ffe4c4',shape:'square',svg:
+    '<rect x="10" y="18" width="22" height="28" rx="3" fill="#fff" stroke="#c46a1a" stroke-width="1.6" transform="rotate(-12 21 32)"/>'+
+    '<rect x="30" y="16" width="22" height="28" rx="3" fill="#fff7ea" stroke="#c46a1a" stroke-width="1.6" transform="rotate(8 41 30)"/>'+
+    '<ellipse cx="41" cy="32" rx="5" ry="4" fill="#e07a2f"/>'+
+    '<circle cx="36.5" cy="26.5" r="2.3" fill="#e07a2f"/><circle cx="41" cy="24.5" r="2.3" fill="#e07a2f"/><circle cx="45.5" cy="26.5" r="2.3" fill="#e07a2f"/>'},
+  'memory-new-best':{bg:'#ffe9c8',shape:'scallop',svg:
+    '<rect x="18" y="16" width="28" height="34" rx="3.5" fill="#3d6fb0" stroke="#1f3f70" stroke-width="1.6"/>'+
+    '<path d="M32 24l3.4 7.8 8.6.6-6.8 5.2 2.2 8.2L32 41.2l-7.4 4.6 2.2-8.2-6.8-5.2 8.6-.6z" fill="#f0b429" stroke="#c48a08" stroke-width="1.1" stroke-linejoin="round"/>'},
+  'dressup-show':{bg:'#ffd6ea',shape:'circle',svg:
+    '<ellipse cx="20" cy="30" rx="13" ry="10" transform="rotate(-22 20 30)" fill="#f04f9a" stroke="#a01858" stroke-width="1.5"/>'+
+    '<ellipse cx="44" cy="30" rx="13" ry="10" transform="rotate(22 44 30)" fill="#f04f9a" stroke="#a01858" stroke-width="1.5"/>'+
+    '<ellipse cx="20" cy="30" rx="7" ry="5" transform="rotate(-22 20 30)" fill="#ff9ac4"/>'+
+    '<ellipse cx="44" cy="30" rx="7" ry="5" transform="rotate(22 44 30)" fill="#ff9ac4"/>'+
+    '<rect x="27" y="26" width="10" height="10" rx="3" fill="#ff8fc0" stroke="#a01858" stroke-width="1.3"/>'+
+    '<path d="M30 36l-5 16 9-7" fill="#f04f9a" stroke="#a01858" stroke-width="1.3" stroke-linejoin="round"/>'+
+    '<path d="M34 36l5 16-9-7" fill="#e03d88" stroke="#a01858" stroke-width="1.3" stroke-linejoin="round"/>'},
+  'dressup-save':{bg:'#ffe9a8',shape:'scallop',svg:
+    '<path d="M14 30l6-14 6 10 6-16 6 16 6-10 6 14v8H14z" fill="#f2c43a" stroke="#a07410" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<rect x="16" y="36" width="32" height="6" rx="1.5" fill="#e0a020" stroke="#a07410" stroke-width="1"/>'+
+    '<circle cx="32" cy="28" r="2.6" fill="#e85d5d"/>'+
+    '<circle cx="23" cy="30" r="2" fill="#4d8fe8"/>'+
+    '<circle cx="41" cy="30" r="2" fill="#3daf6a"/>'},
+  'feed-first-win':{bg:'#d4f8e8',shape:'circle',svg:
+    '<ellipse cx="32" cy="44" rx="18" ry="8" fill="#e7d3b0" stroke="#6a5340" stroke-width="1.6"/>'+
+    '<path d="M14 44c0-10 8-18 18-18s18 8 18 18" fill="#f4efe6" stroke="#6a5340" stroke-width="1.6"/>'+
+    '<ellipse cx="32" cy="32" rx="12" ry="5" fill="#8a5a32"/>'+
+    '<ellipse cx="26" cy="34" rx="3" ry="2.2" fill="#6b3f18"/><ellipse cx="32" cy="36" rx="3.2" ry="2.2" fill="#6b3f18"/><ellipse cx="38" cy="34" rx="3" ry="2.2" fill="#6b3f18"/>'},
+  'feed-perfect':{bg:'#c8f5dc',shape:'scallop',svg:
+    '<circle cx="32" cy="32" r="16" fill="#2bb673" stroke="#0e7a48" stroke-width="1.6"/>'+
+    '<path d="M23 33l6 6 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'},
+  'wheres-scene':{bg:'#dce8ff',shape:'circle',svg:
+    '<circle cx="28" cy="28" r="14" fill="#f4f8ff" stroke="#355a9a" stroke-width="3.2"/>'+
+    '<path d="M38 38l12 12" stroke="#355a9a" stroke-width="4.5" stroke-linecap="round"/>'+
+    '<ellipse cx="28" cy="32" rx="5" ry="3.6" fill="#f6a04d"/>'+
+    '<circle cx="26" cy="26" r="2.4" fill="#3d2a16"/><circle cx="32" cy="26" r="2.4" fill="#3d2a16"/>'},
+  'wheres-all':{bg:'#e0e8ff',shape:'square',svg:
+    '<path d="M32 12l3.8 8.6 9.4.6-7.4 5.8 2.4 9.2L32 31.4 23.8 36.2l2.4-9.2-7.4-5.8 9.4-.6z" fill="#f0b429" stroke="#c48a08" stroke-width="1.2" stroke-linejoin="round"/>'+
+    '<path d="M18 30l3 6.8 7.4.5-5.8 4.6 2 7.2L18 45.4l-6.6 3.7 2-7.2-5.8-4.6 7.4-.5z" fill="#f6c93a" stroke="#c48a08" stroke-width="1.1" stroke-linejoin="round"/>'+
+    '<path d="M46 30l3 6.8 7.4.5-5.8 4.6 2 7.2L46 45.4l-6.6 3.7 2-7.2-5.8-4.6 7.4-.5z" fill="#f6c93a" stroke="#c48a08" stroke-width="1.1" stroke-linejoin="round"/>'},
+  'yarn-first':{bg:'#ffd6e5',shape:'circle',svg:
+    '<circle cx="32" cy="32" r="15" fill="#ff6f9c" stroke="#b01848" stroke-width="1.6"/>'+
+    '<path d="M20 28c8 6 16 6 24 0M20 36c8 6 16 6 24 0M28 18c4 10 4 18 0 28M36 18c4 10 4 18 0 28" fill="none" stroke="#fff0f5" stroke-width="1.4" opacity=".9"/>'+
+    '<path d="M44 38c8 4 12 12 8 16" fill="none" stroke="#ff6f9c" stroke-width="2.2" stroke-linecap="round"/>'},
+  'yarn-best':{bg:'#ffdce8',shape:'square',svg:
+    '<rect x="14" y="34" width="16" height="10" rx="1.5" fill="#ff8fab" stroke="#b01848" stroke-width="1.3"/>'+
+    '<rect x="30" y="34" width="16" height="10" rx="1.5" fill="#ff6f9c" stroke="#b01848" stroke-width="1.3"/>'+
+    '<rect x="22" y="24" width="16" height="10" rx="1.5" fill="#ffa0bc" stroke="#b01848" stroke-width="1.3"/>'+
+    '<circle cx="40" cy="20" r="8" fill="#ff6f9c" stroke="#b01848" stroke-width="1.3"/>'+
+    '<path d="M34 18c4 3 8 3 12 0M34 22c4 3 8 3 12 0" fill="none" stroke="#fff0f5" stroke-width="1"/>'},
+  'pong-first':{bg:'#d4f5e6',shape:'square',svg:
+    '<rect x="14" y="36" width="36" height="10" rx="5" fill="#2f8f6a" stroke="#145a3e" stroke-width="1.6"/>'+
+    '<circle cx="40" cy="24" r="7" fill="#fff4c8" stroke="#c49a20" stroke-width="1.5"/>'+
+    '<circle cx="38" cy="22" r="2" fill="#fff"/>'},
+  'pong-best':{bg:'#c8f0dc',shape:'circle',svg:
+    '<path d="M16 40c8-16 16-16 24 0" fill="none" stroke="#2f8f6a" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>'+
+    '<path d="M24 24c8 16 16 16 24 0" fill="none" stroke="#2f8f6a" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>'+
+    '<circle cx="32" cy="32" r="8" fill="#fff4c8" stroke="#c49a20" stroke-width="1.6"/>'+
+    '<circle cx="30" cy="30" r="2.2" fill="#fff"/>'},
+  'blocks-first':{bg:'#e8e0ff',shape:'square',svg:
+    '<g stroke="#3d2f8a" stroke-width="1.3">'+
+    '<rect x="26" y="16" width="12" height="12" rx="1.5" fill="#f0c12e"/>'+
+    '<rect x="14" y="28" width="12" height="12" rx="1.5" fill="#5aa7e8"/>'+
+    '<rect x="26" y="28" width="12" height="12" rx="1.5" fill="#6f5bd6"/>'+
+    '<rect x="38" y="28" width="12" height="12" rx="1.5" fill="#3daf6a"/>'+
+    '</g>'},
+  'blocks-best':{bg:'#efe8ff',shape:'shield',svg:
+    '<g stroke="#3d2f8a" stroke-width="1.2">'+
+    '<rect x="26" y="14" width="12" height="10" rx="1.2" fill="#f0c12e"/>'+
+    '<rect x="20" y="24" width="12" height="10" rx="1.2" fill="#5aa7e8"/>'+
+    '<rect x="32" y="24" width="12" height="10" rx="1.2" fill="#ff6f9c"/>'+
+    '<rect x="14" y="34" width="12" height="10" rx="1.2" fill="#3daf6a"/>'+
+    '<rect x="26" y="34" width="12" height="10" rx="1.2" fill="#6f5bd6"/>'+
+    '<rect x="38" y="34" width="12" height="10" rx="1.2" fill="#e07a2f"/>'+
+    '</g>'+
+    '<path d="M32 8l2 4.4 4.8.4-3.6 3 1.2 4.6L32 18l-4.4 2.4 1.2-4.6-3.6-3 4.8-.4z" fill="#f6c93a" stroke="#c48a08" stroke-width=".8"/>'},
+  'invaders-first':{bg:'#e4dcff',shape:'circle',svg:
+    '<ellipse cx="32" cy="36" rx="14" ry="11" fill="#c8c0d8" stroke="#5a4a70" stroke-width="1.5"/>'+
+    '<circle cx="22" cy="22" r="5.5" fill="#efb8c8" stroke="#5a4a70" stroke-width="1.3"/>'+
+    '<circle cx="42" cy="22" r="5.5" fill="#efb8c8" stroke="#5a4a70" stroke-width="1.3"/>'+
+    '<circle cx="22" cy="22" r="2.6" fill="#c8c0d8"/><circle cx="42" cy="22" r="2.6" fill="#c8c0d8"/>'+
+    '<circle cx="27" cy="34" r="2.2" fill="#2a2038"/><circle cx="37" cy="34" r="2.2" fill="#2a2038"/>'+
+    '<path d="M44 40c8 4 14 2 16-4" fill="none" stroke="#5a4a70" stroke-width="2" stroke-linecap="round"/>'+
+    '<ellipse cx="32" cy="40" rx="3" ry="2" fill="#efb8c8"/>'},
+  'invaders-best':{bg:'#ddd6ff',shape:'shield',svg:
+    '<path d="M32 12c8 4 16 4 16 4v14c0 10-8 18-16 20-8-2-16-10-16-20V16s8 0 16-4z" fill="#c45a5a" stroke="#7a2020" stroke-width="1.4"/>'+
+    '<ellipse cx="32" cy="34" rx="11" ry="9" fill="#c8c0d8" stroke="#5a4a70" stroke-width="1.3"/>'+
+    '<circle cx="24" cy="24" r="4.2" fill="#efb8c8" stroke="#5a4a70" stroke-width="1.1"/>'+
+    '<circle cx="40" cy="24" r="4.2" fill="#efb8c8" stroke="#5a4a70" stroke-width="1.1"/>'+
+    '<circle cx="28" cy="33" r="1.8" fill="#2a2038"/><circle cx="36" cy="33" r="1.8" fill="#2a2038"/>'+
+    '<path d="M32 14l2.6 5.4 6 .4-4.6 3.8 1.4 5.8L32 26.2 26.6 29.6l1.4-5.8-4.6-3.8 6-.4z" fill="#f6c93a"/>'},
+  'mazecat-first':{bg:'#efe8ff',shape:'circle',svg:
+    '<ellipse cx="32" cy="36" rx="14" ry="9" fill="#f0c12e" stroke="#a07410" stroke-width="1.6"/>'+
+    '<path d="M20 36c4-8 8-12 12-14 4 2 8 6 12 14" fill="#ffe08a"/>'+
+    '<circle cx="24" cy="36" r="1.6" fill="#a07410"/><circle cx="32" cy="34" r="1.6" fill="#a07410"/><circle cx="40" cy="36" r="1.6" fill="#a07410"/>'+
+    '<path d="M18 22l4 4M14 28h6M46 22l-4 4M50 28h-6" stroke="#f0c12e" stroke-width="1.6" stroke-linecap="round"/>'},
+  'mazecat-best':{bg:'#e8e0ff',shape:'square',svg:
+    '<rect x="16" y="16" width="32" height="32" rx="3" fill="#6f5bd6" stroke="#3d2f8a" stroke-width="1.6"/>'+
+    '<path d="M16 28h10v8h8V22h14M16 40h20v8" fill="none" stroke="#efe8ff" stroke-width="3" stroke-linecap="square"/>'+
+    '<circle cx="20" cy="20" r="2.2" fill="#f6c93a"/><circle cx="44" cy="44" r="2.2" fill="#f6c93a"/>'}
+};
+
+var _fid=0;
+function backing(shape, fill){
+  if(shape==='square') return '<rect x="6" y="6" width="52" height="52" rx="12" fill="'+fill+'"/>';
+  if(shape==='shield') return '<path d="M32 6c10 6 20 6 22 6v22c0 14-12 22-22 24C22 56 10 48 10 34V12c2 0 12 0 22-6z" fill="'+fill+'"/>';
+  if(shape==='scallop'){
+    var d='',i,n=10,cx=32,cy=32,r=26;
+    for(i=0;i<=n;i++){
+      var a=(i/n)*Math.PI*2-Math.PI/2;
+      var x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+      d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';
+      var a2=a+Math.PI/n;
+      var x2=cx+Math.cos(a2)*(r+4.5), y2=cy+Math.sin(a2)*(r+4.5);
+      d+='Q'+x2.toFixed(1)+' '+y2.toFixed(1)+' ';
+    }
+    /* rebuild properly as Q segments */
+    d='';
+    for(i=0;i<n;i++){
+      var a0=(i/n)*Math.PI*2-Math.PI/2;
+      var a1=((i+0.5)/n)*Math.PI*2-Math.PI/2;
+      var a2=((i+1)/n)*Math.PI*2-Math.PI/2;
+      var p0=[cx+Math.cos(a0)*r, cy+Math.sin(a0)*r];
+      var p1=[cx+Math.cos(a1)*(r+5), cy+Math.sin(a1)*(r+5)];
+      var p2=[cx+Math.cos(a2)*r, cy+Math.sin(a2)*r];
+      d+=(i?'':'M'+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' ')+'Q'+p1[0].toFixed(1)+' '+p1[1].toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)+' ';
+    }
+    d+='Z';
+    return '<path d="'+d+'" fill="'+fill+'"/>';
+  }
+  return '<circle cx="32" cy="32" r="28" fill="'+fill+'"/>';
+}
+function gameName(id){
+  if(window.KittyGames&&KittyGames.byId){
+    var g=KittyGames.byId(id);
+    if(g&&g.name)return g.name;
+  }
+  return GAME_NAMES[id]||id;
+}
 function load(){
   try{var raw=JSON.parse(localStorage.getItem(KEY));return raw&&typeof raw==='object'?raw:{};}
   catch(e){return {};}
 }
 function save(data){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
-function art(id, size){
-  size=size||40;
-  var pal={
-    color:['#f7c14b','#fff6c8'],racing:['#3d8fd9','#d6f0ff'],maze:['#7357ec','#ebe4ff'],
-    catch:['#2aa3c7','#d8f6ff'],memory:['#e07a2f','#ffe3c4'],dressup:['#e84393','#ffd6ea'],
-    feed:['#00b894','#d4f8e8'],wheres:['#5b8def','#dce8ff'],yarn:['#ff6f9c','#ffd6e5'],
-    pong:['#2f8f6a','#d4f5e6'],blocks:['#6f5bd6','#e8e0ff'],invaders:['#3b2f7a','#ddd6ff'],
-    mazecat:['#6f5bd6','#f0e9ff']
-  };
-  var item=null;
-  for(var i=0;i<CATALOG.length;i++)if(CATALOG[i].id===id)item=CATALOG[i];
-  var c=(item&&pal[item.game])||['#7357ec','#ebe4ff'];
-  return '<svg class="sticker-svg" viewBox="0 0 64 64" width="'+size+'" height="'+size+'" aria-hidden="true"><defs><filter id="s'+id.replace(/[^a-z]/g,'')+'"><feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity=".18"/></filter></defs><g filter="url(#s'+id.replace(/[^a-z]/g,'')+')"><circle cx="32" cy="32" r="26" fill="'+c[1]+'" stroke="'+c[0]+'" stroke-width="4"/><circle cx="32" cy="32" r="20" fill="'+c[0]+'" opacity=".18"/></g>'
-    +'<path d="M22 38c0-8 4.5-14 10-14s10 6 10 14" fill="'+c[0]+'"/>'
-    +'<circle cx="26" cy="26" r="5" fill="'+c[0]+'"/><circle cx="38" cy="26" r="5" fill="'+c[0]+'"/>'
-    +'<circle cx="24.8" cy="24.8" r="1.6" fill="#fff"/><circle cx="36.8" cy="24.8" r="1.6" fill="#fff"/>'
-    +'<path d="M32 36c-2 0-3 1.4-3 2.4 0 1.4 1.4 2 3 2s3-.6 3-2c0-1-1-2.4-3-2.4z" fill="#ff7aa2"/></svg>';
+
+function backingWhite(shape){return backing(shape,'#fff');}
+function backingPaper(shape, color){
+  return '<g transform="translate(32 32) scale(.86) translate(-32 -32)">'+backing(shape,color)+'</g>';
 }
+function asSilhouette(svg){
+  return svg
+    .replace(/fill="(?!none)[^"]*"/g,'fill="#9a93b6"')
+    .replace(/stroke="(?!none)[^"]*"/g,'stroke="#6e6890"')
+    .replace(/opacity="[^"]*"/g,'opacity="1"');
+}
+function art(id, size, locked){
+  size=size||40;
+  var spec=ICONS[id]||{bg:'#ebe4ff',shape:'circle',svg:'<circle cx="32" cy="32" r="12" fill="#7357ec"/>'};
+  var fid='sk'+(++_fid);
+  var paper=locked?'#ece8f6':spec.bg;
+  var shadow=locked?'.10':'.22';
+  var icon=locked
+    ? asSilhouette(spec.svg)
+    : spec.svg+'<ellipse cx="22" cy="18" rx="11" ry="6.5" fill="#fff" opacity=".4" transform="rotate(-30 22 18)"/>';
+  return '<svg class="sticker-svg'+(locked?' locked':'')+'" viewBox="0 0 64 64" width="'+size+'" height="'+size+'" aria-hidden="true">'
+    +'<defs><filter id="'+fid+'" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#2c294d" flood-opacity="'+shadow+'"/></filter></defs>'
+    +'<g filter="url(#'+fid+')">'
+    +backingWhite(spec.shape)
+    +backingPaper(spec.shape, paper)
+    +icon
+    +'</g></svg>';
+}
+
 function award(id, meta){
   if(!id)return false;
   var item=null;
@@ -62,7 +261,7 @@ function award(id, meta){
   if(data[id])return false;
   data[id]={at:Date.now(),title:item.title};
   save(data);
-  var html=art(id,36)+'<span><b>New sticker!</b> '+item.title+'</span>';
+  var html='<span class="ka-toast-art">'+art(id,40)+'</span><span><b>New sticker!</b> '+item.title+'</span>';
   if(window.KittyUI&&KittyUI.toast)KittyUI.toast(html);
   else if(window.KittySFX)try{KittySFX.play('sparkle');}catch(e){}
   if(window.KittySFX)try{KittySFX.play('sparkle');}catch(e){}
@@ -76,15 +275,36 @@ function renderBook(root){
   var data=load();
   root.innerHTML='';
   var got=0;
-  CATALOG.forEach(function(item){
-    var on=!!data[item.id];
-    if(on)got++;
-    var el=document.createElement('div');
-    el.className='sticker-slot'+(on?' got':'');
-    el.innerHTML=(on?art(item.id,56):'<span class="sticker-empty" aria-hidden="true"></span>')
-      +'<span class="sticker-name">'+(on?item.title:'???')+'</span>';
-    el.title=on?item.title:item.hint;
-    root.appendChild(el);
+  var groups=[], i, item;
+  for(i=0;i<CATALOG.length;i++){
+    item=CATALOG[i];
+    var last=groups[groups.length-1];
+    if(!last||last.game!==item.game){
+      last={game:item.game,items:[]};
+      groups.push(last);
+    }
+    last.items.push(item);
+  }
+  groups.forEach(function(g){
+    var sec=document.createElement('div');
+    sec.className='sticker-group';
+    var h=document.createElement('h3');
+    h.className='sticker-game';
+    h.textContent=gameName(g.game);
+    sec.appendChild(h);
+    var row=document.createElement('div');
+    row.className='sticker-row';
+    g.items.forEach(function(it){
+      var on=!!data[it.id];
+      if(on)got++;
+      var el=document.createElement('div');
+      el.className='sticker-slot'+(on?' got':'');
+      el.innerHTML=art(it.id,58,!on)+'<span class="sticker-name">'+(on?it.title:'???')+'</span>';
+      el.title=on?it.title:it.hint;
+      row.appendChild(el);
+    });
+    sec.appendChild(row);
+    root.appendChild(sec);
   });
   return {got:got,total:CATALOG.length};
 }

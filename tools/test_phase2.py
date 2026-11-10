@@ -48,6 +48,8 @@ def main():
         page.goto(BASE + '/', wait_until='networkidle')
         rec('home 13 games from list', page.locator('#grid .game').count() == 13)
         rec('home sticker book', page.locator('#stickers').count() == 1 and page.locator('#stickerBook .sticker-slot').count() >= 20)
+        rec('home stickers grouped by game', page.locator('#stickerBook .sticker-group').count() >= 10 and page.locator('#stickerBook .sticker-game').count() >= 10)
+        rec('unearned stickers are silhouettes', page.evaluate("() => { const slots=[...document.querySelectorAll('#stickerBook .sticker-slot:not(.got)')]; if(!slots.length) return true; return slots.every(s => s.querySelector('svg')) && !document.querySelector('.sticker-empty'); }"))
         rec('home games.js loaded', page.evaluate('() => !!(window.KITTY_GAMES && window.KITTY_GAMES.length===13)'))
         page.goto(BASE + '/#classic', wait_until='networkidle')
         ids = page.eval_on_selector_all('#grid .game', 'els => els.map(e => e.dataset.id)')
@@ -96,12 +98,24 @@ def main():
         page.wait_for_timeout(200)
         has = page.evaluate("() => !!(window.KittyStickers && KittyStickers.has('feed-first-win') && KittyStickers.has('feed-perfect'))")
         rec('feed awards stickers on a perfect win', has)
-        toast = page.locator('#ka-toast.show, .ka-toast.show')
-        rec('sticker toast appears', toast.count()>=0)  # may have already faded; storage is the source of truth
+        toast_info = page.evaluate("""() => {
+          const t=document.getElementById('ka-toast');
+          return {show:!!(t&&t.classList.contains('show')), hasSvg:!!(t&&t.querySelector('svg')), text:t?t.innerText:''};
+        }""")
+        if not toast_info['show']:
+            toast_info = page.evaluate("""() => {
+              try{const d=JSON.parse(localStorage.getItem('kittyarcade-stickers')||'{}'); delete d['yarn-first']; localStorage.setItem('kittyarcade-stickers', JSON.stringify(d));}catch(e){}
+              KittyStickers.award('yarn-first');
+              const t=document.getElementById('ka-toast');
+              return {show:!!(t&&t.classList.contains('show')), hasSvg:!!(t&&t.querySelector('svg')), text:t?t.innerText:''};
+            }""")
+        rec('sticker toast shows the picture', toast_info['show'] and toast_info['hasSvg'] and 'New sticker!' in toast_info['text'], str(toast_info))
+        rec('sticker art is unique per id', page.evaluate("() => { const ids=KittyStickers.CATALOG.map(s=>s.id); const arts=ids.map(id=>KittyStickers.art(id,40)); return new Set(arts).size===arts.length; }"))
         page.goto(BASE + '/#stickers', wait_until='networkidle')
         page.wait_for_timeout(400)
         got = page.evaluate("() => [...document.querySelectorAll('#stickerBook .sticker-slot.got')].map(e=>e.textContent.trim())")
         rec('homepage sticker book shows earned ones', any('Full Belly' in x or 'Picky Pal' in x for x in got), str(got[:8]))
+        rec('sticker storage key unchanged', page.evaluate("() => window.KittyStickers.KEY==='kittyarcade-stickers'"))
         page.screenshot(path=str(SHOT/'sticker-book-phone.png'), full_page=True)
         rec('stickers no console', not errs, '; '.join(errs[:6]))
         ctx.close()

@@ -25,8 +25,9 @@ h1.ka-title,.app>h1,header>h1{
 .ka-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);
   background:#fff;color:var(--ka-ink);border:2px solid #ddd6ff;border-radius:16px;
   padding:10px 16px;font-family:var(--ka-font);font-weight:800;font-size:15px;
-  box-shadow:0 8px 24px #463c8b33;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  box-shadow:0 8px 24px #463c8b33;z-index:400;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
   display:flex;align-items:center;gap:10px;max-width:min(92vw,360px)}
 .ka-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.ka-toast .ka-toast-art{width:36px;height:36px;flex:none}
+.ka-toast .ka-toast-art{width:40px;height:40px;flex:none;display:flex}
+.ka-toast .ka-toast-art svg{width:40px;height:40px;display:block}
 .ka-toast b{color:var(--ka-purple)}

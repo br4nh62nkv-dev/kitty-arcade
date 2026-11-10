@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-10 — Onion and sticker-book polish (preview only)
+
+These changes are on the preview site only. They have not been merged to the live site.
+
+- **Feed the Kitty**: the onion is redrawn as a round golden bulb with a pointed top, green sprouts, papery layers, and a little root tuft, in the same style as the other eight foods.
+- **Sticker book**: every sticker now has its own colorful drawn picture (no emoji), with a white die-cut border, a slight shadow, and a bit of shine. Unearned stickers show a soft silhouette of that picture. The "New sticker!" note shows the picture too. Stickers are grouped by game. The saved sticker list on the device is unchanged.
+
 ## 2026-11-10 — Phase 2 gameplay and Phase 3 arcade-wide items (preview only)
 
 These changes are on the preview site only. They have not been merged to the live site.

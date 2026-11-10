@@ -50,11 +50,14 @@ a:focus-visible,button:focus-visible{outline:4px solid #ffca49;outline-offset:3p
 .stickers{background:#fffefa;border:3px solid #fff;border-radius:24px;padding:16px 14px 18px;margin:10px 0 8px;box-shadow:0 8px 0 #7066b929}
 .stickers h2{margin:0 0 6px}
 .sticker-lead{margin:0 0 12px;font-weight:700;color:#767091;font-size:14px}
-.sticker-book{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.sticker-book{display:flex;flex-direction:column;gap:14px}
+.sticker-group{padding-bottom:2px}
+.sticker-game{margin:0 0 8px;font-size:13px;font-weight:800;color:#7357ec;letter-spacing:.01em}
+.sticker-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;max-width:280px}
 .sticker-slot{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-height:90px}
+.sticker-slot .sticker-svg{display:block;filter:none}
 .sticker-slot .sticker-name{font-size:11px;font-weight:800;color:#54497f;line-height:1.2}
 .sticker-slot:not(.got) .sticker-name{color:#a39cb8}
-.sticker-empty{width:56px;height:56px;border-radius:50%;background:#f0edf8;border:2px dashed #d5ceea;display:block}
 .sticker-count{font-size:13px;font-weight:800;color:#7357ec;margin:8px 0 0}
 
 </style>
