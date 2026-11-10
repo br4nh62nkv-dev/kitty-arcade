@@ -50,7 +50,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2p
 <button class="btn" id="zoomOut" aria-label="Zoom out">−</button><button class="btn" id="zoomIn" aria-label="Zoom in">+</button>
 <button class="btn" id="hint">Hint</button><button class="btn" id="reset">Restart</button></div></div>
 <div class="sceneFrame" id="frame"><div class="frameBorder" id="border"><canvas id="board" width="864" height="1152" aria-label="Busy illustrated scene. Tap to find hidden kitties." role="img"></canvas></div>
-<div class="overlay" id="overlay"><div class="card"><h2 id="headline">Find the Kitties!</h2><p id="message">Little kitties are hiding in every picture. Look closely, then tap each one when you spot it.</p><button id="play">Let's Look!</button></div></div></div>
+<div class="overlay" id="overlay"><div class="card"><h2 id="headline">Find the Kitties!</h2><p id="message">Little kitties are hiding in every picture. Look closely, then tap each one when you spot it. Found kitties will color in, and the whole picture fills with color when you find them all.</p><button id="play">Let's Look!</button></div></div></div>
 <div class="found" id="found" aria-label="Kitty search progress"></div>
 <p class="hint" id="status">Tap a kitty when you find it. Use + / − to zoom, drag to move, or pinch to zoom.</p>
 </div>
@@ -59,48 +59,47 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2p
 (function(){
 'use strict';
 var SCENES=[
- {id:'forest',name:'Forest Friends',src:'assets/forest.webp',w:864,h:1152,cats:[
-  {id:1,label:'high in the leaves',x:228,y:148,r:36},
-  {id:2,label:'tree hollow',x:70,y:340,r:32},
-  {id:3,label:'haystack',x:52,y:450,r:38},
-  {id:4,label:'flower pot',x:176,y:482,r:36},
-  {id:5,label:'on the rock',x:578,y:405,r:32},
-  {id:6,label:'by the deer',x:248,y:808,r:36},
-  {id:7,label:'picnic basket',x:268,y:1072,r:34},
-  {id:8,label:'in the bush',x:96,y:1028,r:32},
-  {id:9,label:'behind the log',x:742,y:1008,r:30}
+ {id:'forest',name:'Forest Friends',lines:'assets/forest-lines.webp',color:'assets/forest-color.webp',mask:'assets/forest-masks.png',w:864,h:1152,cats:[
+    {id:1,label:"treehouse",x:192,y:130,r:38,bbox:[156,106,210,172]},
+    {id:2,label:"hanging basket",x:85,y:448,r:40,bbox:[58,419,107,452]},
+    {id:3,label:"bridge",x:500,y:378,r:40,bbox:[470,354,514,420]},
+    {id:4,label:"stump",x:665,y:598,r:28,bbox:[644,574,681,625]},
+    {id:5,label:"wagon",x:570,y:650,r:40,bbox:[536,632,592,705]},
+    {id:6,label:"tent",x:250,y:688,r:40,bbox:[215,672,248,733]},
+    {id:7,label:"wheelbarrow",x:145,y:885,r:36,bbox:[116,859,168,930]},
+    {id:8,label:"picnic basket",x:555,y:875,r:44,bbox:[526,853,595,915]}
  ]},
- {id:'town',name:'Market Street',src:'assets/town.webp',w:864,h:1152,cats:[
-  {id:1,label:'in the tree',x:335,y:180,r:28},
-  {id:2,label:'flower box',x:675,y:378,r:32},
-  {id:3,label:'window',x:790,y:555,r:34},
-  {id:4,label:'barrel by the house',x:518,y:555,r:26},
-  {id:5,label:'in the well',x:328,y:625,r:34},
-  {id:6,label:'flower cart',x:88,y:688,r:34},
-  {id:7,label:'barrel on the left',x:116,y:808,r:34},
-  {id:8,label:'sitting in the street',x:528,y:775,r:42},
-  {id:9,label:'on the bicycle',x:315,y:895,r:36},
-  {id:10,label:'yarn basket',x:790,y:798,r:30},
-  {id:11,label:'front barrel',x:528,y:978,r:36}
+ {id:'town',name:'Market Street',lines:'assets/town-lines.webp',color:'assets/town-color.webp',mask:'assets/town-masks.png',w:864,h:1152,cats:[
+    {id:1,label:"tree",x:338,y:175,r:32,bbox:[306,153,356,215]},
+    {id:2,label:"flower box",x:675,y:375,r:38,bbox:[639,346,704,430]},
+    {id:3,label:"window",x:790,y:565,r:40,bbox:[759,536,822,624]},
+    {id:4,label:"barrel house",x:495,y:560,r:36,bbox:[477,533,517,589]},
+    {id:5,label:"well",x:335,y:615,r:42,bbox:[300,585,360,677]},
+    {id:6,label:"flower cart",x:100,y:705,r:48,bbox:[60,683,141,753]},
+    {id:7,label:"barrel left",x:115,y:825,r:40,bbox:[77,798,136,871]},
+    {id:8,label:"street",x:530,y:755,r:56,bbox:[484,728,555,834]},
+    {id:9,label:"bicycle",x:330,y:920,r:56,bbox:[299,884,376,973]},
+    {id:10,label:"yarn basket",x:780,y:820,r:34,bbox:[747,794,805,843]},
+    {id:11,label:"front barrel",x:545,y:980,r:40,bbox:[509,952,578,1040]}
  ]},
- {id:'beach',name:'Seaside Fun',src:'assets/beach.webp',w:864,h:1152,cats:[
-  {id:1,label:'sailboat',x:175,y:298,r:30},
-  {id:2,label:'dune grass',x:748,y:158,r:28},
-  {id:3,label:'running on the dune',x:650,y:278,r:32},
-  {id:4,label:'on the pier',x:505,y:385,r:32},
-  {id:5,label:'rowboat',x:230,y:528,r:34},
-  {id:6,label:'behind the sandcastle',x:775,y:620,r:30},
-  {id:7,label:'beach bucket',x:155,y:768,r:34},
-  {id:8,label:'picnic basket',x:678,y:758,r:34},
-  {id:9,label:'in the sand',x:378,y:925,r:28}
+ {id:'beach',name:'Seaside Fun',lines:'assets/beach-lines.webp',color:'assets/beach-color.webp',mask:'assets/beach-masks.png',w:864,h:1152,cats:[
+    {id:1,label:"sailboat",x:195,y:298,r:36,bbox:[163,280,204,347]},
+    {id:2,label:"dune grass",x:760,y:165,r:36,bbox:[726,150,784,219]},
+    {id:3,label:"running",x:685,y:265,r:42,bbox:[648,243,716,325]},
+    {id:4,label:"pier",x:515,y:345,r:42,bbox:[477,320,553,406]},
+    {id:5,label:"rowboat",x:235,y:525,r:42,bbox:[211,510,270,575]},
+    {id:6,label:"sandcastle",x:770,y:615,r:38,bbox:[734,596,792,673]},
+    {id:7,label:"bucket",x:145,y:770,r:42,bbox:[115,753,183,832]},
+    {id:8,label:"picnic basket",x:675,y:760,r:40,bbox:[637,740,703,821]},
+    {id:9,label:"sand",x:360,y:905,r:34,bbox:[337,889,393,955]}
  ]}
 ];
-var COLORS=['#ffbb78','#f4b67a','#efb0c8','#bda2eb','#f4d87f','#a8d8a0','#8ec6e8','#f0a3a3','#c5b4f0','#f3c97a','#9fd6c4'];
 var DEBUG=/\bdebug=1\b/.test(location.search);
 var board=document.getElementById('board'),c=board.getContext('2d');
 var frame=document.getElementById('frame'),border=document.getElementById('border');
 var scene=0,W=864,H=1152,zoom=1,dx=0,dy=0,found=[[],[],[]],reveal=0,hintAt=-1,hintTime=0,active=false,won=false;
-var pointers=new Map(),down=null,lastDist=0,animating=false,lastPaint=0,images=[],missFlash=0,ready=0;
+var pointers=new Map(),down=null,lastDist=0,animating=false,lastPaint=0,missFlash=0,ready=0;
+var assets=[]; // {lines,color,maskImg,maskData,sprites:[]}
 function $(id){return document.getElementById(id)}
 function sfx(n){if(window.KittySFX)try{KittySFX.play(n)}catch(e){}}
 function save(){try{localStorage.setItem('kittyarcade-wheres-kitty-progress',JSON.stringify(found))}catch(e){}}
@@ -114,49 +113,110 @@ try{
  }
 }catch(e){}
 
+function buildSprites(si){
+ var a=assets[si], s=SCENES[si], list=s.cats;
+ a.sprites=[];
+ var mc=document.createElement('canvas'); mc.width=W; mc.height=H;
+ var mg=mc.getContext('2d'); mg.drawImage(a.maskImg,0,0,W,H);
+ var md=mg.getImageData(0,0,W,H).data;
+ a.maskData=md;
+ var cc=document.createElement('canvas'); cc.width=W; cc.height=H;
+ var cg=cc.getContext('2d'); cg.drawImage(a.color,0,0,W,H);
+ var cd=cg.getImageData(0,0,W,H);
+ for(var i=0;i<list.length;i++){
+  var cat=list[i], id=cat.id|| (i+1);
+  var x0=cat.bbox[0], y0=cat.bbox[1], x1=cat.bbox[2], y1=cat.bbox[3];
+  var tw=x1-x0+1, th=y1-y0+1;
+  var spr=document.createElement('canvas'); spr.width=tw; spr.height=th;
+  var sg=spr.getContext('2d');
+  var img=sg.createImageData(tw,th);
+  for(var y=y0;y<=y1;y++){
+   for(var x=x0;x<=x1;x++){
+    var p=(y*W+x)*4;
+    if(md[p]===id){
+     var q=((y-y0)*tw+(x-x0))*4;
+     img.data[q]=cd.data[p]; img.data[q+1]=cd.data[p+1]; img.data[q+2]=cd.data[p+2]; img.data[q+3]=255;
+    }
+   }
+  }
+  sg.putImageData(img,0,0);
+  a.sprites[i]={cvs:spr,x:x0,y:y0};
+ }
+}
+
 SCENES.forEach(function(s,i){
- var img=new Image();
- img.onload=function(){ready++;if(ready===SCENES.length)onReady()};
- img.onerror=function(){ready++;if(ready===SCENES.length)onReady()};
- img.src=s.src;images[i]=img;
+ var pack={lines:new Image(),color:new Image(),maskImg:new Image(),maskData:null,sprites:[]};
+ var left=3;
+ function one(){left--; if(!left){try{buildSprites(i)}catch(err){console.error(err)} ready++; if(ready===SCENES.length) onReady();}}
+ pack.lines.onload=one; pack.color.onload=one; pack.maskImg.onload=one;
+ pack.lines.onerror=one; pack.color.onerror=one; pack.maskImg.onerror=one;
+ pack.lines.src=s.lines; pack.color.src=s.color; pack.maskImg.src=s.mask;
+ assets[i]=pack;
 });
 
 function coords(e){var r=board.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
 function toWorld(p){return {x:(p.x-dx)/zoom,y:(p.y-dy)/zoom}}
 function bounds(){var minX=W-W*zoom,minY=H-H*zoom;dx=Math.max(minX,Math.min(0,dx));dy=Math.max(minY,Math.min(0,dy))}
 function zoomTo(z,cx,cy){var v=Math.max(1,Math.min(3.6,z));var worldX=(cx-dx)/zoom,worldY=(cy-dy)/zoom;dx=cx-worldX*v;dy=cy-worldY*v;zoom=v;bounds()}
-function hitRadius(){var box=board.getBoundingClientRect(),cssPerWorld=(box.width/W)*zoom;return cssPerWorld>0?22/cssPerWorld:40}
+
+function catAt(wx,wy,radius){
+ var a=assets[scene]; if(!a||!a.maskData) return -1;
+ var list=SCENES[scene].cats, got=found[scene];
+ var ix=Math.round(wx), iy=Math.round(wy);
+ function idAt(x,y){
+  if(x<0||y<0||x>=W||y>=H) return 0;
+  return a.maskData[(y*W+x)*4];
+ }
+ var hit=idAt(ix,iy);
+ if(hit>0){
+  for(var i=0;i<list.length;i++) if((list[i].id||(i+1))===hit) return i;
+ }
+ // nearest mask pixel within radius
+ var r=Math.ceil(radius||16), best=-1, bd=1e9;
+ for(var y=iy-r;y<=iy+r;y++){
+  for(var x=ix-r;x<=ix+r;x++){
+   var d=Math.hypot(x-wx,y-wy); if(d>r||d>=bd) continue;
+   var v=idAt(x,y); if(!v) continue;
+   for(var i=0;i<list.length;i++) if((list[i].id||(i+1))===v){best=i;bd=d;break;}
+  }
+ }
+ if(best>=0) return best;
+ // fallback to center+r
+ var near=-1, md=Infinity;
+ list.forEach(function(t,i){var d=Math.hypot(wx-t.x,wy-t.y); if(d<md){md=d;near=i;}});
+ if(near>=0 && md<=Math.max(radius, list[near].r)) return near;
+ return -1;
+}
 
 function drawWorld(){
  c.save();c.clearRect(0,0,W,H);
  c.translate(dx,dy);c.scale(zoom,zoom);
- var img=images[scene];
- if(img&&img.complete&&img.naturalWidth)c.drawImage(img,0,0,W,H);
+ var a=assets[scene], list=SCENES[scene].cats, got=found[scene];
+ // start from the line art
+ if(a&&a.lines&&a.lines.complete&&a.lines.naturalWidth) c.drawImage(a.lines,0,0,W,H);
  else {c.fillStyle='#fff';c.fillRect(0,0,W,H)}
- // Gentle color wash once the picture is solved
- if(reveal>0){
-  c.save();c.globalAlpha=reveal*0.38;c.globalCompositeOperation='multiply';
-  var g=c.createLinearGradient(0,0,0,H);
-  if(scene===0){g.addColorStop(0,'#c8e7ff');g.addColorStop(.45,'#e7f3c9');g.addColorStop(1,'#d8f0b8')}
-  else if(scene===1){g.addColorStop(0,'#dbe7ff');g.addColorStop(.5,'#ffe6c4');g.addColorStop(1,'#f3d7a6')}
-  else {g.addColorStop(0,'#b9e4ff');g.addColorStop(.4,'#fff1b0');g.addColorStop(1,'#ffe0a3')}
-  c.fillStyle=g;c.fillRect(0,0,W,H);c.restore();
+ // found kitties fill with their real colors (no circle markers)
+ if(a&&a.sprites){
+  got.forEach(function(i){
+   var spr=a.sprites[i]; if(!spr) return;
+   c.drawImage(spr.cvs, spr.x, spr.y);
+  });
  }
- var list=SCENES[scene].cats,got=found[scene];
- list.forEach(function(cat,i){
-  if(got.indexOf(i)<0&&!DEBUG)return;
+ // when solved, fade the full colored picture in
+ if(reveal>0 && a&&a.color&&a.color.complete){
+  c.save(); c.globalAlpha=reveal; c.drawImage(a.color,0,0,W,H); c.restore();
+ }
+ if(DEBUG && a&&a.maskData){
   c.save();
-  if(got.indexOf(i)>=0){
-   c.fillStyle=COLORS[i%COLORS.length]+'99';
-   c.beginPath();c.arc(cat.x,cat.y,cat.r+10,0,Math.PI*2);c.fill();
-   c.strokeStyle='#2c8a4a';c.lineWidth=3;c.stroke();
-  }
-  if(DEBUG){
-   c.strokeStyle='#e23b3b';c.lineWidth=3;c.beginPath();c.arc(cat.x,cat.y,cat.r,0,Math.PI*2);c.stroke();
-   c.fillStyle='#e23b3b';c.font='bold 22px system-ui';c.fillText(String(i+1),cat.x+cat.r-4,cat.y-cat.r);
-  }
+  list.forEach(function(cat,i){
+   c.strokeStyle=got.indexOf(i)>=0?'#1c8a4a':'#e23b3b';
+   c.lineWidth=2;
+   c.strokeRect(cat.bbox[0],cat.bbox[1],cat.bbox[2]-cat.bbox[0],cat.bbox[3]-cat.bbox[1]);
+   c.beginPath();c.arc(cat.x,cat.y,8,0,7);c.fillStyle='#e23b3b';c.fill();
+   c.font='bold 20px system-ui';c.fillText(String(i+1),cat.x+10,cat.y-8);
+  });
   c.restore();
- });
+ }
  if(hintAt>=0&&performance.now()<hintTime&&got.indexOf(hintAt)<0){
   var h=list[hintAt];c.save();c.lineWidth=5;c.strokeStyle='#e89644';c.setLineDash([10,8]);c.beginPath();c.arc(h.x,h.y,Math.max(58,h.r+24),0,7);c.stroke();c.restore();
  }
@@ -174,6 +234,7 @@ function paint(ts){
 
 function makeThumbs(){
  var box=$('found');box.innerHTML='';
+ var a=assets[scene];
  SCENES[scene].cats.forEach(function(cat,i){
   var el=document.createElement('div');el.className='kitty';
   el.setAttribute('aria-label','Kitty '+(i+1));
@@ -183,13 +244,18 @@ function makeThumbs(){
  });
 }
 function paintThumb(cv,i){
-  var ctx=cv.getContext('2d'),cat=SCENES[scene].cats[i],img=images[scene];
+  var ctx=cv.getContext('2d'),cat=SCENES[scene].cats[i],a=assets[scene];
   var side=Math.max(cat.r*2.6, 56);
   ctx.clearRect(0,0,80,80);
   ctx.save();ctx.beginPath();ctx.arc(40,40,38,0,Math.PI*2);ctx.clip();
   ctx.fillStyle='#fff8e8';ctx.fillRect(0,0,80,80);
+  var img=a&&a.lines;
   if(img&&img.complete&&img.naturalWidth){
    ctx.drawImage(img, cat.x-side, cat.y-side, side*2, side*2, 0, 0, 80, 80);
+  }
+  // if found, show the colored crop
+  if(found[scene].indexOf(i)>=0 && a&&a.color&&a.color.complete){
+   ctx.drawImage(a.color, cat.x-side, cat.y-side, side*2, side*2, 0, 0, 80, 80);
   }
   ctx.restore();
 }
@@ -201,6 +267,7 @@ function updateHud(){
   var yes=got.indexOf(i)>=0;
   els[i].classList.toggle('done',yes);
   els[i].setAttribute('aria-label','Kitty '+(i+1)+(yes?' found':' not found'));
+  if(yes) paintThumb(els[i].querySelector('canvas'), i);
  }
 }
 
@@ -215,11 +282,11 @@ function choose(i){
 }
 function showWin(){
  $('headline').textContent='You found them all!';
- $('message').textContent='The picture has warmed up with color. Explore another scene, or look at this one again.';
+ $('message').textContent='The whole picture has colored in. Explore another scene, or look at this one again.';
  $('play').textContent='Look at the Picture';
  $('overlay').classList.remove('hidden');sfx('fanfare');
 }
-function startWin(){animating=true;reveal=0;sfx('good');$('status').textContent='You found every kitty! Watch the picture come to life.'}
+function startWin(){animating=true;reveal=0;sfx('good');$('status').textContent='You found every kitty! Watch the picture color in.'}
 
 SCENES.forEach(function(s,i){
  var b=document.createElement('button');b.type='button';b.className='tab';b.textContent=s.name;b.dataset.scene=i;
@@ -252,14 +319,13 @@ board.addEventListener('pointermove',function(e){
 function release(e){
  if(!pointers.has(e.pointerId))return;var p=coords(e);pointers.delete(e.pointerId);
  if(!pointers.size&&down&&!down.moved&&$('overlay').classList.contains('hidden')){
-  var w=toWorld(p),got=found[scene],list=SCENES[scene].cats,near=-1,md=Infinity;
-  list.forEach(function(t,i){var d=Math.hypot(w.x-t.x,w.y-t.y);if(d<md){md=d;near=i}});
-  var box=board.getBoundingClientRect(),cssPerWorld=(box.width/W)*zoom,hit=cssPerWorld>0?22/cssPerWorld:40;
-  if(near>=0)hit=Math.max(hit, list[near].r);
-  if(near>=0&&md<=hit&&got.indexOf(near)<0){
+  var w=toWorld(p),got=found[scene],list=SCENES[scene].cats;
+  var box=board.getBoundingClientRect(),cssPerWorld=(box.width/W)*zoom,hitR=cssPerWorld>0?22/cssPerWorld:40;
+  var near=catAt(w.x,w.y,hitR);
+  if(near>=0&&got.indexOf(near)<0){
    got.push(near);save();updateHud();sfx('good');
    $('status').textContent='Nice find! '+got.length+' out of '+list.length+' kitties found.';
-  }else if(near>=0&&md<=hit){sfx('tap')}
+  }else if(near>=0){sfx('tap')}
   else {missFlash=.18;$('status').textContent='Keep looking! That spot is empty.';sfx('tap')}
  }
  if(!pointers.size){down=null;lastDist=0}else{down=null;lastDist=0}
