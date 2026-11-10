@@ -1,32 +1,102 @@
 (function(){
-var MAP=[
-"###################",
-"#........#........#",
-"#O##.###.#.###.##O#",
-"#.................#",
-"#.##.#.#####.#.##.#",
-"#....#...#...#....#",
-"####.###.#.###.####",
-"   #.#.......#.#   ",
-"####.#.##-##.#.####",
-"    ...#GGG#...    ",
-"####.#.#####.#.####",
-"   #.#.......#.#   ",
-"####.#.#####.#.####",
-"#........#........#",
-"#.##.###.#.###.##.#",
-"#O.#.....C.....#.O#",
-"##.#.#.#####.#.#.##",
-"#....#...#...#....#",
-"#.######.#.######.#",
-"#.................#",
-"###################"];
+var MAPS=[
+  [
+   "###################",
+   "#........#........#",
+   "#O##.###.#.###.##O#",
+   "#.................#",
+   "#.##.#.#####.#.##.#",
+   "#....#...#...#....#",
+   "####.###.#.###.####",
+   "   #.#.......#.#   ",
+   "####.#.##-##.#.####",
+   "    ...#GGG#...    ",
+   "####.#.#####.#.####",
+   "   #.#.......#.#   ",
+   "####.#.#####.#.####",
+   "#........#........#",
+   "#.##.###.#.###.##.#",
+   "#O.#.....C.....#.O#",
+   "##.#.#.#####.#.#.##",
+   "#....#...#...#....#",
+   "#.######.#.######.#",
+   "#.................#",
+   "###################"
+  ],[
+   "###################",
+   "#......#...#......#",
+   "#O####.#.#.#.####O#",
+   "#..............#..#",
+   "#.###.#####.###.#.#",
+   "#.#.....#.....#...#",
+   "####.##.#.#.##.####",
+   "   #.#.......#.#   ",
+   "####.#.##-##.#.####",
+   "    ...#GGG#...    ",
+   "####.#.#####.#.####",
+   "   #.#.......#.#   ",
+   "####.##.#.#.##.####",
+   "#.#...............#",
+   "#.###.#.###.#.##.##",
+   "#O....#..C..#....O#",
+   "##.##.#####.##.#.##",
+   "#....#.......#....#",
+   "#.####.#.#.#.####.#",
+   "#.................#",
+   "###################"
+  ],[
+   "###################",
+   "#.#.............#.#",
+   "#O#.###.#.#.###.#O#",
+   "#.....#.....#.....#",
+   "###.#.###.###.#.###",
+   "#...#.........#...#",
+   "####...#.#.#...####",
+   "   #.#.......#.#   ",
+   "####.#.##-##.#.####",
+   "    ...#GGG#...    ",
+   "####.#.#####.#.####",
+   "   #.#.......#.#   ",
+   "####...#.#.#...####",
+   "#...#.........#...#",
+   "###.#.###.###.#.###",
+   "#O....#..C..#....O#",
+   "#.###.......###.#.#",
+   "#.....###.###.....#",
+   "#.##....#....##.#.#",
+   "#.................#",
+   "###################"
+  ],[
+   "###################",
+   "#........#........#",
+   "#O#.####.#.####.#O#",
+   "#.#.............#.#",
+   "#.###.#.#.#.#.###.#",
+   "#.....#.....#.....#",
+   "######.#.#.#.######",
+   "   #.#.......#.#   ",
+   "####.#.##-##.#.####",
+   "    ...#GGG#...    ",
+   "####.#.#####.#.####",
+   "   #.#.......#.#   ",
+   "######.#.#.#.######",
+   "#.....#.....#.....#",
+   "#.###.#.###.#.###.#",
+   "#O#......C......#O#",
+   "#.#.###########.#.#",
+   "#.......#.........#",
+   "#.###.#.#.#.#.###.#",
+   "#.................#",
+   "###################"
+  ]
+];
+var MAP=MAPS[0];
 var T=18,C=19,R=21,OY=22,W=C*T,H=R*T+OY,A,grid,cat,dogs,left,lives,lvl,power,combo,msgT,deadT;
 var DIRS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
 var DC=['#b5793f','#5b5560','#e0c79a'];
 function wall(x,y){if(x<0||x>=C)return false;if(y<0||y>=R)return true;var ch=grid[y][x];return ch==='#'||ch==='-';}
 function wallFor(x,y,dog){x=(x+C)%C;if(dog&&grid[y]&&grid[y][x]==='-')return !(dog.home||dog.eaten);return wall(x,y);}
-function load(){grid=MAP.map(function(r){return r.split('');});left=0;grid.forEach(function(r){r.forEach(function(ch){if(ch==='.'||ch==='O')left++;});});}
+function load(){MAP=MAPS[(lvl-1)%MAPS.length];grid=MAP.map(function(r){return r.split('');});left=0;grid.forEach(function(r){r.forEach(function(ch){if(ch==='.'||ch==='O')left++;});});}
 function place(){cat={x:9,y:15,d:[0,0],nd:[-1,0],t:0};
   dogs=[{x:9,y:7,d:[-1,0],home:false,wait:0},{x:8,y:9,d:[1,0],home:true,wait:3},{x:10,y:9,d:[-1,0],home:true,wait:6}].map(function(d,i){d.t=0;d.col=DC[i];d.eaten=false;d.i=i;return d;});
   power=0;deadT=0;msgT=1.5;}
@@ -93,11 +163,12 @@ function draw(c){c.fillStyle='#1a1638';c.fillRect(0,0,W,H);
   var p=pos(cat);if(!(deadT>0&&Math.floor(deadT*8)%2))KCat(c,p.x,p.y,7.5,'#f6a04d',{stripes:'#d97a28',look:cat.d[0]});
   if(A.state==='play'&&msgT>0){c.fillStyle='#ffe27d';c.font='bold 16px system-ui';c.textAlign='center';c.fillText('Ready!',W/2,11*T+OY+13);}
 }
-A=new Arcade({id:'maze',title:'Maze Cat',w:W,h:H,help:'Eat every treat in the maze while the dogs chase you. Grab a fish to make the dogs scared, then chase them for big points.',
+A=new Arcade({id:'maze',title:'Maze Cat',w:W,h:H,help:'Eat every treat in the maze while the dogs chase you. Grab a fish to make the dogs scared, then chase them for big points. Each level is a new maze.',
   reset:reset,update:update,draw:draw,info:function(){return 'Lvl <b>'+lvl+'</b> Lives <b>'+lives+'</b>';},key:function(k){if(DIRS[k])cat.nd=DIRS[k];}});
 var s0=null;
 A.canvas.addEventListener('pointerdown',function(e){if(A.state!=='play')return;s0=A.pt(e);A.canvas.setPointerCapture&&A.canvas.setPointerCapture(e.pointerId);});
 A.canvas.addEventListener('pointermove',function(e){if(!s0)return;var p=A.pt(e),dx=p.x-s0.x,dy=p.y-s0.y;
   if(Math.max(Math.abs(dx),Math.abs(dy))>14){cat.nd=Math.abs(dx)>Math.abs(dy)?[dx>0?1:-1,0]:[0,dy>0?1:-1];s0=p;}});
 ['pointerup','pointercancel'].forEach(function(ev){A.canvas.addEventListener(ev,function(){s0=null;});});
+window.__kittyMazeCat={maps:function(){return MAPS.length;},level:function(){return lvl;},mapIndex:function(){return (lvl-1)%MAPS.length;},preview:function(i){lvl=(i%MAPS.length)+1;load();place();if(A&&A.hud)A.hud();}};
 })();
