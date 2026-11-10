@@ -46,6 +46,17 @@ a:focus-visible,button:focus-visible{outline:4px solid #ffca49;outline-offset:3p
 @media(min-width:1080px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:480px){.games{gap:10px}.name{font-size:11px;padding:6px 8px 7px}header{padding:20px 10px}h2{font-size:18px}.surprise{width:100%;max-width:280px}}
 @media(prefers-reduced-motion:reduce){.game,.surprise{transition:none}}
+
+.stickers{background:#fffefa;border:3px solid #fff;border-radius:24px;padding:16px 14px 18px;margin:10px 0 8px;box-shadow:0 8px 0 #7066b929}
+.stickers h2{margin:0 0 6px}
+.sticker-lead{margin:0 0 12px;font-weight:700;color:#767091;font-size:14px}
+.sticker-book{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.sticker-slot{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-height:90px}
+.sticker-slot .sticker-name{font-size:11px;font-weight:800;color:#54497f;line-height:1.2}
+.sticker-slot:not(.got) .sticker-name{color:#a39cb8}
+.sticker-empty{width:56px;height:56px;border-radius:50%;background:#f0edf8;border:2px dashed #d5ceea;display:block}
+.sticker-count{font-size:13px;font-weight:800;color:#7357ec;margin:8px 0 0}
+
 </style>
 </head>
 <body>
@@ -91,27 +102,23 @@ Classic
 
 <h2 id="gridTitle">All Games</h2>
 <section class="games" id="grid" aria-label="Choose a game"></section>
+<section id="stickers" class="stickers" aria-label="Your stickers">
+<h2>Your stickers</h2>
+<p class="sticker-lead">Play games to collect little stickers. You can play every game without them.</p>
+<div class="sticker-book" id="stickerBook"></div>
+<p class="sticker-count" id="stickerCount"></p>
+</section>
+
 <p class="bottom">More games coming soon!</p>
 </main>
+<script src="games.js"></script>
 <script src="assets/sfx.js"></script>
+<script src="assets/kitty-ui.js"></script>
+<script src="assets/stickers.js"></script>
 <script>
 (function(){
 'use strict';
-var GAMES=[
-  {id:'color',name:'Color Kitty',href:'color-kitty/index.html',cover:'assets/covers/color.webp',cat:'create',tag:'Create',alt:'Color Kitty'},
-  {id:'racing',name:'Kitty Racing',href:'kitty-racing/index.html',cover:'assets/covers/racing.webp',cat:'action',tag:'Action',alt:'Kitty Racing'},
-  {id:'maze',name:'Kitty Maze',href:'kitty-maze/index.html',cover:'assets/covers/maze.webp',cat:'puzzles',tag:'Puzzles',alt:'Kitty Maze'},
-  {id:'catch',name:'Kitty Fish Catch',href:'kitty-catch/index.html',cover:'assets/covers/catch.webp',cat:'action',tag:'Action',alt:'Kitty Fish Catch'},
-  {id:'memory',name:'Kitty Memory',href:'kitty-memory/index.html',cover:'assets/covers/memory.webp',cat:'puzzles',tag:'Puzzles',alt:'Kitty Memory'},
-  {id:'dressup',name:'Kitty Dress-Up',href:'kitty-dressup/index.html',cover:'assets/covers/dressup.webp',cat:'create',tag:'Create',alt:'Kitty Dress-Up'},
-  {id:'feed',name:'Feed the Kitty',href:'kitty-feed/index.html',cover:'assets/covers/feed.webp',cat:'create',tag:'Create',alt:'Feed the Kitty'},
-  {id:'wheres',name:"Where's Kitty?",href:'wheres-kitty/index.html',cover:'assets/covers/wheres.webp',cat:'create',tag:'Create',alt:"Where's Kitty?"},
-  {id:'yarn',name:'Yarn Breaker',href:'classic-yarn/index.html',cover:'assets/covers/yarn.webp',cat:'classic',tag:'Classic',alt:'Yarn Breaker'},
-  {id:'pong',name:'Paw Pong',href:'classic-pong/index.html',cover:'assets/covers/pong.webp',cat:'classic',tag:'Classic',alt:'Paw Pong'},
-  {id:'blocks',name:'Kitty Blocks',href:'classic-blocks/index.html',cover:'assets/covers/blocks.webp',cat:'classic',tag:'Classic',alt:'Kitty Blocks'},
-  {id:'invaders',name:'Kitty Invaders',href:'classic-invaders/index.html',cover:'assets/covers/invaders.webp',cat:'classic',tag:'Classic',alt:'Kitty Invaders'},
-  {id:'mazecat',name:'Maze Cat',href:'classic-maze/index.html',cover:'assets/covers/maze-cat.webp',cat:'classic',tag:'Classic',alt:'Maze Cat'}
-];
+var GAMES=window.KITTY_GAMES||[];
 var KEY='kittyarcade-favorites';
 var TITLES={all:'All Games',action:'Action',puzzles:'Puzzles',create:'Create & Play',classic:'Classic'};
 var filter='all';
@@ -203,14 +210,21 @@ function setFilter(next, fromHash){
   });
   renderGrid();
   if(!fromHash){
-    var want=filter==='classic'?'#classic':'#';
+    var want=(filter==='all')?'#':'#'+filter;
     if((location.hash||'#')!==want)history.replaceState(null,'',want==='#'?location.pathname+location.search:want);
   }
 }
 
 function filterFromHash(){
   var h=(location.hash||'').replace(/^#/,'').toLowerCase();
-  setFilter(h==='classic'?'classic':'all', true);
+  if(h==='stickers'){
+    setFilter('all', true);
+    var el=document.getElementById('stickers');
+    if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},50);
+    return;
+  }
+  var ok={classic:1,action:1,puzzles:1,create:1};
+  setFilter(ok[h]?h:'all', true);
 }
 
 document.querySelectorAll('.chip').forEach(function(c){
@@ -226,8 +240,18 @@ document.getElementById('surprise').addEventListener('click',function(){
   location.href=g.href;
 });
 window.addEventListener('hashchange',filterFromHash);
+function renderStickers(){
+  var book=document.getElementById('stickerBook'), count=document.getElementById('stickerCount');
+  if(!book||!window.KittyStickers)return;
+  var r=KittyStickers.renderBook(book);
+  if(count)count.textContent=r.got?'You have '+r.got+' of '+r.total+' stickers.':'Play a game to start your sticker book!';
+}
 filterFromHash();
 renderFavs();
+renderStickers();
+window.addEventListener('kitty-sticker',renderStickers);
+window.addEventListener('storage',function(e){if(e.key==='kittyarcade-stickers')renderStickers();});
+
 })();
 </script>
 </body>

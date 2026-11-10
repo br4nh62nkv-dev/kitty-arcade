@@ -1,0 +1,33 @@
+/* Kitty Arcade game list. The homepage builds its cards from this file. */
+(function(){
+'use strict';
+var GAMES=[
+  {id:'color',name:'Color Kitty',url:'color-kitty/index.html',cover:'assets/covers/color.webp',category:'create',tag:'Create',alt:'Color Kitty'},
+  {id:'racing',name:'Kitty Racing',url:'kitty-racing/index.html',cover:'assets/covers/racing.webp',category:'action',tag:'Action',alt:'Kitty Racing'},
+  {id:'maze',name:'Kitty Maze',url:'kitty-maze/index.html',cover:'assets/covers/maze.webp',category:'puzzles',tag:'Puzzles',alt:'Kitty Maze'},
+  {id:'catch',name:'Kitty Fish Catch',url:'kitty-catch/index.html',cover:'assets/covers/catch.webp',category:'action',tag:'Action',alt:'Kitty Fish Catch'},
+  {id:'memory',name:'Kitty Memory',url:'kitty-memory/index.html',cover:'assets/covers/memory.webp',category:'puzzles',tag:'Puzzles',alt:'Kitty Memory'},
+  {id:'dressup',name:'Kitty Dress-Up',url:'kitty-dressup/index.html',cover:'assets/covers/dressup.webp',category:'create',tag:'Create',alt:'Kitty Dress-Up'},
+  {id:'feed',name:'Feed the Kitty',url:'kitty-feed/index.html',cover:'assets/covers/feed.webp',category:'create',tag:'Create',alt:'Feed the Kitty'},
+  {id:'wheres',name:"Where's Kitty?",url:'wheres-kitty/index.html',cover:'assets/covers/wheres.webp',category:'create',tag:'Create',alt:"Where's Kitty?"},
+  {id:'yarn',name:'Yarn Breaker',url:'classic-yarn/index.html',cover:'assets/covers/yarn.webp',category:'classic',tag:'Classic',alt:'Yarn Breaker'},
+  {id:'pong',name:'Paw Pong',url:'classic-pong/index.html',cover:'assets/covers/pong.webp',category:'classic',tag:'Classic',alt:'Paw Pong'},
+  {id:'blocks',name:'Kitty Blocks',url:'classic-blocks/index.html',cover:'assets/covers/blocks.webp',category:'classic',tag:'Classic',alt:'Kitty Blocks'},
+  {id:'invaders',name:'Kitty Invaders',url:'classic-invaders/index.html',cover:'assets/covers/invaders.webp',category:'classic',tag:'Classic',alt:'Kitty Invaders'},
+  {id:'mazecat',name:'Maze Cat',url:'classic-maze/index.html',cover:'assets/covers/maze-cat.webp',category:'classic',tag:'Classic',alt:'Maze Cat'}
+];
+GAMES.forEach(function(g){
+  g.href=g.url;
+  g.cat=g.category;
+});
+window.KITTY_GAMES=GAMES;
+window.KittyGames={
+  all:function(){return GAMES.slice();},
+  byId:function(id){for(var i=0;i<GAMES.length;i++)if(GAMES[i].id===id)return GAMES[i];},
+  homeHash:function(id){
+    var g=this.byId(id);
+    if(!g)return '';
+    return g.category==='classic'?'#classic':'#'+g.category;
+  }
+};
+})();
