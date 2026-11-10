@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#7357ec"><meta name="description" content="Color three cute kitties, then watch your art dance!">
+<title>Color Kitty | Kitty Arcade</title>
+<style>
+:root{--ink:#2c294d;--purple:#7357ec;--shade:#4d39af;--pink:#ff86ad}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;overscroll-behavior:none}
+body{background:radial-gradient(circle at 6% 8%,#ffe7c5 0,transparent 38%),radial-gradient(circle at 96% 88%,#e8deff 0,transparent 44%),#f7f4ff;color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{height:100svh;max-width:670px;margin:auto;padding:calc(7px + env(safe-area-inset-top)) 9px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;min-height:0}
+header{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.back,.topbtn{background:#fff;color:#5549a7;text-decoration:none;border:2px solid #e8e3fa;font-weight:900;border-radius:13px;min-height:39px;padding:8px 11px;font:inherit;font-size:13px}
+h1{margin:0;color:#7153e6;text-align:center;font-size:clamp(22px,5.6vw,31px);letter-spacing:-.8px;text-shadow:1px 2px #ddd6ff}
+.toolbar,.palette,.bottom,.templates,.selectors{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.templates{gap:6px}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+.pill,.action,.swatch,.template{border:2px solid #ded7f7;background:#fff;border-radius:13px;color:#514a75;font-weight:850;min-height:39px}
+.template{flex:1;max-width:125px;padding:7px 4px;font-size:12px}
+.pill{padding:7px 10px;font-size:13px}
+.pill.active,.template.active{color:#fff;background:var(--purple);border-color:var(--purple)}
+.pill:disabled{opacity:.35;cursor:default}
+.swatch{width:30px;height:30px;min-height:30px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #bfb7db}
+.swatch.active{outline:3px solid #5444c6;outline-offset:1px}
+.palette{min-height:35px;gap:7px}
+.sizebox{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:900;white-space:nowrap}
+.sizebox input{width:74px;accent-color:var(--purple)}
+.workspace{min-height:0;flex:1;display:flex;align-items:center;justify-content:center}
+.paper{height:100%;max-height:100%;aspect-ratio:420/500;max-width:100%;border:3px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 #7066b929,0 10px 24px #433a821c;background:#fff;display:flex}
+canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.action{padding:9px 13px;font-size:14px;min-height:43px}
+.action.primary{background:#7357ec;border-color:#7357ec;color:#fff;box-shadow:0 3px 0 #4d39af}
+.action.pink{background:#e84393;border-color:#e84393;color:#fff;box-shadow:0 3px 0 #a52a65}
+.bottom{flex:none}
+.hint{text-align:center;font-size:11px;font-weight:750;color:#777090;margin:0;min-height:15px}
+.hidden{display:none!important}
+#showtools{display:flex;flex-direction:column;gap:5px}
+#showtools .selectors{gap:6px}
+#showtools .pill{min-height:35px;padding:6px 9px;font-size:12px}
+button:focus-visible,input:focus-visible{outline:3px solid #f6a800;outline-offset:2px}
+@media(max-height:690px){.app{gap:4px}.back,.topbtn{min-height:33px;padding:5px 8px}.template,.pill{min-height:33px;padding:5px 8px}.action{min-height:37px;padding:6px 9px}.swatch{width:26px;height:26px;min-height:26px}.hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style></head><body>
+<div class="app">
+<header><a class="back" href="/">&larr; Kitty Arcade</a><h1>Color Kitty</h1><button type="button" data-sfx-toggle></button></header>
+<div id="edittools">
+<div class="templates" aria-label="Choose a kitty">
+<button type="button" class="template active" data-cat="tabby">Tabby</button>
+<button type="button" class="template" data-cat="fluffy">Fluffy</button>
+<button type="button" class="template" data-cat="curious">Curious</button>
+</div>
+<div class="toolbar" role="group" aria-label="Coloring tools">
+<button type="button" class="pill active" data-tool="fill">Fill</button>
+<button type="button" class="pill" data-tool="pencil">Pencil</button>
+<button type="button" class="pill" data-tool="marker">Marker</button>
+<button type="button" class="pill" data-tool="eraser">Eraser</button>
+<label class="sizebox">Size <input id="size" type="range" min="4" max="32" value="12" aria-label="Brush size"></label>
+<button type="button" class="pill" id="undo" disabled>Undo</button><button type="button" class="pill" id="redo" disabled>Redo</button>
+</div>
+<div class="palette" id="palette" aria-label="Choose a color"></div>
+</div>
+<div id="showtools" class="hidden">
+<div class="selectors" id="scenes" aria-label="Dance backgrounds"></div>
+<div class="selectors" id="dances" aria-label="Dance moves"></div>
+</div>
+<div class="workspace"><div class="paper"><canvas id="art" width="420" height="500" aria-label="Coloring canvas. Use a finger or mouse to color the kitty."></canvas></div></div>
+<div class="bottom" id="editactions"><button class="action" id="reset">Clear Kitty</button><button class="action primary" id="done">Make Kitty Dance!</button></div>
+<div class="bottom hidden" id="showactions"><button class="action" id="backEdit">Keep Coloring</button><button class="action pink" id="save">Save Picture</button></div>
+<p class="hint" id="hint">Tap a part with Fill, or draw on your kitty with a Pencil or Marker.</p>
+</div>
+<script src="../assets/sfx.js"></script>
+<script>
+(function(){
+'use strict';
+var W=420,H=500, canvas=document.getElementById('art'),c=canvas.getContext('2d');
+var paint=document.createElement('canvas');paint.width=W;paint.height=H;
+var pc=paint.getContext('2d'),template='tabby',mode='edit',tool='fill',color='#f6a04d',brush=12,scene='garden',dance='wiggle',tick=0;
+var dragging=false,activeStroke=null,undo=[],redo=[],dirty=true;
+var M={tabby:null,fluffy:null,curious:null},reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var palette=['#ffffff','#2b2947','#f6a04d','#ffe27d','#ff7aa2','#f24c54','#a771e8','#7357ec','#69b7ee','#53bead','#82c96d','#a57955','#d1b5ff','#8f9bab'];
+var partOrder=['tail','legL','legR','body','armL','armR','head'];
+var shapes={
+ tabby:{head:'M94 157 Q89 133 111 64 L157 86 Q210 57 263 86 L309 64 Q331 130 326 161 Q324 232 210 241 Q96 232 94 157 Z',
+ tail:'M292 333 C349 349 370 292 353 265 Q345 249 329 258 Q344 298 301 304 Z'},
+ fluffy:{head:'M87 155 Q78 132 102 65 L151 89 Q210 54 268 89 L319 65 Q343 127 334 158 Q346 191 322 199 Q321 231 284 229 Q261 252 210 246 Q158 252 137 229 Q99 231 99 204 Q78 194 87 155 Z',
+ tail:'M291 341 Q352 372 382 321 Q389 300 372 283 Q396 286 393 316 Q401 344 375 357 Q333 388 296 364 Z'},
+ curious:{head:'M99 160 Q96 133 102 49 L157 87 Q206 60 262 86 L319 49 Q326 134 321 160 Q315 232 211 240 Q107 230 99 160 Z',
+ tail:'M294 340 Q353 355 361 305 Q364 287 349 280 Q379 277 386 307 Q382 369 299 361 Z'}
+};
+function $(id){return document.getElementById(id);}
+function sfx(name){if(window.KittySFX)try{KittySFX.play(name);}catch(e){}}
+function data(){return M[template];}
+function empty(){return {fills:{},strokes:[]};}
+function load(id){try{var d=JSON.parse(localStorage.getItem('kittyarcade-color-kitty-'+id));if(d&&d.fills&&Array.isArray(d.strokes))return {fills:d.fills,strokes:d.strokes.slice(-180)};}catch(e){}return empty();}
+Object.keys(M).forEach(function(k){M[k]=load(k);});
+try{var saved=localStorage.getItem('kittyarcade-color-kitty-selected');if(M[saved])template=saved;}catch(e){}
+function store(){try{localStorage.setItem('kittyarcade-color-kitty-'+template,JSON.stringify(data()));localStorage.setItem('kittyarcade-color-kitty-selected',template);}catch(e){$('hint').textContent='Storage full. You can still color and save a picture.';}}
+function snapshot(){undo.push(JSON.stringify(data()));if(undo.length>35)undo.shift();redo=[];buttons();}
+function buttons(){$('undo').disabled=!undo.length;$('redo').disabled=!redo.length;}
+function refresh(){dirty=true;buttons();}
+function pt(e){var r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+function piecePaths(){
+ return {
+ tail:new Path2D(shapes[template].tail),
+ legL:new Path2D('M143 368 Q128 390 134 442 Q133 464 170 466 Q200 464 197 438 L195 380 Z'),
+ legR:new Path2D('M225 378 L229 441 Q224 464 257 466 Q292 468 289 442 Q294 396 278 368 Z'),
+ body:new Path2D('M149 208 Q127 230 121 319 Q113 392 166 409 Q205 429 254 410 Q304 394 297 317 Q291 231 269 210 Q207 183 149 208 Z'),
+ armL:new Path2D('M133 244 Q111 231 99 255 Q82 292 99 345 Q110 365 132 350 Q152 333 163 273 Q163 250 133 244 Z'),
+ armR:new Path2D('M286 245 Q306 231 323 254 Q345 291 322 348 Q308 367 287 348 Q266 326 257 272 Q257 250 286 245 Z'),
+ head:new Path2D(shapes[template].head)
+ };
+}
+var paths=piecePaths();
+function renderPaint(){
+ if(!dirty)return;
+ pc.clearRect(0,0,W,H);
+ data().strokes.forEach(function(st){
+   if(!st.points||!st.points.length)return;
+   pc.save();pc.globalCompositeOperation=st.tool==='eraser'?'destination-out':'source-over';
+   pc.globalAlpha=st.tool==='marker'?.48:1;pc.lineWidth=st.size;pc.lineCap='round';pc.lineJoin='round';pc.strokeStyle=st.color||'#000';
+   pc.beginPath();pc.moveTo(st.points[0][0],st.points[0][1]);
+   if(st.points.length===1){pc.lineTo(st.points[0][0]+.01,st.points[0][1]+.01);}
+   else st.points.slice(1).forEach(function(p){pc.lineTo(p[0],p[1]);});
+   pc.stroke();pc.restore();
+ });
+ dirty=false;
+}
+function bgEdit(){
+ c.fillStyle='#fffdfa';c.fillRect(0,0,W,H);
+ c.strokeStyle='#ece8ec';c.lineWidth=1.2;c.setLineDash([4,9]);
+ c.beginPath();c.moveTo(26,460);c.lineTo(393,460);c.stroke();c.setLineDash([]);
+ c.strokeStyle='#e7deea';
+ for(var i=0;i<9;i++){var x=22+(i*47)%380,y=45+(i*83)%365;c.beginPath();c.arc(x,y,i%3===0?7:3,0,7);c.stroke();}
+}
+function background(){
+ var sky=c.createLinearGradient(0,0,0,H);
+ if(scene==='garden'){sky.addColorStop(0,'#b9e9ff');sky.addColorStop(.66,'#e9fbff');sky.addColorStop(.67,'#9bd78d');sky.addColorStop(1,'#70be6e');}
+ if(scene==='beach'){sky.addColorStop(0,'#7acefa');sky.addColorStop(.55,'#dbf6ff');sky.addColorStop(.56,'#5ac5d9');sky.addColorStop(.77,'#3eb2d0');sky.addColorStop(.78,'#f9dca2');sky.addColorStop(1,'#edc889');}
+ if(scene==='disco'){sky.addColorStop(0,'#31215f');sky.addColorStop(1,'#8465b9');}
+ if(scene==='space'){sky.addColorStop(0,'#171c45');sky.addColorStop(1,'#38487b');}
+ c.fillStyle=sky;c.fillRect(0,0,W,H);
+ if(scene==='garden'){c.fillStyle='#fff7ac';c.beginPath();c.arc(345,66,30,0,7);c.fill();
+  for(var i=0;i<14;i++){var x=15+i*30,y=438+(i%3)*12;c.fillStyle=['#ff8faf','#f9eb77','#f1a4ff'][i%3];for(var j=0;j<5;j++){c.beginPath();c.arc(x+Math.cos(j*1.256)*7,y+Math.sin(j*1.256)*7,5,0,7);c.fill();}c.fillStyle='#ffdf5d';c.beginPath();c.arc(x,y,4,0,7);c.fill();}
+ }else if(scene==='beach'){c.fillStyle='#fff4b6';c.beginPath();c.arc(351,77,33,0,7);c.fill();c.strokeStyle='#fff9d9';c.lineWidth=4;for(var j=0;j<8;j++){var a=j*Math.PI/4;c.beginPath();c.moveTo(351+Math.cos(a)*42,77+Math.sin(a)*42);c.lineTo(351+Math.cos(a)*52,77+Math.sin(a)*52);c.stroke();}}
+ else if(scene==='disco'){for(var i=0;i<8;i++){c.fillStyle='hsla('+(i*44+tick*30)%360+',95%,70%,.20)';c.beginPath();c.moveTo(210,40);c.lineTo(15+i*57,480);c.lineTo(-10+i*57,480);c.fill();}c.fillStyle='#d1d5ec';c.beginPath();c.arc(210,50,28,0,7);c.fill();}
+ else {for(var s=0;s<45;s++){c.fillStyle=s%3?'#ffffffbb':'#ffe69e';c.beginPath();c.arc((s*73)%W,(s*131)%440,(s%3)+1,0,7);c.fill();}c.fillStyle='#eccb80';c.beginPath();c.arc(349,92,32,0,7);c.fill();}
+ c.fillStyle='#00000024';c.beginPath();c.ellipse(211,468,99,17,0,0,7);c.fill();
+}
+function details(piece){
+ c.save();c.strokeStyle='#302b48';c.fillStyle='#302b48';c.lineWidth=3;c.lineCap='round';
+ if(piece==='head'){
+  // Face and ears are inked on top of the colored kitty.
+  c.lineWidth=2;c.beginPath();c.moveTo(119,99);c.lineTo(127,80);c.lineTo(151,100);c.moveTo(271,101);c.lineTo(294,79);c.lineTo(300,104);c.stroke();
+  if(template==='fluffy'){
+   c.lineWidth=3;c.beginPath();c.moveTo(105,185);c.quadraticCurveTo(116,199,133,194);c.moveTo(287,194);c.quadraticCurveTo(307,198,318,183);c.stroke();
+  }
+  if(template==='curious'){
+   c.beginPath();c.ellipse(167,161,13,18,0,0,7);c.ellipse(251,161,13,18,0,0,7);c.fill();
+   c.fillStyle='#fff';c.beginPath();c.arc(171,155,4,0,7);c.arc(255,155,4,0,7);c.fill();
+  }else{
+   c.beginPath();c.ellipse(167,159,11,14,0,0,7);c.ellipse(251,159,11,14,0,0,7);c.fill();
+   c.fillStyle='#fff';c.beginPath();c.arc(171,154,3,0,7);c.arc(255,154,3,0,7);c.fill();
+  }
+  c.fillStyle='#ffa1b4';c.strokeStyle='#302b48';c.lineWidth=2;c.beginPath();c.moveTo(199,185);c.lineTo(221,185);c.lineTo(210,196);c.closePath();c.fill();c.stroke();
+  c.beginPath();c.moveTo(210,195);c.lineTo(210,203);c.quadraticCurveTo(196,216,187,202);c.moveTo(210,203);c.quadraticCurveTo(225,217,233,202);c.stroke();
+  for(var z=-1;z<=1;z+=2){for(var k=0;k<3;k++){c.beginPath();c.moveTo(210+z*35,190+k*7);c.lineTo(210+z*(73+k*7),181+k*12);c.stroke();}}
+  if(template==='tabby'){c.lineWidth=4;c.beginPath();c.moveTo(198,93);c.lineTo(193,116);c.moveTo(210,88);c.lineTo(210,114);c.moveTo(223,93);c.lineTo(227,116);c.stroke();}
+  if(template==='fluffy'){c.beginPath();c.moveTo(197,103);c.quadraticCurveTo(207,91,212,103);c.quadraticCurveTo(218,91,228,103);c.stroke();}
+  if(template==='curious'){c.beginPath();c.arc(148,190,5,0,7);c.arc(274,190,5,0,7);c.stroke();}
+ }
+ if(piece==='body'){
+  c.lineWidth=2.8;
+  if(template==='tabby'){for(var u=0;u<3;u++){c.beginPath();c.moveTo(136,274+u*29);c.lineTo(153,282+u*26);c.moveTo(281,274+u*29);c.lineTo(266,282+u*26);c.stroke();}}
+  if(template==='fluffy'){c.beginPath();c.arc(211,312,38,.3,2.8);c.stroke();}
+  if(template==='curious'){c.beginPath();c.ellipse(212,319,31,47,0,0,7);c.stroke();}
+ }
+ if(piece==='armL'||piece==='armR'||piece==='legL'||piece==='legR'){
+  var x=piece.endsWith('L')?(piece.startsWith('arm')?118:164):(piece.startsWith('arm')?302:259);
+  var y=piece.startsWith('arm')?335:448;
+  c.lineWidth=1.8;for(var f=-1;f<=1;f++){c.beginPath();c.moveTo(x+f*8,y-6);c.lineTo(x+f*8,y+4);c.stroke();}
+ }
+ c.restore();
+}
+function drawPiece(name,ang){
+ var pivots={tail:[300,342],legL:[167,381],legR:[253,381],body:[210,290],armL:[141,258],armR:[279,258],head:[210,207]};
+ var p=pivots[name];c.save();c.translate(p[0],p[1]);c.rotate(ang||0);c.translate(-p[0],-p[1]);
+ var path=paths[name];c.fillStyle=data().fills[name]||'#fff';c.strokeStyle='#2d2941';c.lineWidth=3.2;c.lineJoin='round';c.fill(path);
+ c.save();c.clip(path);c.drawImage(paint,0,0);c.restore();c.stroke(path);details(name);c.restore();
+}
+function render(){
+ tick+=.016;c.clearRect(0,0,W,H);renderPaint();
+ if(mode==='edit')bgEdit();else background();
+ c.save();
+ if(mode==='show'&&!reduced){
+  var t=tick,body=0,bounce=0,la=0,ra=0,ll=0,rl=0,head=0,tail=0;
+  if(dance==='wiggle'){body=Math.sin(t*4)*.095;bounce=-8*Math.abs(Math.sin(t*4));la=Math.sin(t*4)*.30;ra=-la;ll=-Math.sin(t*4)*.12;rl=-ll;head=-body*.65;tail=Math.sin(t*6)*.29;}
+  if(dance==='hop'){body=Math.sin(t*3)*.045;bounce=-27*Math.abs(Math.sin(t*3));la=-.35+Math.sin(t*3)*.18;ra=.35-Math.sin(t*3)*.18;ll=Math.sin(t*3)*.19;rl=-ll;head=Math.sin(t*3)*.08;tail=Math.sin(t*4)*.23;}
+  if(dance==='wave'){body=Math.sin(t*3)*.07;bounce=-4*Math.abs(Math.sin(t*3));la=-.36+Math.sin(t*7)*.35;ra=.38+Math.sin(t*7+1.5)*.33;ll=Math.sin(t*3)*.05;rl=-ll;head=Math.sin(t*4)*.10;tail=Math.sin(t*4)*.38;}
+  if(dance==='disco'){body=Math.sin(t*6)*.14;bounce=-13*Math.abs(Math.sin(t*6));la=-.55+Math.sin(t*8)*.36;ra=.55-Math.sin(t*8)*.36;ll=-Math.sin(t*6)*.19;rl=-ll;head=-body*.8;tail=Math.sin(t*9)*.3;}
+  c.translate(0,bounce);c.translate(210,295);c.rotate(body);c.translate(-210,-295);
+  drawPiece('tail',tail);drawPiece('legL',ll);drawPiece('legR',rl);drawPiece('body',0);drawPiece('armL',la);drawPiece('armR',ra);drawPiece('head',head);
+ }else partOrder.forEach(function(p){drawPiece(p,0);});
+ c.restore();
+ requestAnimationFrame(render);
+}
+function selectedUi(){
+ document.querySelectorAll('[data-tool]').forEach(function(el){el.classList.toggle('active',el.dataset.tool===tool);});
+ document.querySelectorAll('[data-cat]').forEach(function(el){el.classList.toggle('active',el.dataset.cat===template);});
+ document.querySelectorAll('[data-color]').forEach(function(el){el.classList.toggle('active',el.dataset.color===color);});
+}
+palette.forEach(function(hex){var b=document.createElement('button');b.type='button';b.className='swatch';b.style.backgroundColor=hex;b.dataset.color=hex;b.setAttribute('aria-label','Choose color '+hex);b.onclick=function(){color=hex;selectedUi();};$('palette').appendChild(b);});
+document.querySelectorAll('[data-tool]').forEach(function(b){b.onclick=function(){tool=b.dataset.tool;selectedUi();};});
+document.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){
+ if(dragging)finish();store();template=b.dataset.cat;paths=piecePaths();undo=[];redo=[];refresh();selectedUi();store();sfx('flip');
+};});
+$('size').oninput=function(){brush=+this.value;};
+canvas.addEventListener('pointerdown',function(e){
+ if(mode!=='edit'||e.button>0)return;e.preventDefault();var p=pt(e);
+ if(tool==='fill'){
+  for(var k=partOrder.length-1;k>=0;k--){var part=partOrder[k];if(c.isPointInPath(paths[part],p.x,p.y)){
+   if(data().fills[part]!==color){snapshot();data().fills[part]=color;refresh();store();sfx('pop');}break;
+  }}return;
+ }
+ snapshot();activeStroke={tool:tool,color:color,size:tool==='pencil'?Math.max(2,brush*.38):tool==='marker'?brush*1.4:brush*1.7,points:[[p.x,p.y]]};
+ data().strokes.push(activeStroke);if(data().strokes.length>180)data().strokes.shift();dragging=true;canvas.setPointerCapture(e.pointerId);refresh();
+});
+canvas.addEventListener('pointermove',function(e){
+ if(!dragging||!activeStroke)return;e.preventDefault();var p=pt(e),a=activeStroke.points,last=a[a.length-1];
+ if(Math.hypot(last[0]-p.x,last[1]-p.y)>1){a.push([p.x,p.y]);refresh();}
+});
+function finish(){if(!dragging)return;dragging=false;activeStroke=null;store();sfx('step');}
+canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+$('undo').onclick=function(){if(!undo.length)return;redo.push(JSON.stringify(data()));M[template]=JSON.parse(undo.pop());refresh();store();sfx('click');};
+$('redo').onclick=function(){if(!redo.length)return;undo.push(JSON.stringify(data()));M[template]=JSON.parse(redo.pop());refresh();store();sfx('click');};
+$('reset').onclick=function(){if(!window.confirm('Clear all coloring on this kitty?'))return;snapshot();M[template]=empty();refresh();store();sfx('oops');};
+function makeSelector(root,items,which,setter){
+ items.forEach(function(v){var b=document.createElement('button');b.type='button';b.className='pill';b.textContent=v[1];b.dataset[which]=v[0];b.onclick=function(){setter(v[0]);refreshSelector(which);sfx('click');};$(root).appendChild(b);});
+}
+function refreshSelector(which){document.querySelectorAll('[data-'+which+']').forEach(function(b){b.classList.toggle('active',b.dataset[which]===(which==='scene'?scene:dance));});}
+makeSelector('scenes',[['garden','Garden'],['beach','Beach'],['disco','Disco Stage'],['space','Outer Space']],'scene',function(v){scene=v;});
+makeSelector('dances',[['wiggle','Wiggle'],['hop','Happy Hops'],['wave','Paw Wave'],['disco','Disco Moves']],'dance',function(v){dance=v;});
+function show(isShow){
+ mode=isShow?'show':'edit';$('edittools').classList.toggle('hidden',isShow);$('editactions').classList.toggle('hidden',isShow);
+ $('showtools').classList.toggle('hidden',!isShow);$('showactions').classList.toggle('hidden',!isShow);
+ $('hint').textContent=isShow?'Choose a background and dance. Save your colorful kitty as a picture!':'Tap with Fill, or draw with Pencil and Marker. Your work saves automatically.';
+ tick=0; if(isShow)sfx('fanfare');
+}
+$('done').onclick=function(){store();show(true);};
+$('backEdit').onclick=function(){show(false);};
+$('save').onclick=function(){
+ try{var a=document.createElement('a');a.download='my-color-kitty-'+template+'.png';a.href=canvas.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();sfx('good');
+ }catch(e){$('hint').textContent='Picture could not be saved on this browser.';}
+};
+selectedUi();refreshSelector('scene');refreshSelector('dance');buttons();requestAnimationFrame(render);
+})();
+</script></body></html>
