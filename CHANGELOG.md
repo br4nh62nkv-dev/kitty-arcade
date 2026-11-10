@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-10 — Color Kitty and Where's Kitty go live
+
+### Added
+- **Color Kitty** (`color-kitty/`): three kitty coloring pages (Tabby, Fluffy, and Curious). Fill, pencil, marker, and eraser tools, undo and redo, and a dance celebration when you finish.
+- **Where's Kitty?** (`wheres-kitty/`): find hidden kitties in three picture-book scenes (Forest Friends, Market Street, and Seaside Fun). Found kitties color in, and the whole picture fills with color when you find them all. Progress is saved on the device.
+- Homepage cards for both games in the same grid as the existing adventures, plus a small site favicon so the browser no longer requests a missing icon.
+
+### Preserved
+- All existing family games and Classic Arcade games are unchanged.
+- Sound on/off, Home links, and saved progress in the older games are left as they were.
+
+
 ## 2026-10-30 — Bigger celebrations and sound effects in every game
 
 ### Added

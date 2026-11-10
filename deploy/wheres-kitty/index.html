@@ -354,8 +354,6 @@ function resize(){
 }
 window.addEventListener('resize',resize);
 if(window.ResizeObserver)new ResizeObserver(resize).observe(frame);
-window.__wkDebug=function(){return {zoom:zoom,dx:dx,dy:dy,W:W,H:H,scene:scene,found:(found[scene]||[]).slice(),cats:SCENES[scene].cats,scenes:SCENES.map(function(s){return {id:s.id,cats:s.cats};}),ready:!!(assets[scene]&&assets[scene].maskData)};};
-
 function onReady(){
  choose(0);active=false;$('overlay').classList.remove('hidden');resize();requestAnimationFrame(paint);
 }
