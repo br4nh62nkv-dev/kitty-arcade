@@ -1,0 +1,66 @@
+(function(){
+var COLS=10,ROWS=20,S=24,W=360,H=480,A,grid,cur,next,lines,lvl,dropT,flash=[],hold={},das={};
+var SH={I:[[0,1],[1,1],[2,1],[3,1]],O:[[1,0],[2,0],[1,1],[2,1]],T:[[1,0],[0,1],[1,1],[2,1]],S:[[1,0],[2,0],[0,1],[1,1]],Z:[[0,0],[1,0],[1,1],[2,1]],J:[[0,0],[0,1],[1,1],[2,1]],L:[[2,0],[0,1],[1,1],[2,1]]};
+var CL={I:'#7cc8ff',O:'#ffe27d',T:'#b79cff',S:'#7ee0b5',Z:'#ff8fab',J:'#6f8cff',L:'#ffb86b'};
+var bag=[];
+function rnd(){if(!bag.length){bag='IOTSZJL'.split('');for(var i=bag.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=bag[i];bag[i]=bag[j];bag[j]=t;}}var t=bag.pop();return {t:t,c:SH[t].map(function(p){return p.slice();}),x:3,y:0};}
+function cells(p,c){c=c||p.c;return c.map(function(q){return [q[0]+p.x,q[1]+p.y];});}
+function fits(p,c){return cells(p,c).every(function(q){return q[0]>=0&&q[0]<COLS&&q[1]<ROWS&&(q[1]<0||!grid[q[1]][q[0]]);});}
+function rot(p){if(p.t==='O')return;var n=p.t==='I'?3:2;var c=p.c.map(function(q){return [n-q[1],q[0]];});
+  if(p.t!=='I'){c=c.map(function(q){return [q[0],q[1]];});}
+  var kicks=[0,-1,1,-2,2];for(var i=0;i<kicks.length;i++){var t={x:p.x+kicks[i],y:p.y};if(fits(t,c)){p.c=c;p.x=t.x;A.sfx('flip');return;}}}
+function move(dx){var t={x:cur.x+dx,y:cur.y};if(fits(t,cur.c)){cur.x+=dx;return true;}return false;}
+function down(){var t={x:cur.x,y:cur.y+1};if(fits(t,cur.c)){cur.y++;return true;}lock();return false;}
+function hard(){var n=0;while(fits({x:cur.x,y:cur.y+1},cur.c)){cur.y++;n++;}A.add(n*2);lock();}
+function speed(){return Math.max(0.07,0.8*Math.pow(0.85,lvl-1));}
+function lock(){var over=false;cells(cur).forEach(function(q){if(q[1]<0)over=true;else grid[q[1]][q[0]]=cur.t;});
+  if(over){A.over('Blocks reached the top');return;}
+  var cleared=[];for(var y=0;y<ROWS;y++)if(grid[y].every(Boolean))cleared.push(y);
+  if(cleared.length){cleared.forEach(function(y){grid.splice(y,1);grid.unshift(new Array(COLS).fill(null));});
+    lines+=cleared.length;A.add([0,100,300,500,800][cleared.length]*lvl);flash=[cleared,0.25];
+    var nl=Math.floor(lines/10)+1;if(nl>lvl){lvl=nl;A.sfx('sparkle');}else A.sfx('match');}else A.sfx('step');
+  cur=next;cur.y=-1;next=rnd();dropT=0;A.hud();if(!fits(cur,cur.c))A.over('Blocks reached the top');}
+function reset(){grid=[];for(var y=0;y<ROWS;y++)grid.push(new Array(COLS).fill(null));bag=[];cur=rnd();cur.y=-1;next=rnd();lines=0;lvl=1;dropT=0;flash=[];}
+function update(dt){
+  ['ArrowLeft','ArrowRight','ArrowDown'].forEach(function(k){if(A.keys[k]){das[k]=(das[k]||0)+dt;var first=k==='ArrowDown'?0.05:0.17,rep=k==='ArrowDown'?0.04:0.05;
+      while(das[k]>first){das[k]-=rep;if(k==='ArrowDown'){if(down())A.add(1);}else move(k==='ArrowLeft'?-1:1);if(A.state!=='play')return;}}else das[k]=0;});
+  if(A.state!=='play')return;
+  dropT+=dt;if(dropT>=speed()){dropT=0;down();}
+  if(flash[1]>0)flash[1]-=dt;
+}
+function block(c,x,y,s,t,ghost){var col=CL[t];
+  if(ghost){c.strokeStyle=col;c.lineWidth=2;KRR(c,x+2,y+2,s-4,s-4,5);c.stroke();return;}
+  KRR(c,x+1,y+3,s-2,s-4,5);c.fillStyle=col;c.fill();
+  c.beginPath();c.moveTo(x+2,y+6);c.lineTo(x+5,y);c.lineTo(x+9,y+4);c.moveTo(x+s-2,y+6);c.lineTo(x+s-5,y);c.lineTo(x+s-9,y+4);c.fill();
+  c.fillStyle='#2a2140';c.fillRect(x+s*0.3,y+s*0.42,2.5,3.5);c.fillRect(x+s*0.62,y+s*0.42,2.5,3.5);
+  c.fillStyle='#ff7aa2';c.fillRect(x+s/2-1.5,y+s*0.62,3,2);}
+function draw(c){c.fillStyle='#2c2552';c.fillRect(0,0,W,H);
+  c.fillStyle='#3a3168';for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++)if((x+y)%2)c.fillRect(x*S,y*S,S,S);
+  for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(grid[y][x])block(c,x*S,y*S,S,grid[y][x]);
+  if(A.state!=='start'){var g={x:cur.x,y:cur.y};while(fits({x:g.x,y:g.y+1},cur.c))g.y++;
+    cells(g,cur.c).forEach(function(q){if(q[1]>=0)block(c,q[0]*S,q[1]*S,S,cur.t,true);});
+    cells(cur).forEach(function(q){if(q[1]>=0)block(c,q[0]*S,q[1]*S,S,cur.t);});}
+  if(flash[1]>0){c.fillStyle='rgba(255,255,255,'+flash[1]*3+')';c.fillRect(0,0,COLS*S,H);}
+  var px=COLS*S;c.fillStyle='#211c47';c.fillRect(px,0,W-px,H);
+  c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.textAlign='center';var cx=px+(W-px)/2;
+  c.fillText('NEXT',cx,26);KRR(c,px+12,36,W-px-24,74,10);c.fillStyle='#3a3168';c.fill();
+  var mnx=9,mxx=0,mny=9,mxy=0;next.c.forEach(function(q){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1]);});
+  var s=20,ox=cx-(mxx-mnx+1)*s/2,oy=73-(mxy-mny+1)*s/2;next.c.forEach(function(q){block(c,ox+(q[0]-mnx)*s,oy+(q[1]-mny)*s,s,next.t);});
+  c.fillStyle='#ffe27d';c.fillText('LINES',cx,150);c.fillText('LEVEL',cx,215);
+  c.fillStyle='#fff';c.font='bold 26px system-ui';c.fillText(lines,cx,180);c.fillText(lvl,cx,245);
+  KCat(c,cx,H-60,32,'#f6a04d',{stripes:'#d97a28',look:(cur.x-4)/3});
+}
+A=new Arcade({id:'blocks',title:'Kitty Blocks',w:W,h:H,help:'Stack the falling kitty blocks and fill whole rows to clear them. Every 10 lines the blocks fall faster.',
+  reset:reset,update:update,draw:draw,info:function(){return 'Lvl <b>'+lvl+'</b>';},
+  key:function(k){if(k==='ArrowLeft')move(-1);else if(k==='ArrowRight')move(1);else if(k==='ArrowUp'||k==='x'||k==='w')rot(cur);
+    else if(k==='ArrowDown'){if(down())A.add(1);}else if(k===' ')hard();das[k]=0;}});
+// touch: swipe sideways moves one column per step, tap rotates, quick swipe down hard-drops, slow drag down soft-drops
+var t0=null;
+A.canvas.addEventListener('pointerdown',function(e){if(A.state!=='play')return;var p=A.pt(e);t0={x:p.x,y:p.y,sx:p.x,sy:p.y,time:performance.now(),moved:false};A.canvas.setPointerCapture&&A.canvas.setPointerCapture(e.pointerId);});
+A.canvas.addEventListener('pointermove',function(e){if(!t0||A.state!=='play')return;var p=A.pt(e);
+  while(p.x-t0.x>S){move(1);t0.x+=S;t0.moved=true;}while(t0.x-p.x>S){move(-1);t0.x-=S;t0.moved=true;}
+  while(p.y-t0.y>S){if(down())A.add(1);t0.y+=S;t0.moved=true;if(A.state!=='play')break;}});
+A.canvas.addEventListener('pointerup',function(e){if(!t0||A.state!=='play'){t0=null;return;}var p=A.pt(e),dt=performance.now()-t0.time,dy=p.y-t0.sy,dx=p.x-t0.sx;
+  if(dy>60&&dt<250&&Math.abs(dy)>Math.abs(dx)*1.5)hard();else if(!t0.moved&&Math.abs(dx)<12&&Math.abs(dy)<12)rot(cur);t0=null;});
+A.canvas.addEventListener('pointercancel',function(){t0=null;});
+})();

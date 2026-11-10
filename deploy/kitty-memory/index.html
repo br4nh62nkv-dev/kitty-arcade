@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kitty Memory Match</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;background:radial-gradient(circle at 10% 20%,#fff3d0 0,transparent 40%),radial-gradient(circle at 90% 70%,#ffe0f0 0,transparent 40%),#fff8e7;font-family:ui-rounded,system-ui,sans-serif;display:flex;justify-content:center;padding:10px 10px calc(12px + env(safe-area-inset-bottom));color:#2d3436}
+.app{width:min(100%,560px);display:flex;flex-direction:column;gap:10px;align-items:center}
+nav{align-self:stretch;position:relative;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px}nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:15px;background:#fff;color:#162b48;font-weight:800;text-decoration:none;box-shadow:0 3px 12px #10243c22;border:2px solid #e4eaf5}
+h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#d35400}
+.hud{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.pill{font-weight:800;background:#fff;padding:9px 14px;border-radius:16px;box-shadow:0 3px 10px #0001}
+.small{background:#fff;border:2px solid #fdcb6e;color:#a04000;border-radius:14px;min-height:44px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer}
+.board{display:grid;gap:8px;width:100%;margin:0 auto}
+.card{aspect-ratio:1;position:relative;border:0;padding:0;background:none;cursor:pointer;perspective:600px;border-radius:14px}
+.card .in{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d}
+.card.flipped .in,.card.matched .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.back{background:radial-gradient(circle at 30% 25%,#ffe9a8,#fdcb6e 60%,#f5a742);box-shadow:inset 0 0 0 3px #fff8,0 4px 0 #e17055;display:grid;place-items:center}
+.back::after{content:"?";font-weight:900;font-size:clamp(20px,7vw,40px);color:#fff;text-shadow:0 2px 0 #e17055}
+.front{background:#fff;transform:rotateY(180deg);box-shadow:0 4px 0 #e0c9a6}
+.front img{width:100%;height:100%;object-fit:cover;display:block}
+.card.matched .front{box-shadow:0 0 0 4px #00b894,0 4px 0 #00986f}
+.overlay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.overlay.show{display:flex}
+.cele{background:#fff;border-radius:24px;padding:16px;text-align:center;width:min(92%,380px)}
+.cele canvas{width:100%;height:200px;background:#1553a6;border-radius:16px}
+.cele h2{margin:10px 0 4px;color:#d35400}
+.cele p{margin:4px 0 10px;font-weight:700;color:#636e72}
+.btn{background:#fdcb6e;color:#2d3436;border:0;border-radius:14px;padding:14px 22px;min-height:50px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #e17055;cursor:pointer;font-family:inherit}
+.btn:active,.lvl:active{transform:translateY(3px)}
+.btn.alt{background:#fff;border:2px solid #fdcb6e;box-shadow:0 4px 0 #f0d7a0}
+.endbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.picker h2{margin:4px 0 6px;color:#d35400;font-size:26px}
+.picker p{margin:0 0 14px;font-weight:700;color:#636e72}
+.lvl{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;margin:0 0 10px;border:0;border-radius:18px;padding:12px 18px;font:inherit;cursor:pointer;color:#fff;font-size:22px;font-weight:900}
+.lvl span{font-size:14px;font-weight:800;opacity:.95}
+.lvl.easy{background:#00b894;box-shadow:0 5px 0 #009874}
+.lvl.medium{background:#f39c12;box-shadow:0 5px 0 #c87f0a}
+.lvl.hard{background:#e84393;box-shadow:0 5px 0 #b3256d}
+.peek{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.peek img{width:46px;height:46px;border-radius:10px;box-shadow:0 2px 6px #0002}
+</style>
+</head>
+<body>
+<div class="app">
+<nav><a href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<h1>Kitty Memory</h1>
+<div class="hud">
+<span class="pill">Matches: <strong id="matches">0</strong> / <strong id="total">0</strong></span>
+<span class="pill">Moves: <strong id="moves">0</strong></span>
+<button class="small" id="level">Change level</button>
+</div>
+<div class="board" id="board" data-nosfx aria-label="Memory cards"></div>
+</div>
+<div class="overlay show" id="pick">
+<div class="cele picker">
+<div class="peek" aria-hidden="true"><img src="assets/cat-orange.webp" alt=""><img src="assets/yarn.webp" alt=""><img src="assets/cat-black.webp" alt=""><img src="assets/fish.webp" alt=""></div>
+<h2>How tricky?</h2>
+<p>Pick a level to start.</p>
+<button class="lvl easy" data-pairs="4">Easy <span>8 cards</span></button>
+<button class="lvl medium" data-pairs="6">Medium <span>12 cards</span></button>
+<button class="lvl hard" data-pairs="10">Hard <span>20 cards</span></button>
+</div>
+</div>
+<div class="overlay" id="win">
+<div class="cele">
+<canvas id="cele" width="300" height="220"></canvas>
+<h2>All Matched!</h2>
+<p id="winText">Amazing memory, little kitty friend!</p>
+<div class="endbtns"><button class="btn" id="again">Play Again</button><button class="btn alt" id="change">Change Level</button></div>
+</div>
+</div>
+<script src="../assets/sfx.js"></script>
+<script src="../assets/celebrate.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const FACES=['cat-orange','cat-black','cat-white','cat-calico','yarn','fish','mouse','milk','bow','paw','bell','box'];
+const LABELS={'cat-orange':'orange kitty','cat-black':'black kitty','cat-white':'white kitty','cat-calico':'calico kitty',yarn:'ball of yarn',fish:'blue fish',mouse:'toy mouse',milk:'bowl of milk',bow:'pink bow',paw:'paw print',bell:'bell collar',box:'kitty in a box'};
+FACES.forEach(f=>{const i=new Image();i.src='assets/'+f+'.webp';});
+let pairs=6,cards=[],flipped=[],matches=0,moves=0,lock=false;
+const board=$('board');
+const atlas=new Image();atlas.src='../assets/kitty-celebrations-v4.png';
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function cols(n){return n<=8?4:n<=12?(innerWidth>innerHeight&&innerWidth>700?6:4):(innerWidth>innerHeight&&innerWidth>700?5:4);}
+function layout(){
+  const n=cards.length;if(!n)return;
+  const c=cols(n),r=Math.ceil(n/c),gap=n>12?7:9;
+  const top=board.getBoundingClientRect().top+window.scrollY;
+  const availH=Math.max(260,window.innerHeight-top-16);
+  const availW=Math.min(document.querySelector('.app').clientWidth,560);
+  const cell=Math.floor(Math.min((availW-gap*(c-1))/c,(availH-gap*(r-1))/r,130));
+  board.style.gap=gap+'px';
+  board.style.gridTemplateColumns=`repeat(${c},${cell}px)`;
+  board.style.width=(cell*c+gap*(c-1))+'px';
+}
+window.addEventListener('resize',layout);
+function newGame(p){
+  pairs=p||pairs;matches=0;moves=0;flipped=[];lock=false;
+  $('matches').textContent=0;$('moves').textContent=0;$('total').textContent=pairs;
+  $('win').classList.remove('show');$('pick').classList.remove('show');
+  const chosen=shuffle(FACES.slice()).slice(0,pairs);
+  cards=shuffle([...chosen,...chosen]).map((f,i)=>({id:i,face:f,flipped:false,matched:false}));
+  board.innerHTML='';
+  cards.forEach((card,i)=>{
+    const el=document.createElement('button');
+    el.className='card';el.setAttribute('aria-label','Hidden card');
+    el.innerHTML=`<div class="in"><div class="face back"></div><div class="face front"><img src="assets/${card.face}.webp" alt="" draggable="false"></div></div>`;
+    el.onclick=()=>flip(i,el);
+    board.appendChild(el);
+  });
+  layout();
+}
+const SFX=n=>{if(window.KittySFX)KittySFX.play(n);};let dancer=null;
+function flip(i,el){
+  if(lock||cards[i].flipped||cards[i].matched)return;
+  cards[i].flipped=true;el.classList.add('flipped');el.setAttribute('aria-label',LABELS[cards[i].face]);
+  SFX('flip');
+  flipped.push({i,el});
+  if(flipped.length===2){
+    lock=true;moves++;$('moves').textContent=moves;
+    const [a,b]=flipped;
+    if(cards[a.i].face===cards[b.i].face){
+      cards[a.i].matched=cards[b.i].matched=true;
+      a.el.classList.add('matched');b.el.classList.add('matched');
+      matches++;$('matches').textContent=matches;
+      setTimeout(()=>SFX('match'),180);
+      flipped=[];lock=false;
+      if(matches===pairs)setTimeout(showWin,700);
+    }else{
+      setTimeout(()=>SFX('oops'),500);
+      setTimeout(()=>{
+        a.el.classList.remove('flipped');b.el.classList.remove('flipped');
+        a.el.setAttribute('aria-label','Hidden card');b.el.setAttribute('aria-label','Hidden card');
+        cards[a.i].flipped=cards[b.i].flipped=false;
+        flipped=[];lock=false;
+      },900);
+    }
+  }
+}
+function stopCele(){if(dancer)dancer.stop();if(window.KittyCelebrate)KittyCelebrate.stop();}
+function showWin(){
+  $('winText').textContent=`You found all ${pairs} pairs in ${moves} moves!`;
+  $('win').classList.add('show');
+  const cv=$('cele'),r=cv.getBoundingClientRect();
+  if(dancer)dancer.stop();
+  if(window.KittyCelebrate)dancer=KittyCelebrate.celebrate({canvas:cv,around:cv,atlas,col:Math.floor(Math.random()*4),width:r.width||300,height:r.height||200}).dancer;
+}
+function showPicker(){stopCele();$('win').classList.remove('show');$('pick').classList.add('show');}
+document.querySelectorAll('.lvl').forEach(b=>b.onclick=()=>newGame(+b.dataset.pairs));
+$('again').onclick=()=>{stopCele();newGame();};
+$('change').onclick=showPicker;
+$('level').onclick=showPicker;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+KITTY ARCADE - GAME BRIEF FOR NEW GAMES
+(Read this and the attached example game before writing any code.)
+
+ABOUT THE SITE
+Kitty Arcade (playkittyarcade.com) is a free, cat-themed browser game site for kids and families. It has no ads, accounts, or tracking.
+Current games:
+- Kids games: Kitty Fish Catch, Kitty Dress-Up, Feed the Kitty, Kitty Maze Adventure, Kitty Memory Match, Kitty Racing Game
+- Classic Arcade (older kids and grown-ups): Yarn Breaker, Paw Pong, Kitty Blocks, Kitty Invaders, Maze Cat
+Don't make a copy of any game on this list.
+
+WHAT TO DELIVER
+- ONE complete HTML file, with all CSS and JavaScript inside it.
+- Nothing loaded from the internet: no libraries, CDNs, web fonts, images, sounds, or analytics. Draw graphics with canvas, SVG, or CSS. Make any sound with the Web Audio API.
+- Give the full file in a single code block. Don't send partial snippets.
+
+LOOK AND FEEL (match the attached example, Paw Pong)
+- Font: ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif
+- Colors: ink #2c294d, muted text #767091, purple #7357ec, dark purple #4d39af, light background #f7f4ff with soft peach (#ffe7c5) and lavender (#e8deff) glows, game board #2c2552
+- Rounded white panels and buttons with soft shadows. Purple buttons have a darker "pressed" shadow underneath.
+- Layout: a Back link at top left, the title, a score bar (Score, Best, Pause button), the game board, and a one-line hint underneath.
+- Keep it friendly and cute, with cats, yarn, fish, and paws. Nothing scary or violent.
+- NO EMOJIS anywhere, including text, buttons, and graphics.
+
+GAME RULES
+- Works well on iPhone, iPad, and desktop. Phones get touch controls with big tap targets. Computers get arrow keys, WASD, or the mouse.
+- Must fit on a phone screen without scrolling while playing, and must handle screen rotation and resizing.
+- Prevent page scrolling or zooming while touching the game board.
+- Flow: a start screen with a Play button, then the game, then a Game Over screen with the score and Play again.
+- Include a Pause button. The P key pauses too. Pause automatically when the tab is hidden.
+- Difficulty starts gentle and ramps up slowly. Kids should be able to get through the first minute. (Earlier games had to be slowed down, so err on the slow side.)
+- The game speed must be based on time (delta time), not frame rate, so it's the same speed on 60Hz and 120Hz screens.
+- Save the high score in localStorage under the key "kittyarcade-<game-name>-best".
+- The Back link text is "<- Kitty Arcade" (use the &larr; HTML arrow) and links to "/#classic" for Classic games or "/" for kids games.
+- No ads, outside links, sign-ins, chat, or data collection.
+
+CODE QUALITY
+- Plain modern JavaScript with no build step. Use clear names and short comments for each section.
+- Use requestAnimationFrame for animation.
+- No errors in the browser console.

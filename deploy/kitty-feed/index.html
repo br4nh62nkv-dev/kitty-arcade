@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Feed the Kitty</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;background:radial-gradient(circle at 20% 10%,#d4f8e8 0,transparent 40%),radial-gradient(circle at 80% 80%,#fff0d0 0,transparent 40%),#f0fff8;font-family:ui-rounded,system-ui,sans-serif;display:flex;justify-content:center;padding:12px}
+.app{width:min(100%,480px);display:flex;flex-direction:column;gap:12px;align-items:center}
+nav{align-self:stretch;position:relative;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px}nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:15px;background:#fff;color:#162b48;font-weight:800;text-decoration:none;box-shadow:0 3px 12px #10243c22;border:2px solid #e4eaf5}
+h1{font-size:clamp(28px,6vw,36px);margin:0;text-align:center;color:#00b894}
+.kitty-area{width:200px;height:200px;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 0 #55efc4;position:relative}
+.kitty-area img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.kitty-area.bump img{animation:bump .35s}
+@keyframes bump{50%{transform:scale(1.06)}}
+.kitty-area.shake img{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.mood.minus{color:#d63031}
+.mood{position:absolute;bottom:-10px;font-size:28px;font-weight:900;background:#fff;padding:4px 12px;border-radius:20px}
+.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.food{background:#fff;border:3px solid #b8f2e6;border-radius:16px;padding:16px;font-size:48px;text-align:center;cursor:pointer;box-shadow:0 4px 0 #55efc4}
+.food:active{transform:translateY(3px)}
+.hud{font-weight:800;background:#fff;padding:10px 20px;border-radius:16px}
+.overlay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;flex-direction:column}
+.overlay.show{display:flex}
+.cele{background:#fff;border-radius:24px;padding:16px;text-align:center;width:min(90%,360px)}
+.cele canvas{width:100%;height:220px;background:#1553a6;border-radius:16px}
+.btn{background:#55efc4;color:#2d3436;border:0;border-radius:14px;padding:14px 24px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #00b894;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+<nav><a href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<h1>Feed the Kitty</h1>
+<div class="kitty-area">
+<img id="kittyFace" src="assets/kitty-hungry.webp" alt="Hungry kitty" width="200" height="200">
+<div class="mood" id="mood">Hungry!</div>
+</div>
+<div class="hud">Happy points: <strong id="points">0</strong> / 5</div>
+<div class="foods" id="foods" data-nosfx></div>
+</div>
+<div class="overlay" id="win">
+<div class="cele">
+<canvas id="cele" width="300" height="220"></canvas>
+<h2>Full & Happy!</h2>
+<p>Your kitty is purring with joy!</p>
+<button class="btn" id="again">Feed Again</button>
+</div>
+</div>
+<script src="../assets/sfx.js"></script>
+<script src="../assets/celebrate.js"></script>
+<script>
+(()=>{
+const good=['🐟','🥛','🍗','🧀','🥚'];
+const bad=['🍋','🌶️','🥦','🧅'];
+const all=[...good,...bad];
+let points=0,dancer=null;
+const SFX=n=>{if(window.KittySFX)KittySFX.play(n);};
+const atlas=new Image();atlas.src='../assets/kitty-celebrations-v4.png';
+const FACES={hungry:['assets/kitty-hungry.webp','Hungry kitty'],yum:['assets/kitty-yum.webp','Happy kitty licking its lips'],yuck:['assets/kitty-yuck.webp','Kitty making a yucky face']};
+Object.values(FACES).forEach(f=>{const i=new Image();i.src=f[0];});
+let faceTimer=0;
+function setFace(k,anim){const el=document.getElementById('kittyFace');el.src=FACES[k][0];el.alt=FACES[k][1];const area=el.parentNode;area.classList.remove('bump','shake');if(anim){void area.offsetWidth;area.classList.add(anim);}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function showFoods(){
+  const foods=document.getElementById('foods');
+  foods.innerHTML='';
+  shuffle([...all]).slice(0,6).forEach(f=>{
+    const b=document.createElement('button');
+    b.className='food';b.textContent=f;
+    b.onclick=()=>feed(f);
+    foods.appendChild(b);
+  });
+}
+function feed(f){
+  if(good.includes(f)){
+    points++;document.getElementById('points').textContent=points;
+    SFX('good');if(points<5)setTimeout(()=>SFX('meow'),160);
+    clearTimeout(faceTimer);setFace('yum','bump');
+    document.getElementById('mood').classList.remove('minus');
+    document.getElementById('mood').textContent='Yum!';
+    if(points>=5)setTimeout(showWin,500);
+  }else{
+    const lost=points>0;
+    points=Math.max(0,points-1);document.getElementById('points').textContent=points;
+    setFace('yuck','shake');SFX('oops');
+    const mood=document.getElementById('mood');
+    mood.textContent=lost?'Yuck! -1':'Yuck!';mood.classList.add('minus');
+    clearTimeout(faceTimer);
+    faceTimer=setTimeout(()=>{setFace('hungry');mood.classList.remove('minus');mood.textContent='Hungry!';},800);
+  }
+  showFoods();
+}
+function showWin(){
+  document.getElementById('win').classList.add('show');
+  const cv=document.getElementById('cele'),r=cv.getBoundingClientRect();
+  if(dancer)dancer.stop();
+  if(window.KittyCelebrate)dancer=KittyCelebrate.celebrate({canvas:cv,around:cv,atlas,col:Math.floor(Math.random()*4),width:r.width||300,height:r.height||220}).dancer;
+}
+document.getElementById('again').onclick=()=>{
+  document.getElementById('win').classList.remove('show');
+  if(dancer)dancer.stop();if(window.KittyCelebrate)KittyCelebrate.stop();
+  points=0;document.getElementById('points').textContent=0;
+  clearTimeout(faceTimer);setFace('hungry');
+  document.getElementById('mood').classList.remove('minus');
+  document.getElementById('mood').textContent='Hungry!';
+  showFoods();
+};
+showFoods();
+})();
+</script>
+</body>
+</html>

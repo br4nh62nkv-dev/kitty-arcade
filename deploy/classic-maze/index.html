@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#7753f5">
+<meta name="description" content="Eat the treats and dodge the dogs.">
+<title>Maze Cat | Kitty Arcade</title>
+<link rel="stylesheet" href="../classic/classic.css">
+</head>
+<body>
+<div class="app">
+<nav><a class="back" href="../index.html#classic">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<h1>Maze Cat</h1>
+<div class="hud"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span id="info"></span><button type="button" class="pausebtn" id="pause">Pause</button></div>
+<div class="stage"><canvas id="game" aria-label="Maze Cat game board"></canvas><div class="overlay" id="overlay"></div></div>
+<div class="pad touchonly" data-nosfx><button type="button" data-k="ArrowLeft" aria-label="Left">&larr;</button><button type="button" data-k="ArrowUp" aria-label="Up">&uarr;</button><button type="button" data-k="ArrowDown" aria-label="Down">&darr;</button><button type="button" data-k="ArrowRight" aria-label="Right">&rarr;</button></div>
+<p class="hint">Swipe on the board or use the arrows. Eat a fish to chase the dogs. P to pause.</p>
+</div>
+<script src="../assets/sfx.js"></script>
+<script src="../classic/classic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

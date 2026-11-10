@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kitty Dress-Up</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;background:radial-gradient(circle at 20% 10%,#ffe0f0 0,transparent 40%),radial-gradient(circle at 80% 80%,#fff0d0 0,transparent 40%),#fff5f8;font-family:ui-rounded,system-ui,sans-serif;display:flex;justify-content:center;padding:10px 12px calc(14px + env(safe-area-inset-bottom));color:#3b2a3f}
+.app{width:min(100%,520px);display:flex;flex-direction:column;gap:10px;align-items:center}
+nav{align-self:stretch;position:relative;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px}nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:15px;background:#fff;color:#162b48;font-weight:800;text-decoration:none;box-shadow:0 3px 12px #10243c22;border:2px solid #e4eaf5}
+h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#e84393}
+.room{width:100%;display:flex;justify-content:center;background:linear-gradient(#fff 0,#fff 78%,#ffe3ef 78%);border-radius:28px;box-shadow:0 8px 0 #ffb8d9;padding:8px 0 10px;overflow:hidden}
+.stage{--sw:min(50vw,230px,25svh);position:relative;width:var(--sw);margin-top:calc(var(--sw) * .4);aspect-ratio:480/780}
+.layer{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;transform:translate(-50%,calc(var(--ay) * -100%)) rotate(var(--r,0deg));transform-origin:50% 50%;pointer-events:none;user-select:none;-webkit-user-drag:none;transition:opacity .15s}
+.base{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.tab{min-height:44px;padding:8px 10px;border-radius:99px;border:2px solid #ffc8dd;background:#fff;font:inherit;font-size:14px;font-weight:800;color:#b03c78;cursor:pointer}
+.tab.active{background:#e84393;border-color:#e84393;color:#fff}
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;width:100%}
+.choice{aspect-ratio:1;background:#fff;border:3px solid #ffc8dd;border-radius:16px;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #ff8fab;padding:6px;font:inherit;font-weight:800;color:#b03c78}
+.choice img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.choice.active{border-color:#e84393;background:#ffe0f0;box-shadow:0 0 0 3px #e8439355,0 3px 0 #ff8fab}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{background:#ff7675;color:#fff;border:0;border-radius:14px;padding:13px 22px;min-height:50px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #d63031;cursor:pointer;font-family:inherit}
+.btn.alt{background:#fff;color:#d63a7f;border:2px solid #ffc8dd;box-shadow:0 4px 0 #ffd6e6}
+.btn:active,.choice:active,.tab:active{transform:translateY(3px)}
+.overlay{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:20;padding:14px}
+.overlay.show{display:flex}
+.cele{background:#fff;border-radius:24px;padding:14px;text-align:center;width:min(94%,400px)}
+.spot{position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#fff6 0,transparent 45%),linear-gradient(#1553a6,#5722a8);display:flex;justify-content:center;padding:4px 0 14px}
+.spot .stage{--sw:min(42vw,180px,27svh)}
+.spot .floor{position:absolute;left:50%;bottom:6px;width:62%;height:16px;transform:translateX(-50%);background:radial-gradient(#0005,transparent 70%)}
+.dance{animation:dance 1.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-10px) rotate(-4deg)}40%{transform:translateY(0) rotate(0)}60%{transform:translateY(-10px) rotate(4deg)}80%{transform:translateY(0) rotate(0)}}
+.star{position:absolute;width:12px;height:12px;background:#ffe66d;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:twinkle 1.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+.cele h2{margin:10px 0 2px;color:#e84393}
+.dname{position:absolute;left:0;right:0;bottom:2px;text-align:center;color:#fff;font-weight:800;font-size:13px;opacity:.92;z-index:3}
+.cele p{margin:2px 0 10px;font-weight:700;color:#6d5a73}
+@media(prefers-reduced-motion:reduce){.dance,.star{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav><a href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<h1>Kitty Dress-Up</h1>
+<div class="room"><div class="stage" id="stage"><img class="base" src="assets/base.webp" alt="Orange tabby kitty ready to dress up" draggable="false"></div></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div class="choices" id="choices"></div>
+<div class="actions"><button class="btn alt" id="surprise">Surprise Me</button><button class="btn alt" id="clear">Take All Off</button><button class="btn" id="done">Show Off!</button></div>
+</div>
+<div class="overlay" id="win">
+<div class="cele">
+<div class="spot" id="spot"></div>
+<h2>So Stylish!</h2>
+<p id="outfitText">Your kitty looks pawsome!</p>
+<div class="actions"><button class="btn alt" id="newDance">New Dance</button><button class="btn" id="keep">Keep Styling</button><button class="btn alt" id="again">Dress Again</button></div>
+</div>
+</div>
+<script src="../assets/sfx.js"></script>
+<script src="../assets/celebrate.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+// Positions are % of the kitty picture: x/y = anchor point, w = width, ay = which part of the item sits on the anchor (0 top, .5 middle, 1 bottom), r = tilt.
+// Neckwear, outfits and shoes (wear-*.webp) were cut from pictures of this exact kitty wearing them, so they line up 1:1 with base.webp.
+const ITEMS=[
+ {id:'tophat',name:'Top Hat',cat:'Hats',slot:'head',z:9,parts:[{src:'tophat',x:42,y:13.5,w:44,ay:.97,r:-5}]},
+ {id:'crown',name:'Crown',cat:'Hats',slot:'head',z:9,parts:[{src:'crown',x:42,y:12.5,w:36,ay:.93,r:0}]},
+ {id:'sunhat',name:'Sun Hat',cat:'Hats',slot:'head',z:9,parts:[{src:'sunhat',x:42,y:15.5,w:76,ay:.9,r:-3}]},
+ {id:'wizard',name:'Wizard Hat',cat:'Hats',slot:'head',z:9,parts:[{src:'wizard',x:42,y:14,w:58,ay:.93,r:0}]},
+ {id:'partyhat',name:'Party Hat',cat:'Hats',slot:'head',z:9,parts:[{src:'partyhat',x:44,y:11,w:25,ay:.96,r:8}]},
+ {id:'cap',name:'Ball Cap',cat:'Hats',slot:'head',z:9,parts:[{src:'cap',x:41,y:15.5,w:62,ay:.92,r:0}]},
+ {id:'bow',name:'Pink Bow',cat:'Hats',slot:'head',z:9,parts:[{src:'bow',x:63,y:10,w:27,ay:.5,r:16}]},
+ {id:'glasses',name:'Heart Glasses',cat:'Glasses',slot:'eyes',z:8,parts:[{src:'glasses',x:42.3,y:25,w:54,ay:.5,r:0}]},
+ {id:'starglasses',name:'Star Glasses',cat:'Glasses',slot:'eyes',z:8,parts:[{src:'starglasses',x:42.3,y:25,w:56,ay:.5,r:0}]},
+ {id:'roundglasses',name:'Round Glasses',cat:'Glasses',slot:'eyes',z:8,parts:[{src:'roundglasses',x:42.3,y:24.8,w:50,ay:.5,r:0}]},
+ {id:'bowtie',name:'Bow Tie',cat:'Neck',slot:'neck',z:7,thumb:'bowtie',parts:[{src:'wear-bowtie',x:42.29,y:38.21,w:40.0,ay:0,r:0}]},
+ {id:'scarf',name:'Cozy Scarf',cat:'Neck',slot:'neck',z:7,thumb:'scarf',parts:[{src:'wear-scarf',x:42.4,y:35.64,w:58.54,ay:0,r:0}]},
+ {id:'collar',name:'Bell Collar',cat:'Neck',slot:'neck',z:7,thumb:'collar',parts:[{src:'wear-collar',x:42.08,y:38.21,w:44.17,ay:0,r:0}]},
+ {id:'vest',name:'Sailor Top',cat:'Outfits',slot:'body',z:4,thumb:'vest',parts:[{src:'wear-vest',x:41.98,y:38.21,w:54.79,ay:0,r:0}]},
+ {id:'tutu',name:'Tutu',cat:'Outfits',slot:'skirt',z:6,thumb:'tutu',parts:[{src:'wear-tutu',x:45.94,y:58.46,w:91.88,ay:0,r:0}]},
+ {id:'cape',name:'Super Cape',cat:'Outfits',slot:'cape',z:5,thumb:'cape',parts:[{src:'wear-cape',x:46.04,y:37.05,w:92.08,ay:0,r:0}]},
+ {id:'pinkshoes',name:'Pink Sneakers',cat:'Shoes',slot:'feet',z:2,thumb:'pinkshoes-r',parts:[{src:'wear-pinkshoes',x:41.98,y:85.9,w:65.62,ay:0,r:0}]},
+ {id:'redshoes',name:'Red High-Tops',cat:'Shoes',slot:'feet',z:2,thumb:'redshoes-r',parts:[{src:'wear-redshoes',x:40.62,y:83.72,w:68.33,ay:0,r:0}]},
+ {id:'boots',name:'Rain Boots',cat:'Shoes',slot:'feet',z:2,thumb:'boots-r',parts:[{src:'wear-boots',x:42.81,y:82.56,w:63.96,ay:0,r:0}]}
+];
+const CATS=['Hats','Glasses','Neck','Outfits','Shoes'];
+const worn={}; // slot -> item id
+let cat='Hats';
+ITEMS.forEach(it=>it.parts.forEach(p=>{const i=new Image();i.src='assets/'+p.src+'.webp';}));
+{const i=new Image();i.src='assets/base-nofeet.webp';}
+function render(stage){
+  stage.querySelectorAll('.layer').forEach(n=>n.remove());
+  // shoes replace the bare paws, so use the kitty picture without paws under them
+  const b=stage.querySelector('.base');if(b)b.src=worn.feet?'assets/base-nofeet.webp':'assets/base.webp';
+  Object.values(worn).forEach(id=>{
+    const it=ITEMS.find(i=>i.id===id);
+    it.parts.forEach(p=>{
+      const im=document.createElement('img');
+      im.className='layer';im.src='assets/'+p.src+'.webp';im.alt='';im.draggable=false;im.dataset.item=it.id;
+      im.style.cssText=`--x:${p.x}%;--y:${p.y}%;--w:${p.w}%;--ay:${p.ay};--r:${p.r}deg;z-index:${it.z}`;
+      stage.appendChild(im);
+    });
+  });
+}
+function toggle(it){
+  if(worn[it.slot]===it.id)delete worn[it.slot];else worn[it.slot]=it.id;
+  render($('stage'));drawChoices();
+}
+function drawTabs(){
+  const t=$('tabs');t.innerHTML='';
+  CATS.forEach(c=>{const b=document.createElement('button');b.className='tab'+(c===cat?' active':'');b.textContent=c;b.setAttribute('role','tab');b.onclick=()=>{cat=c;drawTabs();drawChoices();};t.appendChild(b);});
+}
+function drawChoices(){
+  const box=$('choices');box.innerHTML='';
+  ITEMS.filter(i=>i.cat===cat).forEach(it=>{
+    const b=document.createElement('button');
+    const on=worn[it.slot]===it.id;
+    b.className='choice'+(on?' active':'');b.title=it.name;b.setAttribute('aria-label',it.name+(on?' (wearing)':''));b.setAttribute('aria-pressed',on);
+    b.innerHTML=`<img src="assets/${it.thumb||it.parts[0].src}.webp" alt="">`;
+    b.onclick=()=>toggle(it);
+    box.appendChild(b);
+  });
+}
+$('clear').onclick=()=>{Object.keys(worn).forEach(k=>delete worn[k]);render($('stage'));drawChoices();};
+$('surprise').onclick=()=>{
+  Object.keys(worn).forEach(k=>delete worn[k]);
+  const pick=c=>{const l=ITEMS.filter(i=>i.cat===c);return l[Math.floor(Math.random()*l.length)];};
+  ['Hats','Glasses','Neck','Shoes'].forEach(c=>{if(Math.random()<0.85){const it=pick(c);worn[it.slot]=it.id;}});
+  const o=pick('Outfits');worn[o.slot]=o.id;
+  render($('stage'));drawChoices();
+};
+$('done').onclick=()=>{
+  const spot=$('spot');spot.innerHTML='';
+  for(let i=0;i<10;i++){const s=document.createElement('span');s.className='star';s.style.left=(5+Math.random()*90)+'%';s.style.top=(5+Math.random()*80)+'%';s.style.animationDelay=(Math.random()*1.6)+'s';spot.appendChild(s);}
+  const floor=document.createElement('div');floor.className='floor';spot.appendChild(floor);
+  const st=document.createElement('div');st.className='stage';st.id='showStage';
+  st.innerHTML='<img class="base" src="assets/base.webp" alt="Your dressed-up kitty" draggable="false">';
+  render(st);spot.appendChild(st);
+  const dn=document.createElement('div');dn.className='dname';dn.id='danceName';spot.appendChild(dn);
+  const names=Object.values(worn).map(id=>ITEMS.find(i=>i.id===id).name);
+  $('outfitText').textContent=names.length?'Wearing: '+names.join(', ')+'.':'Natural fluffy look. Pawsome!';
+  $('win').classList.add('show');
+  if(window.KittyCelebrate){const r=KittyCelebrate.celebrate({danceEl:st,around:spot});dn.textContent=KittyCelebrate.danceName(r.dance);}
+  else st.classList.add('dance');
+};
+$('newDance').onclick=()=>{const st=$('showStage');if(!st||!window.KittyCelebrate)return;
+  const r=KittyCelebrate.danceElement(st);$('danceName').textContent=KittyCelebrate.danceName(r.dance);
+  KittyCelebrate.effects({around:$('spot'),duration:2200});if(window.KittySFX){KittySFX.play('sparkle');setTimeout(()=>KittySFX.play('meow'),250);}};
+$('keep').onclick=()=>{$('win').classList.remove('show');if(window.KittyCelebrate)KittyCelebrate.stop();};
+$('again').onclick=()=>{$('win').classList.remove('show');if(window.KittyCelebrate)KittyCelebrate.stop();$('clear').click();};
+drawTabs();drawChoices();render($('stage'));
+window.__kittyDress={wear:ids=>{ids.forEach(id=>{const it=ITEMS.find(i=>i.id===id);worn[it.slot]=it.id;});render($('stage'));drawChoices();},items:ITEMS.map(i=>i.id)};
+})();
+</script>
+</body>
+</html>

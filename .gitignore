@@ -1,0 +1,12 @@
+# Only the site, starter pack, tools and docs are tracked
+/kitty-arcade/
+/deploy-backup-*/
+/gen/
+/screenshots/
+/classic-screens/
+/node_modules/
+*.zip
+pack-check.png
+.wrangler/
+.env
+.dev.vars
