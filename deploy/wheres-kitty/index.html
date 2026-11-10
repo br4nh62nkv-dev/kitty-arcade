@@ -42,9 +42,10 @@ button{font-family:inherit;font-weight:850;cursor:pointer;touch-action:manipulat
 button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2px}
 @media(max-height:690px){.app{gap:4px}.tab,.btn:not(#zoomIn):not(#zoomOut),.back{min-height:32px!important;padding:5px 8px!important}#zoomIn,#zoomOut{min-width:44px!important;min-height:44px!important;padding:0!important}.found{padding:4px 3px}.kitty{max-width:40px}.kitty.done:after{width:5px;height:9px;right:2px;bottom:4px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="../assets/kitty-ui.css">
+</head><body>
 <div class="app">
-<header><a class="back" href="/">&larr; Kitty Arcade</a><h1>Where's Kitty?</h1><button type="button" data-sfx-toggle></button></header>
+<header><a class="ka-home back" href="/index.html#create">&larr; Kitty Arcade</a><h1>Where's Kitty?</h1><button type="button" data-sfx-toggle></button></header>
 <div class="scenes" id="scenes" aria-label="Choose picture"></div>
 <div class="hud"><div>Found <strong id="count">0 / 0</strong></div><div class="actions">
 <button class="btn" id="zoomOut" aria-label="Zoom out">−</button><button class="btn" id="zoomIn" aria-label="Zoom in">+</button>
@@ -54,7 +55,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2p
 <div class="found" id="found" aria-label="Kitty search progress"></div>
 <p class="hint" id="status">Tap a kitty when you find it. Use + / − to zoom, drag to move, or pinch to zoom.</p>
 </div>
+<script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
+<script src="../assets/kitty-ui.js"></script>
+<script src="../assets/stickers.js"></script>
 <script>
 (function(){
 'use strict';
@@ -291,7 +295,7 @@ function showWin(){
  $('play').textContent='Look at the Picture';
  $('overlay').classList.remove('hidden');sfx('fanfare');
 }
-function startWin(){animating=true;reveal=0;sfx('good');$('status').textContent='You found every kitty! Watch the picture color in.'}
+function startWin(){animating=true;reveal=0;sfx('good');$('status').textContent='You found every kitty! Watch the picture color in.';if(window.KittyStickers){KittyStickers.award('wheres-scene');var allDone=true;for(var s in SCENES){if(!found[s]||found[s].length<SCENES[s].cats.length)allDone=false;}if(allDone)KittyStickers.award('wheres-all');}}
 
 SCENES.forEach(function(s,i){
  var b=document.createElement('button');b.type='button';b.className='tab';b.textContent=s.name;b.dataset.scene=i;

@@ -57,9 +57,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;-
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f6a800;outline-offset:2px}
 @media(max-height:740px){.app{gap:4px}.back,.topbtn{min-height:32px;padding:5px 8px}.template{min-height:30px;padding:5px 8px}.action{min-height:36px;padding:6px 9px}.hint{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="../assets/kitty-ui.css">
+</head><body>
 <div class="app">
-<header><a class="back" href="/">&larr; Kitty Arcade</a><h1>Color Kitty</h1><button type="button" data-sfx-toggle></button></header>
+<header><a class="ka-home back" href="/index.html#create">&larr; Kitty Arcade</a><h1>Color Kitty</h1><button type="button" data-sfx-toggle></button></header>
 <div id="edittools">
 <div class="templates" aria-label="Choose a kitty">
 <button type="button" class="template active" data-cat="tabby">Tabby</button>
@@ -98,7 +99,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f6a8
 <div class="bottom hidden" id="showactions"><button class="action" id="backEdit">Keep Coloring</button><button class="action pink" id="save">Save Picture</button></div>
 <p class="hint" id="hint">Tap a part with Fill, or draw with Pencil or Marker. Pinch or use + / − to zoom.</p>
 </div>
+<script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
+<script src="../assets/kitty-ui.js"></script>
+<script src="../assets/stickers.js"></script>
 <script>
 (function(){
 'use strict';
@@ -418,7 +422,7 @@ function show(isShow){
  $('hint').textContent=isShow?'Choose a background and dance. Save your colorful kitty as a picture!':'Tap with Fill, or draw with Pencil and Marker. Pinch or use + / − to zoom.';
  tick=0;zoom=1;dx=0;dy=0;if(isShow)sfx('fanfare');
 }
-$('done').onclick=function(){store();show(true)};
+$('done').onclick=function(){store();show(true);if(window.KittyStickers)KittyStickers.award('color-finish');};
 $('backEdit').onclick=function(){show(false)};
 $('save').onclick=function(){
  try{
@@ -426,7 +430,7 @@ $('save').onclick=function(){
   var g=out.getContext('2d');
   if(mode==='show')drawBg(g,a.w,a.h,tick);else {g.fillStyle='#fff';g.fillRect(0,0,a.w,a.h)}
   g.drawImage(a.paint,0,0);g.drawImage(a.lines,0,0);
-  var link=document.createElement('a');link.download='my-color-kitty-'+template+'.png';link.href=out.toDataURL('image/png');document.body.appendChild(link);link.click();link.remove();sfx('good');
+  var link=document.createElement('a');link.download='my-color-kitty-'+template+'.png';link.href=out.toDataURL('image/png');document.body.appendChild(link);link.click();link.remove();sfx('good');if(window.KittyStickers){KittyStickers.award('color-first-save');KittyStickers.award('color-finish');}
  }catch(e){$('hint').textContent='Picture could not be saved on this browser.'}
 };
 

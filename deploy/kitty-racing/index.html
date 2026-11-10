@@ -4,14 +4,24 @@
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="theme-color" content="#10243c"><meta name="description" content="Vivid kitty racing adventures with real bumps, magical surprises, and rivals who race alongside you!">
  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Kitty Racing">
- <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-180.png"><link rel="icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./racing-v2.css"><link rel="stylesheet" href="./racing-v4.css"><title>Kitty Racing Game</title>
-<style>.emote-buttons button{font-size:13px;font-weight:800;padding:0 10px;white-space:nowrap}</style>
+ <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-180.png"><link rel="icon" href="./icons/icon-192.png"><link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./racing-v2.css"><link rel="stylesheet" href="./racing-v4.css"><title>Kitty Racing Game</title>
+<style>.emote-buttons button{font-size:13px;font-weight:800;padding:0 10px;white-space:nowrap}
+/* phase2 arcade chrome */
+header .icon-btn#sound,header .icon-btn#help,.top-right .icon-btn#pause,.game-top #pause.icon-btn{
+  background:#fff;color:#5549a7;border:2px solid #e8e3fa;box-shadow:0 3px 0 #ddd6ff;border-radius:14px;
+  width:44px;height:44px;min-width:44px;min-height:44px;
+}
+</style>
+<script src="../games.js"></script>
 <script src="../assets/sfx.js" data-autotap="off"></script>
+<script src="../assets/kitty-ui.js"></script>
+<script src="../assets/stickers.js"></script>
 <script src="../assets/celebrate.js"></script>
 </head>
 <body>
  <div class="app">
-  <nav aria-label="Arcade navigation" style="padding:12px 16px 2px;position:relative;z-index:30"><a href="../index.html" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:15px;background:#fff;color:#162b48;font-family:system-ui,sans-serif;font-weight:800;text-decoration:none;box-shadow:0 3px 12px #10243c22;border:2px solid #e4eaf5">&larr; Kitty Arcade</a></nav>
+  <nav class="ka-nav" aria-label="Arcade navigation" style="padding:12px 16px 2px;position:relative;z-index:30"><a class="ka-home" href="../index.html#action">&larr; Kitty Arcade</a></nav>
   <header><a class="logo" href="./"><span class="logo-mark" aria-hidden="true">✦</span><span>kitty racing<small>A LITTLE ADVENTURE. A LOT OF ZOOM.</small></span></a><div class="header-buttons"><button class="icon-btn" id="sound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="sound-wave" d="m16 9 6 6m0-6-6 6"/></svg></button><button class="icon-btn" id="help" aria-label="How to play">?</button></div></header>
   <main>
    <div class="intro"><span class="pill">THE PURR-FECT LITTLE RACE</span><h1>Ready, set, <em>meow!</em></h1><p>Four furry friends. One finish line. A little magic along the way.</p></div>

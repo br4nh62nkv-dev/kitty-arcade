@@ -55,7 +55,7 @@ function choose(){const name=race.outcome?.name;if(!race.resolveMagic())return;a
 $('take').addEventListener('click',choose);
 function rewardStatus(){$('reward-announcement').textContent=garage.pending.length?'🎱 Your reward ball is ready to shake!':`🎱 ${garage.cycle}/3 races to your next magic reward!`;$('finish-reward').hidden=!garage.pending.length;}
 function finish(){
- const ticket=finishRace(garage,race.car.id);races=garage.completed;celebrationTime=0;save();
+ const ticket=finishRace(garage,race.car.id);races=garage.completed;celebrationTime=0;save();if(window.KittyStickers){KittyStickers.award('racing-first-finish');if(race.place===1)KittyStickers.award('racing-new-best');}
  $('finish-title').textContent=race.place===1?'First place!':'Pawsome finish!';
  if(KC){const r=KC.celebrate({around:$('celebration'),meowDelay:900});emote=KC.randomDance();for(const n of ['dance','wave','jump'])$('emote-'+n).setAttribute('aria-pressed',String(n==='dance'));}
  $('finish-copy').textContent=`Great driving, ${race.cat.name}! ${race.place===1?'You won!':`You finished in ${['','','second','third','fourth'][race.place]} place!`}`;
