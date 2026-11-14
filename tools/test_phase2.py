@@ -19,6 +19,7 @@ GAMES = [
     ('kitty-racing', 'Kitty Racing'),
     ('kitty-maze', 'Kitty Maze'),
     ('kitty-catch', 'Kitty Fish Catch'),
+    ('kitty-claw', 'Kitty Claw'),
     ('kitty-memory', 'Kitty Memory'),
     ('kitty-dressup', 'Kitty Dress-Up'),
     ('kitty-feed', 'Feed the Kitty'),
@@ -28,6 +29,7 @@ GAMES = [
     ('classic-blocks', 'Kitty Blocks'),
     ('classic-invaders', 'Kitty Invaders'),
     ('classic-maze', 'Maze Cat'),
+    ('classic-parade', 'Kitten Parade'),
 ]
 
 def new_page(browser, w, h, mobile=False):
@@ -46,14 +48,14 @@ def main():
         # ---- Homepage: games.js + stickers, no visual-card regression ----
         ctx, page, errs, bad = new_page(browser, 390, 844, True)
         page.goto(BASE + '/', wait_until='networkidle')
-        rec('home 13 games from list', page.locator('#grid .game').count() == 13)
+        rec('home 15 games from list', page.locator('#grid .game').count() == 15)
         rec('home sticker book', page.locator('#stickers').count() == 1 and page.locator('#stickerBook .sticker-slot').count() >= 20)
         rec('home stickers grouped by game', page.locator('#stickerBook .sticker-group').count() >= 10 and page.locator('#stickerBook .sticker-game').count() >= 10)
         rec('unearned stickers are silhouettes', page.evaluate("() => { const slots=[...document.querySelectorAll('#stickerBook .sticker-slot:not(.got)')]; if(!slots.length) return true; return slots.every(s => s.querySelector('svg')) && !document.querySelector('.sticker-empty'); }"))
-        rec('home games.js loaded', page.evaluate('() => !!(window.KITTY_GAMES && window.KITTY_GAMES.length===13)'))
+        rec('home games.js loaded', page.evaluate('() => !!(window.KITTY_GAMES && window.KITTY_GAMES.length===15)'))
         page.goto(BASE + '/#classic', wait_until='networkidle')
         ids = page.eval_on_selector_all('#grid .game', 'els => els.map(e => e.dataset.id)')
-        rec('home #classic still works', ids == ['yarn', 'pong', 'blocks', 'invaders', 'mazecat'], str(ids))
+        rec('home #classic still works', ids == ['yarn', 'pong', 'blocks', 'invaders', 'mazecat', 'parade'], str(ids))
         rec('home no console', not errs, '; '.join(errs[:6]))
         rec('home no 404s', not bad, str(bad[:6]))
         ctx.close()

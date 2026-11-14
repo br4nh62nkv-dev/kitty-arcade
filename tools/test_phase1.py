@@ -321,7 +321,7 @@ def regression(page, path, label, must_see):
 
 
 def main():
-    classic = ['classic-yarn', 'classic-pong', 'classic-blocks', 'classic-invaders', 'classic-maze']
+    classic = ['classic-yarn', 'classic-pong', 'classic-blocks', 'classic-invaders', 'classic-maze', 'classic-parade', 'kitty-claw']
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--disable-dev-shm-usage'])
 
@@ -389,7 +389,7 @@ def main():
             test_classic_pause_and_fit(page, g, 'desk')
         # portrait-ish desktop also load homepage quickly
         page.goto(BASE + '/index.html', wait_until='domcontentloaded')
-        rec('desk homepage 13 games', page.locator('#grid .game').count() == 13)
+        rec('desk homepage 15 games', page.locator('#grid .game').count() == 15)
         rec('desk no console errors', not errs, '; '.join(errs[:8]))
         ctx.close()
 

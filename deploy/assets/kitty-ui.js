@@ -6,9 +6,9 @@ function homeHref(){
   var id=null;
   var map={
     'color-kitty':'color','kitty-racing':'racing','kitty-maze':'maze','kitty-catch':'catch',
-    'kitty-memory':'memory','kitty-dressup':'dressup','kitty-feed':'feed','wheres-kitty':'wheres',
+    'kitty-memory':'memory','kitty-dressup':'dressup','kitty-feed':'feed','wheres-kitty':'wheres','kitty-claw':'claw',
     'classic-yarn':'yarn','classic-pong':'pong','classic-blocks':'blocks',
-    'classic-invaders':'invaders','classic-maze':'mazecat'
+    'classic-invaders':'invaders','classic-maze':'mazecat','classic-parade':'parade'
   };
   Object.keys(map).forEach(function(k){if(here.indexOf(k)>=0)id=map[k];});
   var hash='';

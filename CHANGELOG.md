@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-14 — Kitty Claw and Kitten Parade (preview only)
+
+These changes are on the preview site only. They have not been merged to the live site.
+
+- **Kitty Claw**: a claw-machine game in the Action section. Move a big kitty paw with left and right buttons or the arrow keys, then press Drop. You get 5 tries each round, and won prizes line up on a shelf. Easy is more forgiving when a toy might slip. Rare golden toys are worth more and earn a sticker. A best score is saved for each difficulty.
+- **Kitten Parade**: a gentle snake-style game in Classic Arcade. Steer the mama cat to eat fish; each fish adds a kitten to the line. Easy is slower and wraps through the sides of the yard. Normal is a little faster and the fence stops you. Bumping your own kittens ends the round. Your best is the longest parade. A sticker is awarded at 10 kittens.
+- Both games use the shared Home, sound, and Pause controls, drawn art only (no emoji), and new sticker pictures grouped by game. Existing saved data (`kitty-racing`, `kittyarcade-favorites`, and `kittyarcade-stickers`) is left alone. Simple drawn covers were added; Ben can swap in his own later.
+- The starter pack game list now includes Color Kitty, Where's Kitty?, Kitty Claw, and Kitten Parade.
+- Added `tools/test_new_games.py` for the new games, and updated the homepage game counts in the Phase 1 and Phase 2 tests.
+
+
 ## 2026-11-10 — Onion and sticker-book polish (preview only)
 
 These changes are on the preview site only. They have not been merged to the live site.

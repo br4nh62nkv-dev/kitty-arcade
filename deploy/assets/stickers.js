@@ -29,13 +29,20 @@ var CATALOG=[
   {id:'invaders-first',game:'invaders',title:'Kitchen Guard',hint:'Play Kitty Invaders'},
   {id:'invaders-best',game:'invaders',title:'Mouse Hero',hint:'Set a new Invaders best'},
   {id:'mazecat-first',game:'mazecat',title:'Treat Hunter',hint:'Play Maze Cat'},
-  {id:'mazecat-best',game:'mazecat',title:'Maze Master',hint:'Set a new Maze Cat best'}
+  {id:'mazecat-best',game:'mazecat',title:'Maze Master',hint:'Set a new Maze Cat best'},
+  {id:'claw-first',game:'claw',title:'First Prize',hint:'Win a prize in Kitty Claw'},
+  {id:'claw-golden',game:'claw',title:'Golden Prize',hint:'Win a rare golden toy'},
+  {id:'claw-lucky',game:'claw',title:'Lucky Paw',hint:'Win 3 prizes in one round'},
+  {id:'parade-first',game:'parade',title:'First Parade',hint:'Play Kitten Parade'},
+  {id:'parade-ten',game:'parade',title:'Ten Kittens',hint:'Grow a parade of 10 kittens'},
+  {id:'parade-best',game:'parade',title:'Long Parade',hint:'Set a new longest parade'}
 ];
 var GAME_NAMES={
   color:'Color Kitty',racing:'Kitty Racing',maze:'Kitty Maze',
   catch:'Kitty Fish Catch',memory:'Kitty Memory',dressup:'Kitty Dress-Up',
   feed:'Feed the Kitty',wheres:"Where's Kitty?",yarn:'Yarn Breaker',
-  pong:'Paw Pong',blocks:'Kitty Blocks',invaders:'Kitty Invaders',mazecat:'Maze Cat'
+  pong:'Paw Pong',blocks:'Kitty Blocks',invaders:'Kitty Invaders',mazecat:'Maze Cat',
+  claw:'Kitty Claw',parade:'Kitten Parade'
 };
 /* Unique inner pictures. All sit in a 64x64 viewBox, roughly 16-48. */
 var ICONS={
@@ -178,7 +185,56 @@ var ICONS={
   'mazecat-best':{bg:'#e8e0ff',shape:'square',svg:
     '<rect x="16" y="16" width="32" height="32" rx="3" fill="#6f5bd6" stroke="#3d2f8a" stroke-width="1.6"/>'+
     '<path d="M16 28h10v8h8V22h14M16 40h20v8" fill="none" stroke="#efe8ff" stroke-width="3" stroke-linecap="square"/>'+
-    '<circle cx="20" cy="20" r="2.2" fill="#f6c93a"/><circle cx="44" cy="44" r="2.2" fill="#f6c93a"/>'}
+    '<circle cx="20" cy="20" r="2.2" fill="#f6c93a"/><circle cx="44" cy="44" r="2.2" fill="#f6c93a"/>'},
+  'claw-first':{bg:'#ffe0c4',shape:'circle',svg:
+    '<path d="M32 8v10" stroke="#9a93b6" stroke-width="2.4" stroke-linecap="round"/>'+
+    '<ellipse cx="24" cy="26" rx="5" ry="6.5" fill="#f6a04d" stroke="#5a3a24" stroke-width="1.2"/>'+
+    '<ellipse cx="32" cy="25" rx="5" ry="6.5" fill="#f6a04d" stroke="#5a3a24" stroke-width="1.2"/>'+
+    '<ellipse cx="40" cy="26" rx="5" ry="6.5" fill="#f6a04d" stroke="#5a3a24" stroke-width="1.2"/>'+
+    '<ellipse cx="32" cy="34" rx="11" ry="9" fill="#f6a04d" stroke="#5a3a24" stroke-width="1.3"/>'+
+    '<ellipse cx="32" cy="36" rx="5" ry="4" fill="#ffb3c8"/>'+
+    '<circle cx="32" cy="50" r="7" fill="#ff6f9c" stroke="#b01848" stroke-width="1.3"/>'+
+    '<path d="M26 48c4 3 8 3 12 0M26 52c4 3 8 3 12 0" fill="none" stroke="#fff0f5" stroke-width="1"/>'},
+  'claw-golden':{bg:'#ffe9a8',shape:'scallop',svg:
+    '<path d="M16 34c4-12 16-16 26-8 4 4 8 10 4 16-5 8-18 8-24 0-4-5-7-8-6-8z" fill="#f2c43a" stroke="#a07410" stroke-width="1.6"/>'+
+    '<path d="M24 28c6-5 14-4 18 4" fill="none" stroke="#fff3b0" stroke-width="1.8" stroke-linecap="round"/>'+
+    '<path d="M42 28l11-8v18L42 34z" fill="#e0a020" stroke="#a07410" stroke-width="1.3" stroke-linejoin="round"/>'+
+    '<circle cx="26" cy="30" r="2.2" fill="#3a1c08"/><circle cx="25.4" cy="29.4" r=".7" fill="#fff"/>'+
+    '<path d="M32 12l2 5 5 .4-4 3.2 1.2 5L32 22.6 27.8 25.6l1.2-5-4-3.2 5-.4z" fill="#fff3b0" stroke="#c48a08" stroke-width=".8"/>'},
+  'claw-lucky':{bg:'#ffe4d2',shape:'square',svg:
+    '<rect x="12" y="40" width="40" height="10" rx="2" fill="#c48a4a" stroke="#6b3f18" stroke-width="1.3"/>'+
+    '<circle cx="22" cy="34" r="7" fill="#5aa7e8" stroke="#1f4f80" stroke-width="1.2"/>'+
+    '<path d="M18 32c3 2 6 2 8 0" fill="none" stroke="#c7e7ff" stroke-width="1.1"/>'+
+    '<ellipse cx="32" cy="34" rx="8" ry="6" fill="#c8c0d8" stroke="#5a4a70" stroke-width="1.2"/>'+
+    '<circle cx="24" cy="26" r="3.4" fill="#c8c0d8" stroke="#5a4a70" stroke-width="1.1"/>'+
+    '<circle cx="40" cy="26" r="3.4" fill="#c8c0d8" stroke="#5a4a70" stroke-width="1.1"/>'+
+    '<circle cx="30" cy="33" r="1.3" fill="#2a2140"/><circle cx="36" cy="33" r="1.3" fill="#2a2140"/>'+
+    '<path d="M40 32c8-8 16-6 16 2 0 6-8 8-14 2-3-3-5-4-2-4z" fill="#f2c43a" stroke="#a07410" stroke-width="1.2"/>'+
+    '<path d="M54 30l6-5v12l-6-3z" fill="#e0a020" stroke="#a07410" stroke-width="1"/>'},
+  'parade-first':{bg:'#d4f5c8',shape:'circle',svg:
+    '<ellipse cx="32" cy="40" rx="14" ry="10" fill="#f6a04d" stroke="#5a3a24" stroke-width="1.5"/>'+
+    '<path d="M20 28l-2-12 8 6 6-14 6 14 8-6-2 12" fill="#f6a04d" stroke="#5a3a24" stroke-width="1.4" stroke-linejoin="round"/>'+
+    '<path d="M22 24l2-6 4 4" fill="#ffb3c8"/><path d="M38 22l4-6 2 6" fill="#ffb3c8"/>'+
+    '<circle cx="27" cy="36" r="2.2" fill="#2a2140"/><circle cx="37" cy="36" r="2.2" fill="#2a2140"/>'+
+    '<path d="M28 44c3 3 7 3 10 0" fill="none" stroke="#5a3a24" stroke-width="1.4" stroke-linecap="round"/>'+
+    '<path d="M32 40l-3 2 3 2 3-2z" fill="#ff7aa2"/>'},
+  'parade-ten':{bg:'#c8f0d8',shape:'square',svg:
+    '<circle cx="16" cy="34" r="8" fill="#f6a04d" stroke="#5a3a24" stroke-width="1.2"/>'+
+    '<circle cx="28" cy="36" r="6.5" fill="#f3d39a" stroke="#5a3a24" stroke-width="1.1"/>'+
+    '<circle cx="38" cy="36" r="6.5" fill="#c8c0d8" stroke="#5a4a70" stroke-width="1.1"/>'+
+    '<circle cx="48" cy="36" r="6.5" fill="#e0a070" stroke="#5a3a24" stroke-width="1.1"/>'+
+    '<path d="M12 28l-1-7 5 3M20 28l1-7 4 3M24 30l-1-6 4 3M32 30l1-6 4 3M34 30l-1-6 4 3M42 30l1-6 4 3M44 30l-1-6 4 3M52 30l1-6 4 3" fill="#f6a04d" stroke="#5a3a24" stroke-width=".9" stroke-linejoin="round"/>'+
+    '<circle cx="14" cy="33" r="1.2" fill="#2a2140"/><circle cx="18" cy="33" r="1.2" fill="#2a2140"/>'+
+    '<circle cx="26" cy="35" r="1" fill="#2a2140"/><circle cx="30" cy="35" r="1" fill="#2a2140"/>'+
+    '<circle cx="36" cy="35" r="1" fill="#2a2140"/><circle cx="40" cy="35" r="1" fill="#2a2140"/>'+
+    '<circle cx="46" cy="35" r="1" fill="#2a2140"/><circle cx="50" cy="35" r="1" fill="#2a2140"/>'},
+  'parade-best':{bg:'#e4f8c8',shape:'shield',svg:
+    '<path d="M14 40c8-16 16-16 24 0" fill="none" stroke="#6aa63e" stroke-width="2" stroke-dasharray="3 3"/>'+
+    '<circle cx="20" cy="36" r="7" fill="#f6a04d" stroke="#5a3a24" stroke-width="1.2"/>'+
+    '<circle cx="32" cy="38" r="6" fill="#f3d39a" stroke="#5a3a24" stroke-width="1.1"/>'+
+    '<circle cx="44" cy="36" r="6" fill="#c8c0d8" stroke="#5a4a70" stroke-width="1.1"/>'+
+    '<path d="M32 10l3.2 7.4 8.2.6-6.4 5 2 8-7-4.2-7 4.2 2-8-6.4-5 8.2-.6z" fill="#f6c93a" stroke="#c48a08" stroke-width="1.2" stroke-linejoin="round"/>'+
+    '<circle cx="17.5" cy="35" r="1.1" fill="#2a2140"/><circle cx="22.5" cy="35" r="1.1" fill="#2a2140"/>'}
 };
 
 var _fid=0;
