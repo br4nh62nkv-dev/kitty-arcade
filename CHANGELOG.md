@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-14 — Kitty Claw and Kitten Parade art polish (preview only)
+
+These changes are on the preview site only. They have not been merged to the live site.
+
+- **Kitty Claw**: a full visual upgrade to a colorful claw-machine cabinet, with a lit "Kitty Claw" sign, glass reflections, a prize chute, a mechanical three-prong claw with kitty paw pads, a heaped pile of plush toys, and a "You won!" burst when a prize is caught. The claw now carries a prize to the chute before it appears on the shelf. Left, Drop, and Right buttons use bigger, bolder arrows.
+- **Kitten Parade**: a richer grassy yard with flowers, tufts, and a sun, plus larger, cuter mama and kitten drawings (bodies, tails, and faces) that face the way they walk. Collecting a fish makes a little sparkle. Arrow buttons are bigger and bolder.
+- Both games (and the other Classic Arcade games) now draw more sharply on high-resolution phones. Homepage covers were updated to match the new look.
+
+
 ## 2026-11-14 — Kitty Claw and Kitten Parade (preview only)
 
 These changes are on the preview site only. They have not been merged to the live site.

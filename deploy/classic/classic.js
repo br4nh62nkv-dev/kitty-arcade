@@ -4,8 +4,22 @@
 function $(s){return document.querySelector(s);}
 function Arcade(o){
   var cv=$('#game'),ctx=cv.getContext('2d'),ov=$('#overlay'),A=this;
-  cv.width=o.w;cv.height=o.h;
-  A.ctx=ctx;A.canvas=cv;A.w=o.w;A.h=o.h;A.state='start';A.score=0;A.opt=o.options?o.options[0].value:null;
+  var dpr=1;
+  function sizeCanvas(){
+    dpr=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+    var stage=cv.parentElement,sw=stage&&stage.clientWidth||o.w,sh=stage&&stage.clientHeight||o.h;
+    var scale=Math.min(1, (sw||o.w)/o.w, (sh||o.h)/o.h);
+    if(!isFinite(scale)||scale<=0)scale=1;
+    var dw=Math.max(1,Math.floor(o.w*scale)), dh=Math.max(1,Math.floor(o.h*scale));
+    cv.style.width=dw+'px';cv.style.height=dh+'px';
+    cv.width=Math.round(o.w*dpr);cv.height=Math.round(o.h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  }
+  sizeCanvas();
+  window.addEventListener('resize',sizeCanvas);
+  window.addEventListener('orientationchange',function(){setTimeout(sizeCanvas,60);});
+  A.ctx=ctx;A.canvas=cv;A.w=o.w;A.h=o.h;A.state='start';A.score=0;A.opt=o.options?o.options[0].value:null;A.dpr=function(){return dpr;};
   var KEY='kittyClassic_'+o.id+'_best';
   function bestKey(){return KEY+(o.options?'_'+A.opt:'');}
   A.best=function(){try{var v=+localStorage.getItem(bestKey())||0;
@@ -69,6 +83,7 @@ function Arcade(o){
   var last=performance.now();A.t=0;
   function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;
     if(A.state==='play'){A.t+=dt;o.update(dt);}
+    ctx.setTransform(dpr,0,0,dpr,0,0);
     o.draw(ctx);requestAnimationFrame(frame);}
   o.reset(A.opt);A.startScreen();requestAnimationFrame(frame);
 }

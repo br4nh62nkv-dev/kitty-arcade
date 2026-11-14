@@ -8,6 +8,19 @@
 <title>Kitten Parade | Kitty Arcade</title>
 <link rel="stylesheet" href="../classic/classic.css">
 <link rel="stylesheet" href="../assets/kitty-ui.css">
+<style>
+.pad{gap:8px;align-items:stretch}
+.pad button{
+  flex:1;max-width:86px;height:62px;min-height:56px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#2c294d;background:#fff;border:2px solid #ddd6ff;
+  box-shadow:0 5px 0 #cfc8ee;border-radius:18px
+}
+.pad button svg{width:30px;height:30px;display:block;stroke:#2c294d;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pad button:active,.pad button.on{transform:translateY(4px);box-shadow:0 1px 0 #cfc8ee;background:#f3efff}
+@media(max-height:700px){.pad button{height:54px;min-height:48px}.pad button svg{width:26px;height:26px}}
+@media(max-height:500px){.pad button{height:46px;min-height:44px}.pad button svg{width:22px;height:22px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -16,10 +29,10 @@
 <div class="hud"><span>Parade <b id="score">0</b></span><span>Best <b id="best">0</b></span><span id="info"></span><button type="button" class="pausebtn" id="pause">Pause</button></div>
 <div class="stage"><canvas id="game" aria-label="Kitten Parade game board"></canvas><div class="overlay" id="overlay"></div></div>
 <div class="pad touchonly" data-nosfx>
-<button type="button" data-k="ArrowLeft" aria-label="Left">&larr;</button>
-<button type="button" data-k="ArrowUp" aria-label="Up">&uarr;</button>
-<button type="button" data-k="ArrowDown" aria-label="Down">&darr;</button>
-<button type="button" data-k="ArrowRight" aria-label="Right">&rarr;</button>
+<button type="button" data-k="ArrowLeft" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6"/><path d="M11 6 5 12l6 6"/></svg></button>
+<button type="button" data-k="ArrowUp" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6"/><path d="M6 11l6-6 6 6"/></svg></button>
+<button type="button" data-k="ArrowDown" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13"/><path d="M6 13l6 6 6-6"/></svg></button>
+<button type="button" data-k="ArrowRight" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button>
 </div>
 <p class="hint">Swipe on the yard or use the arrows. Eat a fish to add a kitten. P to pause.</p>
 </div>

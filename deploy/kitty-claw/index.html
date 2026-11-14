@@ -4,13 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#7753f5">
-<meta name="description" content="Move the kitty paw and grab a prize from the toy box.">
+<meta name="description" content="Move the kitty claw and grab a prize from the toy box.">
 <title>Kitty Claw | Kitty Arcade</title>
 <link rel="stylesheet" href="../classic/classic.css">
 <link rel="stylesheet" href="../assets/kitty-ui.css">
 <style>
-.pad button.drop{max-width:140px;background:#7357ec;color:#fff;box-shadow:0 4px 0 #4d39af}
-.pad button.drop:active,.pad button.drop.on{background:#6246d8;box-shadow:0 1px 0 #4d39af}
+.pad{gap:10px;align-items:stretch}
+.pad button{
+  flex:1;max-width:110px;height:62px;min-height:56px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#2c294d;background:#fff;border:2px solid #ddd6ff;
+  box-shadow:0 5px 0 #cfc8ee;border-radius:18px;
+}
+.pad button svg{width:32px;height:32px;display:block;stroke:#2c294d;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pad button:active,.pad button.on{transform:translateY(4px);box-shadow:0 1px 0 #cfc8ee;background:#f3efff}
+.pad button.drop{
+  flex:1.6;max-width:170px;background:#7357ec;color:#fff;border-color:#5b43d4;
+  box-shadow:0 5px 0 #4d39af;font-size:22px;font-weight:900;letter-spacing:.04em
+}
+.pad button.drop:active,.pad button.drop.on{background:#6246d8;box-shadow:0 1px 0 #4d39af;color:#fff}
+@media(max-height:700px){.pad button{height:54px;min-height:48px}.pad button svg{width:28px;height:28px}.pad button.drop{font-size:18px}}
+@media(max-height:500px){.pad button{height:46px;min-height:44px}.pad button svg{width:24px;height:24px}.pad button.drop{font-size:16px}}
 </style>
 </head>
 <body>
@@ -20,11 +34,11 @@
 <div class="hud"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span id="info"></span><button type="button" class="pausebtn" id="pause">Pause</button></div>
 <div class="stage"><canvas id="game" aria-label="Kitty Claw game board"></canvas><div class="overlay" id="overlay"></div></div>
 <div class="pad touchonly" data-nosfx>
-<button type="button" data-k="ArrowLeft" aria-label="Move left">&larr;</button>
-<button type="button" class="drop" data-k=" " aria-label="Drop the paw">Drop</button>
-<button type="button" data-k="ArrowRight" aria-label="Move right">&rarr;</button>
+<button type="button" data-k="ArrowLeft" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6"/><path d="M11 6 5 12l6 6"/></svg></button>
+<button type="button" class="drop" data-k=" " aria-label="Drop the claw">Drop</button>
+<button type="button" data-k="ArrowRight" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button>
 </div>
-<p class="hint">Move the paw with the arrows or keys, then press Drop. You get 5 tries. P to pause.</p>
+<p class="hint">Move the claw with the arrows or keys, then press Drop. You get 5 tries. P to pause.</p>
 </div>
 <script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>

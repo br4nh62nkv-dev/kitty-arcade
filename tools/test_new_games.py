@@ -156,7 +156,7 @@ def main():
           C.forcePrize('gold-fish');
           C.drop();
         }""")
-        page.wait_for_timeout(3500)
+        page.wait_for_timeout(5500)
         st = page.evaluate('() => window.__kittyClaw.state()')
         rec('claw forced grab scored', st['score']>=50 and st['won']>=1, str(st))
         rec('claw used a try', st['tries']<=4, str(st))
