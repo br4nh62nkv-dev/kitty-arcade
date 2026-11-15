@@ -9,7 +9,8 @@ import sys
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over')
+SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage')
+DEFAULT_SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage')
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -19,10 +20,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('suites', nargs='*', help='Suites: '+', '.join(SUITES)+' (default: first four)')
+    parser.add_argument('suites', nargs='*', help='Suites: '+', '.join(SUITES)+' (default: maintained game suites)')
     parser.add_argument('--screenshots', type=Path, default=ROOT / 'review-screens')
     args = parser.parse_args()
-    suites = args.suites or list(SUITES[:4])
+    suites = args.suites or list(DEFAULT_SUITES)
     if any(suite not in SUITES for suite in suites):
         parser.error('Unknown suite; choose from '+', '.join(SUITES))
     failures = []

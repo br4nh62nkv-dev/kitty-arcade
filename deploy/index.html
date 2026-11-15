@@ -3,259 +3,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#7753f5">
-<meta name="description" content="Kitty Arcade: a collection of fun little games for the family.">
+<meta name="theme-color" content="#7357ec">
+<meta name="description" content="Free kitty games for little imaginations. Create, explore, solve puzzles, and play, with a separate Classic Arcade for older players.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <title>Kitty Arcade | Let's Play!</title>
-<style>
-:root{font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2c294d;background:#eef2ff;--purple:#7357ec;--ink:#2c294d}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 15%,#fff0a9 0,transparent 30%),radial-gradient(circle at 90% 35%,#ffd0e7 0,transparent 36%),linear-gradient(145deg,#dbf5ff,#f4e5ff 70%,#fff2cd);padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
-main{max-width:1100px;margin:auto;padding:18px 0 45px}
-.sfxbar{display:flex;justify-content:flex-end;margin:-12px -4px 6px}
-header{background:#fffefa;border:3px solid #fff;border-radius:28px;padding:22px 18px 20px;text-align:center;box-shadow:0 12px 0 #a9a2eb40,0 25px 50px #463c8b20;position:relative;overflow:hidden}
-h1{font-size:clamp(37px,8vw,65px);line-height:1.05;letter-spacing:-2px;margin:6px 0 9px;color:#7153e6;text-shadow:2px 3px 0 #ddd6ff}
-header p{margin:0 0 16px;font-weight:750;font-size:15px;color:#767091}
-.eyebrow{display:inline-block;background:#ffe27d;border-radius:99px;color:#886218;padding:7px 14px;font-size:12px;font-weight:900;letter-spacing:.5px}
-.surprise{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#7357ec;color:#fff;border:0;border-radius:16px;padding:13px 22px;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 #4d39af;min-height:52px}
-.surprise:active{transform:translateY(3px);box-shadow:0 2px 0 #4d39af}
-.surprise svg{width:22px;height:22px;flex:none}
-h2{font-size:20px;margin:26px 3px 12px;letter-spacing:-.4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px;justify-content:center}
-.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid #ded7f7;background:#fff;color:#54497f;border-radius:999px;padding:8px 12px;min-height:40px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
-.chip svg{width:16px;height:16px;flex:none}
-.chip[aria-pressed="true"],.chip.active{background:#7357ec;border-color:#7357ec;color:#fff}
-.chip[aria-pressed="true"] svg,.chip.active svg{stroke:#fff}
-#favorites{display:none}
-#favorites.show{display:block}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.game a{text-decoration:none;color:inherit}.game{position:relative;display:block;text-decoration:none;color:inherit;background:#fff;border:3px solid #fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 0 #7066b929,0 14px 28px #433a821c;transition:transform .15s,box-shadow .15s}
-.game:active{transform:translateY(4px);box-shadow:0 3px 0 #7066b929}
-.game .art{position:relative;aspect-ratio:4/3;background:#ece8fb;overflow:hidden}
-.game img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;z-index:1;left:8px;bottom:8px;background:#fff;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:900;color:#7163ac;letter-spacing:.3px;box-shadow:0 2px 6px #0002}
-.name{display:block;padding:7px 10px 8px;font-size:12px;font-weight:800;color:#3d3568;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.name{min-height:32px}
-.heart{position:absolute;z-index:2;top:auto;right:7px;bottom:36px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#c45b7a;box-shadow:0 3px 8px #00000028;display:grid;place-items:center;cursor:pointer;font:inherit}
-.heart svg{width:24px;height:24px;display:block}
-.heart[aria-pressed="true"]{background:#ff6b8a;color:#fff}
-.heart[aria-pressed="true"] svg{fill:#fff;stroke:#fff}
-.bottom{margin:30px 0 0;text-align:center;font-weight:800;color:#8984a7;font-size:13px}
-a:focus-visible,button:focus-visible{outline:4px solid #ffca49;outline-offset:3px}
-@media(min-width:700px){.games{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.name{font-size:13px;padding:8px 12px 10px}.tag{font-size:11px;padding:5px 9px}}
-@media(min-width:1080px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:480px){.games{gap:10px}.name{font-size:11px;padding:6px 8px 7px}header{padding:20px 10px}h2{font-size:18px}.surprise{width:100%;max-width:280px}}
-@media(prefers-reduced-motion:reduce){.game,.surprise{transition:none}}
-
-.stickers{background:#fffefa;border:3px solid #fff;border-radius:24px;padding:16px 14px 18px;margin:10px 0 8px;box-shadow:0 8px 0 #7066b929}
-.stickers h2{margin:0 0 6px}
-.sticker-lead{margin:0 0 12px;font-weight:700;color:#767091;font-size:14px}
-.sticker-book{display:flex;flex-direction:column;gap:14px}
-.sticker-group{padding-bottom:2px}
-.sticker-game{margin:0 0 8px;font-size:13px;font-weight:800;color:#7357ec;letter-spacing:.01em}
-.sticker-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;max-width:280px}
-.sticker-slot{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-height:90px}
-.sticker-slot .sticker-svg{display:block;filter:none}
-.sticker-slot .sticker-name{font-size:11px;font-weight:800;color:#54497f;line-height:1.2}
-.sticker-slot:not(.got) .sticker-name{color:#a39cb8}
-.sticker-count{font-size:13px;font-weight:800;color:#7357ec;margin:8px 0 0}
-
-</style>
+<link rel="stylesheet" href="assets/home.css">
 </head>
-<body>
-<main>
-<header>
-<div class="sfxbar"><button type="button" data-sfx-toggle></button></div>
-<span class="eyebrow">WELCOME TO THE FUN ZONE</span>
-<h1>Kitty Arcade</h1>
-<p>Pick a game and let the adventure begin!</p>
-<button type="button" class="surprise" id="surprise">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
-Surprise Me
-</button>
-</header>
-
-<div class="chips" role="toolbar" aria-label="Filter games">
-<button type="button" class="chip active" data-filter="all" aria-pressed="true">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-All Games
-</button>
-<button type="button" class="chip" data-filter="action" aria-pressed="false">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-14h-7l0-6z"/></svg>
-Action
-</button>
-<button type="button" class="chip" data-filter="puzzles" aria-pressed="false">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5h3.2v2.2a1.8 1.8 0 1 0 3.6 0V3.5H18a1.5 1.5 0 0 1 1.5 1.5v3.2h-2.2a1.8 1.8 0 1 0 0 3.6H19.5V18A1.5 1.5 0 0 1 18 19.5h-3.2v-2.2a1.8 1.8 0 1 0-3.6 0v2.2H8A1.5 1.5 0 0 1 6.5 18v-3.2h2.2a1.8 1.8 0 1 0 0-3.6H6.5V5A1.5 1.5 0 0 1 8 3.5z"/></svg>
-Puzzles
-</button>
-<button type="button" class="chip" data-filter="create" aria-pressed="false">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5 19 9l-9.5 9.5H5v-4.5L14.5 4.5z"/><path d="m13 6 5 5"/></svg>
-Create &amp; Play
-</button>
-<button type="button" class="chip" data-filter="classic" id="classic" aria-pressed="false">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><rect x="9" y="7" width="6" height="5" rx="1"/><circle cx="9.5" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="16" r="1" fill="currentColor" stroke="none"/></svg>
-Classic
-</button>
+<body id="top">
+<svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="icon-paw" viewBox="0 0 24 24"><ellipse cx="5" cy="8" rx="2.4" ry="3.2" transform="rotate(-25 5 8)"/><ellipse cx="10" cy="5.5" rx="2.2" ry="3"/><ellipse cx="15.5" cy="6" rx="2.2" ry="3" transform="rotate(14 15.5 6)"/><ellipse cx="20" cy="10" rx="2.2" ry="3" transform="rotate(30 20 10)"/><path d="M5 18c0-4 4-8 7-8s7 4 7 8c0 4-5 1-7 1s-7 3-7-1z"/></symbol>
+<symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="icon-create" viewBox="0 0 24 24"><path d="m16 3 5 5-12 12H4v-5zM14 5l5 5M4 20l2-5 3 3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></symbol>
+<symbol id="icon-puzzle" viewBox="0 0 24 24"><path d="M4 4h6V2a2 2 0 0 1 4 0v2h6v6h-2a2 2 0 0 0 0 4h2v6h-6v-2a2 2 0 0 0-4 0v2H4v-6h2a2 2 0 0 0 0-4H4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="icon-action" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-14h-7z"/></symbol>
+<symbol id="icon-classic" viewBox="0 0 24 24"><path d="M7 2h10l3 18H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="8" y="5" width="8" height="6" rx="1"/><path d="M8 15h3m-1.5-1.5v3M16 15h.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2 3.2 6.5 7.2 1-5.2 5.1 1.2 7.2-6.4-3.4-6.4 3.4 1.2-7.2-5.2-5.1 7.2-1z"/></symbol>
+<symbol id="icon-heart" viewBox="0 0 24 24"><path d="m12 20-7.5-7.4a4.5 4.5 0 1 1 7.5-5.2 4.5 4.5 0 1 1 7.5 5.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="icon-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.5"/><circle cx="16" cy="8" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></symbol>
+<symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#collection">Skip to games</a>
+<header class="site-header">
+<div class="topbar">
+<a href="./" class="brand" aria-label="Kitty Arcade home"><span class="brand-paw"><svg class="icon" aria-hidden="true"><use href="#icon-paw"/></svg></span><span>Kitty<span class="brand-accent">Arcade</span></span></a>
+<nav class="area-nav" aria-label="Choose an arcade area"><a href="#all" data-area="kids" aria-current="page">Kids games</a><a href="#classic" data-area="classic" id="classic"><svg class="icon" aria-hidden="true"><use href="#icon-classic"/></svg>Classic Arcade</a></nav>
+<button type="button" data-sfx-toggle></button>
 </div>
-
-<section id="favorites" aria-labelledby="favTitle">
-<h2 id="favTitle">Your favorites</h2>
-<div class="games" id="favGrid"></div>
+</header>
+<main>
+<section class="hero" aria-labelledby="heroTitle">
+<div class="hero-copy">
+<p class="hero-kicker"><span class="tiny-star" aria-hidden="true"></span><span id="heroKicker">LITTLE PAWS. BIG ADVENTURES.</span></p>
+<h1 id="heroTitle">Pick a game.<br><span>Let’s play!</span></h1>
+<p id="heroLead">A world of kitty games, made for little imaginations.</p>
+</div>
+<img class="hero-art" src="assets/home/kitty-crew.webp" alt="" width="800" height="600" fetchpriority="high" decoding="async">
+<div class="hero-actions"><button type="button" class="surprise" id="surprise"><svg class="icon" aria-hidden="true"><use href="#icon-dice"/></svg>Surprise Me<svg class="icon arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button><a class="book-shortcut" href="#stickers"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>My sticker book</a></div>
 </section>
-
-<h2 id="gridTitle">All Games</h2>
-<section class="games" id="grid" aria-label="Choose a game"></section>
-<section id="stickers" class="stickers" aria-label="Your stickers">
-<h2>Your stickers</h2>
-<p class="sticker-lead">Play games to collect little stickers. You can play every game without them.</p>
-<div class="sticker-book" id="stickerBook"></div>
-<p class="sticker-count" id="stickerCount"></p>
+<div class="browse-tools">
+<div class="chips" role="group" aria-label="Filter games">
+<button type="button" class="chip active" data-filter="all" aria-pressed="true" aria-label="All games"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg><span>All<span class="extended-label"> games</span></span></button>
+<button type="button" class="chip" data-filter="create" aria-pressed="false" aria-label="Create and play"><svg class="icon" aria-hidden="true"><use href="#icon-create"/></svg><span>Create<span class="extended-label"> &amp; play</span></span></button>
+<button type="button" class="chip" data-filter="puzzles" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-puzzle"/></svg>Puzzles</button>
+<button type="button" class="chip" data-filter="action" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-action"/></svg>Action</button>
+</div>
+<button type="button" id="toggleSearch" class="search-toggle" aria-label="Find a game" title="Find a game" aria-expanded="false" aria-controls="gameSearchForm"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg></button>
+<form class="search" id="gameSearchForm" role="search"><label for="gameSearch" class="sr-only">Find a game</label><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input type="search" id="gameSearch" placeholder="Find a game" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="button" id="clearSearch" aria-label="Clear game search" hidden><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+</div>
+<section id="favorites" aria-labelledby="favTitle" hidden><div class="section-heading"><div class="heading-symbol favorite-symbol"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></div><div><h2 id="favTitle">Your favorites</h2><p id="favHint">Your favorite kitty adventures, all together.</p></div></div><div class="games" id="favGrid"></div></section>
+<section id="collection" aria-labelledby="gridTitle" tabindex="-1">
+<div class="collection-heading"><div><p class="section-kicker" id="viewKicker">SOMETHING FOR EVERY LITTLE IMAGINATION</p><h2 id="gridTitle">Find your next favorite</h2></div></div>
+<div id="grid" aria-label="Choose a game"></div>
+<div id="emptyState" class="empty-state" hidden><span class="empty-paw"><svg class="icon" aria-hidden="true"><use href="#icon-paw"/></svg></span><h3>No games found</h3><p>Try another name, or bring back all the games.</p><button type="button" class="reset-button" id="resetFilters">Show all games</button></div>
 </section>
-
-<p class="bottom">More games coming soon!</p>
+<details id="stickers" class="stickers">
+<summary><span class="sticker-symbol"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></span><span class="sticker-summary-copy"><h2>Your stickers</h2><span id="stickerCount">Your little book of big adventures.</span></span><span id="stickerPreview" class="sticker-preview" aria-hidden="true"></span><span class="book-label">Open sticker book</span><svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+<div class="sticker-content"><p class="sticker-lead">Little keepsakes from your kitty adventures. Every game is yours to play, with or without stickers.</p><div class="sticker-book" id="stickerBook"></div></div>
+</details>
+<noscript><p class="no-script">Turn on JavaScript to see the game collection and play.</p></noscript>
+<footer><span class="footer-brand"><svg class="icon" aria-hidden="true"><use href="#icon-paw"/></svg>Made for play. Made for everyone.</span><p>Favorites and stickers stay in this browser.</p><button type="button" id="backToTop">Back to top <span aria-hidden="true">↑</span></button></footer>
+<p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
 </main>
 <script src="games.js"></script>
 <script src="assets/sfx.js"></script>
 <script src="assets/kitty-ui.js"></script>
 <script src="assets/stickers.js"></script>
-<script>
-(function(){
-'use strict';
-var GAMES=window.KITTY_GAMES||[];
-var KEY='kittyarcade-favorites';
-var TITLES={all:'All Games',action:'Action',puzzles:'Puzzles',create:'Create & Play',classic:'Classic'};
-var filter='all';
-
-function loadFavs(){
-  try{var raw=JSON.parse(localStorage.getItem(KEY));return Array.isArray(raw)?raw.filter(function(id){return GAMES.some(function(g){return g.id===id})}):[]}
-  catch(e){return []}
-}
-function saveFavs(ids){try{localStorage.setItem(KEY,JSON.stringify(ids))}catch(e){}}
-function isFav(id){return loadFavs().indexOf(id)>=0}
-function toggleFav(id){
-  var ids=loadFavs();
-  var i=ids.indexOf(id);
-  if(i>=0)ids.splice(i,1);else ids.push(id);
-  saveFavs(ids);
-  return ids.indexOf(id)>=0;
-}
-
-function heartSvg(){
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4a4.5 4.5 0 1 1 7.5-5.2 4.5 4.5 0 1 1 7.5 5.2z"/></svg>';
-}
-
-function card(g, lazy){
-  var fav=isFav(g.id);
-  var el=document.createElement('article');
-  el.className='game';
-  el.dataset.id=g.id;
-  el.dataset.cat=g.cat;
-  var a=document.createElement('a');
-  a.href=g.href;
-  a.setAttribute('aria-label','Open '+g.name);
-  a.innerHTML='<div class="art"><img src="'+g.cover+'" alt="'+g.alt.replace(/"/g,'&quot;')+'" width="800" height="600"'+(lazy?' loading="lazy"':'')+' decoding="async"><span class="tag">'+g.tag+'</span></div><span class="name">'+g.name+'</span>';
-  var btn=document.createElement('button');
-  btn.type='button';
-  btn.className='heart';
-  btn.setAttribute('aria-label',(fav?'Remove ':'Add ')+g.name+' '+(fav?'from':'to')+' favorites');
-  btn.setAttribute('aria-pressed',fav?'true':'false');
-  btn.innerHTML=heartSvg();
-  if(fav)btn.querySelector('svg').setAttribute('fill','currentColor');
-  btn.addEventListener('click',function(ev){
-    ev.preventDefault();
-    ev.stopPropagation();
-    var on=toggleFav(g.id);
-    document.querySelectorAll('.heart').forEach(function(h){
-      var art=h.closest('[data-id]');
-      if(!art||art.dataset.id!==g.id)return;
-      h.setAttribute('aria-pressed',on?'true':'false');
-      h.setAttribute('aria-label',(on?'Remove ':'Add ')+g.name+' '+(on?'from':'to')+' favorites');
-      h.querySelector('svg').setAttribute('fill',on?'currentColor':'none');
-    });
-    renderFavs();
-    if(window.KittySFX)try{KittySFX.play(on?'good':'click')}catch(e){}
-  });
-  el.appendChild(a);
-  el.appendChild(btn);
-  return el;
-}
-
-function visibleGames(){
-  return GAMES.filter(function(g){return filter==='all'||g.cat===filter});
-}
-
-function renderGrid(){
-  var grid=document.getElementById('grid');
-  grid.innerHTML='';
-  visibleGames().forEach(function(g,i){grid.appendChild(card(g,i>=4))});
-  document.getElementById('gridTitle').textContent=TITLES[filter]||'All Games';
-}
-
-function renderFavs(){
-  var ids=loadFavs();
-  var wrap=document.getElementById('favorites');
-  var grid=document.getElementById('favGrid');
-  grid.innerHTML='';
-  if(!ids.length){wrap.classList.remove('show');return}
-  wrap.classList.add('show');
-  ids.forEach(function(id){
-    var g=GAMES.filter(function(x){return x.id===id})[0];
-    if(g)grid.appendChild(card(g,true));
-  });
-}
-
-function setFilter(next, fromHash){
-  filter=next;
-  document.querySelectorAll('.chip').forEach(function(c){
-    var on=c.getAttribute('data-filter')===filter;
-    c.classList.toggle('active',on);
-    c.setAttribute('aria-pressed',on?'true':'false');
-  });
-  renderGrid();
-  if(!fromHash){
-    var want=(filter==='all')?'#':'#'+filter;
-    if((location.hash||'#')!==want)history.replaceState(null,'',want==='#'?location.pathname+location.search:want);
-  }
-}
-
-function filterFromHash(){
-  var h=(location.hash||'').replace(/^#/,'').toLowerCase();
-  if(h==='stickers'){
-    setFilter('all', true);
-    var el=document.getElementById('stickers');
-    if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},50);
-    return;
-  }
-  var ok={classic:1,action:1,puzzles:1,create:1};
-  setFilter(ok[h]?h:'all', true);
-}
-
-document.querySelectorAll('.chip').forEach(function(c){
-  c.addEventListener('click',function(){
-    setFilter(c.getAttribute('data-filter'));
-    if(window.KittySFX)try{KittySFX.play('click')}catch(e){}
-  });
-});
-document.getElementById('surprise').addEventListener('click',function(){
-  var list=GAMES;
-  var g=list[Math.floor(Math.random()*list.length)];
-  if(window.KittySFX)try{KittySFX.play('sparkle')}catch(e){}
-  location.href=g.href;
-});
-window.addEventListener('hashchange',filterFromHash);
-function renderStickers(){
-  var book=document.getElementById('stickerBook'), count=document.getElementById('stickerCount');
-  if(!book||!window.KittyStickers)return;
-  var r=KittyStickers.renderBook(book);
-  if(count)count.textContent=r.got?'You have '+r.got+' of '+r.total+' stickers.':'Play a game to start your sticker book!';
-}
-filterFromHash();
-renderFavs();
-renderStickers();
-window.addEventListener('kitty-sticker',renderStickers);
-window.addEventListener('storage',function(e){if(e.key==='kittyarcade-stickers')renderStickers();});
-
-})();
-</script>
+<script src="assets/home.js"></script>
 </body>
 </html>

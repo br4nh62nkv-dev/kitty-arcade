@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-11-15 — Homepage redesign (approved release; production publication pending)
+
+- Removed game totals from the hero, collection headings, category badges, and search announcements; earned sticker progress remains visible.
+- Grouped the collection into Create & Play, Puzzles, Action, and a distinct Classic Arcade section, with a dedicated Classic view and preserved category links.
+- Added larger, clearer game cards, optional search, a new compressed kitty-crew illustration, and responsive layouts. Existing game covers and game code are unchanged.
+- Kept Surprise Me within the selected category/search; its default pool contains children's games. Classic view picks Classic games.
+- Made the existing sticker book expandable, with a collected count and picture preview. Deep links open it, and returning from a game refreshes earned stickers.
+- Preserved favorite IDs and formats, including unknown IDs from other branches. Added cross-tab updates and in-memory behavior when saving is unavailable.
+- Added Chromium/WebKit homepage tests, including small-screen art visibility, control size, contrast, persistence, navigation, and future registry entries. See `docs/homepage-redesign.md` for screenshots and validation.
+
+## 2026-11-15 — Kitty Tower (approved release; production publication pending)
+
+- Added a one-tap stacking game in Action with Little Builder and Tower Challenge, separate best heights, fair overlap clipping, perfect-streak recovery, cosmetic sway, and a garden-to-space journey.
+- Added touch/keyboard controls, restart confirmation, pause/auto-pause, reduced-motion support, responsive phone/tablet/desktop layouts, and a title-bearing 4:3 cover.
+- Reused the shared kitty atlas, sound preference, navigation/pause helper, celebrations, and sticker book. Added three Tower stickers without changing existing saves.
+- Added deterministic model checks and Chromium/WebKit browser coverage, including short landscape camera fit and paused rotation. Updated existing catalog-count checks for 16 games.
+- See `docs/kitty-tower.md` for controls, storage, screenshots, validation, and remaining device checks. Kitty Builder remains deferred.
+
 ## 2026-11-15 — Repository foundation (feature branch; not deployed)
 
 - Added root contributor instructions, local setup/testing documentation, and a saved-data inventory.
