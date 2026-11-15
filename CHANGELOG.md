@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-15 — Yarn Breaker freeze after clearing a level (preview only)
+
+These changes are on the preview site only. They have not been merged to the live site.
+
+- **Yarn Breaker**: fixing a freeze that could happen after you cleared a picture if laser whiskers, extra yarn balls, or other gifts were still on the screen. The game now starts the next picture and shows the "Level N!" sign, and a leftover error can no longer stop the game from running.
+
 ## 2026-11-15 — Yarn Breaker layout polish (preview only)
 
 These changes are on the preview site only. They have not been merged to the live site.

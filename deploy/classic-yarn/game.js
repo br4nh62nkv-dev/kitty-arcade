@@ -1,6 +1,6 @@
 (function(){
 var W=360,H=480,A,diff='normal';
-var paddle,balls,bricks,drops,lasers,parts,lives,level,banner,bannerName,powers,basePadW,laserAcc,frozen,hiLevel;
+var paddle,balls,bricks,drops,lasers,parts,lives,level,banner,bannerName,powers,basePadW,laserAcc,frozen,hiLevel,advancing;
 var COLS=13,BW=22,BH=14,GX=3,GY=3,OX=0,OY=56;
 var PAL={
   a:'#ff8fab',b:'#ffb86b',c:'#ffe27d',d:'#7ee0b5',e:'#7cc8ff',
@@ -199,7 +199,7 @@ function reset(d){
   paddle={x:W/2,y:H-40,w:basePadW,h:diff==='easy'?18:14};
   lives=diff==='easy'?4:3;
   level=1;hiLevel=Math.max(1,readHi());
-  drops=[];lasers=[];parts=[];powers={};laserAcc=0;frozen=false;banner=0;
+  drops=[];lasers=[];parts=[];powers={};laserAcc=0;frozen=false;banner=0;advancing=false;
   build();serve();startBanner();
 }
 
@@ -272,9 +272,16 @@ function hitBrick(br,i){
   return false;
 }
 
+function resetEffects(){
+  drops=[];lasers=[];parts=[];powers={};laserAcc=0;
+  paddle.w=basePadW;
+  paddle.x=Math.max(paddle.w/2,Math.min(W-paddle.w/2,paddle.x));
+}
 function levelCleared(){
+  if(advancing)return;
+  advancing=true;
   A.add(100);A.sfx('sparkle');
-  lasers=[];
+  resetEffects();
   if(level>=LEVELS.length){
     saveHi();
     award('yarn-clear');
@@ -317,7 +324,7 @@ function collideBall(b){
       if(Math.abs(dx)>Math.abs(dy))b.x=dx>0?r.x+r.w+b.r:r.x-b.r;
       else b.y=dy>0?r.y+r.h+b.r:r.y-b.r;
       hitBrick(r,i);
-      if(A.state!=='play')return;
+      if(A.state!=='play'||advancing)return;
       break;
     }
   }
@@ -325,6 +332,7 @@ function collideBall(b){
 
 function update(dt){
   if(frozen)return;
+  advancing=false;
   if(banner>0){banner-=dt;if(banner<0)banner=0;}
 
   var k=A.keys,sp=380;
@@ -347,18 +355,19 @@ function update(dt){
   var slow=powerActive('slow')?0.62:1;
   var canMove=banner<=0;
   balls.forEach(function(b){
+    if(advancing||A.state!=='play')return;
     if(b.stuck){b.x=paddle.x+(b.stickOff||0);b.y=paddle.y-paddle.h/2-b.r;}
     else if(canMove){
       var steps=3;
       for(var s=0;s<steps;s++){
         b.x+=b.vx*dt*slow/steps;b.y+=b.vy*dt*slow/steps;
         collideBall(b);
-        if(A.state!=='play')return;
+        if(A.state!=='play'||advancing)return;
       }
     }
     b.spin+=dt*(Math.abs(b.vx)+Math.abs(b.vy))/40;
   });
-  if(A.state!=='play')return;
+  if(A.state!=='play'||advancing){advancing=false;return;}
 
   // lost balls
   var stayed=balls.filter(function(b){return b.y<=H+24;});
@@ -393,8 +402,10 @@ function update(dt){
         break;
       }
     }
-    if(A.state!=='play')return;
+    if(A.state!=='play'||advancing)break;
   }
+  if(A.state!=='play'||advancing){advancing=false;return;}
+
 
   // drops
   for(var di=drops.length-1;di>=0;di--){
@@ -691,6 +702,32 @@ window.__yarnBreaker={
   apply:function(type){applyPower(type);return snapshot();},
   spawnDrop:function(type,x,y){spawnDrop(type,x||180,y||160);return snapshot();},
   hit:function(i){if(bricks[i])hitBrick(bricks[i],i);return snapshot();},
+  spawnLasers:function(list){
+    (list||[]).forEach(function(L){
+      lasers.push({x:L.x,y:L.y,w:L.w||5,h:L.h||18,vy:L.vy||(-440)});
+    });
+    return snapshot();
+  },
+  aimLasersAtLast:function(extra){
+    var br=bricks[0];if(!br)return snapshot();
+    var n=extra||6,i;
+    for(i=0;i<n;i++){
+      lasers.push({x:br.x+br.w/2-2,y:br.y+br.h+20+i*28,w:5,h:22,vy:-440});
+    }
+    lasers.push({x:40,y:200,w:5,h:40,vy:-440});
+    lasers.push({x:300,y:260,w:5,h:40,vy:-440});
+    return snapshot();
+  },
+  aimBallsAtLast:function(){
+    var br=bricks[0];if(!br)return snapshot();
+    var r=diff==='easy'?10:8, cx=br.x+br.w/2, y=br.y+br.h+r+3;
+    balls=[
+      {x:cx,y:y,vx:20,vy:-200,r:r,stuck:false,stickOff:0,spin:0},
+      {x:cx-8,y:y+6,vx:-16,vy:-200,r:r,stuck:false,stickOff:0,spin:0},
+      {x:cx+8,y:y+6,vx:16,vy:-200,r:r,stuck:false,stickOff:0,spin:0}
+    ];
+    return snapshot();
+  },
   breakAllBut:function(n){n=n||1;while(bricks.length>n){var br=bricks[0];bricks.splice(0,1);popFx(br.x,br.y,br.col,4);}return snapshot();},
   clearAll:function(){bricks=[];levelCleared();return snapshot();},
   win:function(){level=LEVELS.length;bricks=[];levelCleared();return snapshot();},

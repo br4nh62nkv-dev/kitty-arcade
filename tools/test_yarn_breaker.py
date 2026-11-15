@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Yarn Breaker power-ups, picture levels, saves, stickers, and layout checks."""
+import os
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
+os.environ.setdefault('PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS','1')
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8773'
 SHOT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path('/workspace/kitty-arcade/review-screens/yarn-breaker')
 SHOT.mkdir(parents=True, exist_ok=True)
@@ -288,6 +290,86 @@ with sync_playwright() as p:
     rec('no 404s (desktop)', not bad, str(bad[:4]))
     ctx.close()
 
+    def setup_clear(page, powers, how, muted=False):
+        page.evaluate(
+            """(muted) => {
+              localStorage.setItem('kittyArcadeMuted', muted ? '1' : '0');
+              if (window.KittySFX && KittySFX.setMuted) KittySFX.setMuted(!!muted);
+            }""",
+            muted,
+        )
+        hook(page, '__yarnBreaker.start("easy")')
+        hook(page, '__yarnBreaker.skipBanner()')
+        for pw in powers:
+            hook(page, f'__yarnBreaker.apply("{pw}")')
+        hook(page, '__yarnBreaker.breakAllBut(1)')
+        if how == 'laser':
+            hook(page, '__yarnBreaker.aimLasersAtLast(6)')
+        elif how == 'multi':
+            hook(page, '__yarnBreaker.aimBallsAtLast()')
+        elif how == 'both':
+            hook(page, '__yarnBreaker.aimLasersAtLast(6)')
+            hook(page, '__yarnBreaker.aimBallsAtLast()')
+        hook(page, '__yarnBreaker.unfreeze()')
+        page.wait_for_timeout(800)
+        st1 = hook(page, '__yarnBreaker.state()')
+        page.wait_for_timeout(300)
+        st2 = hook(page, '__yarnBreaker.state()')
+        return st1, st2
+
+    def rec_clear(tag, st1, st2, expect_win=False):
+        if expect_win:
+            rec(tag+' win overlay after last picture', st1 and st1['state']=='over', str(st1 and st1['state']))
+        else:
+            rec(tag+' advances to the next picture', st1 and st1['level']>=2 and len(st1['bricks'])>0, str(st1 and (st1['level'], len(st1['bricks']), st1['bannerName'])))
+            rec(tag+' shows the level banner', st1 and st1['banner']>0, str(st1 and st1['banner']))
+            rec(tag+' loop keeps running', st1 and st2 and st2['banner'] < st1['banner'] - 0.05, str((st1 and st1['banner'], st2 and st2['banner'])))
+        rec(tag+' resets gifts and leftover beams', st1 and len(st1['lasers'])==0 and len(st1['drops'])==0, str(st1 and (len(st1['lasers']), len(st1['drops']))))
+
+    # --- freeze-after-clear reproductions (Chromium) ---
+    combos = [
+        ('laser-only', 'laser', ['laser']),
+        ('laser+all-powers', 'laser', ['laser','wide','sticky','slow','multi']),
+        ('multi-ball', 'multi', ['multi','sticky']),
+        ('laser+multi+sticky', 'both', ['laser','multi','sticky','wide']),
+        ('sound-off-laser', 'laser', ['laser','wide','sticky','multi']),
+    ]
+    for name, how, powers in combos:
+        ctx, page, errs, bad = new_page(browser, 390, 844, mobile=True)
+        page.goto(BASE + '/classic-yarn/', wait_until='networkidle')
+        st1, st2 = setup_clear(page, powers, how, muted=(name.startswith('sound-off')))
+        rec_clear('chromium '+name, st1, st2)
+        rec('chromium '+name+' no page errors', not errs, '; '.join(errs[:6]))
+        ctx.close()
+
+    # Play through every level transition with the Ben-style leftover lasers
+    ctx, page, errs, bad = new_page(browser, 390, 844, mobile=True)
+    page.goto(BASE + '/classic-yarn/', wait_until='networkidle')
+    hook(page, '__yarnBreaker.start("easy")')
+    all_ok = True
+    details = []
+    for n in range(1, 11):
+        hook(page, '__yarnBreaker.skipBanner()')
+        hook(page, '__yarnBreaker.apply("laser")')
+        hook(page, '__yarnBreaker.apply("multi")')
+        hook(page, '__yarnBreaker.apply("sticky")')
+        hook(page, '__yarnBreaker.breakAllBut(1)')
+        hook(page, '__yarnBreaker.aimLasersAtLast(5)')
+        hook(page, '__yarnBreaker.unfreeze()')
+        page.wait_for_timeout(800)
+        st = hook(page, '__yarnBreaker.state()')
+        if n < 10:
+            ok = st and st['level']==n+1 and st['banner']>0 and len(st['bricks'])>0
+        else:
+            ok = st and st['state']=='over'
+        all_ok = all_ok and ok
+        details.append(f"after {n}: lv={st and st['level']} banner={st and round(st['banner'],2)} state={st and st['state']} bricks={st and len(st['bricks'])}")
+        if not ok:
+            break
+    rec('chromium auto-play all 10 level transitions', all_ok, '; '.join(details))
+    rec('chromium auto-play no page errors', not errs, '; '.join(errs[:6]))
+    ctx.close()
+
     # --- phone portrait + landscape ---
     for tag, w, h, mobile in (('phone', 390, 844, True), ('land', 844, 390, True)):
         ctx, page, errs, bad = new_page(browser, w, h, mobile=mobile)
@@ -308,6 +390,44 @@ with sync_playwright() as p:
         rec(f'{tag} no console errors', not errs, '; '.join(errs[:6]))
         ctx.close()
 
+    browser.close()
+
+    # --- same freeze cases in WebKit / iPhone-sized Safari ---
+    browser = p.webkit.launch()
+    for name, how, powers in combos:
+        ctx, page, errs, bad = new_page(browser, 390, 844, mobile=True)
+        page.goto(BASE + '/classic-yarn/', wait_until='networkidle')
+        st1, st2 = setup_clear(page, powers, how, muted=(name.startswith('sound-off')))
+        rec_clear('webkit '+name, st1, st2)
+        rec('webkit '+name+' no page errors', not errs, '; '.join(errs[:6]))
+        ctx.close()
+
+    ctx, page, errs, bad = new_page(browser, 390, 844, mobile=True)
+    page.goto(BASE + '/classic-yarn/', wait_until='networkidle')
+    hook(page, '__yarnBreaker.start("easy")')
+    all_ok = True
+    details = []
+    for n in range(1, 11):
+        hook(page, '__yarnBreaker.skipBanner()')
+        hook(page, '__yarnBreaker.apply("laser")')
+        hook(page, '__yarnBreaker.apply("multi")')
+        hook(page, '__yarnBreaker.apply("sticky")')
+        hook(page, '__yarnBreaker.breakAllBut(1)')
+        hook(page, '__yarnBreaker.aimLasersAtLast(5)')
+        hook(page, '__yarnBreaker.unfreeze()')
+        page.wait_for_timeout(800)
+        st = hook(page, '__yarnBreaker.state()')
+        if n < 10:
+            ok = st and st['level']==n+1 and st['banner']>0 and len(st['bricks'])>0
+        else:
+            ok = st and st['state']=='over'
+        all_ok = all_ok and ok
+        details.append(f"after {n}: lv={st and st['level']} banner={st and round(st['banner'],2)} state={st and st['state']} bricks={st and len(st['bricks'])}")
+        if not ok:
+            break
+    rec('webkit auto-play all 10 level transitions', all_ok, '; '.join(details))
+    rec('webkit auto-play no page errors', not errs, '; '.join(errs[:6]))
+    ctx.close()
     browser.close()
 
 ok = sum(1 for r in results if r[0])

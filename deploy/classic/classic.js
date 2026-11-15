@@ -82,9 +82,12 @@ function Arcade(o){
     b.addEventListener('contextmenu',function(e){e.preventDefault();});});
   var last=performance.now();A.t=0;
   function frame(now){var dt=Math.min(0.05,(now-last)/1000);last=now;
-    if(A.state==='play'){A.t+=dt;o.update(dt);}
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    o.draw(ctx);requestAnimationFrame(frame);}
+    try{
+      if(A.state==='play'){A.t+=dt;o.update(dt);}
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      o.draw(ctx);
+    }catch(err){try{console.warn('Arcade loop',err);}catch(e2){}}
+    requestAnimationFrame(frame);}
   o.reset(A.opt);A.startScreen();requestAnimationFrame(frame);
 }
 // Kitty face in the arcade art style: round head, pointy ears with pink insides, big eyes, pink nose, whiskers.
