@@ -1,6 +1,13 @@
 # Changelog
 
-## 2026-11-15 — Homepage redesign (approved release; production publication pending)
+## 2026-11-15 — Production release: homepage redesign and Kitty Tower
+
+- Published the approved release from commit `a4c6be3a49fb52a7fb2a8208a486526ce12ab566` to https://playkittyarcade.com using the existing Cloudflare Pages project. Deployment `fedc4ce6-0da0-4bd9-ad3b-0e5a4910f034` succeeded at 18:03 UTC.
+- Removed changing game totals throughout the redesigned homepage. Kitty Tower is available in Action, with both modes and its shared sticker integration.
+- Verified all 146 deployed files against the release, accounting for the existing domain-injected Cloudflare beacon. Live phone/desktop smoke checks passed in Chromium and WebKit, including play/pause/Home, earned progress, existing saves, and console/site-asset errors.
+- Preserved domains and hosting settings. The owner-only Sites playtest remains separate. See `docs/production-release-2026-11-15.md` for provenance, verification limits, and the prior deployment.
+
+## 2026-11-15 — Homepage redesign (released in the production deployment above)
 
 - Removed game totals from the hero, collection headings, category badges, and search announcements; earned sticker progress remains visible.
 - Grouped the collection into Create & Play, Puzzles, Action, and a distinct Classic Arcade section, with a dedicated Classic view and preserved category links.
@@ -10,7 +17,7 @@
 - Preserved favorite IDs and formats, including unknown IDs from other branches. Added cross-tab updates and in-memory behavior when saving is unavailable.
 - Added Chromium/WebKit homepage tests, including small-screen art visibility, control size, contrast, persistence, navigation, and future registry entries. See `docs/homepage-redesign.md` for screenshots and validation.
 
-## 2026-11-15 — Kitty Tower (approved release; production publication pending)
+## 2026-11-15 — Kitty Tower (released in the production deployment above)
 
 - Added a one-tap stacking game in Action with Little Builder and Tower Challenge, separate best heights, fair overlap clipping, perfect-streak recovery, cosmetic sway, and a garden-to-space journey.
 - Added touch/keyboard controls, restart confirmation, pause/auto-pause, reduced-motion support, responsive phone/tablet/desktop layouts, and a title-bearing 4:3 cover.
