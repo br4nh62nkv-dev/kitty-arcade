@@ -32,6 +32,9 @@ var CATALOG=[
   {id:'invaders-best',game:'invaders',title:'Mouse Hero',hint:'Set a new Invaders best'},
   {id:'mazecat-first',game:'mazecat',title:'Treat Hunter',hint:'Play Maze Cat'},
   {id:'mazecat-best',game:'mazecat',title:'Maze Master',hint:'Set a new Maze Cat best'},
+  {id:'tower-first',game:'tower',title:'First Tower',hint:'Stack your first floor in Kitty Tower'},
+  {id:'tower-ten',game:'tower',title:'Treetop Builder',hint:'Stack 10 floors in Kitty Tower'},
+  {id:'tower-twenty-five',game:'tower',title:'Cloud Climber',hint:'Stack 25 floors in Kitty Tower'},
   {id:'claw-first',game:'claw',title:'First Prize',hint:'Win a prize in Kitty Claw'},
   {id:'claw-golden',game:'claw',title:'Golden Prize',hint:'Win a rare golden toy'},
   {id:'claw-lucky',game:'claw',title:'Lucky Paw',hint:'Win 3 prizes in one round'},
@@ -44,10 +47,13 @@ var GAME_NAMES={
   catch:'Kitty Fish Catch',memory:'Kitty Memory',dressup:'Kitty Dress-Up',
   feed:'Feed the Kitty',wheres:"Where's Kitty?",yarn:'Yarn Breaker',
   pong:'Paw Pong',blocks:'Kitty Blocks',invaders:'Kitty Invaders',mazecat:'Maze Cat',
-  claw:'Kitty Claw',parade:'Kitten Parade'
+  tower:'Kitty Tower',claw:'Kitty Claw',parade:'Kitten Parade'
 };
 /* Unique inner pictures. All sit in a 64x64 viewBox, roughly 16-48. */
 var ICONS={
+  'tower-first':{bg:'#d6fbf0',shape:'square',svg:'<rect x="15" y="39" width="34" height="10" rx="3" fill="#26bcb0" stroke="#128d83"/><rect x="19" y="27" width="26" height="10" rx="3" fill="#9465e9" stroke="#6c43b2"/><rect x="23" y="15" width="18" height="10" rx="3" fill="#ffbf48" stroke="#cb8c20"/>'},
+  'tower-ten':{bg:'#dcf4ba',shape:'scallop',svg:'<path d="M28 48V26h8v22" fill="#bb8052" stroke="#89522f"/><circle cx="24" cy="24" r="10" fill="#62c66a"/><circle cx="38" cy="24" r="11" fill="#38b68e"/><circle cx="31" cy="17" r="10" fill="#8ddd61"/><rect x="17" y="43" width="30" height="9" rx="2" fill="#a078e9"/><path d="m32 11 2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#ffe38a"/>'},
+  'tower-twenty-five':{bg:'#d2edff',shape:'shield',svg:'<path d="M15 37c-7-11 8-20 15-13 4-15 24-10 23 3 12 4 8 16-2 16H20z" fill="#fff" stroke="#98c8ec" stroke-width="1.5"/><rect x="22" y="39" width="21" height="7" rx="2" fill="#ffb842"/><rect x="25" y="30" width="15" height="7" rx="2" fill="#9b71ea"/><path d="m33 13 2.3 5 5.5.5-4 4 1 5.5-4.8-2.8-4.8 2.8 1-5.5-4-4 5.5-.5z" fill="#ffce59" stroke="#dfa52c"/>'},
   'color-first-save':{bg:'#ffe7a3',shape:'circle',svg:
     '<ellipse cx="30" cy="34" rx="16" ry="13" fill="#f3d39a" stroke="#b07a32" stroke-width="1.6"/>'+
     '<circle cx="24" cy="34" r="4.2" fill="#f3d39a" stroke="#b07a32" stroke-width="1.6"/>'+

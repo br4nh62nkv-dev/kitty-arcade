@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-15 — Kitty Tower (feature branch; not merged or deployed)
+
+- Added a one-tap stacking game in Action with Little Builder and Tower Challenge, separate best heights, fair overlap clipping, perfect-streak recovery, cosmetic sway, and a garden-to-space journey.
+- Added touch/keyboard controls, restart confirmation, pause/auto-pause, reduced-motion support, responsive phone/tablet/desktop layouts, and a title-bearing 4:3 cover.
+- Reused the shared kitty atlas, sound preference, navigation/pause helper, celebrations, and sticker book. Added three Tower stickers without changing existing saves.
+- Added deterministic model checks and Chromium/WebKit browser coverage, including short landscape camera fit and paused rotation. Updated existing catalog-count checks for 16 games.
+- See `docs/kitty-tower.md` for controls, storage, screenshots, validation, and remaining device checks. Kitty Builder and the homepage redesign are not part of this PR.
+
 ## 2026-11-15 — Repository foundation (feature branch; not deployed)
 
 - Added root contributor instructions, local setup/testing documentation, and a saved-data inventory.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7357ec">
+<meta name="description" content="One tap, one more floor! Build a colorful tower with your kitty friends, from a sunny garden all the way to space.">
+<title>Kitty Tower | Kitty Arcade</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+<nav class="ka-nav" aria-label="Game controls">
+<a class="ka-home" href="../index.html#action">&larr; Kitty Arcade</a>
+<div class="ka-nav-actions"><button type="button" data-sfx-toggle></button><button type="button" id="pause" class="ka-btn">Pause</button></div>
+</nav>
+<div class="layout">
+<div class="game-heading"><div><p class="eyebrow">ONE TAP. ONE MORE FLOOR.</p><h1>Kitty Tower</h1></div><span id="modeLabel">Little Builder</span></div>
+<div class="scorebar" aria-label="Your tower">
+<div><span>FLOORS</span><strong id="floor">0</strong></div>
+<div><span>BEST <span id="bestMode">/ LITTLE BUILDER</span></span><strong id="best">0</strong></div>
+<div class="destination"><span>EXPLORING</span><strong id="world">Garden</strong></div>
+</div>
+<div class="stage" id="stage">
+<canvas id="game" width="400" height="500" tabindex="0" aria-label="Kitty Tower play area. Line up the moving block and tap, or press Space, to drop it." aria-describedby="hint"></canvas>
+<div class="height-marker" aria-hidden="true"><span id="progressLabel">Next: treetops</span><span class="progress-track"><span id="progressFill"></span></span></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+<div id="overlay" class="overlay">
+<section class="panel" aria-labelledby="overlayTitle">
+<p class="panel-kicker" id="overlayKicker">LET'S BUILD SOMETHING BIG</p>
+<h2 id="overlayTitle">How high can you go?</h2>
+<p id="overlayText">Line up the block. Tap to stack.<br>Take your kitty all the way to space!</p>
+<div id="modePicker" class="modes" role="group" aria-label="Choose a game mode">
+<button type="button" data-mode="little" aria-pressed="true"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 24h22v5H5zm3-8h16v5H8zm3-8h10v5H11z"/></svg></span><span><strong>Little Builder</strong><small>Big blocks. Gentle timing.</small></span><span class="selection" aria-hidden="true"></span></button>
+<button type="button" data-mode="challenge" aria-pressed="false"><span class="mode-icon challenge" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m18 2-13 17h9l-1 11 14-18h-10z"/></svg></span><span><strong>Tower Challenge</strong><small>Quicker blocks. Closer timing.</small></span><span class="selection" aria-hidden="true"></span></button>
+</div>
+<div id="resultStats" class="result-stats" hidden></div>
+<button type="button" id="primary" class="primary">Let's build!</button>
+<button type="button" id="secondary" class="secondary" hidden>Choose mode</button>
+<p class="panel-note" id="panelNote">Tap the play area or use Space / Enter.</p>
+</section>
+</div>
+</div>
+<div class="play-controls">
+<p id="hint">Line up the edges, then tap to drop.</p>
+<div class="button-row"><button type="button" id="drop" class="primary drop" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></svg>Drop block</button><button type="button" id="restart" class="restart" aria-label="Restart tower" title="Restart tower" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button></div>
+</div>
+</div>
+</main>
+<script src="../games.js"></script>
+<script src="../assets/sfx.js"></script>
+<script src="../assets/kitty-ui.js"></script>
+<script src="../assets/stickers.js"></script>
+<script src="../assets/celebrate.js"></script>
+<script src="model.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -19,6 +19,8 @@ These are existing localStorage keys, not a proposed replacement schema. Values 
 | `kittyMaze_best_<size>` | Fewest steps for that maze size (`small`, `medium`, `large`). |
 | `kittyClassic_<id>_best` | Legacy score key; also the current key for games without difficulty options. |
 | `kittyClassic_<id>_best_<option>` | Best score for games with difficulty options. IDs include `yarn`, `pong`, `blocks`, `invaders`, `maze`, `parade`, and `claw`; use actual engine IDs/options from source. |
+| `kittyarcade-kitty-tower-best-little` | Best floor height in Little Builder, stored as an integer string. |
+| `kittyarcade-kitty-tower-best-challenge` | Best floor height in Tower Challenge, stored separately as an integer string. |
 | `kittyClassic_pong_rally_<difficulty>` | Longest rally, separately for Easy and Hard. |
 | `kittyClassic_yarn_level_<difficulty>` | Highest Yarn Breaker level reached, separately by difficulty. |
 
@@ -27,3 +29,5 @@ The shared Classic engine reads a legacy score as a fallback for `legacyOpt` (de
 Racing also uses the scoped Cache Storage name `kitty-racing-v5` through `kitty-racing/sw.js`. Its activation cleanup targets only `kitty-racing-` caches. This offline cache is separate from localStorage progress. Do not broaden its cleanup to unrelated caches or change its scope without explicit need and offline-update validation.
 
 Before changing persistence, inspect the relevant reader and writer, seed realistic old data, exercise save/reload, and check unrelated keys remain intact. Document any new keys here. If migration is necessary, retain existing data and verify older saves; do not use global `localStorage.clear()`.
+
+Kitty Tower accepts nonnegative integer bests up to 1,000,000; malformed, negative, nonfinite, or implausibly large values fall back to zero in memory. It saves improvements after each landing, so leaving mid-run retains a best. No migration or existing key changes are needed. Tower awards `tower-first`, `tower-ten`, and `tower-twenty-five` through the existing sticker catalog and storage format.

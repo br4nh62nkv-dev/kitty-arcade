@@ -17,6 +17,7 @@ GAMES = [
     ('kitty-racing', 'Kitty Racing'),
     ('kitty-maze', 'Kitty Maze'),
     ('kitty-catch', 'Kitty Fish Catch'),
+    ('kitty-tower', 'Kitty Tower'),
     ('kitty-claw', 'Kitty Claw'),
     ('kitty-memory', 'Kitty Memory'),
     ('kitty-dressup', 'Kitty Dress-Up'),
@@ -46,11 +47,11 @@ def main():
         # ---- Homepage: games.js + stickers, no visual-card regression ----
         ctx, page, errs, bad = new_page(browser, 390, 844, True)
         page.goto(BASE + '/', wait_until='networkidle')
-        rec('home 15 games from list', page.locator('#grid .game').count() == 15)
+        rec('home 16 games from list', page.locator('#grid .game').count() == 16)
         rec('home sticker book', page.locator('#stickers').count() == 1 and page.locator('#stickerBook .sticker-slot').count() >= 20)
         rec('home stickers grouped by game', page.locator('#stickerBook .sticker-group').count() >= 10 and page.locator('#stickerBook .sticker-game').count() >= 10)
         rec('unearned stickers are silhouettes', page.evaluate("() => { const slots=[...document.querySelectorAll('#stickerBook .sticker-slot:not(.got)')]; if(!slots.length) return true; return slots.every(s => s.querySelector('svg')) && !document.querySelector('.sticker-empty'); }"))
-        rec('home games.js loaded', page.evaluate('() => !!(window.KITTY_GAMES && window.KITTY_GAMES.length===15)'))
+        rec('home games.js loaded', page.evaluate('() => !!(window.KITTY_GAMES && window.KITTY_GAMES.length===16)'))
         page.goto(BASE + '/#classic', wait_until='networkidle')
         ids = page.eval_on_selector_all('#grid .game', 'els => els.map(e => e.dataset.id)')
         rec('home #classic still works', ids == ['yarn', 'pong', 'blocks', 'invaders', 'mazecat', 'parade'], str(ids))

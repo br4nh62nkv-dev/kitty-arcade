@@ -13,8 +13,9 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - `tools/`: browser checks and page/art helper scripts.
 - [AGENTS.md](AGENTS.md): contribution and approval rules.
 - [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
+- [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 
-The catalog currently contains nine children's games and six Classic games. Preserve the existing covers and in-game artwork as the collection grows.
+The catalog currently contains ten children's games and six Classic games. Preserve the existing covers and in-game artwork as the collection grows.
 
 ## Run locally
 
@@ -50,7 +51,11 @@ Run selected suites, or include the older Classic checks:
 ```sh
 python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
+python tools/run_tests.py tower
+node tools/test_tower_model.cjs
 ```
+
+The optional Node command checks pure Tower geometry and 60/120 Hz simulation equivalence (Node 18+; no npm dependencies). The default browser run includes Tower.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its ten-minute limit. Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
@@ -60,6 +65,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `phase2` | Shared features, homepage, saved data, stickers, and broader game checks |
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
+| `tower` | Kitty Tower: both modes, stacking, persistence, mobile/tablet/desktop fit, pause, input, reduced motion, Chromium and WebKit |
 | `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |
 | `over` | Older five-game game-over checks; can take several minutes |
 
@@ -70,7 +76,7 @@ python tools/test_phase2.py http://127.0.0.1:8770 /tmp/kitty-phase2
 python tools/test_phase2.py --help
 ```
 
-Chromium defaults to Playwright's matching installed browser. Set `KITTY_CHROMIUM_EXECUTABLE` to use an explicit system executable (driver compatibility becomes your responsibility). Yarn's WebKit checks still require the Playwright WebKit installation. `PLAYWRIGHT_BROWSERS_PATH` can place downloaded browsers in a writable directory; use the same value during installation and testing.
+Chromium defaults to Playwright's matching installed browser. Set `KITTY_CHROMIUM_EXECUTABLE` to use an explicit system executable (driver compatibility becomes your responsibility). Yarn and Tower WebKit checks still require the Playwright WebKit installation. `PLAYWRIGHT_BROWSERS_PATH` can place downloaded browsers in a writable directory; use the same value during installation and testing.
 
 See [docs/testing-baseline.md](docs/testing-baseline.md) for the foundation review results and remaining gaps.
 
