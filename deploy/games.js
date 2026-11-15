@@ -6,6 +6,7 @@ var GAMES=[
   {id:'racing',name:'Kitty Racing',url:'kitty-racing/index.html',cover:'assets/covers/racing.webp',category:'action',tag:'Action',alt:'Kitty Racing'},
   {id:'maze',name:'Kitty Maze',url:'kitty-maze/index.html',cover:'assets/covers/maze.webp',category:'puzzles',tag:'Puzzles',alt:'Kitty Maze'},
   {id:'catch',name:'Kitty Fish Catch',url:'kitty-catch/index.html',cover:'assets/covers/catch.webp',category:'action',tag:'Action',alt:'Kitty Fish Catch'},
+  {id:'tower',name:'Kitty Tower',url:'kitty-tower/index.html',cover:'assets/covers/tower.webp',category:'action',tag:'Action',alt:'Kitty Tower'},
   {id:'claw',name:'Kitty Claw',url:'kitty-claw/index.html',cover:'assets/covers/claw.webp',category:'action',tag:'Action',alt:'Kitty Claw'},
   {id:'memory',name:'Kitty Memory',url:'kitty-memory/index.html',cover:'assets/covers/memory.webp',category:'puzzles',tag:'Puzzles',alt:'Kitty Memory'},
   {id:'dressup',name:'Kitty Dress-Up',url:'kitty-dressup/index.html',cover:'assets/covers/dressup.webp',category:'create',tag:'Create',alt:'Kitty Dress-Up'},
