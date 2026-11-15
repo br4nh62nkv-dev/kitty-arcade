@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Yarn Breaker power-ups, picture levels, saves, stickers, and layout checks."""
 import sys
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
 from test_support import test_options, launch_chromium
 
@@ -286,6 +286,17 @@ with sync_playwright() as p:
     rec('no 404s (desktop)', not bad, str(bad[:4]))
     ctx.close()
 
+    def wait_for_transition(page, level):
+        # WebKit can render fewer frames during startup; wait for state, not wall time.
+        # On timeout, keep the snapshot so the existing assertions report the failure.
+        try:
+            page.wait_for_function("""level => {
+              const s = window.__yarnBreaker.state();
+              return level === 10 ? s.state === 'over' : s.level === level + 1 && s.banner > 0;
+            }""", arg=level, timeout=5000, polling='raf')
+        except PlaywrightTimeoutError:
+            pass
+
     def setup_clear(page, powers, how, muted=False):
         page.evaluate(
             """(muted) => {
@@ -294,7 +305,7 @@ with sync_playwright() as p:
             }""",
             muted,
         )
-        hook(page, '__yarnBreaker.start("easy")')
+        page.evaluate('() => { __yarnBreaker.start("easy"); __yarnBreaker.freeze(); }')
         hook(page, '__yarnBreaker.skipBanner()')
         for pw in powers:
             hook(page, f'__yarnBreaker.apply("{pw}")')
@@ -307,9 +318,13 @@ with sync_playwright() as p:
             hook(page, '__yarnBreaker.aimLasersAtLast(6)')
             hook(page, '__yarnBreaker.aimBallsAtLast()')
         hook(page, '__yarnBreaker.unfreeze()')
-        page.wait_for_timeout(800)
+        wait_for_transition(page, 1)
         st1 = hook(page, '__yarnBreaker.state()')
-        page.wait_for_timeout(300)
+        try:
+            page.wait_for_function('banner => window.__yarnBreaker.state().banner < banner - 0.05',
+                                   arg=st1['banner'], timeout=2000, polling='raf')
+        except PlaywrightTimeoutError:
+            pass
         st2 = hook(page, '__yarnBreaker.state()')
         return st1, st2
 
@@ -352,7 +367,7 @@ with sync_playwright() as p:
         hook(page, '__yarnBreaker.breakAllBut(1)')
         hook(page, '__yarnBreaker.aimLasersAtLast(5)')
         hook(page, '__yarnBreaker.unfreeze()')
-        page.wait_for_timeout(800)
+        wait_for_transition(page, n)
         st = hook(page, '__yarnBreaker.state()')
         if n < 10:
             ok = st and st['level']==n+1 and st['banner']>0 and len(st['bricks'])>0
@@ -411,7 +426,7 @@ with sync_playwright() as p:
         hook(page, '__yarnBreaker.breakAllBut(1)')
         hook(page, '__yarnBreaker.aimLasersAtLast(5)')
         hook(page, '__yarnBreaker.unfreeze()')
-        page.wait_for_timeout(800)
+        wait_for_transition(page, n)
         st = hook(page, '__yarnBreaker.state()')
         if n < 10:
             ok = st and st['level']==n+1 and st['banner']>0 and len(st['bricks'])>0
