@@ -3,6 +3,8 @@
 const assert=require('node:assert/strict'),M=require('../deploy/kitty-builder-isometric/model.js');
 let count=0;
 function test(name,fn){fn();count++;console.log('OK '+name);}
+test('camera rotations and inverse preserve world coordinates at every angle',()=>{for(let turn=-4;turn<=8;turn++)for(const [x,y] of [[0,0],[6,6],[.5,5.5],[3.7,1.1],[-.2,7]]){const v=M.toView(x,y,turn),w=M.fromView(v.x,v.y,turn);assert.ok(Math.abs(w.x-x)<1e-9&&Math.abs(w.y-y)<1e-9);}});
+test('camera-relative nudges follow their displayed directions',()=>{for(let turn=0;turn<4;turn++)for(const [x,y] of M.DIRS){const world=M.viewDelta(x,y,4-turn),view=M.viewDelta(world.x,world.y,turn);assert.deepEqual(view,{x,y});}});
 test('example is valid and bridge has two distinct cells',()=>{assert.equal(M.validate(M.example()),'');assert.equal(M.cells(M.example()[3]).length,2);});
 test('unsupported bridges, overlap, protected spaces and out-of-bounds are rejected',()=>{
   for(const p of [{id:'i1',type:'bridge',x:2,y:2,rot:0},{id:'i1',type:'block',x:0,y:4,rot:0},{id:'i1',type:'block',x:4,y:1,rot:0},{id:'i1',type:'block',x:6,y:0,rot:0}])assert.ok(M.validate([p]));

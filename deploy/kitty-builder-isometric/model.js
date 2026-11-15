@@ -8,6 +8,10 @@
   const clone=x=>JSON.parse(JSON.stringify(x));
   const key=(x,y)=>x+','+y;
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  // Rotate points around the garden, without changing saved world coordinates.
+  function toView(x,y,turn=0){switch(((turn%4)+4)%4){case 1:return {x:SIZE-y,y:x};case 2:return {x:SIZE-x,y:SIZE-y};case 3:return {x:y,y:SIZE-x};default:return {x,y};}}
+  function fromView(x,y,turn=0){return toView(x,y,4-turn);}
+  function viewDelta(x,y,turn=0){const a=toView(0,0,turn),b=toView(x,y,turn);return {x:b.x-a.x,y:b.y-a.y};}
   function cells(p){
     const d=DIRS[p.rot];if(!d)return [];
     return Array.from({length:p.type==='bridge'?2:1},(_,i)=>({x:p.x+d[0]*i,y:p.y+d[1]*i}));
@@ -166,6 +170,6 @@
     drain(){const events=this.events;this.events=[];return events;}
     snapshot(){return clone({time:this.time,cat:this.cat,phase:this.phase,current:this.current,goal:this.goal,path:this.path,index:this.index,wait:this.wait,metrics:this.metrics,paused:this.paused});}
   }
-  const api={SIZE,LIMIT,STEP,DIRS,TYPES,GATE,FLOWER,clone,cells,validate,example,read,Editor,height,buildGraph,route,startId,lookout,Simulation};
+  const api={SIZE,LIMIT,STEP,DIRS,TYPES,GATE,FLOWER,clone,cells,validate,example,read,Editor,height,buildGraph,route,startId,lookout,Simulation,toView,fromView,viewDelta};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.IsoBuilder=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,5 +1,6 @@
 """Isometric experiment: real input, projection, traversal, saved-data isolation and lifecycle."""
 import json
+import os
 import sys
 from playwright.sync_api import sync_playwright
 from test_support import test_options, launch_chromium
@@ -19,10 +20,10 @@ def open_page(b,w=390,h=844,init=None):
     p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None);p.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
     p.goto(BASE+'/kitty-builder-isometric/',wait_until='networkidle');return c,p,errors
 def run(b,engine):
-    for name,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('tablet',768,1024),('desktop',1440,1000)]:
+    for name,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('small-landscape',667,375),('tablet',768,1024),('tablet-landscape',1024,768),('desktop',1440,1000)]:
         c,p,errors=open_page(b,w,h)
         rec(f'{engine} {name} no horizontal overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
-        rec(f'{engine} {name} all controls at least 44px',p.eval_on_selector_all('button:not([hidden]),select','els=>els.filter(e=>e.getBoundingClientRect().width).every(e=>e.getBoundingClientRect().height>=43.5)'))
+        rec(f'{engine} {name} all controls at least 44px',p.eval_on_selector_all('button:not([hidden]),select','els=>els.filter(e=>e.getBoundingClientRect().width).every(e=>e.getBoundingClientRect().height>=43.5&&e.getBoundingClientRect().width>=43.5)'))
         rec(f'{engine} {name} known example loaded',len(snap(p)['objects'])==5)
         a=point(p,2.5,4.5,1)
         hit=p.evaluate('a=>KittyIsometric.pick(a.x,a.y)',a)
@@ -30,6 +31,19 @@ def run(b,engine):
         for x,y in [(0,0),(5,0),(0,5),(5,5),(2,2)]:
             a=point(p,x+.5,y+.5)
             rec(f'{engine} {name} inverse projection {x},{y}',p.evaluate('a=>KittyIsometric.cell(a.x,a.y)',a)=={'x':x,'y':y})
+        original=snap(p)['objects']
+        for turn in range(4):
+            a=point(p,2.5,4.5,1);hit=p.evaluate('a=>KittyIsometric.pick(a.x,a.y)',a)
+            rec(f'{engine} {name} view {turn} correct raised picking',hit and hit['id']=='i2')
+            a=point(p,.5,5.5);rec(f'{engine} {name} view {turn} correct ground picking',p.evaluate('a=>KittyIsometric.cell(a.x,a.y)',a)=={'x':0,'y':5})
+            p.locator('#viewRight').click()
+        rec(f'{engine} {name} camera never moves pieces or dirties garden',snap(p)['objects']==original and not snap(p)['dirty'])
+        p.locator('[data-piece=block]').click()
+        place=p.locator('#place').bounding_box()
+        rec(f'{engine} {name} preview controls fit',place and place['y']>=0 and place['y']+place['height']<=h+1,place)
+        rec(f'{engine} {name} choosing a toy only previews',len(snap(p)['objects'])==5 and bool(snap(p)['ghost']))
+        p.screenshot(path=str(SHOT/f'{engine}-{name}-preview.png'),full_page=True)
+        p.locator('#cancel').click()
         p.screenshot(path=str(SHOT/f'{engine}-{name}-build.png'),full_page=True)
         p.locator('#play').click()
         bounds=p.locator('#pause').bounding_box();rec(f'{engine} {name} essential play controls in viewport',bounds and 0<=bounds['y'] and bounds['y']+bounds['height']<=h+1,bounds)
@@ -47,19 +61,31 @@ def run(b,engine):
     init='if(!sessionStorage.fixture){'+''.join('localStorage.setItem('+json.dumps(k)+','+json.dumps(v)+');' for k,v in keep.items())+'sessionStorage.fixture="1";}'
     c,p,errors=open_page(b,init=init)
     p.locator('[data-piece=block]').click();tap(p,1.5,1.5,touch=True)
-    rec(engine+' touch adds a block',len(snap(p)['objects'])==6)
+    rec(engine+' touch previews without committing',len(snap(p)['objects'])==5 and snap(p)['ghost']['x']==1)
+    p.locator('#place').click();rec(engine+' explicit Place adds a block',len(snap(p)['objects'])==6)
     p.locator('#undo').click();rec(engine+' undo returns to example',len(snap(p)['objects'])==5)
     p.locator('#redo').click();rec(engine+' redo restores block',len(snap(p)['objects'])==6)
-    p.locator('#select').click();tap(p,1.5,1.5,1,touch=True)
+    p.locator('#select').click()
+    a=point(p,1.5,1.5,1);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(a['x']+10,a['y']+10,steps=3)
+    p.locator('#garden').dispatch_event('pointercancel',{'pointerId':1,'isPrimary':True});p.mouse.up()
+    rec(engine+' cancelled pickup restores selection and buttons',snap(p)['selected']=='' and snap(p)['ghost'] is None and p.locator('#remove').is_disabled())
+    tap(p,1.5,1.5,1,touch=True)
     ident=snap(p)['selected'];rec(engine+' touch selects top face',bool(ident) and ident not in ['i1','i2','i3','i4','i5'])
     a=point(p,1.5,1.5,1);target=point(p,2.5,1.5,1)
     p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(target['x'],target['y'],steps=8);p.mouse.up()
-    moved=next(o for o in snap(p)['objects'] if o['id']==ident)
+    rec(engine+' raised drag previews without changing garden',snap(p)['ghost']['x']==2 and next(o for o in snap(p)['objects'] if o['id']==ident)['x']==1)
+    p.locator('#place').click();moved=next(o for o in snap(p)['objects'] if o['id']==ident)
     rec(engine+' raised drag retains finger offset',moved['x']==2 and moved['y']==1,moved)
     p.locator('#garden').focus();p.keyboard.press('ArrowDown')
+    rec(engine+' keyboard adjustment is only a preview',snap(p)['ghost']['y']==2 and next(o for o in snap(p)['objects'] if o['id']==ident)['y']==1)
+    p.keyboard.press('Enter')
     rec(engine+' keyboard moves selected piece in depth',next(o for o in snap(p)['objects'] if o['id']==ident)['y']==2)
-    p.keyboard.press('r');rec(engine+' keyboard turns selected piece',next(o for o in snap(p)['objects'] if o['id']==ident)['rot']==1)
-    p.keyboard.press('Control+z');rec(engine+' keyboard undo',next(o for o in snap(p)['objects'] if o['id']==ident)['rot']==0)
+    p.keyboard.press('r');rec(engine+' symmetric blocks need no orientation',next(o for o in snap(p)['objects'] if o['id']==ident)['rot']==0 and p.locator('#turn').is_disabled())
+    p.locator('#pieces').select_option('i5');p.locator('#garden').focus();p.keyboard.press('r')
+    rec(engine+' turning a ramp previews its direction',snap(p)['ghost']['rot']==2 and next(o for o in snap(p)['objects'] if o['id']=='i5')['rot']==1)
+    p.keyboard.press('Enter');rec(engine+' keyboard confirms ramp orientation',next(o for o in snap(p)['objects'] if o['id']=='i5')['rot']==2)
+    p.keyboard.press('Control+z');rec(engine+' keyboard undo restores ramp direction',next(o for o in snap(p)['objects'] if o['id']=='i5')['rot']==1)
+    p.locator('#pieces').select_option(ident);p.locator('#place').click()
     a=point(p,2.5,2.5,1);target=point(p,3.5,2.5,1);before=snap(p)['objects']
     p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(target['x'],target['y'],steps=5)
     p.locator('#garden').dispatch_event('pointercancel',{'pointerId':1,'isPrimary':True});p.mouse.up()
@@ -67,7 +93,23 @@ def run(b,engine):
     p.locator('#pieces').select_option('i2');p.locator('#remove').click()
     rec(engine+' bridge support cannot be removed',len(snap(p)['objects'])==6 and 'block at each end' in p.locator('#hint').inner_text())
     p.locator('[data-piece=bridge]').click();before=snap(p)['objects'];tap(p,.5,.5,touch=True)
-    rec(engine+' unsupported placement leaves garden intact',snap(p)['objects']==before)
+    rec(engine+' unsupported placement cannot be committed',snap(p)['objects']==before and p.locator('#place').is_disabled())
+    p.locator('#cancel').click()
+    p.locator('[data-piece=ramp]').click();before=snap(p)['objects']
+    rec(engine+' ramp explains low paw and high flag',all(word in p.locator('#toolNote').inner_text() for word in ['Paw','low','Flag','high']))
+    for rot in range(4):
+        p.locator('#turn').click();rec(engine+f' ramp orientation {rot+1} previews without moving pieces',snap(p)['ghost']['rot']==(rot+1)%4 and snap(p)['objects']==before)
+    p.screenshot(path=str(SHOT/f'{engine}-phone-orientation.png'),full_page=True);p.locator('#cancel').click()
+    # Screen-relative nudges and camera gestures must never mutate the stored construction.
+    p.locator('[data-piece=block]').click();tap(p,1.5,1.5,touch=True)
+    p.locator('#viewRight').click();before=snap(p);p.locator('[data-nudge="1,0"]').click();after=snap(p)
+    rec(engine+' nudge follows rotated camera',after['ghost']['x']==before['ghost']['x'] and after['ghost']['y']==before['ghost']['y']-1 and after['objects']==before['objects'])
+    p.locator('#zoomIn').click();rec(engine+' zoom enlarges garden',snap(p)['camera']['zoom']>1)
+    p.locator('#look').click();a=point(p,3,3);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(a['x']+40,a['y']+25,steps=5);p.mouse.up()
+    rec(engine+' Look drags view without editing pieces or preview',snap(p)['camera']['panX']>0 and snap(p)['objects']==before['objects'] and snap(p)['ghost']==after['ghost'])
+    a=point(p,3.5,2.5);rec(engine+' zoomed and panned projection remains accurate',p.evaluate('a=>KittyIsometric.cell(a.x,a.y)',a)=={'x':3,'y':2})
+    p.locator('#look').click();p.locator('#cancel').click();p.locator('#fit').click()
+    rec(engine+' Fit restores original camera',snap(p)['camera']=={'turn':0,'zoom':1,'panX':0,'panY':0})
     p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY)
     rec(engine+' save uses isolated versioned namespace',json.loads(saved)['version']==1 and len(json.loads(saved)['objects'])==6)
     p.reload();rec(engine+' save survives reload',len(snap(p)['objects'])==6)
@@ -82,6 +124,7 @@ def run(b,engine):
     rec(engine+' paused rotation preserves simulation',snap(p)['simulation']==before)
     p.locator('#pause').click();p.evaluate("window.dispatchEvent(new Event('blur'))")
     rec(engine+' window blur automatically pauses',snap(p)['simulation']['paused'])
+    before=snap(p)['simulation'];p.locator('#viewRight').click();p.locator('#zoomIn').click();rec(engine+' camera controls preserve paused simulation',snap(p)['simulation']==before)
     p.locator('#pause').click();p.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))")
     rec(engine+' hidden page automatically pauses',snap(p)['simulation']['paused'])
     p.evaluate("delete document.hidden")
@@ -98,10 +141,24 @@ def run(b,engine):
     c,p,errors=open_page(b,init="Object.defineProperty(Storage.prototype,'setItem',{value(){throw new DOMException('blocked','SecurityError')}})")
     p.locator('#save').click();rec(engine+' unavailable storage allows play',snap(p)['storageBlocked']);p.locator('#play').click();rec(engine+' unavailable storage does not break simulation',bool(snap(p)['simulation']) and not errors);c.close()
 
+def capture_demo(b):
+    c=b.new_context(viewport={'width':1024,'height':850},record_video_dir=str(SHOT/'video'),record_video_size={'width':1024,'height':850})
+    c.add_init_script("localStorage.setItem('kittyArcadeMuted','1')")
+    p=c.new_page();p.goto(BASE+'/kitty-builder-isometric/',wait_until='networkidle');video=p.video
+    p.locator('#viewRight').click();p.wait_for_timeout(600);p.locator('#zoomIn').click();p.wait_for_timeout(500)
+    p.locator('#look').click();a=point(p,3,3);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(a['x']+30,a['y']+20,steps=12);p.mouse.up();p.wait_for_timeout(400);p.locator('#look').click()
+    p.locator('[data-piece=ramp]').click();tap(p,2.5,2.5);p.locator('[data-nudge="1,0"]').click();p.locator('#turn').click();p.wait_for_timeout(600)
+    p.screenshot(path=str(SHOT/'desktop-controls.png'));p.locator('#place').click();p.locator('#fit').click();p.locator('#play').click()
+    p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.lookouts>0',timeout=12000);p.mouse.move(10,10);p.screenshot(path=str(SHOT/'desktop-lookout.png'))
+    p.locator('#pause').click();p.wait_for_timeout(600);p.locator('#pause').click();p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.flowers>0',timeout=12000)
+    p.wait_for_timeout(500);p.locator('#play').click();p.locator('#save').click();p.wait_for_timeout(500);c.close();video.save_as(str(SHOT/'controls-demo.webm'))
+
 with sync_playwright() as p:
     for name,launch in [('chromium',lambda:launch_chromium(p)),('webkit',p.webkit.launch)]:
         b=launch()
-        try:run(b,name)
+        try:
+            run(b,name)
+            if name=='chromium' and os.environ.get('KITTY_ISO_CAPTURE_DEMO')=='1':capture_demo(b)
         finally:b.close()
 print(f'{sum(results)}/{len(results)} checks passed',flush=True)
 sys.exit(0 if all(results) else 1)
