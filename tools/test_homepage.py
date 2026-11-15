@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Homepage navigation, collections, saving, accessibility, and small-screen regressions."""
 import os
+import re
 import sys
 from playwright.sync_api import sync_playwright
 from test_support import test_options, launch_chromium
@@ -79,11 +80,7 @@ def run(browser,engine):
         rec(f'{engine} {label} eager image budget stays bounded',page.locator('#grid img:not([loading=lazy])').count()<=4)
         load_covers(page)
         rec(f'{engine} {label} all original covers load',page.locator('#grid img').count()==len(catalog_ids))
-        contrast=page.evaluate("""() => {
-          const lum=color=>{const v=color.match(/[0-9.]+/g).slice(0,3).map(Number).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return v[0]*.2126+v[1]*.7152+v[2]*.0722;};
-          return [...document.querySelectorAll('.group-count')].map(el=>{const s=getComputedStyle(el),a=lum(s.color),b=lum(s.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);});
-        }""")
-        rec(f'{engine} {label} category count text contrast',all(r>=4.5 for r in contrast),contrast)
+        rec(f'{engine} {label} game totals omitted',not re.search(r'\b\d+\s+(?:kitty games|kids games|games?|classics?|arcade favorites)\b',page.locator('body').inner_text(),re.I))
         page.screenshot(path=str(SHOT/f'{engine}-{label}.png'))
         if label in ('phone','desktop'):
             page.screenshot(path=str(SHOT/f'{engine}-{label}-full.png'),full_page=True)
@@ -130,9 +127,9 @@ def run(browser,engine):
     page.go_back();rec(f'{engine} Back restores category',all(page.locator('#grid .game').nth(i).get_attribute('data-cat')=='puzzles' for i in range(len(ids(page)))))
     # Search stays scoped, handles apostrophes/tokens, and never injects HTML.
     page.locator('[data-filter=all]').click();search(page,"where kitty")
-    rec(f'{engine} token search finds apostrophe title',ids(page)==['wheres'])
+    rec(f'{engine} token search finds apostrophe title without totals',ids(page)==['wheres'] and page.locator('#announcement').inner_text()=='Matching games shown.')
     search(page,'<img src=x onerror=alert(1)>')
-    rec(f'{engine} untrusted search is plain input',page.locator('#emptyState').is_visible() and page.locator('#grid img').count()==0 and page.locator('img[src=x]').count()==0)
+    rec(f'{engine} untrusted search is plain input',page.locator('#emptyState').is_visible() and page.locator('#grid img').count()==0 and page.locator('img[src=x]').count()==0 and page.locator('#announcement').inner_text()=='No games found.')
     rec(f'{engine} empty search disables random navigation',page.locator('#surprise').is_disabled())
     page.locator('#resetFilters').click()
     rec(f'{engine} empty-state reset restores games',set(ids(page))==catalog_ids and page.locator('#gameSearch').input_value()=='')

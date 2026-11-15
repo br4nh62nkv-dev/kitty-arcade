@@ -75,8 +75,7 @@ function groupSection(group,games,budget){
   if(group.id==='classic'){const badge=document.createElement('span');badge.className='classic-eyebrow';badge.textContent='THE CLASSIC CORNER';words.appendChild(badge);}
   const title=document.createElement('h3');title.id='group-'+group.id;title.textContent=group.title;
   const hint=document.createElement('p');hint.textContent=group.hint;words.append(title,hint);section.setAttribute('aria-labelledby',title.id);
-  const count=document.createElement('span');count.className='group-count';count.textContent=games.length+(games.length===1?' game':' games');
-  heading.append(symbol,words,count);
+  heading.append(symbol,words);
   const grid=document.createElement('div');grid.className='games';
   // One eager-image budget across all groups; growing collections remain lazy below it.
   games.forEach(game=>{const eager=budget.remaining>0;if(eager)budget.remaining--;grid.appendChild(card(game,!eager));});
@@ -95,8 +94,6 @@ function updateArea(){
   $('heroTitle').innerHTML=classic?'Classic<br><span>Arcade</span>':'Pick a game.<br><span>Let’s play!</span>';
   $('heroKicker').textContent=classic?'OLD FAVORITES. NEW HIGH SCORES.':'LITTLE PAWS. BIG ADVENTURES.';
   $('heroLead').innerHTML=classic?'Retro favorites for older kids<br>and grown-ups, too.':'A world of kitty games, made for little imaginations.';
-  const count=GAMES.filter(g=>((g.category||g.cat)==='classic')===classic).length;
-  $('heroCount').textContent=count+(classic?' arcade favorites':' kitty games')+' · No ads. No sign-ups.';
   $('gameSearch').placeholder=classic?'Find a classic':'Find a game';
   $('gridTitle').textContent=query.trim()?'Search results':classic?'Ready for another round?':filter==='all'?'Find your next favorite':GROUPS.find(g=>g.id===filter).title;
   $('viewKicker').textContent=classic?'A LITTLE NOSTALGIA. A LOT OF KITTY.':'SOMETHING FOR EVERY LITTLE IMAGINATION';
@@ -112,8 +109,6 @@ function render(){
   $('toggleSearch').setAttribute('aria-expanded',String(searchOpen));
   $('toggleSearch').setAttribute('aria-label',searchOpen?'Close search':'Find a game');
   $('toggleSearch').title=searchOpen?'Close search':'Find a game';$('resetFilters').textContent=filter==='classic'?'Show all classics':'Show all games';
-  const kids=visible.filter(g=>(g.category||g.cat)!=='classic').length;
-  $('resultsCount').textContent=filter==='all'&&!query.trim()?kids+' kids games + '+(visible.length-kids)+' classics':visible.length+(visible.length===1?' game':' games');
   $('surprise').disabled=surprisePool().length===0;renderFavorites();
 }
 function setFilter(next,fromHash=false){
@@ -140,7 +135,7 @@ function renderStickers(){
 }
 document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{setFilter(btn.dataset.filter);sound('click');}));
 document.querySelectorAll('[data-area]').forEach(a=>a.addEventListener('click',event=>{event.preventDefault();query='';$('gameSearch').value='';setFilter(a.dataset.area==='classic'?'classic':'all');sound('click');}));
-$('gameSearch').addEventListener('input',()=>{query=$('gameSearch').value;render();$('announcement').textContent=visibleGames().length+' games found.';});
+$('gameSearch').addEventListener('input',()=>{query=$('gameSearch').value;render();$('announcement').textContent=visibleGames().length?'Matching games shown.':'No games found.';});
 $('gameSearch').addEventListener('search',()=>{query=$('gameSearch').value;render();});
 document.querySelector('.search').addEventListener('submit',event=>event.preventDefault());
 $('toggleSearch').addEventListener('click',()=>{searchOpen=!searchOpen;if(!searchOpen){query='';$('gameSearch').value='';}render();if(searchOpen)$('gameSearch').focus();});

@@ -2,6 +2,7 @@
 
 ## 2026-11-15 — Homepage redesign (feature branch; not merged or live)
 
+- Removed game totals from the hero, collection headings, category badges, and search announcements; earned sticker progress remains visible.
 - Grouped the collection into Create & Play, Puzzles, Action, and a distinct Classic Arcade section, with a dedicated Classic view and preserved category links.
 - Added larger, clearer game cards, optional search, a new compressed kitty-crew illustration, and responsive layouts. Existing game covers and game code are unchanged.
 - Kept Surprise Me within the selected category/search; its default pool contains children's games. Classic view picks Classic games.
