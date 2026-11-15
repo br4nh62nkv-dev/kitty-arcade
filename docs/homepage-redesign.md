@@ -1,6 +1,6 @@
 # Homepage redesign — review guide
 
-Branch: `codex/homepage-redesign`, originally based on main at `7eb4548`. Following owner playtesting and approval to go live, it now includes Kitty Tower PR #4 (`61f2fac`) for one combined release. The homepage portion changes the landing page and adds one illustration; Tower's own game files, registry entry, and shared integrations are described in [kitty-tower.md](kitty-tower.md). Production publication still requires access to the existing Cloudflare Pages account.
+Branch: `codex/homepage-redesign`, originally based on main at `7eb4548`. Following owner playtesting and approval to go live, it now includes Kitty Tower PR #4 (`61f2fac`) for one combined release. The homepage portion changes the landing page and adds one illustration; Tower's own game files, registry entry, and shared integrations are described in [kitty-tower.md](kitty-tower.md). Published to the existing Cloudflare Pages project at https://playkittyarcade.com on 2026-11-15. See [production-release-2026-11-15.md](production-release-2026-11-15.md) for deployment provenance and live verification.
 
 ## What changes for players
 
