@@ -22,32 +22,32 @@ var LEVELS=[
     '...ggggggg...'
   ]},
   {name:'Heart',map:[
-    '...aa...aa...',
-    '..aaaa.aaaa..',
-    '.aaaaaaaaaaa.',
+    '..aaa...aaa..',
+    '.aaaaa.aaaaa.',
+    'aaaaaaaaaaaaa',
+    'aaaaaaaaaaaaa',
     '.aaaaaaaaaaa.',
     '..aaaaaaaaa..',
     '...aaaaaaa...',
     '....aaaaa....',
     '.....aaa.....',
-    '......a......',
-    '.............'
+    '......a......'
   ]},
   {name:'Fish',map:[
     '.....eeeee...',
     '...eeeeeeeee.',
-    '..bdeeeeeeWoe.',
-    '.bbdeeeeeeee.',
+    '.bbdeeeeeeWo.',
+    '.bbdeeeeeee..',
     '..bdeeeeeee..',
     '...eeeeeee...',
-    '..b....ee....',
-    '.b......e....',
-    'b............',
+    '..b..........',
+    '.b...........',
+    '.............',
     '.............'
   ]},
   {name:'Paw Print',map:[
     '.aa.aa.aa.aa.',
-    'aaa.aa.aa.aaa',
+    '.aa.aa.aa.aa.',
     '.............',
     '....aaaaa....',
     '...aaaaaaa...',
@@ -59,15 +59,15 @@ var LEVELS=[
   ]},
   {name:'Yarn Ball',map:[
     '.....jjj.....',
-    '...jjwwjjj...',
-    '..jjwjjjwjj..',
+    '...jjjjjjj...',
+    '..jjjwjjjjj..',
+    '.jjjwjjjjwjj.',
     '.jjwjjjjjwjj.',
-    '.jwjjjjjjwjj.',
     '.jjwjjjjjwjj.',
     '.jjjwjjjwjjj.',
-    '..jjjwwjjj...',
+    '..jjjjwjjjj..',
     '...jjjjjjj...',
-    '.....jj.www.'
+    '.....jjjwww..'
   ]},
   {name:'Mouse',map:[
     '....aa.aa....',
@@ -76,10 +76,10 @@ var LEVELS=[
     '..iiiiiiiik..',
     '...iiiiiii...',
     '....iiiii....',
-    '.....ik......',
-    '......ikkkk..',
-    '.......k.....',
-    '........kkk..'
+    '.....ikk.....',
+    '......kkkkk..',
+    '..........k..',
+    '.........kk..'
   ]},
   {name:'Rainbow',map:[
     '....aaaaa....',
@@ -107,10 +107,10 @@ var LEVELS=[
   ]},
   {name:'Star',map:[
     '......c......',
-    '......c......',
     '.....ccc.....',
+    '....ccccc....',
+    '...ccccccc...',
     'ccccccccccccc',
-    '.ccccccccccc.',
     '..ccccccccc..',
     '...ccccccc...',
     '..ccc.c.ccc..',
@@ -119,14 +119,14 @@ var LEVELS=[
   ]},
   {name:'Flower',map:[
     '......a......',
-    '..a...a...a..',
     '....aaaaa....',
-    '.a.aaaaaaa.a.',
+    '..aaaaaaaaa..',
+    '.aaaaaaaaaaa.',
     '..aaaCCCaaa..',
-    '.a.aaaaaaa.a.',
+    '.aaaaaaaaaaa.',
+    '..aaaaaaaaa..',
     '....aaaaa....',
-    '..a..ddd..a..',
-    '......d......',
+    '.....ddd.....',
     '......d......'
   ]}
 ];
@@ -571,9 +571,6 @@ function draw(c){
   g.addColorStop(0,'#2a1d58');g.addColorStop(0.55,'#4a3488');g.addColorStop(1,'#6a4fb6');
   c.fillStyle=g;c.fillRect(0,0,W,H);
   KStars(c,W,H,A.t*12);
-  // soft moon, kept below the picture so it does not cover bricks
-  c.fillStyle='rgba(255,240,200,.14)';c.beginPath();c.arc(318,268,28,0,7);c.fill();
-  c.fillStyle='rgba(255,240,200,.4)';c.beginPath();c.arc(318,268,16,0,7);c.fill();
 
   c.fillStyle='rgba(255,255,255,.16)';c.fillRect(0,0,W,28);
   c.fillStyle='#fff';c.font='bold 14px ui-rounded,system-ui';c.textAlign='left';c.textBaseline='alphabetic';
@@ -654,10 +651,8 @@ function pose(kind,arg){
   banner=0;drops=[];lasers=[];parts=[];powers={};laserAcc=0;
   if(kind==='falling'){
     goLevel(2,false,true);
-    // knock a few heart bricks out so the pile looks mid-play
-    bricks=bricks.filter(function(r,i){return i%7!==0;});
-    spawnDrop('multi',180,210);
-    spawnDrop('laser',250,160);
+    spawnDrop('multi',150,250);
+    spawnDrop('laser',230,220);
     paddle.x=180;serve();
   }else if(kind==='multi'){
     goLevel(4,false,true);

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-15 — Yarn Breaker layout polish (preview only)
+
+These changes are on the preview site only. They have not been merged to the live site.
+
+- **Yarn Breaker**: the heart picture is now a clean, even heart. The paw print, yarn ball, star, flower, fish, and mouse pictures were tidied so they are easier to recognize. A leftover decorative moon on the right side of the board, which looked like a stray gray circle, was removed.
+
+
 ## 2026-11-15 — Yarn Breaker power-ups and picture levels (preview only)
 
 These changes are on the preview site only. They have not been merged to the live site.
