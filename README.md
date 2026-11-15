@@ -15,7 +15,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 
-The catalog currently contains ten children's games and six Classic games. Preserve the existing covers and in-game artwork as the collection grows.
+The catalog grows through `deploy/games.js`; the homepage organizes it automatically. Preserve the existing covers and in-game artwork as the collection grows.
 
 ## Run locally
 
@@ -55,7 +55,7 @@ python tools/run_tests.py tower
 node tools/test_tower_model.cjs
 ```
 
-The optional Node command checks pure Tower geometry and 60/120 Hz simulation equivalence (Node 18+; no npm dependencies). The default browser run includes Tower.
+The optional Node command checks pure Tower geometry and 60/120 Hz simulation equivalence (Node 18+; no npm dependencies). The default browser run includes Tower and the homepage.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its ten-minute limit. Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 

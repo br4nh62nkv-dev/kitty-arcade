@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-11-15 — Homepage redesign (feature branch; not merged or live)
+## 2026-11-15 — Homepage redesign (approved release; production publication pending)
 
 - Removed game totals from the hero, collection headings, category badges, and search announcements; earned sticker progress remains visible.
 - Grouped the collection into Create & Play, Puzzles, Action, and a distinct Classic Arcade section, with a dedicated Classic view and preserved category links.
@@ -10,7 +10,7 @@
 - Preserved favorite IDs and formats, including unknown IDs from other branches. Added cross-tab updates and in-memory behavior when saving is unavailable.
 - Added Chromium/WebKit homepage tests, including small-screen art visibility, control size, contrast, persistence, navigation, and future registry entries. See `docs/homepage-redesign.md` for screenshots and validation.
 
-## 2026-11-15 — Kitty Tower (feature branch; not merged or deployed)
+## 2026-11-15 — Kitty Tower (approved release; production publication pending)
 
 - Added a one-tap stacking game in Action with Little Builder and Tower Challenge, separate best heights, fair overlap clipping, perfect-streak recovery, cosmetic sway, and a garden-to-space journey.
 - Added touch/keyboard controls, restart confirmation, pause/auto-pause, reduced-motion support, responsive phone/tablet/desktop layouts, and a title-bearing 4:3 cover.

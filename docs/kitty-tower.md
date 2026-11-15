@@ -1,6 +1,6 @@
 # Kitty Tower — review guide
 
-Branch: `codex/kitty-tower`, based on main at `7eb4548`. This delivers Kitty Tower only. No deployment or merge is part of this work; Kitty Builder and the homepage redesign are paused.
+Originally developed on `codex/kitty-tower` from main at `7eb4548`. Following owner playtesting, the unchanged Tower commit `61f2fac` is included in the combined `codex/homepage-redesign` release. See [homepage-redesign.md](homepage-redesign.md) for current release status. Kitty Builder remains deferred.
 
 ## Play locally
 
@@ -95,4 +95,4 @@ Other modified files: `tools/run_tests.py` (Tower suite/default), `tools/test_ph
 2. Let children try the first minute of Little Builder; tune speed/tolerance only after observing their timing. No actual child playtest has been performed here.
 3. Review the four scenes, kitty reactions, and generated cover for the desired art polish. Further bespoke background detail can follow feedback without changing stacking rules.
 
-No known functional failures remain in the automated checks. Challenge deliberately has no instability-collapse mechanic; its faster, narrower placements and stronger cosmetic sway provide difficulty without an unexplained failure. The preview is for owner playtesting; there is no claim of full real-device QA. Do not start Kitty Builder or resume the homepage redesign without the owner's next direction.
+No known functional failures remain in the automated checks. Challenge deliberately has no instability-collapse mechanic; its faster, narrower placements and stronger cosmetic sway provide difficulty without an unexplained failure. The preview is for owner playtesting; there is no claim of full real-device QA. Kitty Builder remains deferred. After owner playtesting, Tower was combined with the approved homepage redesign for release; see [homepage-redesign.md](homepage-redesign.md) for current integration and release status.
