@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-15 — Repository foundation (feature branch; not deployed)
+
+- Added root contributor instructions, local setup/testing documentation, and a saved-data inventory.
+- Added pinned Playwright test dependencies, shared portable browser/screenshot configuration, and a local-server test runner with failure exit codes.
+- Updated all six browser-check entry points; corrected the older Classic homepage selector and made the older game-over/pause checks report failures to automation.
+- Documented validation results and remaining device/browser gaps in `docs/testing-baseline.md`.
+- No game source, artwork, saved-data format, or deployment configuration changed.
+
 ## 2026-11-15 — Yarn Breaker freeze after clearing a level (preview only)
 
 These changes are on the preview site only. They have not been merged to the live site.

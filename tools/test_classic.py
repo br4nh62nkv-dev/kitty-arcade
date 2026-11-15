@@ -1,17 +1,18 @@
-import sys,asyncio
+import sys
+from test_support import test_options, launch_chromium
 from playwright.sync_api import sync_playwright
-BASE=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8765'
-OUT='/workspace/kitty-arcade/classic-screens'
+BASE, OUT = test_options("classic")
 games={'classic-yarn':['ArrowLeft','ArrowRight',' '],'classic-pong':['ArrowLeft','ArrowRight'],'classic-blocks':['ArrowLeft','ArrowUp','ArrowRight',' ','ArrowDown'],'classic-invaders':['ArrowLeft',' ','ArrowRight'],'classic-maze':['ArrowLeft','ArrowUp','ArrowRight','ArrowDown']}
 fail=[]
 with sync_playwright() as p:
-  b=p.chromium.launch()
+  b=launch_chromium(p)
   for vp,opts in [('desktop',dict(viewport={'width':1280,'height':900})),('phone',dict(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2))]:
     ctx=b.new_context(**opts);pg=ctx.new_page();errs=[]
     pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None);pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(BASE+'/index.html');pg.wait_for_timeout(500)
-    n=pg.locator('#classic a.game').count();print(vp,'home links',n)
-    pg.locator('#classic').screenshot(path=f'{OUT}/home-classic-{vp}.png')
+    pg.goto(BASE+'/#classic');pg.wait_for_timeout(500)
+    n=pg.locator('#grid .game').count();print(vp,'home links',n)
+    if n != 6: fail.append(vp+' Classic catalog count')
+    pg.locator('#grid').screenshot(path=f'{OUT}/home-classic-{vp}.png')
     for g,keys in games.items():
       pg.goto(f'{BASE}/{g}/index.html');pg.wait_for_timeout(300)
       pg.screenshot(path=f'{OUT}/{g}-{vp}-start.png')
@@ -46,3 +47,5 @@ with sync_playwright() as p:
     ctx.close()
   b.close()
 print('FAIL' if fail else 'ALL OK',fail)
+
+sys.exit(1 if fail else 0)

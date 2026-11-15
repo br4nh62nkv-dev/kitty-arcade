@@ -1,15 +1,11 @@
 #!/usr/bin/env python3
 """Yarn Breaker power-ups, picture levels, saves, stickers, and layout checks."""
-import os
 import sys
-from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-os.environ.setdefault('PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS','1')
-BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8773'
-SHOT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path('/workspace/kitty-arcade/review-screens/yarn-breaker')
-SHOT.mkdir(parents=True, exist_ok=True)
-CHROME = '/usr/bin/google-chrome'
+from test_support import test_options, launch_chromium
+
+BASE, SHOT = test_options("yarn_breaker")
 results = []
 
 def rec(name, ok, detail=''):
@@ -103,7 +99,7 @@ def start_easy(page):
     hook(page, '__yarnBreaker.skipBanner()')
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--disable-dev-shm-usage'])
+    browser = launch_chromium(p)
 
     # --- desktop play / power-ups / levels / saves ---
     ctx, page, errs, bad = new_page(browser, 1280, 800)
