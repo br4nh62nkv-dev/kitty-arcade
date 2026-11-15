@@ -1,6 +1,6 @@
 # Kitty Builder: isometric experiment
 
-An independent, playable 2.5D experiment on `codex/kitty-builder-isometric`, based on main `5e72e4c4e79c1140ba0b487efecc9b6a44981c6f`. It tests isometric construction before converting the larger Builder prototype. The prepared control revision adds quarter-turn views, zoom, panning, explicit placement previews, and orientation markers. The private playtest currently hosts the initial version; publishing the revised controls awaits express owner approval. Neither Builder PR has been merged, and the public website remains unchanged.
+An independent, playable 2.5D experiment on `codex/kitty-builder-isometric`, based on main `5e72e4c4e79c1140ba0b487efecc9b6a44981c6f`. It tests isometric construction before converting the larger Builder prototype. The published control revision adds quarter-turn views, zoom, panning, explicit placement previews, and orientation markers. The owner-only private playtest hosts this revision alongside the original 2D Builder. Neither Builder PR has been merged, and the public website remains unchanged.
 
 ## Private playtest
 
@@ -9,7 +9,9 @@ An independent, playable 2.5D experiment on `codex/kitty-builder-isometric`, bas
 
 Sign in with the owning ChatGPT account. Both versions use separate save keys on the same origin; existing creations stay available in the original Builder.
 
-Initial build published on 2026-11-15 at 20:59 UTC through Sites. Deployment `appgdep_6afa1d2bbb7c81918c9f90cc50625e59` succeeded; saved version `appgprj_6af9ce260d608191aa4cf1e5127db735~appgver_c623e1732e2c819187ebdc7822841ff4`. Hosted source commit `3dbe4a1cec2909139303de881c308c8d94f99e36` adds only the five experiment files from game commit `301bfffb65ef3536222d6b754f870bdebf3dc549`. All 154 existing runtime files were preserved byte-for-byte; all 159 packaged runtime files and the hosting identity were verified against the pushed source. Sharing remains owner-only, with no groups or external visitors. The existing homepage still opens the original Builder; use the direct isometric link above for the initial experiment. The camera/orientation revision is reviewed in the screenshots and demo below, and is not hosted yet.
+Initial build published on 2026-11-15 at 20:59 UTC through Sites. Deployment `appgdep_6afa1d2bbb7c81918c9f90cc50625e59` succeeded; saved version `appgprj_6af9ce260d608191aa4cf1e5127db735~appgver_c623e1732e2c819187ebdc7822841ff4`. Hosted source commit `3dbe4a1cec2909139303de881c308c8d94f99e36` added only the five experiment files from game commit `301bfffb65ef3536222d6b754f870bdebf3dc549`.
+
+The owner expressly approved the camera/orientation revision, published on 2026-11-15 at 21:55 UTC. Deployment `appgdep_6afa2a36e5fc8191bad58481b8ed44a4` succeeded; saved version `appgprj_6af9ce260d608191aa4cf1e5127db735~appgver_baef4f68b6248191a47d7cf5a9ce2e64`. Hosted source `a1d201f1072bbc12d40c1301310adcfd5381808a` updates only the five experiment files to tested game commit `54dd4da21ed300ca20aff1f5aa47e18de33c24b1`. All 154 other runtime files remain byte-for-byte unchanged; all 159 packaged files and hosting identity were verified against pushed source. Sharing remains owner-only, with no groups or external visitors. The existing homepage still opens the original Builder; use the direct isometric link above for the revised experiment.
 
 The completed experiment browser checks and model checks apply to the tested game build. Publication was verified by the native successful deployment result and exact package checks. An authenticated hosted-browser check was unavailable in the publishing environment.
 

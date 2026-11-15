@@ -1,12 +1,13 @@
 # Changelog
 
-## 2026-11-15 — Isometric Builder control improvements (feature branch; private update awaiting approval)
+## 2026-11-15 — Isometric Builder control improvements (private playtest; not merged or released publicly)
 
 - Added four camera angles, zoom, bounded panning in an explicit Look mode, and Fit to restore the view. Picking, draw order, kitty facing, and move directions follow the camera.
 - Replaced immediate placement with a visible draft, large directional nudge buttons, Turn, and Place/Done confirmation. Cancel leaves the construction unchanged. Moved the toy palette next to the garden and kept preview controls visible on tested phone layouts.
 - Added a low-end paw, high-end flag, and climbing arrow to ramp previews, plus endpoint markers for bridges. Labelled View and Turn piece separately; symmetric blocks no longer offer a misleading Turn action. Existing saved orientations remain intact.
 - Preserved the existing save format and original 2D Builder. Camera changes do not edit saved constructions or advance paused play. Added model/browser coverage and refreshed the review screenshots/demo in `docs/kitty-builder-isometric.md`.
 - Passed 19 model checks and 492 Chromium/WebKit browser checks across eight screen sizes, covering camera transforms, picking, orientation, explicit placement, gesture cancellation, paused view changes, and existing saved-data preservation.
+- Published the expressly approved control/orientation update to the existing owner-only playtest at 21:55 UTC. Deployment `appgdep_6afa2a36e5fc8191bad58481b8ed44a4` succeeded from hosted source `a1d201f1072bbc12d40c1301310adcfd5381808a`, containing tested game commit `54dd4da21ed300ca20aff1f5aa47e18de33c24b1`. All 154 other runtime files, including original Builder, were preserved exactly. GitHub main and the public website remain unchanged.
 
 ## 2026-11-15 — Kitty Builder isometric experiment (private playtest; not merged or released publicly)
 
