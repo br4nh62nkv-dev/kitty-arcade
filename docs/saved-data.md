@@ -21,6 +21,7 @@ These are existing localStorage keys, not a proposed replacement schema. Values 
 | `kittyClassic_<id>_best_<option>` | Best score for games with difficulty options. IDs include `yarn`, `pong`, `blocks`, `invaders`, `maze`, `parade`, and `claw`; use actual engine IDs/options from source. |
 | `kittyarcade-kitty-tower-best-little` | Best floor height in Little Builder, stored as an integer string. |
 | `kittyarcade-kitty-tower-best-challenge` | Best floor height in Tower Challenge, stored separately as an integer string. |
+| `kittyarcade-kitty-builder-playground-v1` | One active playground: JSON with schema `version:1` and an `objects` array of `{id,type,x,y,flip}`. Design only; no simulated movement is saved. |
 | `kittyClassic_pong_rally_<difficulty>` | Longest rally, separately for Easy and Hard. |
 | `kittyClassic_yarn_level_<difficulty>` | Highest Yarn Breaker level reached, separately by difficulty. |
 
@@ -31,3 +32,9 @@ Racing also uses the scoped Cache Storage name `kitty-racing-v5` through `kitty-
 Before changing persistence, inspect the relevant reader and writer, seed realistic old data, exercise save/reload, and check unrelated keys remain intact. Document any new keys here. If migration is necessary, retain existing data and verify older saves; do not use global `localStorage.clear()`.
 
 Kitty Tower accepts nonnegative integer bests up to 1,000,000; malformed, negative, nonfinite, or implausibly large values fall back to zero in memory. It saves improvements after each landing, so leaving mid-run retains a best. No migration or existing key changes are needed. Tower awards `tower-first`, `tower-ten`, and `tower-twenty-five` through the existing sticker catalog and storage format.
+
+Kitty Builder autosaves committed edits after a short debounce, provides explicit Save, and flushes pending edits on page hide. The active design belongs to this browser/origin. There is no cross-device or cross-tab conflict-resolution promise. Undo/Redo is in-memory only and bounded to 40 edits. New asks before replacing the active design; undoing New restores it and autosaves the restoration.
+
+Builder accepts only its six known piece types, finite bounded coordinates, boolean orientation and safe unique IDs. It caps input JSON at 65,536 characters and the world at 40 objects. Supported pieces are recovered independently of save ordering; malformed/overlapping/unsupported entries are left out with a notice. Unreadable data opens a usable example and is replaced only after subsequent editing or an explicit save/reset. A newer schema is protected from autosave; explicit Save asks before overwriting it. Denied/quota-limited storage leaves editing and play usable in memory. No other game keys are reset or migrated.
+
+Builder adds builder-first-save (successful nonempty construction save) and builder-bouncy (actual kitty/trampoline interaction) to the existing sticker catalog and unchanged sticker record format. Challenge rewards are deferred with the challenge mode.

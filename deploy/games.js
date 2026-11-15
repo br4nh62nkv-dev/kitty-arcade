@@ -3,6 +3,7 @@
 'use strict';
 var GAMES=[
   {id:'color',name:'Color Kitty',url:'color-kitty/index.html',cover:'assets/covers/color.webp',category:'create',tag:'Create',alt:'Color Kitty'},
+  {id:'builder',name:'Kitty Builder',url:'kitty-builder/index.html',cover:'assets/covers/builder.webp',category:'create',tag:'Create',alt:'Kitty Builder',description:'Build a playground for your kitty crew'},
   {id:'racing',name:'Kitty Racing',url:'kitty-racing/index.html',cover:'assets/covers/racing.webp',category:'action',tag:'Action',alt:'Kitty Racing'},
   {id:'maze',name:'Kitty Maze',url:'kitty-maze/index.html',cover:'assets/covers/maze.webp',category:'puzzles',tag:'Puzzles',alt:'Kitty Maze'},
   {id:'catch',name:'Kitty Fish Catch',url:'kitty-catch/index.html',cover:'assets/covers/catch.webp',category:'action',tag:'Action',alt:'Kitty Fish Catch'},

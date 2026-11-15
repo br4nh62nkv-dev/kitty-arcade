@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-15 — Kitty Builder Free Build prototype (feature branch; not merged or hosted)
+
+- Added an independent garden construction sandbox with blocks, ramps, bridges, slides, trampolines and toy balls. Includes tap/drag placement, support rules, selection, flip/copy/delete, undo/redo, confirmed New/example reset and Build/Play switching.
+- Added two animated kitty personalities, predictable surface movement, sit-and-slide behavior, bounded bounces, rolling/colliding toys and a small celebration. Fixed-step simulation keeps structures and saved designs separate.
+- Added versioned local saving, safe recovery, protected newer saves, storage-failure behavior, shared navigation/sound/pause, a title-bearing compressed cover and two existing-system stickers.
+- Added pure model and Chromium/WebKit acceptance checks, including touch, responsive layouts, saved-data preservation and pause/rotation. See docs/kitty-builder.md for scope, evidence, files and review priorities. Challenges and named save slots remain deferred.
+
 ## 2026-11-15 — Supplied Claw and Parade cover art (feature branch; not merged or live)
 
 - Replaced the homepage cards for Kitty Claw and Kitten Parade with the owner-supplied artwork, optimized to 800×600 WebP without cropping the composition.
