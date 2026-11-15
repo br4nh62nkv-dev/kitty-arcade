@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-15 — Supplied Claw and Parade cover art (feature branch; not merged or live)
+
+- Replaced the homepage cards for Kitty Claw and Kitten Parade with the owner-supplied artwork, optimized to 800×600 WebP without cropping the composition.
+- Used new content-hashed asset URLs for fresh browser loads. Previous cover files remain available; gameplay, game IDs, routes, categories, and saved progress are unchanged.
+- Passed 382 homepage checks in Chromium/WebKit and reviewed actual phone/desktop card screenshots in `docs/cover-art-screenshots/`.
+
 ## 2026-11-15 — Production release: homepage redesign and Kitty Tower
 
 - Published the approved release from commit `a4c6be3a49fb52a7fb2a8208a486526ce12ab566` to https://playkittyarcade.com using the existing Cloudflare Pages project. Deployment `fedc4ce6-0da0-4bd9-ad3b-0e5a4910f034` succeeded at 18:03 UTC.
