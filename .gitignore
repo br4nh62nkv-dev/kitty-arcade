@@ -10,3 +10,9 @@ pack-check.png
 .wrangler/
 .env
 .dev.vars
+
+# Local Python setup and browser-test artifacts
+/.venv/
+__pycache__/
+*.pyc
+/review-screens/

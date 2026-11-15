@@ -1,11 +1,89 @@
 # Kitty Arcade
 
-Kitty Arcade is a free, cat-themed browser game site, live at https://playkittyarcade.com.
+Kitty Arcade is a free, cat-themed browser game collection at https://playkittyarcade.com. The main games are designed primarily for ages 4–8, with a separate Classic Arcade area for older players. There are no ads, accounts, or tracking.
 
-- `deploy/` is the live site. Each game has its own folder, and `classic/` and `assets/` hold the shared files.
-- `chatgpt-starter-pack/` has the brief and a one-file example game to give ChatGPT when drafting new games.
-- `tools/` holds page and test helper scripts.
+## Repository map
 
-Deploy (Cloudflare Pages project `kitty-arcade`):
+- `deploy/`: static website served by Cloudflare Pages. Each game has its own folder.
+- `deploy/games.js`: homepage game catalog, IDs, covers, categories, and addresses.
+- `deploy/assets/`: shared artwork, sound, celebrations, stickers, and navigation/pause helpers.
+- `deploy/classic/`: shared Classic game engine and styling (also used by Kitty Claw).
+- `deploy/kitty-racing/`: Racing, including its scoped service worker and offline assets.
+- `chatgpt-starter-pack/`: game brief and example for drafting games. Existing local artwork and shared JS/CSS are appropriate for repository implementations.
+- `tools/`: browser checks and page/art helper scripts.
+- [AGENTS.md](AGENTS.md): contribution and approval rules.
+- [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
 
-    npx wrangler pages deploy deploy --project-name kitty-arcade --branch main
+The catalog currently contains nine children's games and six Classic games. Preserve the existing covers and in-game artwork as the collection grows.
+
+## Run locally
+
+The site has no build step or runtime package installation. The root `package.json` is metadata only; there is no npm test script. From the repository root, using Python 3.10 or later:
+
+```sh
+python3 -m http.server 8770 --bind 127.0.0.1 --directory deploy
+```
+
+Open http://127.0.0.1:8770. Use HTTP rather than opening HTML files directly. Saved progress belongs to a browser profile and origin (scheme, host, and port); local progress is separate from production. Service workers require localhost or HTTPS.
+
+## Browser checks
+
+Create a local Python environment and install the pinned browser driver and matching browsers:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r tools/requirements-test.txt
+python -m playwright install chromium webkit
+```
+
+On Windows, activate with `.venv\Scripts\activate`. On Linux, Playwright may also require OS libraries; use `python -m playwright install-deps chromium webkit` where authorized.
+
+Run the maintained regression suites with an automatically started loopback server on a temporary port:
+
+```sh
+python tools/run_tests.py
+```
+
+Run selected suites, or include the older Classic checks:
+
+```sh
+python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
+python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
+```
+
+All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its ten-minute limit. Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
+
+| Suite | Coverage |
+| --- | --- |
+| `phase1` | Earlier gameplay fixes, phone/landscape fit, touch target sizes, pause, and Memory restart regression |
+| `phase2` | Shared features, homepage, saved data, stickers, and broader game checks |
+| `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
+| `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
+| `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |
+| `over` | Older five-game game-over checks; can take several minutes |
+
+Each suite also accepts an existing server URL and an optional screenshot directory:
+
+```sh
+python tools/test_phase2.py http://127.0.0.1:8770 /tmp/kitty-phase2
+python tools/test_phase2.py --help
+```
+
+Chromium defaults to Playwright's matching installed browser. Set `KITTY_CHROMIUM_EXECUTABLE` to use an explicit system executable (driver compatibility becomes your responsibility). Yarn's WebKit checks still require the Playwright WebKit installation. `PLAYWRIGHT_BROWSERS_PATH` can place downloaded browsers in a writable directory; use the same value during installation and testing.
+
+See [docs/testing-baseline.md](docs/testing-baseline.md) for the foundation review results and remaining gaps.
+
+These suites contain historical selectors, fixed game-count assertions, test hooks, and some shallow checks. Passing them does not establish complete coverage. Expand WebKit coverage and check real iPhone/iPad Safari for touch, rotation, audio unlocking, picture downloads, and offline updates. Desktop and mobile emulation checks are not real-device results.
+
+## Development and releases
+
+Create a separate feature branch from current `main` for each approved project. Check related remote branches and open PRs before overlapping edits, including `chatgpt/color-kitty` and `chatgpt/wheres-kitty`. Preserve their work and all existing progress. A feature branch or draft PR does not authorize merging or deployment.
+
+Cloudflare Pages project: `kitty-arcade`; output directory: `deploy/`. Deployment requires express approval, including preview hosting. For an explicitly approved production deployment only:
+
+```sh
+npx wrangler pages deploy deploy --project-name kitty-arcade --branch main
+```
+
+GitHub `main`, a branch preview, and the live website can differ. Historical changelog entries marked “preview only” are not authoritative deployment records; verify the deployed commit separately when planning a release.

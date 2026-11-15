@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Phase 1 fix-first checks for Kitty Arcade (preview branch)."""
 import sys
-from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8770'
-SHOT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path('/workspace/kitty-arcade/review-screens/phase1')
-SHOT.mkdir(parents=True, exist_ok=True)
-CHROME = '/usr/bin/google-chrome'
+from test_support import test_options, launch_chromium
+
+BASE, SHOT = test_options("phase1")
 
 results = []
 
@@ -323,7 +321,7 @@ def regression(page, path, label, must_see):
 def main():
     classic = ['classic-yarn', 'classic-pong', 'classic-blocks', 'classic-invaders', 'classic-maze', 'classic-parade', 'kitty-claw']
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--disable-dev-shm-usage'])
+        browser = launch_chromium(p)
 
         # ---- Phone 390x844 ----
         ctx, page, errs = new_page(browser, 390, 844, mobile=True)

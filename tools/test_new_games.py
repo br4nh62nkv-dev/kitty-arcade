@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Kitty Claw and Kitten Parade: play, save, stickers, layout, and no-emoji checks."""
 import sys
-from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8770'
-SHOT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path('/workspace/kitty-arcade/review-screens/claw-parade')
-SHOT.mkdir(parents=True, exist_ok=True)
-CHROME = '/usr/bin/google-chrome'
+from test_support import test_options, launch_chromium
+
+BASE, SHOT = test_options("new_games")
 results = []
 
 def rec(name, ok, detail=''):
@@ -96,7 +94,7 @@ def existing_intact(page):
 
 def main():
     with sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--disable-dev-shm-usage'])
+        browser = launch_chromium(p)
 
         # ---- Homepage cards ----
         ctx, page, errs, bad = new_page(browser, 390, 844, True)

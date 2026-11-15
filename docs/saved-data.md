@@ -1,0 +1,29 @@
+# Saved data contracts
+
+These are existing localStorage keys, not a proposed replacement schema. Values are strings; “JSON” below means JSON encoded into that string. Data is device/browser/origin specific. Preserve key spelling, game IDs, scene/template ordering, item IDs, and fallback behavior. Do not clear storage to recover from an individual malformed record. Storage may be unavailable or full; games should remain playable.
+
+| Key or pattern | Current value and meaning |
+| --- | --- |
+| `kitty-racing` | JSON object: `cat`, `world`, `sound`, `skill`, `races`, `outfit`, `garage`. Preserve nested progress and upgrades. |
+| `kittyarcade-favorites` | JSON array of catalog game ID strings. |
+| `kittyarcade-stickers` | JSON object keyed by sticker ID; earned records include timestamp/title. Preserve existing IDs and earned entries. |
+| `kittyArcadeMuted` | `'1'` means muted, `'0'` means unmuted; absent defaults to sound enabled. |
+| `kittyarcade-color-kitty-<template>` | PNG data URL for each colored page (`tabby`, `fluffy`, `curious`). |
+| `kittyarcade-color-kitty-selected` | Selected template ID. |
+| `kittyarcade-wheres-kitty-progress` | JSON array of three arrays of found kitty indexes, in scene order: forest, town, beach. |
+| `kitty-dressup-outfit` | JSON object mapping clothing slots to item IDs. |
+| `kittyCatch_best_goal` | Best completion time in seconds for the goal mode; lower is better. |
+| `kittyCatch_best_timed` | Best fish count for timed mode; higher is better. |
+| `kittyMemory_best_<pairs>` | Fewest moves for that pair count (4, 6, or 10). |
+| `kittyFeed_best_wrongs`, `kittyFeed_best_time` | Paired best record: fewest wrong choices, then fastest time in seconds. |
+| `kittyMaze_best_<size>` | Fewest steps for that maze size (`small`, `medium`, `large`). |
+| `kittyClassic_<id>_best` | Legacy score key; also the current key for games without difficulty options. |
+| `kittyClassic_<id>_best_<option>` | Best score for games with difficulty options. IDs include `yarn`, `pong`, `blocks`, `invaders`, `maze`, `parade`, and `claw`; use actual engine IDs/options from source. |
+| `kittyClassic_pong_rally_<difficulty>` | Longest rally, separately for Easy and Hard. |
+| `kittyClassic_yarn_level_<difficulty>` | Highest Yarn Breaker level reached, separately by difficulty. |
+
+The shared Classic engine reads a legacy score as a fallback for `legacyOpt` (default `normal`) when that option's score is absent/zero. Preserve that fallback; do not silently reassign old scores to Easy. Kitty Claw uses this same engine/key family despite being in the children's collection.
+
+Racing also uses the scoped Cache Storage name `kitty-racing-v5` through `kitty-racing/sw.js`. Its activation cleanup targets only `kitty-racing-` caches. This offline cache is separate from localStorage progress. Do not broaden its cleanup to unrelated caches or change its scope without explicit need and offline-update validation.
+
+Before changing persistence, inspect the relevant reader and writer, seed realistic old data, exercise save/reload, and check unrelated keys remain intact. Document any new keys here. If migration is necessary, retain existing data and verify older saves; do not use global `localStorage.clear()`.
