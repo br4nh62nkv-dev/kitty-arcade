@@ -22,6 +22,8 @@ var CATALOG=[
   {id:'wheres-all',game:'wheres',title:'All Found',hint:'Finish every scene'},
   {id:'yarn-first',game:'yarn',title:'Yarn Champ',hint:'Play Yarn Breaker'},
   {id:'yarn-best',game:'yarn',title:'Brick Breaker',hint:'Set a new Yarn best'},
+  {id:'yarn-level5',game:'yarn',title:'Level Five',hint:'Reach level 5 in Yarn Breaker'},
+  {id:'yarn-clear',game:'yarn',title:'All Pictures',hint:'Clear every Yarn Breaker picture'},
   {id:'pong-first',game:'pong',title:'Rally Start',hint:'Play Paw Pong'},
   {id:'pong-best',game:'pong',title:'Long Rally',hint:'Set a new longest rally'},
   {id:'blocks-first',game:'blocks',title:'Stack Star',hint:'Play Kitty Blocks'},
@@ -136,6 +138,15 @@ var ICONS={
     '<rect x="22" y="24" width="16" height="10" rx="1.5" fill="#ffa0bc" stroke="#b01848" stroke-width="1.3"/>'+
     '<circle cx="40" cy="20" r="8" fill="#ff6f9c" stroke="#b01848" stroke-width="1.3"/>'+
     '<path d="M34 18c4 3 8 3 12 0M34 22c4 3 8 3 12 0" fill="none" stroke="#fff0f5" stroke-width="1"/>'},
+  'yarn-level5':{bg:'#fff0c8',shape:'shield',svg:
+    '<rect x="16" y="18" width="32" height="28" rx="4" fill="#ffe27d" stroke="#a07410" stroke-width="1.6"/>'+
+    '<path d="M27 24v16M27 24h7c4 0 6 2 6 5s-2 5-6 5h-7" fill="none" stroke="#7a4a10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'},
+  'yarn-clear':{bg:'#e8ddff',shape:'scallop',svg:
+    '<path d="M16 36c4-12 10-16 16-16s12 4 16 16" fill="none" stroke="#ff8fab" stroke-width="3.2" stroke-linecap="round"/>'+
+    '<path d="M18 38c4-10 9-13 14-13s10 3 14 13" fill="none" stroke="#ffe27d" stroke-width="3.2" stroke-linecap="round"/>'+
+    '<path d="M20 40c3-8 7-10 12-10s9 2 12 10" fill="none" stroke="#7cc8ff" stroke-width="3.2" stroke-linecap="round"/>'+
+    '<circle cx="32" cy="46" r="6" fill="#ff6f9c" stroke="#b01848" stroke-width="1.3"/>'+
+    '<path d="M28 45c3 2 5 2 8 0" fill="none" stroke="#fff0f5" stroke-width="1"/>'},
   'pong-first':{bg:'#d4f5e6',shape:'square',svg:
     '<rect x="14" y="36" width="36" height="10" rx="5" fill="#2f8f6a" stroke="#145a3e" stroke-width="1.6"/>'+
     '<circle cx="40" cy="24" r="7" fill="#fff4c8" stroke="#c49a20" stroke-width="1.5"/>'+

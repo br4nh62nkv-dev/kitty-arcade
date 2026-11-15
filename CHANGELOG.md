@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-15 — Yarn Breaker power-ups and picture levels (preview only)
+
+These changes are on the preview site only. They have not been merged to the live site.
+
+- **Yarn Breaker**: broken bricks sometimes drop friendly gifts you catch with your paw: a bigger paddle, three yarn balls, a slower ball, a sticky paw for aiming, laser whiskers, and a rare extra life. A small timer shows which gift is active. There are 10 picture levels (cat face, heart, fish, paw print, yarn ball, mouse, rainbow, castle, star, and flower). Some bricks need two hits and show a crack after the first. A "Level N!" sign appears between pictures. Easy stays slower and drops more gifts. Your best score is still saved the same way, and a highest level is saved too. New stickers for reaching level 5 and for clearing every picture.
+
+
 ## 2026-11-14 — Kitty Claw and Kitten Parade art polish (preview only)
 
 These changes are on the preview site only. They have not been merged to the live site.
