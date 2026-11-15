@@ -5,7 +5,7 @@ These are existing localStorage keys, not a proposed replacement schema. Values 
 | Key or pattern | Current value and meaning |
 | --- | --- |
 | `kitty-racing` | JSON object: `cat`, `world`, `sound`, `skill`, `races`, `outfit`, `garage`. Preserve nested progress and upgrades. |
-| `kittyarcade-favorites` | JSON array of catalog game ID strings. |
+| `kittyarcade-favorites` | JSON array of game ID strings. The homepage preserves unknown IDs (including games added on other branches) when toggling a known favorite; no schema change or pruning occurs. Failed writes keep favorites usable for the current visit. |
 | `kittyarcade-stickers` | JSON object keyed by sticker ID; earned records include timestamp/title. Preserve existing IDs and earned entries. |
 | `kittyArcadeMuted` | `'1'` means muted, `'0'` means unmuted; absent defaults to sound enabled. |
 | `kittyarcade-color-kitty-<template>` | PNG data URL for each colored page (`tabby`, `fluffy`, `curious`). |

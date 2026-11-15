@@ -62,6 +62,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
 | `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |
 | `over` | Older five-game game-over checks; can take several minutes |
+| `homepage` | Homepage groups, search, category links, favorites, stickers, storage failures, and mobile/desktop Chromium/WebKit checks |
 
 Each suite also accepts an existing server URL and an optional screenshot directory:
 
@@ -87,3 +88,11 @@ npx wrangler pages deploy deploy --project-name kitty-arcade --branch main
 ```
 
 GitHub `main`, a branch preview, and the live website can differ. Historical changelog entries marked “preview only” are not authoritative deployment records; verify the deployed commit separately when planning a release.
+
+## Homepage review
+
+[Homepage review guide](docs/homepage-redesign.md) includes screenshots, behavior changes, validation, and coordination with Kitty Tower. Run its focused suite with:
+
+```sh
+python3 tools/run_tests.py homepage
+```

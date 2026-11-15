@@ -10,6 +10,7 @@ from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over')
+SUITES += ('homepage',)
 
 
 class QuietHandler(SimpleHTTPRequestHandler):

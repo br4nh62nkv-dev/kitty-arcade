@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-15 — Homepage redesign (feature branch; not merged or live)
+
+- Grouped the collection into Create & Play, Puzzles, Action, and a distinct Classic Arcade section, with a dedicated Classic view and preserved category links.
+- Added larger, clearer game cards, optional search, a new compressed kitty-crew illustration, and responsive layouts. Existing game covers and game code are unchanged.
+- Kept Surprise Me within the selected category/search; its default pool contains children's games. Classic view picks Classic games.
+- Made the existing sticker book expandable, with a collected count and picture preview. Deep links open it, and returning from a game refreshes earned stickers.
+- Preserved favorite IDs and formats, including unknown IDs from other branches. Added cross-tab updates and in-memory behavior when saving is unavailable.
+- Added Chromium/WebKit homepage tests, including small-screen art visibility, control size, contrast, persistence, navigation, and future registry entries. See `docs/homepage-redesign.md` for screenshots and validation.
+
 ## 2026-11-15 — Repository foundation (feature branch; not deployed)
 
 - Added root contributor instructions, local setup/testing documentation, and a saved-data inventory.
