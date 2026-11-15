@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-11-15 — Isometric Builder control improvements (feature branch)
+## 2026-11-15 — Isometric Builder control improvements (feature branch; private update awaiting approval)
 
 - Added four camera angles, zoom, bounded panning in an explicit Look mode, and Fit to restore the view. Picking, draw order, kitty facing, and move directions follow the camera.
 - Replaced immediate placement with a visible draft, large directional nudge buttons, Turn, and Place/Done confirmation. Cancel leaves the construction unchanged. Moved the toy palette next to the garden and kept preview controls visible on tested phone layouts.
