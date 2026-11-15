@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7854ce">
+<meta name="robots" content="noindex">
+<title>Kitty Builder · Isometric Garden | Kitty Arcade</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+<header><a class="home-link" href="../index.html#create">← Kitty Arcade</a><div><button data-sfx-toggle type="button"></button><button id="help" type="button" aria-label="How to build">Help</button></div></header>
+<section class="heading"><div><p class="eyebrow">A LITTLE GARDEN. BIG IDEAS.</p><h1>Kitty Builder</h1></div><span class="badge">Isometric experiment</span></section>
+<div class="workspace">
+<section class="garden" aria-label="Construction garden">
+<div class="stage"><canvas id="garden" tabindex="0" aria-label="Isometric garden. Choose a piece, then tap an empty diamond. Tap or drag pieces to move them." aria-describedby="hint"></canvas><span class="stage-label" id="stageLabel">BUILD &amp; EXPLORE</span><div id="paused" hidden><strong>Taking a little break</strong><span>Tap Resume when you’re ready.</span></div></div>
+<div class="playbar"><p id="hint" role="status" aria-live="polite">Try the garden! Pip follows the golden dots.</p><button id="play" class="primary" type="button">Let Pip play</button><button id="pause" type="button" hidden>Pause</button></div>
+</section>
+<section class="tools" aria-label="Building tools">
+<div class="tool-heading"><h2>Your toy box</h2><button id="select" type="button" aria-pressed="true">Move</button></div>
+<div class="tray" role="group" aria-label="Choose a building piece"><button type="button" data-piece="block" aria-pressed="false"><span class="icon"></span><strong>Block</strong></button><button type="button" data-piece="ramp" aria-pressed="false"><span class="icon"></span><strong>Ramp</strong></button><button type="button" data-piece="bridge" aria-pressed="false"><span class="icon"></span><strong>Bridge</strong></button></div>
+<p class="tool-note" id="toolNote">Tap a piece to pick it up. Drag it to a new diamond.</p>
+<label class="piece-label" for="pieces">Picked piece</label><select id="pieces"><option value="">Choose a piece in the garden</option></select>
+<div class="pair"><button id="turn" type="button">Turn</button><button id="remove" type="button">Put away</button></div>
+<div class="pair"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button></div>
+<div class="save-row"><button id="save" type="button">Save garden</button><button id="new" type="button">New garden</button></div>
+<p id="saveState" class="save-note">Your experiment saves only in this browser.</p>
+</section>
+</div>
+<p class="footer-note">One small garden, one curious kitty. Fixed camera · Blocks, ramps &amp; bridges.</p>
+</main>
+<dialog id="dialog"><form method="dialog"><h2 id="dialogTitle">Let’s build!</h2><p id="dialogText"></p><div id="newChoices" hidden><button id="empty" type="button">Empty garden</button><button id="example" type="button">Example garden</button></div><button id="confirm" type="button" hidden>Replace saved experiment</button><button id="close" value="close" class="primary">Keep building</button></form></dialog>
+<script src="../assets/sfx.js"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/celebrate.js"></script><script src="model.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body></html>

@@ -21,6 +21,7 @@ These are existing localStorage keys, not a proposed replacement schema. Values 
 | `kittyClassic_<id>_best_<option>` | Best score for games with difficulty options. IDs include `yarn`, `pong`, `blocks`, `invaders`, `maze`, `parade`, and `claw`; use actual engine IDs/options from source. |
 | `kittyarcade-kitty-tower-best-little` | Best floor height in Little Builder, stored as an integer string. |
 | `kittyarcade-kitty-tower-best-challenge` | Best floor height in Tower Challenge, stored separately as an integer string. |
+| `kittyarcade-kitty-builder-isometric-v1` | Independent experimental garden: version 1 JSON with `objects` containing safe `id`, `type`, integer `x`/`y`, and quarter-turn `rot`. Saved explicitly; no 2D garden conversion. See [experiment guide](kitty-builder-isometric.md). |
 | `kittyClassic_pong_rally_<difficulty>` | Longest rally, separately for Easy and Hard. |
 | `kittyClassic_yarn_level_<difficulty>` | Highest Yarn Breaker level reached, separately by difficulty. |
 

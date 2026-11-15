@@ -14,6 +14,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [AGENTS.md](AGENTS.md): contribution and approval rules.
 - [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
+- [Kitty Builder isometric experiment](docs/kitty-builder-isometric.md): separate trial route, controls, demo, preservation, and scope.
 
 The catalog grows through `deploy/games.js`; the homepage organizes it automatically. Preserve the existing covers and in-game artwork as the collection grows.
 
@@ -53,9 +54,11 @@ python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
 node tools/test_tower_model.cjs
+python tools/run_tests.py builder_iso
+node tools/test_builder_iso_model.cjs
 ```
 
-The optional Node command checks pure Tower geometry and 60/120 Hz simulation equivalence (Node 18+; no npm dependencies). The default browser run includes Tower and the homepage.
+The optional Node commands check Tower geometry and the isometric Builder surface graph, persistence, and 60/120 Hz simulation equivalence (Node 18+; no npm dependencies). The default browser run includes Tower and the homepage; the independent Builder experiment uses its explicit suite.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its ten-minute limit. Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
@@ -69,6 +72,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |
 | `over` | Older five-game game-over checks; can take several minutes |
 | `homepage` | Homepage groups, search, category links, favorites, stickers, storage failures, and mobile/desktop Chromium/WebKit checks |
+| `builder_iso` | Optional independent isometric Builder trial: surface traversal, editing, isolated saves, pause, touch/keyboard, phone/tablet/desktop Chromium/WebKit |
 
 Each suite also accepts an existing server URL and an optional screenshot directory:
 

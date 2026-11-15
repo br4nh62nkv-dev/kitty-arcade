@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-15 — Kitty Builder isometric experiment (feature branch; not merged or deployed)
+
+- Added a separate isometric garden trial at `kitty-builder-isometric/`, with blocks, four-way ramps, supported bridges, one animated kitty, and connected width/depth/height navigation.
+- Added touch placement, raised-piece dragging, keyboard editing, orientation feedback, undo/redo, explicit isolated saves, new/example gardens, pause/auto-pause, and reduced motion. Existing Builder PR #8, its playtest, all existing game artwork/progress, and the homepage catalog remain unchanged.
+- Added focused model/browser checks and phone/desktop review images plus a short real-time demo. See `docs/kitty-builder-isometric.md` for the scope, local route, commands, limitations, and next steps.
+
 ## 2026-11-15 — Supplied Claw and Parade cover art (feature branch; not merged or live)
 
 - Replaced the homepage cards for Kitty Claw and Kitten Parade with the owner-supplied artwork, optimized to 800×600 WebP without cropping the composition.

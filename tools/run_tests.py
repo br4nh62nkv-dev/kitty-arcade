@@ -9,7 +9,7 @@ import sys
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage')
+SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage', 'builder_iso')
 DEFAULT_SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage')
 
 
