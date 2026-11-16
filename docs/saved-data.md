@@ -21,8 +21,9 @@ These are existing localStorage keys, not a proposed replacement schema. Values 
 | `kittyClassic_<id>_best_<option>` | Best score for games with difficulty options. IDs include `yarn`, `pong`, `blocks`, `invaders`, `maze`, `parade`, and `claw`; use actual engine IDs/options from source. |
 | `kittyarcade-kitty-tower-best-little` | Best floor height in Little Builder, stored as an integer string. |
 | `kittyarcade-kitty-tower-best-challenge` | Best floor height in Tower Challenge, stored separately as an integer string. |
-| `kittyarcade-kitty-builder-isometric-v1` | Independent isometric garden: current writer is JSON version 2 for the 12×12 garden; original version 1 layouts load at unchanged coordinates. `objects` contain safe `id`, `type`, integer `x`/`y`, and quarter-turn `rot`. Saves are explicit. See [expansion guide](kitty-builder-expansion.md). |
+| `kittyarcade-kitty-builder-isometric-v1` | Independent isometric garden: current branch writer is JSON version 3 for supported construction up to three stories. Readers accept versions 1/2/3; earlier layouts keep their coordinates and receive only ground-level `z:0` in memory. `objects` contain safe `id`, `type`, integer `x`/`y`, quarter-turn `rot`, and integer base height `z` from 0 to 2. Saves are explicit. See [multi-story guide](kitty-builder-multistory.md). |
 | `kittyarcade-kitty-builder-isometric-backup-v1` | Exact original version 1 JSON retained before an explicit upgrade save, only when this backup key is absent. Failed backup writes leave the primary record intact. New → Restore earlier garden loads a valid backup as an undoable edit. |
+| `kittyarcade-kitty-builder-isometric-backup-v2` | Exact original version 2 JSON retained before its first explicit version 3 save, only when this backup key is absent. Backup failure preserves the primary record. New → Restore earlier expanded garden loads a valid backup as an undoable edit without writing the current save. |
 | `kittyClassic_pong_rally_<difficulty>` | Longest rally, separately for Easy and Hard. |
 | `kittyClassic_yarn_level_<difficulty>` | Highest Yarn Breaker level reached, separately by difficulty. |
 
