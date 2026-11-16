@@ -157,15 +157,14 @@ def capture_demo(b):
     c=b.new_context(viewport={'width':1024,'height':850},has_touch=True,record_video_dir=str(SHOT/'video'),record_video_size={'width':1024,'height':850})
     c.add_init_script("localStorage.setItem('kittyArcadeMuted','1')")
     p=c.new_page();p.goto(BASE+'/kitty-builder-isometric/',wait_until='networkidle');video=p.video
-    p.wait_for_timeout(800);p.locator('#new').click();p.locator('#empty').click()
-    p.locator('[data-piece=block]').click();root=snap(p)['ghost'];x,y=root['x'],root['y'];p.wait_for_timeout(600);p.locator('#place').click()
-    for z in [1,2]:
-        p.locator('[data-piece=block]').click();tap(p,x+.5,y+.5,z,touch=True);p.wait_for_timeout(900);p.locator('#place').click();p.wait_for_timeout(600)
-    p.locator('#select').click();p.locator('[data-level="0"]').click();p.wait_for_timeout(900);p.locator('#allFloors').click();p.locator('#viewRight').click();p.wait_for_timeout(900)
-    p.locator('#new').click();p.locator('#example').click();p.locator('#fit').click();p.wait_for_timeout(900);p.screenshot(path=str(SHOT/'stories-desktop-overview.png'))
-    p.locator('#play').click();p.mouse.move(10,10)
-    p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.lookouts>0',timeout=25000);p.screenshot(path=str(SHOT/'stories-desktop-roof.png'));p.wait_for_timeout(700)
-    p.locator('#pause').click();p.wait_for_timeout(700);p.locator('#play').click();p.locator('#save').click();p.wait_for_timeout(700);c.close();video.save_as(str(SHOT/'stories-demo.webm'))
+    p.locator('#new').click();p.locator('#empty').click();p.locator('[data-piece=stairs]').click();p.wait_for_timeout(900);p.locator('#turn').click();p.wait_for_timeout(700);p.locator('#turn').click();p.locator('#turn').click();p.locator('#turn').click();p.wait_for_timeout(600)
+    p.locator('#place').click();p.locator('#fit').click();p.wait_for_timeout(800);p.screenshot(path=str(SHOT/'stairs-desktop-build.png'));p.locator('#save').click();p.locator('#hunt').click();p.locator('#fit').click();p.wait_for_timeout(900);p.screenshot(path=str(SHOT/'hunt-desktop-overview.png'))
+    state=snap(p)['simulation'];i=next(i for i,x in enumerate(state['pickups']) if x['z']==3);a=p.evaluate('i=>KittyIsometric.yarnScreen(i)',i);p.touchscreen.tap(a['x'],a['y']);p.mouse.move(10,10)
+    p.wait_for_function('KittyIsometric.snapshot().simulation.pickups.some(p=>p.z===3&&p.found)',timeout=40000);p.screenshot(path=str(SHOT/'hunt-desktop-roof.png'));p.wait_for_timeout(600)
+    for _ in range(5):
+        if snap(p)['simulation']['completed']:break
+        p.locator('#helpPip').click();p.wait_for_function("KittyIsometric.snapshot().simulation.cat.state!=='walk'",timeout=40000)
+    p.wait_for_timeout(900);p.screenshot(path=str(SHOT/'hunt-desktop-complete.png'));c.close();video.save_as(str(SHOT/'stairs-hunt-demo.webm'))
 
 def run_expansion(b,engine):
     for label,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('small-landscape',667,375),('tablet',768,1024),('tablet-landscape',1024,768),('desktop',1440,1000)]:
@@ -299,6 +298,77 @@ def run_stories(b,engine):
     c,p,errors=open_page(b,legacy=False,init="const nativeSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='"+BACKUP2+"')throw new DOMException('full','QuotaExceededError');return nativeSet.call(this,k,v)}")
     p.locator('#save').click();rec(engine+' failed version 2 backup preserves the primary record',p.evaluate('k=>localStorage.getItem(k)',KEY)==EXPANDED and snap(p)['storageBlocked']);c.close()
 
+def run_stairs_hunt(b,engine):
+    for label,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('small-landscape',667,375),('tablet',768,1024),('tablet-landscape',1024,768),('desktop',1440,1000)]:
+        c,p,errors=open_page(b,w,h,legacy=False,modern=True)
+        p.locator('#new').click();p.locator('#empty').click();p.locator('[data-piece=stairs]').click();draft=snap(p)['ghost']
+        rec(f'{engine} stairs {label} complete stamp is a preview',draft['type']=='stairs' and not snap(p)['objects'] and p.locator('#place').is_enabled())
+        rec(f'{engine} stairs {label} palette has no overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1') and p.eval_on_selector('.tray','e=>e.scrollWidth<=e.clientWidth+1') if h>520 else p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        box=p.locator('#place').bounding_box();rec(f'{engine} stairs {label} Place fits',box and 0<=box['y'] and box['y']+box['height']<=h+1,box)
+        rec(f'{engine} stairs {label} controls remain at least 44px',p.eval_on_selector_all('button:not([hidden]),select','els=>els.filter(e=>e.getBoundingClientRect().width).every(e=>e.getBoundingClientRect().height>=43.5&&e.getBoundingClientRect().width>=43.5)'))
+        p.screenshot(path=str(SHOT/f'{engine}-stairs-{label}-preview.png'),full_page=True)
+        for rot in range(4):p.locator('#turn').click();assert not snap(p)['objects'] and snap(p)['ghost']['rot']==(draft['rot']+rot+1)%4
+        p.locator('#place').click();built=snap(p)['objects']
+        rec(f'{engine} stairs {label} one Place adds all editable parts',len(built)==12 and {o['z'] for o in built}=={0,1,2} and {o['type'] for o in built}=={'block','ramp'})
+        p.locator('#undo').click();rec(f'{engine} stairs {label} one Undo removes complete stamp',not snap(p)['objects']);p.locator('#redo').click()
+        rec(f'{engine} stairs {label} Redo restores exact stamp',snap(p)['objects']==built)
+        p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.reload()
+        rec(f'{engine} stairs {label} ordinary version 3 save reloads exactly',snap(p)['objects']==built and json.loads(saved)['version']==3)
+        p.locator('#hunt').click()
+        rec(f'{engine} hunt {label} starts without moving construction',snap(p)['simulation']['kind']=='hunt' and snap(p)['objects']==built and p.evaluate('k=>localStorage.getItem(k)',KEY)==saved)
+        rec(f'{engine} hunt {label} essential controls fit',all((box:=p.locator(sel).bounding_box()) and 0<=box['y'] and box['y']+box['height']<=h+1 for sel in ['#pause','#helpPip','#fit']))
+        rec(f'{engine} hunt {label} editing is hidden or disabled',not p.locator('.floor-controls').is_visible() and p.locator('#save').is_disabled())
+        p.locator('#fit').click()
+        for turn in range(4):
+            targets=snap(p)['simulation']['pickups'];ok=True
+            for i,target in enumerate(targets):
+                a=p.evaluate('i=>KittyIsometric.yarnScreen(i)',i);ok=ok and p.evaluate('a=>KittyIsometric.destination(a.x,a.y)',a)==target['id']
+            rec(f'{engine} hunt {label} view {turn} visible yarn centers pick correct height',ok)
+            p.locator('#viewRight').click()
+        p.locator('#helpPip').click();p.locator('#pause').click();state=snap(p)['simulation'];p.wait_for_timeout(100);p.locator('#viewRight').click()
+        rec(f'{engine} hunt {label} paused camera keeps exact hunt state',snap(p)['simulation']==state and p.locator('#helpPip').is_disabled())
+        p.locator('#play').click();p.locator('#play').click()
+        rec(f'{engine} hunt {label} original automatic exploration remains',snap(p)['simulation'].get('kind') is None and snap(p)['objects']==built)
+        rec(f'{engine} stairs hunt {label} clean scripts/assets',not errors,errors);c.close()
+
+    c,p,errors=open_page(b,legacy=False,modern=True)
+    p.locator('#new').click();p.locator('#empty').click();p.locator('[data-piece=stairs]').click();p.locator('#fit').click();tap(p,11.5,11.5,touch=True)
+    rec(engine+' invalid staircase stays entirely unplaced',p.locator('#place').is_disabled() and not snap(p)['objects'])
+    p.locator('#cancel').click();p.locator('#new').click();p.locator('#starter').click();before=snap(p)['objects'];p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY)
+    rec(engine+' gentle starter has one complete staircase',len(before)==12)
+    p.screenshot(path=str(SHOT/f'{engine}-stairs-starter.png'),full_page=True)
+    p.locator('#hunt').click();p.locator('#fit').click();state=snap(p)['simulation']
+    rec(engine+' hunt places three yarn balls including the roof',len(state['pickups'])==3 and any(x['z']==3 for x in state['pickups']))
+    p.screenshot(path=str(SHOT/f'{engine}-hunt-overview.png'))
+    roof=next(x for x in state['pickups'] if x['z']==3);a=p.evaluate('i=>KittyIsometric.yarnScreen(i)',state['pickups'].index(roof));p.touchscreen.tap(a['x'],a['y'])
+    rec(engine+' real touch on roof chooses its safe walking route',snap(p)['simulation']['goal']==roof['id'] and snap(p)['simulation']['cat']['state']=='walk')
+    p.wait_for_function('KittyIsometric.snapshot().simulation.pickups.some(p=>p.z===3&&p.found)',timeout=40000)
+    rec(engine+' controlled kitty climbs the three-story stairs',snap(p)['simulation']['metrics']['maxHeight']==3 and snap(p)['simulation']['metrics']['ramps']>=3)
+    p.screenshot(path=str(SHOT/f'{engine}-hunt-rooftop.png'))
+    for _ in range(5):
+        if snap(p)['simulation']['completed']:break
+        p.locator('#helpPip').click();p.wait_for_function("KittyIsometric.snapshot().simulation.cat.state!=='walk'",timeout=40000)
+    state=snap(p)['simulation'];rec(engine+' Help Pip finishes all yarn and returns safely home',state['completed'] and state['metrics']['yarn']==3 and state['current']=='g:0:4')
+    rec(engine+' hunt does not write saved creation or change any piece',snap(p)['objects']==before and p.evaluate('k=>localStorage.getItem(k)',KEY)==saved)
+    rec(engine+' shared celebration runs on completing the hunt',p.evaluate('Boolean(window.__kittyLastCelebration)'))
+    p.screenshot(path=str(SHOT/f'{engine}-hunt-complete.png'))
+    p.locator('#helpPip').click();state=snap(p)['simulation'];rec(engine+' Again starts a fresh hunt in the same creation',not state['completed'] and state['metrics']['yarn']==0 and len(state['pickups'])==3 and snap(p)['objects']==before)
+    rec(engine+' full adventure has no script/asset errors',not errors,errors);c.close()
+
+    fixture=(Path(__file__).parent/'fixtures/kitty-builder-isometric-v3.json').read_text().strip()
+    init='localStorage.setItem('+json.dumps(KEY)+','+json.dumps(fixture)+');'
+    c,p,errors=open_page(b,legacy=False,modern=True,init=init);before=snap(p)['objects'];p.locator('#hunt').click();p.locator('#helpPip').click();p.locator('#play').click()
+    rec(engine+' earlier version 3 layout and saved bytes remain unchanged',before==json.loads(fixture)['objects'] and snap(p)['objects']==before and p.evaluate('k=>localStorage.getItem(k)',KEY)==fixture);c.close()
+    c,p,errors=open_page(b,legacy=False,modern=True);p.locator('#hunt').click();p.locator('#garden').focus();p.keyboard.press('ArrowRight')
+    rec(engine+' keyboard walks to an adjacent connected diamond',snap(p)['simulation']['goal']=='p:i1:0')
+    p.wait_for_function("KittyIsometric.snapshot().simulation.cat.state==='idle'",timeout=5000)
+    rec(engine+' keyboard follows the adjacent ramp at its real height',snap(p)['simulation']['cat']['x']==1.5 and snap(p)['simulation']['cat']['y']==4.5 and snap(p)['simulation']['cat']['z']==.5)
+    p.keyboard.press('Enter');rec(engine+' Enter on garden provides a guided route',snap(p)['simulation']['guided']);p.locator('#pause').click();state=snap(p)['simulation'];p.locator('#garden').focus();p.keyboard.press('ArrowDown')
+    rec(engine+' paused keyboard cannot move the kitty',snap(p)['simulation']==state);c.close()
+    walls=[{'id':'i'+str(i+1),'type':'block','x':x,'y':y,'z':0,'rot':0} for i,(x,y) in enumerate([(0,3),(0,5),(1,4)])]
+    c,p,errors=open_page(b,legacy=False,modern=True,init='localStorage.setItem('+json.dumps(KEY)+','+json.dumps(json.dumps({'version':3,'objects':walls}))+');');p.locator('#hunt').click()
+    rec(engine+' blocked gate offers building help without an impossible quest',not snap(p)['simulation']['pickups'] and not snap(p)['simulation']['completed'] and p.locator('#helpPip').is_disabled() and 'path' in p.locator('#huntProgress').inner_text());c.close()
+
 with sync_playwright() as p:
     for name,launch in [('chromium',lambda:launch_chromium(p)),('webkit',p.webkit.launch)]:
         b=launch()
@@ -306,6 +376,7 @@ with sync_playwright() as p:
             run(b,name)
             run_expansion(b,name)
             run_stories(b,name)
+            run_stairs_hunt(b,name)
             if name=='chromium' and os.environ.get('KITTY_ISO_CAPTURE_DEMO')=='1':capture_demo(b)
         finally:b.close()
 print(f'{sum(results)}/{len(results)} checks passed',flush=True)

@@ -165,14 +165,14 @@
     }
     direction(c,p,selected=false){
       if(!M.TYPES[p.type].turnable)return;
-      const [dx,dy]=M.DIRS[p.rot],s=this.scale,z=M.base(p);
-      const start=p.type==='ramp'?{x:p.x+.5-dx*.35,y:p.y+.5-dy*.35,z:z+.17}:{x:p.x+.5-dx*.35,y:p.y+.5-dy*.35,z:z+1.04};
-      const end=p.type==='ramp'?{x:p.x+.5+dx*.35,y:p.y+.5+dy*.35,z:z+.87}:{x:p.x+.5+dx*(M.TYPES[p.type].span-.65),y:p.y+.5+dy*(M.TYPES[p.type].span-.65),z:z+1.04};
+      const [dx,dy]=M.DIRS[p.rot],s=this.scale,z=M.base(p),climb=p.type==='ramp'||p.type==='stairs';
+      const start=climb?{x:p.x+.5-dx*.35,y:p.y+.5-dy*.35,z:z+.17}:{x:p.x+.5-dx*.35,y:p.y+.5-dy*.35,z:z+1.04};
+      const end=climb?{x:p.x+.5+dx*(p.type==='stairs'?5.35:.35),y:p.y+.5+dy*(p.type==='stairs'?5.35:.35),z:z+(p.type==='stairs'?2.97:.87)}:{x:p.x+.5+dx*(M.TYPES[p.type].span-.65),y:p.y+.5+dy*(M.TYPES[p.type].span-.65),z:z+1.04};
       const a=this.project(start.x,start.y,start.z),b=this.project(end.x,end.y,end.z),angle=Math.atan2(b.y-a.y,b.x-a.x);
       c.save();c.lineCap='round';c.lineJoin='round';
       const line=(color,width)=>{c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();};
       line('#ffffffe8',Math.max(4,7*s));line('#176f75',Math.max(2,3.5*s));
-      if(p.type==='ramp'){
+      if(climb){
         const n=Math.max(5,8*s);c.strokeStyle='#176f75';c.lineWidth=Math.max(2,3*s);c.beginPath();
         c.moveTo(b.x-Math.cos(angle-.6)*n,b.y-Math.sin(angle-.6)*n);c.lineTo(b.x,b.y);c.lineTo(b.x-Math.cos(angle+.6)*n,b.y-Math.sin(angle+.6)*n);c.stroke();
         if(selected){
@@ -228,6 +228,35 @@
       const r=this.canvas.getBoundingClientRect(),point={x:clientX-r.left,y:clientY-r.top};
       return this.hits.slice().reverse().find(hit=>(!ignoreGhost||!hit.ghost)&&contains(point,hit.points))||null;
     }
+    yarnPoint(p,index,time,reduced){
+      const q=this.project(p.x+.5,p.y+.5,p.z+.24+(reduced?0:Math.sin(time*2+index)*.045));return {x:q.x,y:q.y-6*Math.max(.65,this.scale)};
+    }
+    destination(clientX,clientY,sim,reduced){
+      const rect=this.canvas.getBoundingClientRect(),point={x:clientX-rect.left,y:clientY-rect.top};
+      const balls=sim.pickups.map((p,i)=>({p,q:this.yarnPoint(p,i,sim.time,reduced)})).filter(v=>!v.p.found).map(v=>({...v,distance:Math.hypot(v.q.x-point.x,v.q.y-point.y)})).sort((a,b)=>a.distance-b.distance);
+      if(balls[0]?.distance<=22)return balls[0].p.id;
+      const depth=n=>{const v=M.toView(n.x+.5,n.y+.5,this.camera.turn);return (Math.floor(v.x)+Math.floor(v.y))*100+Math.floor(v.x)*.1+M.height(n,n.x+.5,n.y+.5)*4;};
+      const nodes=[...sim.graph.nodes.values()].sort((a,b)=>depth(b)-depth(a));
+      for(const n of nodes){const corners=[[n.x,n.y],[n.x+1,n.y],[n.x+1,n.y+1],[n.x,n.y+1]].map(([x,y])=>this.project(x,y,M.height(n,x,y)));if(contains(point,corners))return n.id;}
+      return null;
+    }
+    yarn(c,p,index,time,reduced){
+      const q=this.yarnPoint(p,index,time,reduced),s=Math.max(.65,this.scale);
+      c.save();c.translate(q.x,q.y);c.scale(s,s);
+      ellipse(c,0,0,16,16,'#ffffffdf');ellipse(c,0,0,12,12,['#ec6baf','#a582ee','#22bfb1'][index]);
+      c.strokeStyle='#fff4df';c.lineWidth=1.8;c.beginPath();
+      c.ellipse(0,0,6,11,.5,0,Math.PI*2);c.moveTo(-10,-5);c.quadraticCurveTo(2,0,10,5);c.moveTo(-10,5);c.quadraticCurveTo(0,10,9,7);c.stroke();
+      c.restore();
+    }
+    basket(c,done){
+      const q=this.project(M.GATE.x+.5,M.GATE.y+.5,.05),s=this.scale;
+      c.save();c.translate(q.x,q.y+13*s);c.scale(s,s);
+      c.strokeStyle='#b5794d';c.lineWidth=3;c.beginPath();c.arc(0,-5,10,Math.PI,0);c.stroke();
+      polygon(c,[{x:-15,y:-6},{x:15,y:-6},{x:11,y:10},{x:-11,y:10}],done?'#ffe3a3':'#edbb79','#ae794e',2);
+      for(const x of [-7,0,7]){c.beginPath();c.moveTo(x,-5);c.lineTo(x,9);c.stroke();}
+      if(done)for(const [i,x] of [-7,0,7].entries())ellipse(c,x,-7,5,5,['#ec6baf','#a582ee','#22bfb1'][i]);
+      c.restore();
+    }
     fixedPiece(c,p,cell){
       // During play, scenery is static. Cache small fragments independently of pan,
       // retaining depth ordering around the moving kitty and bounding bitmap memory.
@@ -266,9 +295,14 @@
       }
       if(view.ghost){
         for(const point of view.support||[])drawables.push({depth:base(point)+point.z*4+.7,draw:()=>this.tile(c,point.x,point.y,point.z+.018,point.supported?'#47c7a335':'#eb6f8d55',point.supported?'#167a73':'#bd3f60',3)});
-        for(const cell of M.cells(view.ghost))drawables.push({depth:base(cell)+M.volume(view.ghost).high*4,draw:()=>{
-          c.save();c.globalAlpha=.72;this.piece(c,view.ghost,cell,view,true);c.restore();
+        const parts=M.TYPES[view.ghost.type]?.prefab?M.staircase(view.ghost,objects):[view.ghost];
+        for(const part of parts)for(const cell of M.cells(part))drawables.push({depth:base(cell)+M.volume(part).high*4,draw:()=>{
+          c.save();c.globalAlpha=.72;this.piece(c,part,cell,{...view,ghost:part},true);c.restore();
         }});
+      }
+      if(sim?.kind==='hunt'){
+        for(const [i,p] of sim.pickups.entries())if(!p.found)drawables.push({depth:base(p)+p.z*4+2,draw:()=>this.yarn(c,p,i,sim.time,view.reduced)});
+        drawables.push({depth:base(M.GATE)+1,draw:()=>this.basket(c,sim.completed)});
       }
       const cat=sim?sim.cat:{x:M.GATE.x+.5,y:M.GATE.y+.5,z:0,dx:1,dy:0,state:'idle'};
       const cell={x:Math.floor(cat.x),y:Math.floor(cat.y)};
@@ -287,6 +321,7 @@
     }
   }
   const icons={
+    stairs:'<path d="M4 40V30h12V20h12V10h14v30z" fill="#a58ae7"/><path d="m4 30 7-4h12V16h12V6h7v4H28v10H16v10z" fill="#ffe196"/><path d="M16 31v9m12-19v19M5 40h37" stroke="#7250b5" stroke-width="2"/>',
     block:'<path d="m24 6 18 9-18 9-18-9z" fill="#c3a3fb"/><path d="m6 15 18 9v18L6 33z" fill="#9466d6"/><path d="m24 24 18-9v18l-18 9z" fill="#714bac"/>',
     ramp:'<path d="m6 34 18-28 18 9-18 28z" fill="#ffd16b"/><path d="m24 43 18-10V15z" fill="#de9638"/><path d="m13 27 18 9m-13-17 18 9" stroke="#fff0b8" stroke-width="3"/>',
     bridge:'<path d="m3 25 27-14 15 8-27 14z" fill="#6fdfcd"/><path d="m3 25 15 8v6L3 31z" fill="#2babaa"/><path d="m18 33 27-14v6L18 39z" fill="#20868e"/><path d="M6 24V12m24 0V3M6 13q12 8 24-8" fill="none" stroke="#ceb776" stroke-width="3"/>',

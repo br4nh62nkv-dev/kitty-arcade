@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-16 — Ready-made stairs and garden adventures (private playtest; not merged or released publicly)
+
+- Added a ready-made three-story Stairs tool with a complete preview, turn/confirm/cancel controls, and atomic placement/undo. It places twelve ordinary blocks and ramps that remain individually editable and readable by earlier version 3 builds.
+- Added a small Stairs starter garden and an optional Find the yarn adventure in the player's creation: tap-to-walk, randomized reachable pickups, a rooftop destination, Help Pip guidance, return to the basket, shared celebration, and replay. Existing automatic exploration remains available.
+- Adapted low-stress collecting and navigation ideas from King Boo's official Steam description and developer updates, using Kitty Arcade's own artwork and construction model. See `docs/kitty-builder-stairs.md` for the research and implementation choices.
+- Added height-aware walking destination selection, generous yarn tap targets, camera-relative keyboard walking, and a landscape adventure layout. Hunt progress stays in memory; saved creations and other games are preserved. The public website and GitHub main remain unchanged.
+- Passed 53 model checks and 1,306 Chromium/WebKit browser checks across eight screen sizes, including whole-stamp history/reload, four-view yarn picking, real touch on rooftop yarn, controlled stair climbing, complete guided hunts, pause/keyboard behavior, and earlier-save preservation. Added review screenshots and a 41-second real-time demo.
+- Published the expressly approved update, including the preceding multi-story phase, to the existing owner-only private playtest at 04:17 UTC, Sites version 8. Deployment `appgdep_6afa83ba71b081918dd1db50acbd8bd7` succeeded from hosted source `70a050a0d2cc40a2f5908018317585216f311e0a`, containing tested game commit `fe19849`. Only five isometric files changed; all 154 other runtime files were preserved. Sharing remains owner-only.
+
 ## 2026-11-16 — Multi-story Kitty Builder (feature branch; not published or merged)
 
 - Added supported construction up to three stories: stacked blocks, higher ramps, elevated bridges/platforms, and flowers on flat roofs. Unsupported pieces and removal of needed foundations are rejected without changing the garden.
