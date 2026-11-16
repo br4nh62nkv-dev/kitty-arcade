@@ -1,6 +1,12 @@
 # Kitty Builder: bigger garden and building pieces
 
-This phase expands the isometric Builder in response to playtesting. It is on `codex/kitty-builder-expansion`, with the reviewed camera/orientation prototype from PR #9 as its dependency. The branch was created from current main `5e72e4c` and advanced to the reviewed prototype before expansion work. The current private playtest and public website have not been updated with this phase.
+This phase expands the isometric Builder in response to playtesting. It is on `codex/kitty-builder-expansion`, with the reviewed camera/orientation prototype from PR #9 as its dependency. The branch was created from current main `5e72e4c` and advanced to the reviewed prototype before expansion work. With express owner approval, this phase is published to the existing owner-only private playtest. The public website and GitHub main remain unchanged.
+
+## Private publication
+
+[Open the expanded garden](https://kitty-tower-playtest-61f2fac.ben-jenkins44.chatgpt.site/kitty-builder-isometric/index.html). The [original 2D Builder](https://kitty-tower-playtest-61f2fac.ben-jenkins44.chatgpt.site/kitty-builder/index.html) remains alongside it. Sign in with the owning ChatGPT account. Existing layouts load unchanged; New → Big playground example opens the new example as an undoable edit, without automatically replacing the saved garden.
+
+Published 2026-11-16 at 00:28 UTC through Sites. Deployment `appgdep_6afa4e407200819184bf455a3bf0c54c` succeeded; saved version `appgprj_6af9ce260d608191aa4cf1e5127db735~appgver_122b03b9c0f48191aa47716c51f2b66b`. Hosted source `4e63e2b64c55ea9788683a8bd011681d7ddd0263` updates only the five experiment files from tested game commit `ce2a22b6b1610fb2a0597ac59ae2574379f055a3`. All 154 other runtime files remain byte-for-byte unchanged. All 159 packaged runtime files and hosting identity were verified against pushed source; sharing remains owner-only. Publication was verified by the successful native result and exact package checks. Authenticated hosted-browser QA was unavailable in the publishing environment.
 
 ## What changed
 
@@ -60,4 +66,4 @@ Results on 2026-11-16: **29/29 model checks and 724/724 browser checks passed**.
 
 [Phone overview](kitty-builder-expansion-screenshots/phone-overview.webp) · [Phone platform editing](kitty-builder-expansion-screenshots/phone-platform.webp) · [Pip at the far lookout](kitty-builder-expansion-screenshots/phone-lookout.webp) · [Landscape](kitty-builder-expansion-screenshots/landscape.webp) · [Editing and play demo](kitty-builder-expansion-screenshots/build-play-demo.mp4)
 
-These artifacts are outside `deploy/` and do not add website download weight. Publication of this phase requires express approval. After playtesting, prioritize reliable placement of combined structures and consider slides/trampolines before adding tutorial challenges or more autonomous cats.
+These artifacts are outside `deploy/` and do not add website download weight. The private publication was expressly approved; merging or releasing publicly still requires approval. After playtesting, prioritize reliable placement of combined structures and consider slides/trampolines before adding tutorial challenges or more autonomous cats.
