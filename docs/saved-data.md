@@ -33,4 +33,6 @@ Racing also uses the scoped Cache Storage name `kitty-racing-v5` through `kitty-
 
 Before changing persistence, inspect the relevant reader and writer, seed realistic old data, exercise save/reload, and check unrelated keys remain intact. Document any new keys here. If migration is necessary, retain existing data and verify older saves; do not use global `localStorage.clear()`.
 
+The ready-made Stairs tool places twelve ordinary version 3 blocks/ramps in one undoable edit. It adds no synthetic saved piece type, key, or format version; previous version 3 builds can read those parts. The optional yarn hunt keeps pickup locations, walking destinations, and collection progress only in memory. Starting, completing, or replaying a hunt never writes the garden or other progress. See [stairs and adventure guide](kitty-builder-stairs.md).
+
 Kitty Tower accepts nonnegative integer bests up to 1,000,000; malformed, negative, nonfinite, or implausibly large values fall back to zero in memory. It saves improvements after each landing, so leaving mid-run retains a best. No migration or existing key changes are needed. Tower awards `tower-first`, `tower-ten`, and `tower-twenty-five` through the existing sticker catalog and storage format.

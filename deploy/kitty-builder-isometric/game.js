@@ -10,13 +10,13 @@
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const say=text=>{$('hint').textContent=text;};
   const sound=name=>KittySFX.play(name);
-  function errorFor(p){return M.validate(editor.objects.filter(o=>o.id!==p.id).concat(p));}
+  function errorFor(p){return M.validate(M.previewObjects(editor.objects,p));}
   function hasDraft(){
     if(!ghost)return false;
     return JSON.stringify(ghost)!==JSON.stringify(editor.objects.find(p=>p.id===ghost.id));
   }
   function recompute(){graph=M.buildGraph(editor.objects);const high=M.lookout(graph);path=high?M.route(graph,M.startId(),high):[];}
-  function paint(){art.draw(editor.objects,sim,{selected,ghost,level,allFloors,support:ghost?M.supportPoints(editor.objects.filter(o=>o.id!==ghost.id),ghost):null,valid:ghost?!errorFor(ghost):true,graph,path:sim||ghost?null:path,reduced:reduced.matches});}
+  function paint(){art.draw(editor.objects,sim,{selected,ghost,level,allFloors,support:ghost?M.supportPoints(editor.objects.filter(o=>o.id!==ghost.id),ghost):null,valid:ghost?!errorFor(ghost):true,graph,path:sim?.kind==='hunt'&&sim.guided?sim.path.slice(sim.index):sim||ghost?null:path,reduced:reduced.matches});}
   function controls(){
     const pending=hasDraft();
     $('placement').hidden=!ghost||!!sim||looking;
@@ -24,14 +24,16 @@
     $('place').disabled=!ghost||!!errorFor(ghost);
     $('place').textContent=tool?'Place':'Done';
     document.body.classList.toggle('drafting',!!ghost);
-    for(const b of document.querySelectorAll('[data-level]')){b.setAttribute('aria-pressed',String(Number(b.dataset.level)===level));b.disabled=!!sim;}
+    for(const b of document.querySelectorAll('[data-level]')){b.setAttribute('aria-pressed',String(Number(b.dataset.level)===level));b.disabled=!!sim||tool==='stairs';}
     $('allFloors').setAttribute('aria-pressed',String(allFloors));$('allFloors').disabled=!!sim;
-    $('save').disabled=!!sim||pending;$('play').disabled=!sim&&pending;
+    $('save').disabled=!!sim||pending;$('play').disabled=!sim&&pending;$('hunt').disabled=!!sim||pending;
+    document.body.classList.toggle('hunting',sim?.kind==='hunt');$('huntbar').hidden=sim?.kind!=='hunt';
+    if(sim?.kind==='hunt')updateHunt();
     $('zoomOut').disabled=art.camera.zoom<=1.001;$('zoomIn').disabled=art.camera.zoom>=3.999;
     $('focus').setAttribute('aria-pressed',String(!!sim&&following));$('focusLabel').textContent=sim?'Pip':ghost||selected?'Piece':'Gate';
     $('focus').setAttribute('aria-label',sim?(following?'Stop following Pip':'Find and follow Pip'):ghost||selected?'Find selected piece':'Find the kitty gate');
     $('look').setAttribute('aria-pressed',String(looking));document.body.classList.toggle('looking',looking);
-    $('stageLabel').textContent=looking?'LOOK MODE · DRAG TO EXPLORE':sim?'PIP’S GARDEN ADVENTURE':ghost?(M.base(ghost)>=M.STORIES?'THREE STORIES MAX':'STORY '+(M.base(ghost)+1)+' · PREVIEW'):'BUILD & EXPLORE';
+    $('stageLabel').textContent=looking?'LOOK MODE · DRAG TO EXPLORE':sim?(sim.kind==='hunt'?'PIP’S YARN HUNT':'PIP’S GARDEN ADVENTURE'):ghost?(M.base(ghost)>=M.STORIES?'THREE STORIES MAX':'STORY '+(M.base(ghost)+1)+' · PREVIEW'):'BUILD & EXPLORE';
     const active=ghost||editor.objects.find(p=>p.id===selected);
     $('turn').disabled=!!sim||!active||!M.TYPES[active.type].turnable;
     $('turn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10a7 7 0 1 0-1 8M19 4v6h-6"/></svg><span>Turn piece</span>';
@@ -48,7 +50,7 @@
     $('play').textContent=sim?'Back to building':'Let Pip play';$('pause').hidden=!sim;
     document.body.classList.toggle('playing',!!sim);$('paused').hidden=!sim?.paused;
     const active=ghost||editor.objects.find(p=>p.id===selected),type=tool||active?.type;
-    $('toolNote').textContent=M.isBridge({type})?'The dots mark the bridge ends. Put a block or platform just beyond each end.':type==='ramp'?'Paw = low end. Flag = high end. Pip climbs along the arrow. Turn piece changes the slope.':type==='platform'?'A big raised deck! Ramps reach the top. Kitties can walk underneath.':type==='tree'?'Plant a shady tree. Pip walks around its marked patch.':type==='flowers'?'A colorful flower bed. Pip can walk through it.':type==='block'?'Blocks look the same from every side. Use the arrows to aim, then Place.':'Tap a piece to preview a move. Arrows help you aim. Done confirms it.';
+    $('toolNote').textContent=type==='stairs'?'A complete three-story staircase! Six diamonds long. Place adds 12 blocks and ramps. Each part can be edited later.':M.isBridge({type})?'The dots mark the bridge ends. Put a block or platform just beyond each end.':type==='ramp'?'Paw = low end. Flag = high end. Pip climbs along the arrow. Turn piece changes the slope.':type==='platform'?'A big raised deck! Ramps reach the top. Kitties can walk underneath.':type==='tree'?'Plant a shady tree. Pip walks around its marked patch.':type==='flowers'?'A colorful flower bed. Pip can walk through it.':type==='block'?'Blocks look the same from every side. Use the arrows to aim, then Place.':'Tap a piece to preview a move. Arrows help you aim. Done confirms it.';
     controls();recompute();paint();
   }
   function changed(error,message,before){
@@ -61,11 +63,12 @@
     let id=99999999;while(editor.objects.some(p=>p.id==='i'+id))id--;
     return tool?{id:'i'+id,type:tool,x:cell.x,y:cell.y,rot:rotation,z:level}:{...(ghost?.id===selected?ghost:editor.objects.find(p=>p.id===selected)),x:cell.x,y:cell.y};
   }
-  function previewMessage(){say(ghost?(errorFor(ghost)||(M.base(ghost)>0?'Supported on story '+(M.base(ghost)+1)+'. ':'')+(ghost.type==='ramp'?'Paw to flag is uphill. ':M.isBridge(ghost)?'Dots show both ends. ':'')+'Adjust, then '+(tool?'Place.':'Done.')):'Choose a toy or tap a piece.');}
+  function previewMessage(){say(ghost?(errorFor(ghost)||(ghost.type==='stairs'?'A complete staircase! ':M.base(ghost)>0?'Supported on story '+(M.base(ghost)+1)+'. ':'')+(ghost.type==='ramp'?'Paw to flag is uphill. ':M.isBridge(ghost)?'Dots show both ends. ':'')+'Adjust, then '+(tool?'Place.':'Done.')):'Choose a toy or tap a piece.');}
   function focusPiece(p,zoom=Math.max(2,art.camera.zoom)){const cells=M.cells(p);if(!cells.length)return;art.focus(cells.reduce((n,c)=>n+c.x+.5,0)/cells.length,cells.reduce((n,c)=>n+c.y+.5,0)/cells.length,M.base(p)+(M.TYPES[p.type].surface?.7:0),zoom);}
   function choose(type){
     cancelGesture();tool=type;selected='';ghost=null;looking=false;
-    if(type==='tree')level=0;
+    if(type==='tree'||type==='stairs')level=0;
+    if(type==='stairs')allFloors=true;
     if(type){
       const options=[];
       for(let y=0;y<M.SIZE;y++)for(let x=0;x<M.SIZE;x++)options.push(candidate({x,y}));
@@ -80,14 +83,15 @@
     if(!ghost)return;
     const p={...ghost},before=JSON.stringify(editor.objects),error=errorFor(p);
     if(error){say(error);return;}
-    if(tool){const result=editor.place(tool,p.x,p.y,p.rot,p.z);changed(result.error,M.TYPES[tool].name+' placed! Tap another diamond to preview.',before);}
+    if(tool==='stairs'){changed(editor.stamp(p),'Stairs placed! Pip can climb all three stories.',before);}
+    else if(tool){const result=editor.place(tool,p.x,p.y,p.rot,p.z);changed(result.error,M.TYPES[tool].name+' placed! Tap another diamond to preview.',before);}
     else changed(editor.change(editor.objects.map(o=>o.id===p.id?p:o)),'Piece placed. Let Pip try it!',before);
   }
   for(const b of document.querySelectorAll('[data-piece]')){b.querySelector('.icon').innerHTML=IsoArt.icon(b.dataset.piece);b.onclick=()=>choose(b.dataset.piece);}
   $('select').onclick=()=>choose('');
   $('pieces').onchange=()=>{cancelGesture();selected=$('pieces').value;tool='';looking=false;ghost=selected?M.clone(editor.objects.find(p=>p.id===selected)):null;if(ghost){level=M.base(ghost);focusPiece(ghost);}previewMessage();refresh();};
   function setLevel(next){
-    if(sim)return;cancelGesture();level=next;allFloors=false;
+    if(sim||tool==='stairs')return;cancelGesture();level=next;allFloors=false;
     if(ghost){ghost={...ghost,z:level};focusPiece(ghost);}else selected='';
     previewMessage();refresh();
   }
@@ -127,19 +131,44 @@
   }
   $('save').onclick=()=>{if(future)openDialog('Replace a newer experiment?','This browser has a garden saved by a newer version. Replace only that isometric experiment with this garden? Other games and creations stay safe.','future');else save();};
   $('confirm').onclick=()=>{save();$('dialog').close();};
-  $('new').onclick=()=>openDialog('A fresh garden?','Choose an empty garden or the three-story playground example. Undo can restore your edits. The saved garden changes only when you tap Save garden.','new');
+  $('new').onclick=()=>openDialog('A fresh garden?','Choose an empty garden, a little stairs starter, or the three-story playground example. Undo can restore your edits. The saved garden changes only when you tap Save garden.','new');
   $('empty').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change([]),'An empty garden, ready for your ideas.');$('dialog').close();};
   $('example').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.example()),'A three-story playground for Pip!');$('dialog').close();};
+  $('starter').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.staircase({x:2,y:7,rot:0})),'A little staircase to start with. Let Pip explore, or try Find the yarn!');$('dialog').close();$('fit').click();};
   $('restore').onclick=()=>{if(!legacyBackup)return;ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.clone(legacyBackup)),'Your first garden is back.');$('dialog').close();};
   $('restoreExpansion').onclick=()=>{if(!expansionBackup)return;ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.clone(expansionBackup)),'Your earlier expanded garden is back.');$('dialog').close();};
-  $('help').onclick=()=>openDialog('Let’s build with Pip!','Choose a toy, then tap or drag to preview. Big arrow buttons move the preview one diamond. Turn piece changes its direction. Place or Done confirms it; Cancel leaves the garden unchanged.\n\nFor ramps, the paw marks the low end and the flag marks the high end. The arrow shows the climb. Bridge dots show both ends. Blocks face every way.\n\nThe View buttons show another side without turning any pieces. + brings you closer. Choose Look, then drag to move the view. Choose Look again to build. Fit brings the whole garden back. Find brings your piece or the gate closer. During Play, Pip follows the kitty; Look and Fit stop following.\n\nBuild up to three stories! Tap a block roof with a new block to stack it. Story 1, 2, or 3 chooses the building height and fades higher pieces. All shows the whole garden. Green diamonds show support; red diamonds need a flat block or platform. Put away the top pieces first.\n\nRamps climb one story; stack blocks underneath higher ramps. Platforms above story 1 need support under every diamond. Short bridges span two diamonds; long bridges span four. Both ends need a block or platform at the same height as the bridge. Flowers can sit on flat roofs; trees stay on the ground.\n\nSave garden keeps your creation in this browser. Older gardens keep their heights. The first upgrade save keeps a backup; New garden can restore it. Restoration is undoable and only Save replaces your current saved garden.\n\nKeyboard: arrows adjust the preview relative to the view. Enter confirms, Escape cancels, R turns, Delete puts away, Ctrl / Command + Z undoes. P pauses exploration.','help');
+  $('help').onclick=()=>openDialog('Let’s build with Pip!','Choose a toy, then tap or drag to preview. Big arrow buttons move the preview one diamond. Turn piece changes its direction. Place or Done confirms it; Cancel leaves the garden unchanged.\n\nFor ramps, the paw marks the low end and the flag marks the high end. The arrow shows the climb. Bridge dots show both ends. Blocks face every way.\n\nThe View buttons show another side without turning any pieces. + brings you closer. Choose Look, then drag to move the view. Choose Look again to build. Fit brings the whole garden back. Find brings your piece or the gate closer. During Play, Pip follows the kitty; Look and Fit stop following.\n\nTry New garden → Stairs starter for a gentle beginning. Stairs adds a complete three-story staircase in one placement. It needs six clear diamonds and uses 12 pieces. Turn its arrow to choose the climb. The blocks and ramps can be edited separately.\n\nBuild up to three stories! Tap a block roof with a new block to stack it. Story 1, 2, or 3 chooses the building height and fades higher pieces. All shows the whole garden. Green diamonds show support; red diamonds need a flat block or platform. Put away the top pieces first.\n\nRamps climb one story; stack blocks underneath higher ramps. Platforms above story 1 need support under every diamond. Short bridges span two diamonds; long bridges span four. Both ends need a block or platform at the same height as the bridge. Flowers can sit on flat roofs; trees stay on the ground.\n\nFind the yarn starts a little adventure in your garden. Tap a diamond or a yarn ball and Pip walks there safely. Help Pip guides you to the next yarn, then home to the basket. Fit shows the whole garden; Pip follows the kitty again. There is no timer or falling. Let Pip play keeps the original automatic exploration.\n\nSave garden keeps your creation in this browser. Older gardens keep their heights. The first upgrade save keeps a backup; New garden can restore it. Restoration is undoable and only Save replaces your current saved garden.\n\nKeyboard: arrows adjust the preview relative to the view. Enter confirms, Escape cancels, R turns, Delete puts away, Ctrl / Command + Z undoes. P pauses exploration.','help');
   const pause=KittyUI.bindPause({button:$('pause'),isPlaying:()=>!!sim,isPaused:()=>!!sim?.paused,pause:()=>{sim.paused=true;prior=0;refresh();},resume:()=>{sim.paused=false;prior=0;refresh();}});
   window.__kaSkipPauseKey=true;
-  $('play').onclick=()=>{
-    cancelGesture();ghost=null;looking=false;
-    if(sim){sim=null;following=false;say('Welcome back! Build something new for Pip.');}else{sim=new M.Simulation(editor.objects);following=true;art.focus(sim.cat.x,sim.cat.y,sim.cat.z);say('Off we go! Pip is exploring your garden.');sound('good');}
-    prior=0;refresh();pause.refresh();resize();
+  function startPlay(hunt=false){
+    cancelGesture();ghost=null;looking=false;KittyCelebrate.stop();
+    sim=hunt?new M.Hunt(editor.objects,Math.floor(Math.random()*4294967296)):new M.Simulation(editor.objects);
+    following=true;art.focus(sim.cat.x,sim.cat.y,sim.cat.z);prior=0;
+    say(hunt?(sim.pickups.length?'Find the yarn! Tap a diamond to walk, or ask Help Pip.':'Pip needs a path from the gate. Back to building lets you open one.'):'Off we go! Pip is exploring your garden.');
+    sound('good');refresh();pause.refresh();resize();window.scrollTo(0,0);
+  }
+  function updateHunt(){
+    const found=sim.pickups.filter(p=>p.found).length,total=sim.pickups.length;
+    const label=sim.completed?'Yarn home! Lovely exploring.':!total?'Open a path from the gate.':found===total?'All found! Bring the yarn home.':'Yarn '+found+' / '+total+' · Tap to walk';
+    if($('huntProgress').textContent!==label)$('huntProgress').textContent=label;
+    $('helpPip').textContent=sim.completed?'Again':'Help Pip';$('helpPip').disabled=sim.paused||!total;
+  }
+  $('hunt').onclick=()=>startPlay(true);
+  $('helpPip').onclick=()=>{
+    if(sim?.kind!=='hunt'||sim.paused)return;
+    if(sim.completed){startPlay(true);return;}
+    if(sim.help()){following=true;looking=false;art.focus(sim.cat.x,sim.cat.y,sim.cat.z);say(sim.pickups.every(p=>p.found)?'Follow the golden dots home to the basket!':'Pip is following the golden dots to the next yarn.');sound('click');controls();paint();}
   };
+  $('play').onclick=()=>{
+    if(!sim){startPlay();return;}
+    cancelGesture();ghost=null;looking=false;sim=null;following=false;prior=0;KittyCelebrate.stop();
+    say('Welcome back! Build something new for Pip.');refresh();pause.refresh();resize();
+  };
+  function walkTo(clientX,clientY){
+    const target=art.destination(clientX,clientY,sim,reduced.matches);
+    if(target&&sim.go(target)){following=true;art.focus(sim.cat.x,sim.cat.y,sim.cat.z);say('This way, Pip!');paint();}
+    else if(!sim.completed&&!sim.paused){say('Pip needs a connected path there. Try Help Pip.');sound('tap');}
+  }
   function viewChange(change){cancelGesture();art.setView({...art.camera,...change});if(sim&&following)art.focus(sim.cat.x,sim.cat.y,sim.cat.z,art.camera.zoom);else if(!('panX' in change)){const p=ghost||editor.objects.find(p=>p.id===selected);if(p)focusPiece(p,art.camera.zoom);}controls();paint();}
   $('viewLeft').onclick=()=>viewChange({turn:art.camera.turn-1});$('viewRight').onclick=()=>viewChange({turn:art.camera.turn+1});
   $('zoomIn').onclick=()=>viewChange({zoom:art.camera.zoom+.5});$('zoomOut').onclick=()=>viewChange({zoom:art.camera.zoom-.5});
@@ -154,13 +183,13 @@
     if(art.background){controls();paint();}
   }
   $('garden').addEventListener('pointerdown',e=>{
-    if(sim&&!looking)return;
+    if(sim&&!looking){if(sim.kind==='hunt'&&e.isPrimary&&!sim.paused){walkTo(e.clientX,e.clientY);$('garden').focus({preventScroll:true});e.preventDefault();}return;}
     if(gesture||!e.isPrimary){cancelGesture();return;}
     const hit=art.pick(e.clientX,e.clientY,!!tool),cell=hit?.cell||art.cell(e.clientX,e.clientY,level),beforeGhost=ghost?M.clone(ghost):null;
     const g={pointer:e.pointerId,startX:e.clientX,startY:e.clientY,hit,cell,ground:art.cell(e.clientX,e.clientY,level),beforeGhost,beforeSelected:selected,beforeLevel:level,moved:false,camera:{...art.camera},looking};
     if(!looking){
       if(!tool&&hit){selected=hit.id;ghost=ghost?.id===selected?M.clone(ghost):M.clone(editor.objects.find(p=>p.id===selected));level=M.base(ghost);g.ground=art.cell(e.clientX,e.clientY,level);}
-      else if(tool){ghost=candidate(cell);if(hit?.flat&&tool!=='tree'){ghost.z=M.isBridge(ghost)?hit.top-1:hit.top;level=Math.min(M.STORIES-1,ghost.z);}}
+      else if(tool){ghost=candidate(cell);if(hit?.flat&&!['tree','stairs'].includes(tool)){ghost.z=M.isBridge(ghost)?hit.top-1:hit.top;level=Math.min(M.STORIES-1,ghost.z);}}
       else if(selected)ghost=candidate(cell);
       else ghost=null;
       g.origin=ghost?M.clone(ghost):null;refresh();
@@ -184,7 +213,14 @@
   $('garden').addEventListener('pointercancel',cancelGesture);$('garden').addEventListener('lostpointercapture',()=>{if(gesture)cancelGesture();});
   document.addEventListener('keydown',e=>{
     if(e.target.closest('input,select,dialog')||e.repeat)return;
-    if(sim){if(['p','P','Escape'].includes(e.key)){e.preventDefault();pause.toggle();}return;}
+    if(sim){
+      if(['p','P','Escape'].includes(e.key)){e.preventDefault();pause.toggle();}
+      else if(sim.kind==='hunt'&&!sim.paused&&e.target===$('garden')){
+        const dirs={ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowUp:[0,-1]},d=dirs[e.key];
+        if(e.key==='Enter'){e.preventDefault();$('helpPip').click();}
+        else if(d){e.preventDefault();const delta=M.viewDelta(...d,4-art.camera.turn),here=sim.graph.nodes.get(sim.current),next=(sim.graph.edges.get(sim.current)||[]).find(id=>{const n=sim.graph.nodes.get(id);return n.x===here.x+delta.x&&n.y===here.y+delta.y;});if(next)sim.go(next);}
+      }return;
+    }
     if(['1','2','3'].includes(e.key)){e.preventDefault();setLevel(Number(e.key)-1);return;}
     if(e.key==='Escape'&&ghost){e.preventDefault();$('cancel').click();return;}
     if(e.key==='Enter'&&e.target===$('garden')&&ghost){e.preventDefault();commit();return;}
@@ -199,14 +235,15 @@
   window.addEventListener('blur',cancelGesture);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGesture();});
   function frame(now){
     if(sim&&!sim.paused){const dt=prior?(now-prior)/1000:0;sim.advance(dt);if(following){const q=art.project(sim.cat.x,sim.cat.y,sim.cat.z),factor=Math.min(1,Math.max(0,dt)*8),dx=art.width/2-q.x,dy=art.height*.6-q.y;if(Math.abs(dx)+Math.abs(dy)>.3)art.setView({...art.camera,panX:art.camera.panX+dx*factor,panY:art.camera.panY+dy*factor});}for(const event of sim.drain()){
-      const messages={ramp:'Up the ramp! Pip can climb.',bridge:'Across the bridge! Nice building.',lookout:'What a lovely view from up here!',flower:'Pip found the flowers!',blocked:'Pip is waiting. Add a connected path to explore.'};
-      say(messages[event.type]);sound(event.type==='blocked'?'tap':'sparkle');
-    }paint();}prior=now;requestAnimationFrame(frame);
+      const messages={ramp:'Up the ramp! Pip can climb.',bridge:'Across the bridge! Nice building.',lookout:'What a lovely view from up here!',flower:'Pip found the flowers!',yarn:'Pip found a yarn ball! Lovely exploring.',home:'All the yarn is home! Hooray, Pip!',blocked:'Pip is waiting. Add a connected path to explore.'};
+      if(sim.kind!=='hunt'||['yarn','home','blocked'].includes(event.type))say(messages[event.type]);sound(event.type==='blocked'?'tap':'sparkle');
+      if(event.type==='home')KittyCelebrate.celebrate({sound:false,duration:1600});
+    }if(sim.kind==='hunt')updateHunt();paint();}prior=now;requestAnimationFrame(frame);
   }
   if(storageBlocked)$('saveState').textContent='Saving is unavailable here. You can still build and play.';
   else if(loaded.status==='loaded')$('saveState').textContent=loaded.version<3?'Your earlier garden is ready. Its heights are unchanged.':'Your saved garden is ready.';
   else if(future)$('saveState').textContent='A newer saved experiment is protected. This is an example.';
   else if(loaded.status==='invalid')$('saveState').textContent='The saved experiment could not be read. Here is a fresh example.';
   art.resize();refresh();requestAnimationFrame(frame);
-  window.KittyIsometric={snapshot:()=>({objects:M.clone(editor.objects),selected,tool,rotation,level,allFloors,dirty,storageBlocked,looking,following,renderCache:{bytes:art.spriteBytes,fragments:art.sprites.size},camera:{...art.camera},simulation:sim?.snapshot()||null,ghost:ghost?M.clone(ghost):null}),screen:(x,y,z)=>art.screen(x,y,z),cell:(x,y,z)=>art.cell(x,y,z),pick:(x,y)=>art.pick(x,y)};
+  window.KittyIsometric={snapshot:()=>({objects:M.clone(editor.objects),selected,tool,rotation,level,allFloors,dirty,storageBlocked,looking,following,renderCache:{bytes:art.spriteBytes,fragments:art.sprites.size},camera:{...art.camera},simulation:sim?.snapshot()||null,ghost:ghost?M.clone(ghost):null}),screen:(x,y,z)=>art.screen(x,y,z),yarnScreen:i=>{if(sim?.kind!=='hunt'||!sim.pickups[i])return null;const q=art.yarnPoint(sim.pickups[i],i,sim.time,reduced.matches),r=$('garden').getBoundingClientRect();return {x:q.x+r.left,y:q.y+r.top};},destination:(x,y)=>sim?.kind==='hunt'?art.destination(x,y,sim,reduced.matches):null,cell:(x,y,z)=>art.cell(x,y,z),pick:(x,y)=>art.pick(x,y)};
 })();

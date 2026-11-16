@@ -20,3 +20,12 @@
 .floor-controls{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px;background:#f6f0ff;border-bottom:1px solid #e3d8f0}.floor-controls span{font-size:11px;font-weight:800;margin-right:4px}.floor-controls button{min-width:44px;padding:8px;font-size:13px}body.playing .floor-controls{display:none}
 @media(max-height:520px) and (min-width:600px){body.drafting .palette{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Nine toys fit in two phone rows; the complete staircase is one tool. */
+.palette .tray{grid-template-columns:repeat(5,minmax(0,1fr))}.palette .tray button{flex-direction:column;gap:0;padding:4px 2px}.palette .icon svg{width:23px;height:23px}.palette .tray strong{font-size:9px}
+@media(min-width:1000px){.palette .tray{grid-template-columns:repeat(9,minmax(0,1fr))}.palette .tray button{min-height:62px}.palette .icon svg{width:26px;height:26px}}
+@media(max-height:520px) and (min-width:600px){.palette .tray button{flex-direction:row;flex-basis:80px}}
+.hunt-start{width:100%;margin-top:10px;background:#e3f8ee;border-color:#8dcbb4;color:#28634e}.huntbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 12px;background:#fff3d6;color:#705026;font-size:12px;font-weight:800;min-height:54px}.huntbar button{white-space:nowrap;font-size:12px;background:#fffaf0;border-color:#d8b775}
+body.hunting .stage{height:clamp(230px,calc(100svh - 374px),596px)}
+@media(max-width:760px){.hunt-start{grid-column:1/-1;margin:0}body.hunting .stage{height:calc(100svh - 357px);min-height:205px}}
+@media(max-height:520px) and (min-width:600px){body.hunting .heading,body.hunting .tools{display:none}body.hunting .workspace{grid-template-columns:1fr}body.hunting .stage{height:calc(100svh - 230px);min-height:140px}.huntbar{font-size:10px;padding:3px 8px;min-height:50px}}
