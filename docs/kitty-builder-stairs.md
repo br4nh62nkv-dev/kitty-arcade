@@ -1,6 +1,12 @@
 # Kitty Builder: ready-made stairs and a yarn adventure
 
-This phase is on `codex/kitty-builder-stairs`, created from current main `5e72e4c` and advanced to multi-story commit `a323d56` before editing. Its review is stacked on multi-story PR #11, which depends on the expansion and isometric reviews. Existing branches remain independent. This phase is not published or merged; the private latest still serves the earlier expanded garden.
+This phase is on `codex/kitty-builder-stairs`, created from current main `5e72e4c` and advanced to multi-story commit `a323d56` before editing. Its review is stacked on multi-story PR #11, which depends on the expansion and isometric reviews. Existing branches remain independent. With express owner approval, this phase and its preceding multi-story changes are now published to the existing owner-only private playtest. It remains unmerged; GitHub main and the public website are unchanged.
+
+## Private publication
+
+[Play the updated Builder](https://kitty-tower-playtest-61f2fac.ben-jenkins44.chatgpt.site/kitty-builder-isometric/index.html). Sign in with the owning ChatGPT account. Existing gardens load in place; New garden → Stairs starter opens the smaller introduction as an undoable edit. Try Stairs to build a complete climb or Find the yarn to guide Pip. Save remains explicit. The original 2D Builder remains alongside this experiment.
+
+Published 2026-11-16 at 04:17 UTC through Sites, version **8**. Deployment `appgdep_6afa83ba71b081918dd1db50acbd8bd7` succeeded; saved version `appgprj_6af9ce260d608191aa4cf1e5127db735~appgver_2ec87cef043c8191887e0ca5d44a1648`. Hosted source `70a050a0d2cc40a2f5908018317585216f311e0a` updates only the five isometric game files from tested game commit `fe19849714063c04003fb3307b7bf7ee8de6bdd2`. All 154 other runtime files were preserved exactly, and all 159 packaged runtime files plus hosting identity were byte-verified against pushed source. Post-publication sharing remains owner-only with no groups or external visitors. Publication was verified by the successful native result and package checks; authenticated hosted-browser QA was unavailable in the publishing environment.
 
 ## King Boo review and adaptation
 
@@ -80,4 +86,4 @@ Results on 2026-11-16: **53/53 model checks and 1,306/1,306 browser checks passe
 
 [Phone staircase preview](kitty-builder-stairs-screenshots/phone-preview.webp) · [Small starter](kitty-builder-stairs-screenshots/phone-starter.webp) · [Desktop hunt](kitty-builder-stairs-screenshots/desktop-hunt.webp) · [Yarn hunt overview](kitty-builder-stairs-screenshots/phone-hunt.webp) · [Rooftop collection](kitty-builder-stairs-screenshots/phone-roof.webp) · [Completion](kitty-builder-stairs-screenshots/phone-complete.webp) · [Build and adventure demo](kitty-builder-stairs-screenshots/build-play-demo.mp4)
 
-Review media stays outside `deploy/` and adds no runtime download weight. Publishing, merging, and production release remain subject to the repository's express-approval requirement.
+Review media stays outside `deploy/` and adds no runtime download weight. This private publication was expressly approved. Merging or releasing publicly still requires approval.

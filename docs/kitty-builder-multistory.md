@@ -1,6 +1,6 @@
 # Kitty Builder: three-story construction
 
-This phase adds supported stacking to the isometric garden on `codex/kitty-builder-multistory`. The branch started from current main `5e72e4c` and advanced to the reviewed expansion `558a594` before edits. Its review depends on the larger-garden PR #10; that PR and the earlier isometric PR #9 remain separate. This phase is not published or merged. The existing private latest still serves the earlier expansion.
+This phase adds supported stacking to the isometric garden on `codex/kitty-builder-multistory`. The branch started from current main `5e72e4c` and advanced to the reviewed expansion `558a594` before edits. Its review depends on the larger-garden PR #10; that PR and the earlier isometric PR #9 remain separate. This phase is now included in the expressly approved private publication of the later stairs/yarn update. See the [current private playtest and release details](kitty-builder-stairs.md#private-publication). Its original review remains unmerged.
 
 ## Building and exploring
 
@@ -57,4 +57,4 @@ Results on 2026-11-16: **43/43 model checks and 986/986 browser checks passed**.
 
 [Phone overview](kitty-builder-multistory-screenshots/phone-overview.webp) · [Lower-floor visibility](kitty-builder-multistory-screenshots/phone-cutaway.webp) · [Touch-built stack](kitty-builder-multistory-screenshots/phone-stack.webp) · [Pip on the roof](kitty-builder-multistory-screenshots/phone-rooftop.webp) · [Landscape rooftop](kitty-builder-multistory-screenshots/landscape-rooftop.webp) · [Build and exploration demo](kitty-builder-multistory-screenshots/build-play-demo.mp4)
 
-Review artifacts stay outside `deploy/` and add no website download weight. Publishing this phase to the private latest, merging it, or releasing publicly requires express approval under [AGENTS.md](../AGENTS.md).
+Review artifacts stay outside `deploy/` and add no website download weight. Private publication was approved with the later stairs/yarn update. Merging or releasing publicly still requires express approval under [AGENTS.md](../AGENTS.md).
