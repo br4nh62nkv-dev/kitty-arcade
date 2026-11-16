@@ -122,7 +122,7 @@ def run(b,engine):
     p.locator('#look').click();p.locator('#cancel').click();p.locator('#fit').click()
     rec(engine+' Fit restores original camera',snap(p)['camera']=={'turn':0,'zoom':1,'panX':0,'panY':0})
     p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY)
-    rec(engine+' save uses isolated versioned namespace',json.loads(saved)['version']==4 and len(json.loads(saved)['objects'])==6)
+    rec(engine+' save uses isolated versioned namespace',json.loads(saved)['version']==5 and len(json.loads(saved)['objects'])==6)
     rec(engine+' version 1 backup keeps the exact original saved bytes',p.evaluate('k=>localStorage.getItem(k)',BACKUP)==LEGACY)
     p.reload();rec(engine+' save survives reload',len(snap(p)['objects'])==6)
     rec(engine+' existing creations and progress untouched',all(p.evaluate('k=>localStorage.getItem(k)',k)==v for k,v in keep.items()))
@@ -148,23 +148,25 @@ def run(b,engine):
 
     c,p,errors=open_page(b,init='localStorage.setItem('+json.dumps(KEY)+',\'{"version":9,"objects":[]}\');')
     p.locator('#save').click();rec(engine+' future save requires explicit replacement',p.locator('#confirm').is_visible() and json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==9)
-    p.locator('#close').click();p.locator('#save').click();p.locator('#confirm').click();rec(engine+' confirmed replacement only updates experiment',json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==4);c.close()
+    p.locator('#close').click();p.locator('#save').click();p.locator('#confirm').click();rec(engine+' confirmed replacement only updates experiment',json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==5);c.close()
     c,p,errors=open_page(b,init='localStorage.setItem('+json.dumps(KEY)+',"broken save");')
     rec(engine+' corrupt experiment falls back with a visible notice',len(snap(p)['objects'])==36 and 'could not be read' in p.locator('#saveState').inner_text() and not errors);c.close()
     c,p,errors=open_page(b,init="Object.defineProperty(Storage.prototype,'setItem',{value(){throw new DOMException('blocked','SecurityError')}})")
     p.locator('#save').click();rec(engine+' unavailable storage allows play',snap(p)['storageBlocked']);p.locator('#play').click();rec(engine+' unavailable storage does not break simulation',bool(snap(p)['simulation']) and not errors);c.close()
 
 def capture_demo(b):
-    c=b.new_context(viewport={'width':1024,'height':850},has_touch=True,record_video_dir=str(SHOT/'video'),record_video_size={'width':1024,'height':850},reduced_motion='no-preference')
+    c=b.new_context(viewport={'width':1280,'height':900},has_touch=True,record_video_dir=str(SHOT/'video'),record_video_size={'width':1280,'height':900},reduced_motion='no-preference')
     c.add_init_script("localStorage.setItem('kittyArcadeMuted','1')")
     p=c.new_page();p.goto(BASE+'/kitty-builder-isometric/',wait_until='networkidle');video=p.video
-    p.locator('#new').click();p.locator('#empty').click();p.locator('[data-piece=stairs]').click()
-    for height in [1,2,3,1]:p.locator('[data-level="'+str(height-1)+'"]').click();p.wait_for_timeout(650)
-    p.screenshot(path=str(SHOT/'playground-desktop-height.png'));p.locator('#place').click();p.wait_for_timeout(500)
-    p.locator('#new').click();p.locator('#playground').click();p.wait_for_timeout(700);p.screenshot(path=str(SHOT/'playground-desktop-build.png'));p.locator('#save').click();p.locator('#play').click();p.mouse.move(10,10)
-    p.wait_for_function('KittyIsometric.snapshot().simulation.cat.state==="slide"',timeout=20000);p.screenshot(path=str(SHOT/'playground-desktop-slide.png'))
-    p.wait_for_function('KittyIsometric.snapshot().simulation.activity?.type==="bounce" && KittyIsometric.snapshot().simulation.cat.lift>.6',timeout=20000);p.screenshot(path=str(SHOT/'playground-desktop-bounce.png'));p.locator('#pause').click();p.wait_for_timeout(650);p.locator('#pause').click();p.wait_for_timeout(1200);p.locator('#play').click();p.wait_for_timeout(500)
-    c.close();video.save_as(str(SHOT/'playground-demo.webm'))
+    objects=p.evaluate("""()=>{const M=IsoBuilder,o=M.expansionExample().map(p=>({...p,z:0})).concat(M.staircase({x:2,y:10,rot:0}));let id=20;const add=(type,x,y,z=0)=>o.push({id:'i'+id++,type,x,y,z,rot:0});add('slide',4,5);add('trampoline',6,8);add('flowers',7,6);add('flowers',9,8);add('yarn',3,4);add('yarn',7,10,3);return o;}""")
+    assert not p.evaluate('o=>IsoBuilder.validate(o)',objects)
+    p.evaluate('(o)=>localStorage.setItem("kittyarcade-kitty-builder-isometric-v1",JSON.stringify({version:5,objects:o}))',objects);p.reload();p.wait_for_timeout(400);p.screenshot(path=str(SHOT/'garden-desktop-build.png'),full_page=True)
+    p.locator('[data-piece=yarn]').click();p.locator('#fit').click();tap(p,11.5,5.5,1,touch=True);p.screenshot(path=str(SHOT/'garden-desktop-yarn.png'),full_page=True);p.locator('#place').click();p.locator('#save').click();p.wait_for_timeout(500)
+    p.locator('#hunt').click();p.mouse.move(5,5);p.wait_for_timeout(500);p.locator('#helpPip').click();p.wait_for_function('KittyIsometric.snapshot().simulation.cat.state==="idle" && KittyIsometric.snapshot().simulation.metrics.yarn===1',timeout=12000);p.wait_for_timeout(400);p.screenshot(path=str(SHOT/'garden-desktop-fading.png'));p.wait_for_timeout(700)
+    p.locator('#viewRight').click();p.wait_for_timeout(600);p.locator('#viewLeft').click();p.wait_for_timeout(600);p.locator('#helpPip').click();p.wait_for_timeout(4500);p.screenshot(path=str(SHOT/'garden-desktop-adventure.png'));p.wait_for_timeout(500);c.close();video.save_as(str(SHOT/'garden-demo.webm'))
+    seed='if(!sessionStorage.reviewSeed){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(json.dumps({'version':5,'objects':objects}))+');sessionStorage.reviewSeed="1";}'
+    c,p,errors=open_page(b,390,844,legacy=False,modern=True,init=seed)
+    p.screenshot(path=str(SHOT/'garden-phone-build.png'),full_page=True);p.locator('#pieces').select_option('i25');p.screenshot(path=str(SHOT/'garden-phone-roof.png'),full_page=True);p.locator('#cancel').click();p.locator('#hunt').click();p.locator('#helpPip').click();p.wait_for_function('KittyIsometric.snapshot().simulation.cat.state==="idle" && KittyIsometric.snapshot().simulation.metrics.yarn===1',timeout=12000);p.screenshot(path=str(SHOT/'garden-phone-fading.png'));p.set_viewport_size({'width':844,'height':390});p.wait_for_timeout(150);p.screenshot(path=str(SHOT/'garden-landscape.png'));p.set_viewport_size({'width':768,'height':1024});p.wait_for_timeout(150);p.screenshot(path=str(SHOT/'garden-tablet.png'));assert not errors,errors;c.close()
 
 def run_expansion(b,engine):
     for label,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('small-landscape',667,375),('tablet',768,1024),('tablet-landscape',1024,768),('desktop',1440,1000)]:
@@ -199,7 +201,7 @@ def run_expansion(b,engine):
         p.locator('[data-piece='+kind+']').click();before=len(snap(p)['objects']);p.locator('#place').click()
         rec(engine+' '+kind+' can be previewed and placed',len(snap(p)['objects'])==before+1)
     p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.reload()
-    rec(engine+' expanded save round trip preserves every piece',snap(p)['objects']==json.loads(saved)['objects'] and json.loads(saved)['version']==4)
+    rec(engine+' expanded save round trip preserves every piece',snap(p)['objects']==json.loads(saved)['objects'] and json.loads(saved)['version']==5)
     p.locator('#play').click();p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.lookouts>0',timeout=18000)
     rec(engine+' Pip traverses long bridges to a raised platform',snap(p)['simulation']['metrics']['bridges']>=6 and snap(p)['simulation']['metrics']['maxHeight']==1)
     box=p.locator('#garden').bounding_box();cat=snap(p)['simulation']['cat'];a=point(p,cat['x'],cat['y'],cat['z'])
@@ -273,7 +275,7 @@ def run_stories(b,engine):
     rec(engine+' lower cube cannot be removed from under the stack',snap(p)['objects']==before)
     p.locator('#pieces').select_option(ids[2]);p.locator('#remove').click();p.locator('#undo').click();rec(engine+' Undo restores the full supported stack',snap(p)['objects']==before)
     p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.reload()
-    rec(engine+' height save/reload round trip is exact',json.loads(saved)['version']==4 and snap(p)['objects']==json.loads(saved)['objects'])
+    rec(engine+' height save/reload round trip is exact',json.loads(saved)['version']==5 and snap(p)['objects']==json.loads(saved)['objects'])
     p.locator('#new').click();p.locator('#example').click();p.locator('#play').click()
     p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.lookouts>0',timeout=25000)
     state=snap(p)['simulation'];rec(engine+' Pip reaches the third-story roof by ramps and bridge',state['cat']['z']==3 and state['metrics']['ramps']>=3 and state['metrics']['bridges']>=2)
@@ -313,7 +315,7 @@ def run_stairs_hunt(b,engine):
         p.locator('#undo').click();rec(f'{engine} stairs {label} one Undo removes complete stamp',not snap(p)['objects']);p.locator('#redo').click()
         rec(f'{engine} stairs {label} Redo restores exact stamp',snap(p)['objects']==built)
         p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.reload()
-        rec(f'{engine} stairs {label} ordinary parts reload exactly',snap(p)['objects']==built and json.loads(saved)['version']==4)
+        rec(f'{engine} stairs {label} ordinary parts reload exactly',snap(p)['objects']==built and json.loads(saved)['version']==5)
         p.locator('#hunt').click()
         rec(f'{engine} hunt {label} starts without moving construction',snap(p)['simulation']['kind']=='hunt' and snap(p)['objects']==built and p.evaluate('k=>localStorage.getItem(k)',KEY)==saved)
         rec(f'{engine} hunt {label} essential controls fit',all((box:=p.locator(sel).bounding_box()) and 0<=box['y'] and box['y']+box['height']<=h+1 for sel in ['#pause','#helpPip','#fit']))
@@ -389,7 +391,7 @@ def run_playground(b,engine):
         rec(f'{engine} playground {label} controls stay at least 44px',p.eval_on_selector_all('button:not([hidden]),select','els=>els.filter(e=>e.getBoundingClientRect().width).every(e=>e.getBoundingClientRect().height>=43.5&&e.getBoundingClientRect().width>=43.5)'))
         p.locator('#fit').click();p.screenshot(path=str(SHOT/f'{engine}-playground-{label}-build.png'),full_page=True)
         p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);objects=snap(p)['objects'];p.reload()
-        rec(f'{engine} playground {label} version 4 preserves new toys on reload',snap(p)['objects']==objects and json.loads(saved)['version']==4)
+        rec(f'{engine} playground {label} current version preserves new toys on reload',snap(p)['objects']==objects and json.loads(saved)['version']==5)
         p.locator('#play').click();p.locator('#pause').click();state=snap(p)['simulation']
         rec(f'{engine} playground {label} automatic exploration includes the slide',any(n.startswith('p:'+next(o['id'] for o in objects if o['type']=='slide')+':') for n in state['path']))
         for _ in range(4):p.locator('#viewRight').click()
@@ -436,12 +438,97 @@ def run_playground(b,engine):
     seed='if(!sessionStorage.v3Seed){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(earlier)+');sessionStorage.v3Seed="1";}'
     c,p,errors=open_page(b,legacy=False,modern=True,init=seed)
     rec(engine+' existing version 3 loads untouched before upgrade',snap(p)['objects']==json.loads(earlier)['objects'] and p.evaluate('k=>localStorage.getItem(k)',KEY)==earlier)
-    p.locator('#save').click();rec(engine+' first version 4 save retains exact version 3 backup',p.evaluate('k=>localStorage.getItem(k)',BACKUP3)==earlier and json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==4)
+    p.locator('#save').click();rec(engine+' current save retains exact version 3 backup',p.evaluate('k=>localStorage.getItem(k)',BACKUP3)==earlier and json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==5)
     p.locator('#new').click();p.locator('#empty').click();p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.locator('#new').click();p.locator('#restoreStairs').click()
     rec(engine+' previous stairs garden restores without overwriting current save',snap(p)['objects']==json.loads(earlier)['objects'] and p.evaluate('k=>localStorage.getItem(k)',KEY)==saved and p.evaluate('k=>localStorage.getItem(k)',BACKUP3)==earlier)
     p.locator('#undo').click();rec(engine+' old garden restoration remains undoable',not snap(p)['objects']);c.close()
     c,p,errors=open_page(b,legacy=False,modern=True,init=seed+"const nativeSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='"+BACKUP3+"')throw new DOMException('full','QuotaExceededError');return nativeSet.call(this,k,v)}")
     p.locator('#save').click();rec(engine+' failed version 3 backup preserves saved bytes',p.evaluate('k=>localStorage.getItem(k)',KEY)==earlier and snap(p)['storageBlocked']);c.close()
+
+
+def run_garden(b,engine):
+    # New yarn interactions use actual touch/camera controls, not injected editor changes.
+    for label,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('small-landscape',667,375),('tablet',768,1024),('tablet-landscape',1024,768),('desktop',1440,1000)]:
+        c,p,errors=open_page(b,w,h,legacy=False,modern=True)
+        p.locator('#new').click();p.locator('#empty').click();p.locator('[data-piece=stairs]').click();p.locator('#fit').click();tap(p,2.5,7.5,touch=True);p.locator('#place').click()
+        original=snap(p)['objects'];p.locator('[data-piece=yarn]').click()
+        rec(f'{engine} garden {label} Yarn is a preview with four explicit floor choices',len(snap(p)['objects'])==12 and p.locator('#yarnRoof3').is_visible() and p.locator('#allFloors').is_hidden() and p.locator('[data-level="0"]').inner_text()=='Grass')
+        p.locator('#fit').click();tap(p,7.5,7.5,3,touch=True)
+        rec(f'{engine} garden {label} highest roof snaps without a fourth-story warning',snap(p)['ghost']['z']==3 and snap(p)['level']==3 and 'ROOF 3' in p.locator('#stageLabel').inner_text() and p.locator('#place').is_enabled(),snap(p)['ghost'])
+        p.locator('#place').click();roof=next(o for o in snap(p)['objects'] if o['type']=='yarn');rec(f'{engine} garden {label} roof goal is reachable',snap(p)['yarn'][0]['ready'])
+        p.locator('[data-piece=yarn]').click();p.locator('[data-level="0"]').click();p.locator('#fit').click();tap(p,1.5,3.5,touch=True);p.locator('#place').click();objects=snap(p)['objects']
+        rec(f'{engine} garden {label} own hunt and surprise controls are clear',p.locator('#hunt').inner_text()=='Play my hunt' and p.locator('#randomHunt').is_visible() and len(snap(p)['yarn'])==2)
+        p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.reload()
+        rec(f'{engine} garden {label} markers and all prior blocks survive reload',snap(p)['objects']==objects and json.loads(saved)['version']==5 and snap(p)['objects'][:12]==original)
+        p.locator('#hunt').click();state=snap(p)['simulation'];p.locator('#pause').click()
+        rec(f'{engine} garden {label} hunt uses exactly the two placed goals',state['custom'] and len(state['pickups'])==2 and {(q['x'],q['y'],q['z']) for q in state['pickups']}=={(7,7,3),(1,3,0)})
+        rec(f'{engine} garden {label} essential hunt controls and counters fit',all((box:=p.locator(sel).bounding_box()) and 0<=box['y'] and box['y']+box['height']<=h+1 for sel in ['#play','#pause','#fit','#helpPip','#yarnDots']) and p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        rec(f'{engine} garden {label} pause and play leave storage unchanged',p.evaluate('k=>localStorage.getItem(k)',KEY)==saved)
+        p.locator('#play').click();p.locator('#randomHunt').click();p.locator('#pause').click()
+        rec(f'{engine} garden {label} Surprise retains a random three-goal adventure',not snap(p)['simulation']['custom'] and len(snap(p)['simulation']['pickups'])==3)
+        p.locator('#play').click();p.locator('#pieces').select_option(roof['id']);p.locator('#remove').click();p.locator('#undo').click()
+        rec(f'{engine} garden {label} remove and undo restore roof goal exactly',snap(p)['objects']==objects)
+        rec(f'{engine} garden {label} target sizes and assets remain valid',p.eval_on_selector_all('button:not([hidden]),select','es=>es.filter(e=>e.getBoundingClientRect().width).every(e=>e.getBoundingClientRect().width>=43.5&&e.getBoundingClientRect().height>=43.5)') and not errors,errors);c.close()
+
+    earlier=(Path(__file__).parent/'fixtures/kitty-builder-isometric-v4.json').read_text().strip();backup4='kittyarcade-kitty-builder-isometric-backup-v4'
+    seed='if(!sessionStorage.v4Seed){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(earlier)+');sessionStorage.v4Seed="1";}'
+    c,p,errors=open_page(b,legacy=False,modern=True,init=seed)
+    rec(engine+' garden version 4 load leaves exact bytes untouched',p.evaluate('k=>localStorage.getItem(k)',KEY)==earlier and snap(p)['objects']==json.loads(earlier)['objects'])
+    p.locator('[data-piece=yarn]').click();p.locator('#fit').click();tap(p,1.5,3.5,touch=True);p.locator('#place').click();p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY)
+    rec(engine+' garden explicit version 5 save retains exact version 4 backup',p.evaluate('k=>localStorage.getItem(k)',backup4)==earlier and json.loads(saved)['version']==5)
+    p.locator('#new').click();p.locator('#restorePlayground').click()
+    rec(engine+' garden Restore earlier playground is an unsaved undoable edit',snap(p)['objects']==json.loads(earlier)['objects'] and p.evaluate('k=>localStorage.getItem(k)',KEY)==saved)
+    p.locator('#undo').click();rec(engine+' garden undo restoration brings back the yarn',snap(p)['objects']==json.loads(saved)['objects']);c.close()
+    c,p,errors=open_page(b,legacy=False,modern=True,init=seed+"const nativeSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='"+backup4+"')throw new DOMException('full','QuotaExceededError');return nativeSet.call(this,k,v)}")
+    p.locator('#save').click();rec(engine+' garden failed version 4 backup keeps original bytes',snap(p)['storageBlocked'] and p.evaluate('k=>localStorage.getItem(k)',KEY)==earlier);c.close()
+
+    unreachable={'version':5,'objects':[{'id':'i1','type':'block','x':5,'y':5,'rot':0,'z':0},{'id':'i2','type':'yarn','x':5,'y':5,'rot':0,'z':1}]}
+    c,p,errors=open_page(b,legacy=False,modern=True,init='localStorage.setItem('+json.dumps(KEY)+','+json.dumps(json.dumps(unreachable))+');')
+    before=snap(p)['objects'];p.locator('#hunt').click()
+    rec(engine+' garden unreachable custom goal explains the missing path before play',snap(p)['simulation'] is None and p.locator('#dialog').is_visible() and 'path' in p.locator('#dialogTitle').inner_text() and snap(p)['objects']==before)
+    p.locator('#close').click();p.locator('#randomHunt').click();rec(engine+' garden unreachable custom goal still permits Surprise hunt',not snap(p)['simulation']['custom']);c.close()
+
+    # Real walking reaches a custom goal under a deck; no simulation state is injected.
+    under={'version':5,'objects':[{'id':'i1','type':'platform','x':1,'y':4,'rot':0,'z':0},{'id':'i2','type':'yarn','x':1,'y':4,'rot':0,'z':0}]}
+    c,p,errors=open_page(b,legacy=False,modern=True,motion='no-preference',init='if(!sessionStorage.underSeed){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(json.dumps(under))+');sessionStorage.underSeed="1";}')
+    p.locator('#hunt').click();p.locator('#helpPip').click();p.wait_for_function('KittyIsometric.snapshot().simulation.cat.state==="idle" && KittyIsometric.snapshot().simulation.metrics.yarn===1',timeout=6000)
+    before=snap(p)['objects'];saved=p.evaluate('k=>localStorage.getItem(k)',KEY)
+    for turn in range(4):
+        p.wait_for_function('KittyIsometric.snapshot().fading.alphas.i1<=.2')
+        rec(f'{engine} real Pip below deck stays visible in view {turn}','i1' in snap(p)['fading']['targets'])
+        p.screenshot(path=str(SHOT/f'{engine}-garden-under-deck-{turn}.png'))
+        p.locator('#viewRight').click()
+    rec(engine+' real yarn counter marks the collected goal',p.locator('.yarn-token.found').count()==1)
+    p.locator('#helpPip').click();p.wait_for_function('KittyIsometric.snapshot().simulation.completed',timeout=6000)
+    rec(engine+' own hunt completes at home with markers and storage intact',snap(p)['objects']==before and p.evaluate('k=>localStorage.getItem(k)',KEY)==saved)
+    p.locator('#helpPip').click();rec(engine+' Again starts the same custom hunt with fresh goals',snap(p)['simulation']['custom'] and not snap(p)['simulation']['pickups'][0]['found'])
+    p.locator('#play').click();rec(engine+' returning to editing clears all automatic fading',snap(p)['fading']['targets']==[] and snap(p)['fading']['alphas']=={} and snap(p)['objects']==before)
+    p.locator('#pieces').select_option('i2');p.locator('#garden').focus();p.keyboard.press('ArrowDown');p.keyboard.press('Enter');moved=next(o for o in snap(p)['objects'] if o['id']=='i2')
+    rec(engine+' yarn can be moved using the existing preview and keyboard controls',moved['x']==1 and moved['y']==5);p.locator('#undo').click();rec(engine+' yarn move undo preserves its exact saved position',snap(p)['objects']==before)
+    rec(engine+' real custom hunt and fading have no console errors',not errors,errors);c.close()
+
+    # Isolated renderers make deterministic occlusion fixtures without teleporting the game kitty.
+    c,p,errors=open_page(b,legacy=False,modern=True)
+    fade=p.evaluate('''() => {
+      const M=IsoBuilder,canvas=document.createElement('canvas');canvas.getBoundingClientRect=()=>({left:0,top:0,width:640,height:480});const r=new IsoArt.Renderer(canvas);r.resize();
+      const view={selected:'',ghost:null,valid:true,allFloors:true,level:0,reduced:true};const results=[];
+      for(let turn=0;turn<4;turn++){
+        const world=M.fromView(6.5,5.5,turn),catWorld=M.fromView(5.5,5.5,turn),d=M.viewDelta(1,0,4-turn);
+        for(const type of ['block','tree']){
+          const objects=[{id:'i1',type,x:Math.floor(world.x),y:Math.floor(world.y),z:0,rot:0}],sim=new M.Hunt(objects,1);sim.cat={...sim.cat,x:catWorld.x,y:catWorld.y,z:0,dx:d.x,dy:d.y};sim.paused=true;
+          r.setView({...r.camera,turn});r.draw(objects,sim,view);const faded=r.fadeTargets.has('i1')&&r.fades.get('i1')===.18;
+          sim.cat={...sim.cat,x:1.5,y:1.5};r.draw(objects,sim,view);results.push({turn,type,faded,restored:r.fades.get('i1')===1});
+        }
+        const objects=[{id:'i2',type:'platform',x:5,y:5,z:0,rot:0}],sim=new M.Hunt(objects,1);sim.cat={...sim.cat,x:5.5,y:5.5,z:0};sim.paused=true;r.draw(objects,sim,view);const under=r.fadeTargets.has('i2');sim.cat.z=1;r.draw(objects,sim,view);results.push({turn,type:'deck',faded:under,restored:!r.fadeTargets.has('i2')&&r.fades.get('i2')===1});
+      }
+      r.draw([],null,view);return {results,cleared:r.fades.size===0&&r.fadeTargets.size===0,bytes:r.spriteBytes};
+    }''')
+    for result in fade['results']:rec(f"{engine} fading {result['type']} view {result['turn']} clears Pip and restores material",result['faded'] and result['restored'],result)
+    rec(engine+' fading exits cleanly without an oversized bitmap cache',fade['cleared'] and fade['bytes']<=20*1024*1024)
+    # Smooth opacity is tested separately from deterministic reduced-motion/paused states.
+    smooth=p.evaluate('''async()=>{const M=IsoBuilder,canvas=document.createElement('canvas');canvas.getBoundingClientRect=()=>({left:0,top:0,width:640,height:480});const r=new IsoArt.Renderer(canvas);r.resize();const objects=[{id:'i1',type:'block',x:6,y:5,rot:0,z:0}],sim=new M.Hunt(objects,1),view={allFloors:true,level:0,reduced:false};sim.cat={...sim.cat,x:5.5,y:5.5,z:0,dx:1,dy:0};const before=JSON.stringify(sim.snapshot());r.draw(objects,sim,view);const a=r.fades.get('i1');await new Promise(resolve=>setTimeout(resolve,40));r.draw(objects,sim,view);const b=r.fades.get('i1');sim.cat.x=1.5;sim.cat.y=1.5;await new Promise(resolve=>setTimeout(resolve,40));r.draw(objects,sim,view);const c=r.fades.get('i1');return {a,b,c,modelUnchanged:before===JSON.stringify({...sim.snapshot(),cat:{...sim.cat,x:5.5,y:5.5}})};}''')
+    rec(engine+' fading eases out and back without changing simulation',.18<smooth['b']<smooth['a']<1 and smooth['c']>smooth['b'] and smooth['modelUnchanged'],smooth)
+    rec(engine+' garden renderer introduces no script or asset errors',not errors,errors);c.close()
 
 with sync_playwright() as p:
     for name,launch in [('chromium',lambda:launch_chromium(p)),('webkit',p.webkit.launch)]:
@@ -452,6 +539,7 @@ with sync_playwright() as p:
             run_stories(b,name)
             run_stairs_hunt(b,name)
             run_playground(b,name)
+            run_garden(b,name)
             if name=='chromium' and os.environ.get('KITTY_ISO_CAPTURE_DEMO')=='1':capture_demo(b)
         finally:b.close()
 print(f'{sum(results)}/{len(results)} checks passed',flush=True)

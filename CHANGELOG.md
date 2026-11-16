@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-16 — Storybook garden, automatic fading, and custom yarn (feature branch; not published or merged)
+
+- Pieces covering Pip fade automatically while playing and return to full opacity when clear. Camera direction, roof height, reduced motion, and paused views are respected; the supporting floor stays solid and construction does not change.
+- Added player-placed yarn on grass and all three roof levels, exact custom hunts, colored collection tokens, replay, and a separate Surprise hunt retaining randomized adventures. Existing placement, move, undo, and save controls work for yarn. Custom hunts require a safe route to every goal and home.
+- Refreshed the game in the requested illustrated storybook direction: a warm meadow, daisies and grass tufts, detailed leaves/bark/flowers, pastel shaded blocks, wood grain and knots, layered island shadows, and a more detailed Pip. Updated cream/mint/lilac controls and full-width play layouts without new dependencies or runtime downloads.
+- Added version 5 saves and exact version 4 upgrade backups with undoable restoration. Earlier gardens load untouched; failed backup creation preserves the primary. Other artwork, games, and progress remain unchanged.
+- Passed 79 model checks and 1,962 Chromium/WebKit browser checks across eight viewport sizes. The expanded suite has a 20-minute budget; its initial run reached the previous 10-minute limit without a failed assertion. Added eight screenshots, a 16-second real-time demo, and the review guide at `docs/kitty-builder-garden-polish.md`. This phase has not been deployed; the private playtest remains on the preceding playground release.
+
 ## 2026-11-16 — Slides, trampolines, and adjustable stairs (private playtest; not merged or released publicly)
 
 - Added a two-diamond slide with its own ladder and chute, directional climbing/sliding, and protected landing space. Added trampolines with a contained two-bounce animation and checked overhead clearance. Both can stand on supported upper floors.

@@ -35,13 +35,17 @@ def main():
             base = f'http://127.0.0.1:{server.server_port}'
             for suite in suites:
                 print(f'Running {suite} against {base}', flush=True)
+                # Isometric Builder covers successive construction phases and hunts
+                # at eight sizes in both engines, including real-time toy journeys.
+                suite_timeout = 1200 if suite == 'builder_iso' else 600
                 try:
                     result = subprocess.run([sys.executable, '-u', str(ROOT / 'tools' / f'test_{suite}.py'),
-                                             base, str(args.screenshots.resolve() / suite)], timeout=600)
+                                             base, str(args.screenshots.resolve() / suite)],
+                                            timeout=suite_timeout)
                     if result.returncode:
                         failures.append(suite)
                 except subprocess.TimeoutExpired:
-                    print(f'{suite} exceeded 600 seconds', flush=True)
+                    print(f'{suite} exceeded {suite_timeout} seconds', flush=True)
                     failures.append(suite)
         finally:
             server.shutdown()
