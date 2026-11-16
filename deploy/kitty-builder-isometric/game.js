@@ -1,12 +1,13 @@
 (function(){
   'use strict';
-  const M=IsoBuilder,$=id=>document.getElementById(id),KEY='kittyarcade-kitty-builder-isometric-v1',BACKUP='kittyarcade-kitty-builder-isometric-backup-v1',BACKUP2='kittyarcade-kitty-builder-isometric-backup-v2';
+  const M=IsoBuilder,$=id=>document.getElementById(id),KEY='kittyarcade-kitty-builder-isometric-v1',BACKUP='kittyarcade-kitty-builder-isometric-backup-v1',BACKUP2='kittyarcade-kitty-builder-isometric-backup-v2',BACKUP3='kittyarcade-kitty-builder-isometric-backup-v3';
   let raw=null,storageBlocked=false;
   try{raw=localStorage.getItem(KEY);}catch(e){storageBlocked=true;}
   const loaded=M.read(raw),editor=new M.Editor(loaded.objects),art=new IsoArt.Renderer($('garden'));
-  let selected='',tool='',rotation=0,level=0,allFloors=true,sim=null,ghost=null,gesture=null,looking=false,following=false,legacyBackup=null,expansionBackup=null,dirty=false,future=loaded.status==='future',prior=0,graph,path;
+  let selected='',tool='',rotation=0,stairsStories=3,level=0,allFloors=true,sim=null,ghost=null,gesture=null,looking=false,following=false,legacyBackup=null,expansionBackup=null,stairsBackup=null,dirty=false,future=loaded.status==='future',prior=0,graph,path;
   try{const backup=M.read(localStorage.getItem(BACKUP));if(backup.status==='loaded'&&backup.legacy)legacyBackup=backup.objects;}catch(e){}
   try{const backup=M.read(localStorage.getItem(BACKUP2));if(backup.status==='loaded'&&backup.version===2)expansionBackup=backup.objects;}catch(e){}
+  try{const backup=M.read(localStorage.getItem(BACKUP3));if(backup.status==='loaded'&&backup.version===3)stairsBackup=backup.objects;}catch(e){}
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const say=text=>{$('hint').textContent=text;};
   const sound=name=>KittySFX.play(name);
@@ -24,7 +25,8 @@
     $('place').disabled=!ghost||!!errorFor(ghost);
     $('place').textContent=tool?'Place':'Done';
     document.body.classList.toggle('drafting',!!ghost);
-    for(const b of document.querySelectorAll('[data-level]')){b.setAttribute('aria-pressed',String(Number(b.dataset.level)===level));b.disabled=!!sim||tool==='stairs';}
+    $('floorLabel').textContent=tool==='stairs'?'Stairs height':'Build story';document.querySelector('.floor-controls').setAttribute('aria-label',tool==='stairs'?'Stairs height':'Build story');
+    for(const b of document.querySelectorAll('[data-level]')){const n=Number(b.dataset.level);b.setAttribute('aria-pressed',String(n===(tool==='stairs'?stairsStories-1:level)));b.setAttribute('aria-label',tool==='stairs'?'Stairs '+(n+1)+' '+(n?'stories':'story'):'Build story '+(n+1));b.disabled=!!sim;}
     $('allFloors').setAttribute('aria-pressed',String(allFloors));$('allFloors').disabled=!!sim;
     $('save').disabled=!!sim||pending;$('play').disabled=!sim&&pending;$('hunt').disabled=!!sim||pending;
     document.body.classList.toggle('hunting',sim?.kind==='hunt');$('huntbar').hidden=sim?.kind!=='hunt';
@@ -50,7 +52,7 @@
     $('play').textContent=sim?'Back to building':'Let Pip play';$('pause').hidden=!sim;
     document.body.classList.toggle('playing',!!sim);$('paused').hidden=!sim?.paused;
     const active=ghost||editor.objects.find(p=>p.id===selected),type=tool||active?.type;
-    $('toolNote').textContent=type==='stairs'?'A complete three-story staircase! Six diamonds long. Place adds 12 blocks and ramps. Each part can be edited later.':M.isBridge({type})?'The dots mark the bridge ends. Put a block or platform just beyond each end.':type==='ramp'?'Paw = low end. Flag = high end. Pip climbs along the arrow. Turn piece changes the slope.':type==='platform'?'A big raised deck! Ramps reach the top. Kitties can walk underneath.':type==='tree'?'Plant a shady tree. Pip walks around its marked patch.':type==='flowers'?'A colorful flower bed. Pip can walk through it.':type==='block'?'Blocks look the same from every side. Use the arrows to aim, then Place.':'Tap a piece to preview a move. Arrows help you aim. Done confirms it.';
+    $('toolNote').textContent=type==='stairs'?'Choose stairs height 1, 2, or 3. Preview, then Place. Each ramp and block can be edited later.':type==='slide'?'Climb the ladder, then slide down! The arrow shows the ride. Leave both landings clear.':type==='trampoline'?'A trampoline for Pip! Leave room above for a bounce.':M.isBridge({type})?'The dots mark the bridge ends. Put a block or platform just beyond each end.':type==='ramp'?'Paw = low end. Flag = high end. Pip climbs along the arrow. Turn piece changes the slope.':type==='platform'?'A big raised deck! Ramps reach the top. Kitties can walk underneath.':type==='tree'?'Plant a shady tree. Pip walks around its marked patch.':type==='flowers'?'A colorful flower bed. Pip can walk through it.':type==='block'?'Blocks look the same from every side. Use the arrows to aim, then Place.':'Tap a piece to preview a move. Arrows help you aim. Done confirms it.';
     controls();recompute();paint();
   }
   function changed(error,message,before){
@@ -61,7 +63,7 @@
   }
   function candidate(cell){
     let id=99999999;while(editor.objects.some(p=>p.id==='i'+id))id--;
-    return tool?{id:'i'+id,type:tool,x:cell.x,y:cell.y,rot:rotation,z:level}:{...(ghost?.id===selected?ghost:editor.objects.find(p=>p.id===selected)),x:cell.x,y:cell.y};
+    return tool?{id:'i'+id,type:tool,x:cell.x,y:cell.y,rot:rotation,z:level,...(tool==='stairs'?{stories:stairsStories}:{})}:{...(ghost?.id===selected?ghost:editor.objects.find(p=>p.id===selected)),x:cell.x,y:cell.y};
   }
   function previewMessage(){say(ghost?(errorFor(ghost)||(ghost.type==='stairs'?'A complete staircase! ':M.base(ghost)>0?'Supported on story '+(M.base(ghost)+1)+'. ':'')+(ghost.type==='ramp'?'Paw to flag is uphill. ':M.isBridge(ghost)?'Dots show both ends. ':'')+'Adjust, then '+(tool?'Place.':'Done.')):'Choose a toy or tap a piece.');}
   function focusPiece(p,zoom=Math.max(2,art.camera.zoom)){const cells=M.cells(p);if(!cells.length)return;art.focus(cells.reduce((n,c)=>n+c.x+.5,0)/cells.length,cells.reduce((n,c)=>n+c.y+.5,0)/cells.length,M.base(p)+(M.TYPES[p.type].surface?.7:0),zoom);}
@@ -91,7 +93,7 @@
   $('select').onclick=()=>choose('');
   $('pieces').onchange=()=>{cancelGesture();selected=$('pieces').value;tool='';looking=false;ghost=selected?M.clone(editor.objects.find(p=>p.id===selected)):null;if(ghost){level=M.base(ghost);focusPiece(ghost);}previewMessage();refresh();};
   function setLevel(next){
-    if(sim||tool==='stairs')return;cancelGesture();level=next;allFloors=false;
+    if(sim)return;cancelGesture();if(tool==='stairs'){stairsStories=next+1;if(ghost)ghost={...ghost,stories:stairsStories};previewMessage();refresh();if(ghost)focusPiece(ghost);return;}level=next;allFloors=false;
     if(ghost){ghost={...ghost,z:level};focusPiece(ghost);}else selected='';
     previewMessage();refresh();
   }
@@ -119,25 +121,27 @@
   function save(){
     try{
       const previous=localStorage.getItem(KEY),parsed=M.read(previous);
-      const backupKey=parsed.version===1?BACKUP:parsed.version===2?BACKUP2:null;
-      if(parsed.status==='loaded'&&backupKey&&localStorage.getItem(backupKey)===null){localStorage.setItem(backupKey,previous);if(parsed.version===1)legacyBackup=parsed.objects;else expansionBackup=parsed.objects;}
+      const backupKey=parsed.version===1?BACKUP:parsed.version===2?BACKUP2:parsed.version===3?BACKUP3:null;
+      if(parsed.status==='loaded'&&backupKey&&localStorage.getItem(backupKey)===null){localStorage.setItem(backupKey,previous);if(parsed.version===1)legacyBackup=parsed.objects;else if(parsed.version===2)expansionBackup=parsed.objects;else stairsBackup=parsed.objects;}
       localStorage.setItem(KEY,JSON.stringify(editor.save()));dirty=false;future=false;storageBlocked=false;$('saveState').textContent='Garden saved in this browser.';say('Your garden is saved.');sound('good');
     }
     catch(e){storageBlocked=true;$('saveState').textContent='This browser could not save. You can still build and play.';}
   }
   function openDialog(title,text,kind){
     if(sim)pause.pause();cancelGesture();$('dialogTitle').textContent=title;$('dialogText').textContent=text;
-    $('newChoices').hidden=kind!=='new';$('restore').hidden=!legacyBackup;$('restoreExpansion').hidden=!expansionBackup;$('confirm').hidden=kind!=='future';$('dialog').showModal();
+    $('newChoices').hidden=kind!=='new';$('restore').hidden=!legacyBackup;$('restoreExpansion').hidden=!expansionBackup;$('restoreStairs').hidden=!stairsBackup;$('confirm').hidden=kind!=='future';$('dialog').showModal();
   }
   $('save').onclick=()=>{if(future)openDialog('Replace a newer experiment?','This browser has a garden saved by a newer version. Replace only that isometric experiment with this garden? Other games and creations stay safe.','future');else save();};
   $('confirm').onclick=()=>{save();$('dialog').close();};
-  $('new').onclick=()=>openDialog('A fresh garden?','Choose an empty garden, a little stairs starter, or the three-story playground example. Undo can restore your edits. The saved garden changes only when you tap Save garden.','new');
+  $('new').onclick=()=>openDialog('A fresh garden?','Choose an empty garden or a starter playground. Undo can restore your edits. The saved garden changes only when you tap Save garden.','new');
   $('empty').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change([]),'An empty garden, ready for your ideas.');$('dialog').close();};
   $('example').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.example()),'A three-story playground for Pip!');$('dialog').close();};
   $('starter').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.staircase({x:2,y:7,rot:0})),'A little staircase to start with. Let Pip explore, or try Find the yarn!');$('dialog').close();$('fit').click();};
   $('restore').onclick=()=>{if(!legacyBackup)return;ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.clone(legacyBackup)),'Your first garden is back.');$('dialog').close();};
+  $('playground').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.playgroundExample()),'A playground for Pip! Try the slide and trampoline.');$('dialog').close();$('fit').click();};
+  $('restoreStairs').onclick=()=>{if(!stairsBackup)return;ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.clone(stairsBackup)),'Your earlier stairs garden is back.');$('dialog').close();};
   $('restoreExpansion').onclick=()=>{if(!expansionBackup)return;ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.clone(expansionBackup)),'Your earlier expanded garden is back.');$('dialog').close();};
-  $('help').onclick=()=>openDialog('Let’s build with Pip!','Choose a toy, then tap or drag to preview. Big arrow buttons move the preview one diamond. Turn piece changes its direction. Place or Done confirms it; Cancel leaves the garden unchanged.\n\nFor ramps, the paw marks the low end and the flag marks the high end. The arrow shows the climb. Bridge dots show both ends. Blocks face every way.\n\nThe View buttons show another side without turning any pieces. + brings you closer. Choose Look, then drag to move the view. Choose Look again to build. Fit brings the whole garden back. Find brings your piece or the gate closer. During Play, Pip follows the kitty; Look and Fit stop following.\n\nTry New garden → Stairs starter for a gentle beginning. Stairs adds a complete three-story staircase in one placement. It needs six clear diamonds and uses 12 pieces. Turn its arrow to choose the climb. The blocks and ramps can be edited separately.\n\nBuild up to three stories! Tap a block roof with a new block to stack it. Story 1, 2, or 3 chooses the building height and fades higher pieces. All shows the whole garden. Green diamonds show support; red diamonds need a flat block or platform. Put away the top pieces first.\n\nRamps climb one story; stack blocks underneath higher ramps. Platforms above story 1 need support under every diamond. Short bridges span two diamonds; long bridges span four. Both ends need a block or platform at the same height as the bridge. Flowers can sit on flat roofs; trees stay on the ground.\n\nFind the yarn starts a little adventure in your garden. Tap a diamond or a yarn ball and Pip walks there safely. Help Pip guides you to the next yarn, then home to the basket. Fit shows the whole garden; Pip follows the kitty again. There is no timer or falling. Let Pip play keeps the original automatic exploration.\n\nSave garden keeps your creation in this browser. Older gardens keep their heights. The first upgrade save keeps a backup; New garden can restore it. Restoration is undoable and only Save replaces your current saved garden.\n\nKeyboard: arrows adjust the preview relative to the view. Enter confirms, Escape cancels, R turns, Delete puts away, Ctrl / Command + Z undoes. P pauses exploration.','help');
+  $('help').onclick=()=>openDialog('Let’s build with Pip!','Choose a toy, then tap or drag to preview. Big arrow buttons move the preview one diamond. Turn piece changes its direction. Place or Done confirms it; Cancel leaves the garden unchanged.\n\nFor ramps, the paw marks the low end and the flag marks the high end. The arrow shows the climb. Bridge dots show both ends. Blocks face every way.\n\nThe View buttons show another side without turning any pieces. + brings you closer. Choose Look, then drag to move the view. Choose Look again to build. Fit brings the whole garden back. Find brings your piece or the gate closer. During Play, Pip follows the kitty; Look and Fit stop following.\n\nTry New garden → Playground starter for a gentle beginning with a slide, a trampoline, and short stairs. Stairs adds a complete climb in one placement. Choose its height: 1, 2, or 3 stories. Taller stairs need more clear diamonds. Turn its arrow to choose the climb. The blocks and ramps can be edited separately.\n\nBuild up to three stories! Tap a block roof with a new block to stack it. Story 1, 2, or 3 chooses the building height and fades higher pieces. All shows the whole garden. Green diamonds show support; red diamonds need a flat block or platform. Put away the top pieces first.\n\nRamps climb one story; stack blocks underneath higher ramps. Platforms above story 1 need support under every diamond. Short bridges span two diamonds; long bridges span four. Both ends need a block or platform at the same height as the bridge. Flowers can sit on flat roofs; trees stay on the ground.\n\nSlide includes its ladder and chute. Leave both landings clear; above the ground, support every diamond and landing with a flat roof. Bounce adds a trampoline. Leave clear space above it. Let Pip play visits connected playground toys automatically. In Find the yarn, tap a toy to use it. Pip finishes a slide or bounce before going to a new destination.\n\nFind the yarn starts a little adventure in your garden. Tap a diamond or a yarn ball and Pip walks there safely. Help Pip guides you to the next yarn, then home to the basket. Fit shows the whole garden; Pip follows the kitty again. There is no timer or falling. Let Pip play keeps the original automatic exploration.\n\nSave garden keeps your creation in this browser. Older gardens keep their heights. The first upgrade save keeps a backup; New garden can restore it. Restoration is undoable and only Save replaces your current saved garden.\n\nKeyboard: arrows adjust the preview relative to the view. Enter confirms, Escape cancels, R turns, Delete puts away, Ctrl / Command + Z undoes. P pauses exploration.','help');
   const pause=KittyUI.bindPause({button:$('pause'),isPlaying:()=>!!sim,isPaused:()=>!!sim?.paused,pause:()=>{sim.paused=true;prior=0;refresh();},resume:()=>{sim.paused=false;prior=0;refresh();}});
   window.__kaSkipPauseKey=true;
   function startPlay(hunt=false){
@@ -166,7 +170,7 @@
   };
   function walkTo(clientX,clientY){
     const target=art.destination(clientX,clientY,sim,reduced.matches);
-    if(target&&sim.go(target)){following=true;art.focus(sim.cat.x,sim.cat.y,sim.cat.z);say('This way, Pip!');paint();}
+    if(target&&sim.go(target)){following=true;art.focus(sim.cat.x,sim.cat.y,sim.cat.z);say(sim.activity?'After this bounce, Pip!':sim.onSlide()?'Finish the slide, then this way!':'This way, Pip!');paint();}
     else if(!sim.completed&&!sim.paused){say('Pip needs a connected path there. Try Help Pip.');sound('tap');}
   }
   function viewChange(change){cancelGesture();art.setView({...art.camera,...change});if(sim&&following)art.focus(sim.cat.x,sim.cat.y,sim.cat.z,art.camera.zoom);else if(!('panX' in change)){const p=ghost||editor.objects.find(p=>p.id===selected);if(p)focusPiece(p,art.camera.zoom);}controls();paint();}
@@ -235,15 +239,15 @@
   window.addEventListener('blur',cancelGesture);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGesture();});
   function frame(now){
     if(sim&&!sim.paused){const dt=prior?(now-prior)/1000:0;sim.advance(dt);if(following){const q=art.project(sim.cat.x,sim.cat.y,sim.cat.z),factor=Math.min(1,Math.max(0,dt)*8),dx=art.width/2-q.x,dy=art.height*.6-q.y;if(Math.abs(dx)+Math.abs(dy)>.3)art.setView({...art.camera,panX:art.camera.panX+dx*factor,panY:art.camera.panY+dy*factor});}for(const event of sim.drain()){
-      const messages={ramp:'Up the ramp! Pip can climb.',bridge:'Across the bridge! Nice building.',lookout:'What a lovely view from up here!',flower:'Pip found the flowers!',yarn:'Pip found a yarn ball! Lovely exploring.',home:'All the yarn is home! Hooray, Pip!',blocked:'Pip is waiting. Add a connected path to explore.'};
-      if(sim.kind!=='hunt'||['yarn','home','blocked'].includes(event.type))say(messages[event.type]);sound(event.type==='blocked'?'tap':'sparkle');
+      const messages={ramp:'Up the ramp! Pip can climb.',bridge:'Across the bridge! Nice building.',slide:'Whee! Down the slide!',bounce:'Boing! Pip loves a bounce!',lookout:'What a lovely view from up here!',flower:'Pip found the flowers!',yarn:'Pip found a yarn ball! Lovely exploring.',home:'All the yarn is home! Hooray, Pip!',blocked:'Pip is waiting. Add a connected path to explore.'};
+      if(sim.kind!=='hunt'||['yarn','home','blocked','slide','bounce'].includes(event.type))say(messages[event.type]);sound(event.type==='blocked'?'tap':'sparkle');
       if(event.type==='home')KittyCelebrate.celebrate({sound:false,duration:1600});
     }if(sim.kind==='hunt')updateHunt();paint();}prior=now;requestAnimationFrame(frame);
   }
   if(storageBlocked)$('saveState').textContent='Saving is unavailable here. You can still build and play.';
-  else if(loaded.status==='loaded')$('saveState').textContent=loaded.version<3?'Your earlier garden is ready. Its heights are unchanged.':'Your saved garden is ready.';
+  else if(loaded.status==='loaded')$('saveState').textContent=loaded.version<M.VERSION?'Your earlier garden is ready. Its heights are unchanged.':'Your saved garden is ready.';
   else if(future)$('saveState').textContent='A newer saved experiment is protected. This is an example.';
   else if(loaded.status==='invalid')$('saveState').textContent='The saved experiment could not be read. Here is a fresh example.';
   art.resize();refresh();requestAnimationFrame(frame);
-  window.KittyIsometric={snapshot:()=>({objects:M.clone(editor.objects),selected,tool,rotation,level,allFloors,dirty,storageBlocked,looking,following,renderCache:{bytes:art.spriteBytes,fragments:art.sprites.size},camera:{...art.camera},simulation:sim?.snapshot()||null,ghost:ghost?M.clone(ghost):null}),screen:(x,y,z)=>art.screen(x,y,z),yarnScreen:i=>{if(sim?.kind!=='hunt'||!sim.pickups[i])return null;const q=art.yarnPoint(sim.pickups[i],i,sim.time,reduced.matches),r=$('garden').getBoundingClientRect();return {x:q.x+r.left,y:q.y+r.top};},destination:(x,y)=>sim?.kind==='hunt'?art.destination(x,y,sim,reduced.matches):null,cell:(x,y,z)=>art.cell(x,y,z),pick:(x,y)=>art.pick(x,y)};
+  window.KittyIsometric={snapshot:()=>({objects:M.clone(editor.objects),selected,tool,rotation,stairsStories,level,allFloors,dirty,storageBlocked,looking,following,renderCache:{bytes:art.spriteBytes,fragments:art.sprites.size},camera:{...art.camera},simulation:sim?.snapshot()||null,ghost:ghost?M.clone(ghost):null}),screen:(x,y,z)=>art.screen(x,y,z),yarnScreen:i=>{if(sim?.kind!=='hunt'||!sim.pickups[i])return null;const q=art.yarnPoint(sim.pickups[i],i,sim.time,reduced.matches),r=$('garden').getBoundingClientRect();return {x:q.x+r.left,y:q.y+r.top};},destination:(x,y)=>sim?.kind==='hunt'?art.destination(x,y,sim,reduced.matches):null,cell:(x,y,z)=>art.cell(x,y,z),pick:(x,y)=>art.pick(x,y)};
 })();

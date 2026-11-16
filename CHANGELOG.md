@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-16 — Slides, trampolines, and adjustable stairs (feature branch; not published or merged)
+
+- Added a two-diamond slide with its own ladder and chute, directional climbing/sliding, and protected landing space. Added trampolines with a contained two-bounce animation and checked overhead clearance. Both can stand on supported upper floors.
+- Automatic exploration visits connected playground pieces. In yarn hunts, tapping a toy uses it; destination changes wait until the slide exit or trampoline landing. Hunts choose reachable, returnable pickups away from moving toys.
+- Added one-, two-, and three-story stair previews, placing two, six, or twelve ordinary parts in one undoable action. Added a smaller Playground starter and kept the earlier starters and examples.
+- Added version 4 saves, an exact version 3 upgrade backup, and undoable restoration. Earlier layouts load unchanged and are never written automatically. Existing progress, artwork, original Builder, and shared runtime are preserved. See `docs/kitty-builder-playground.md` for implementation, validation, and review media.
+- Passed 65 model checks and 1,720 Chromium/WebKit browser checks across eight screen sizes, including all stair heights, real toy interaction, mid-action pause/resize, version 3 backup/restoration and write failures, and the prior regressions. Additional elevated slide/trampoline checks passed in both engines. Added screenshots and a 17-second real-time demo.
+
 ## 2026-11-16 — Ready-made stairs and garden adventures (private playtest; not merged or released publicly)
 
 - Added a ready-made three-story Stairs tool with a complete preview, turn/confirm/cancel controls, and atomic placement/undo. It places twelve ordinary blocks and ramps that remain individually editable and readable by earlier version 3 builds.
