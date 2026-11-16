@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-16 — Multi-story Kitty Builder (feature branch; not published or merged)
+
+- Added supported construction up to three stories: stacked blocks, higher ramps, elevated bridges/platforms, and flowers on flat roofs. Unsupported pieces and removal of needed foundations are rejected without changing the garden.
+- Added Story 1/2/3 controls that fade higher pieces, All to reveal the whole creation, tap-to-stack previews, and green/red support diamonds. All edits retain explicit Place/Done confirmation, cancellation, and undo/redo.
+- Added height-aware navigation with safe headroom and a three-story example that Pip climbs using three ramps and an elevated bridge. Retained the 12×12 garden, camera follow, existing pieces, and bounded rendering cache.
+- Added version 3 saves with explicit `z` values. Versions 1/2 load without moving pieces or writing storage; the first explicit upgrade save preserves the exact earlier record in its version-specific backup. Added restoration of the expanded version 2 garden.
+- Added model/browser regression coverage and review media. See `docs/kitty-builder-multistory.md` for validation and scope. This phase has not updated the private playtest, public site, or GitHub main.
+- Passed 43 model checks and 986 Chromium/WebKit browser checks across eight screen sizes, including third-story picking from all four views, real touch stacking, old-save backups/restoration, height-preserving reload, and full 72-piece multi-story rendering.
+
 ## 2026-11-16 — Larger Kitty Builder garden and pieces (private playtest; not merged or released publicly)
 
 - Expanded the isometric garden from 6×6 to 12×12, retaining existing coordinates and adding room for up to 72 pieces. Added four-diamond bridges, 2×2 raised platforms, flower beds, and trees.
