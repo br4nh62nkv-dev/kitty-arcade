@@ -1,9 +1,16 @@
 /* Isometric construction experiment: real grid depth, fixed elevations and explicit surface connections. */
 (function(root){
   'use strict';
-  const SIZE=6,LIMIT=18,STEP=1/120;
+  const SIZE=12,LIMIT=72,VERSION=2,STEP=1/120;
   const DIRS=[[1,0],[0,1],[-1,0],[0,-1]];
-  const TYPES={block:{name:'Block'},ramp:{name:'Ramp'},bridge:{name:'Bridge'}};
+  const TYPES={
+    block:{name:'Block',surface:true},ramp:{name:'Ramp',surface:true,turnable:true},
+    bridge:{name:'Bridge',surface:true,bridge:true,span:2,ground:true,turnable:true},
+    longbridge:{name:'Long bridge',surface:true,bridge:true,span:4,ground:true,turnable:true},
+    platform:{name:'Platform',surface:true,ground:true},
+    flowers:{name:'Flowers',ground:true},tree:{name:'Tree'}
+  };
+  const isBridge=p=>!!TYPES[p?.type]?.bridge;
   const GATE={x:0,y:4},FLOWER={x:4,y:1};
   const clone=x=>JSON.parse(JSON.stringify(x));
   const key=(x,y)=>x+','+y;
@@ -13,11 +20,12 @@
   function fromView(x,y,turn=0){return toView(x,y,4-turn);}
   function viewDelta(x,y,turn=0){const a=toView(0,0,turn),b=toView(x,y,turn);return {x:b.x-a.x,y:b.y-a.y};}
   function cells(p){
-    const d=DIRS[p.rot];if(!d)return [];
-    return Array.from({length:p.type==='bridge'?2:1},(_,i)=>({x:p.x+d[0]*i,y:p.y+d[1]*i}));
+    const d=DIRS[p?.rot];if(!d||!Object.hasOwn(TYPES,p?.type))return [];
+    if(p.type==='platform')return [{x:p.x,y:p.y},{x:p.x+1,y:p.y},{x:p.x,y:p.y+1},{x:p.x+1,y:p.y+1}];
+    return Array.from({length:TYPES[p.type].span||1},(_,i)=>({x:p.x+d[0]*i,y:p.y+d[1]*i}));
   }
   function validate(objects){
-    if(!Array.isArray(objects)||objects.length>LIMIT)return 'There is room for 18 pieces in this little garden.';
+    if(!Array.isArray(objects)||objects.length>LIMIT)return 'Your garden has room for 72 pieces. Put one away to add another.';
     const occupied=new Map(),ids=new Set();
     for(const p of objects){
       if(!p||!Object.hasOwn(TYPES,p.type)||!/^i[0-9]{1,8}$/.test(p.id)||ids.has(p.id)||
@@ -31,29 +39,37 @@
         occupied.set(key(c.x,c.y),p);
       }
     }
-    for(const p of objects.filter(p=>p.type==='bridge')){
+    for(const p of objects.filter(isBridge)){
       const [dx,dy]=DIRS[p.rot];
-      const a=occupied.get(key(p.x-dx,p.y-dy)),b=occupied.get(key(p.x+dx*2,p.y+dy*2));
-      if(a?.type!=='block'||b?.type!=='block')return 'A bridge needs a block at each end.';
+      const span=TYPES[p.type].span,a=occupied.get(key(p.x-dx,p.y-dy)),b=occupied.get(key(p.x+dx*span,p.y+dy*span));
+      if(!['block','platform'].includes(a?.type)||!['block','platform'].includes(b?.type))return 'A bridge needs a block or platform at each end.';
     }
     return '';
   }
-  function example(){return [
+  function legacyExample(){return [
     {id:'i1',type:'ramp',x:1,y:4,rot:0},
     {id:'i2',type:'block',x:2,y:4,rot:0},
     {id:'i3',type:'block',x:5,y:4,rot:0},
     {id:'i4',type:'bridge',x:3,y:4,rot:0},
     {id:'i5',type:'ramp',x:5,y:3,rot:1}
   ];}
+  function example(){return legacyExample().concat([
+    {id:'i6',type:'longbridge',x:6,y:4,rot:0},
+    {id:'i7',type:'platform',x:10,y:4,rot:0},
+    {id:'i8',type:'ramp',x:10,y:6,rot:3},
+    {id:'i9',type:'flowers',x:3,y:7,rot:0},{id:'i10',type:'flowers',x:4,y:8,rot:0},{id:'i11',type:'flowers',x:8,y:2,rot:0},
+    {id:'i12',type:'tree',x:7,y:8,rot:0},{id:'i13',type:'tree',x:9,y:9,rot:0},{id:'i14',type:'tree',x:2,y:9,rot:0}
+  ]);}
   function read(raw){
     if(raw===null)return {objects:example(),status:'new'};
     let value;
     try{if(typeof raw!=='string'||raw.length>32768)throw Error();value=JSON.parse(raw);}catch(e){return {objects:example(),status:'invalid'};}
-    if(value&&Number.isInteger(value.version)&&value.version>1)return {objects:example(),status:'future'};
-    if(!value||value.version!==1||!Array.isArray(value.objects)||value.objects.length>LIMIT)return {objects:example(),status:'invalid'};
+    if(value&&Number.isInteger(value.version)&&value.version>VERSION)return {objects:example(),status:'future'};
+    if(!value||![1,VERSION].includes(value.version)||!Array.isArray(value.objects)||value.objects.length>LIMIT)return {objects:example(),status:'invalid'};
     const clean=value.objects.map(p=>p&&({id:p.id,type:p.type,x:p.x,y:p.y,rot:p.rot}));
     if(validate(clean))return {objects:example(),status:'invalid'};
-    return {objects:clean,status:'loaded'};
+    if(value.version===1&&(clean.length>18||clean.some(p=>!['block','ramp','bridge'].includes(p.type)||cells(p).some(c=>c.x>=6||c.y>=6))))return {objects:example(),status:'invalid'};
+    return {objects:clean,status:'loaded',legacy:value.version===1};
   }
   class Editor{
     constructor(objects=example()){this.objects=clone(objects);this.past=[];this.future=[];this.sequence=1;}
@@ -69,7 +85,7 @@
     remove(id){return this.change(this.objects.filter(p=>p.id!==id));}
     undo(){if(!this.past.length)return false;this.future.push(clone(this.objects));this.objects=this.past.pop();return true;}
     redo(){if(!this.future.length)return false;this.past.push(clone(this.objects));this.objects=this.future.pop();return true;}
-    save(){return {version:1,objects:clone(this.objects)};}
+    save(){return {version:VERSION,objects:clone(this.objects)};}
   }
   function height(node,x,y){
     if(node.type==='ground')return 0;
@@ -83,9 +99,9 @@
     function add(node){nodes.set(node.id,node);const k=key(node.x,node.y);if(!at.has(k))at.set(k,[]);at.get(k).push(node);edges.set(node.id,[]);}
     for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
       const p=occupying.get(key(x,y));
-      if(!p||p.type==='bridge')add({id:'g:'+x+':'+y,type:'ground',x,y,rot:0});
+      if(!p||TYPES[p.type].ground)add({id:'g:'+x+':'+y,type:'ground',x,y,rot:0});
     }
-    for(const p of objects)cells(p).forEach((c,i)=>add({id:'p:'+p.id+':'+i,owner:p.id,type:p.type,x:c.x,y:c.y,rot:p.rot}));
+    for(const p of objects.filter(p=>TYPES[p.type].surface))cells(p).forEach((c,i)=>add({id:'p:'+p.id+':'+i,owner:p.id,type:p.type,x:c.x,y:c.y,rot:p.rot}));
     for(const a of nodes.values())for(const [dx,dy] of DIRS){
       for(const b of at.get(key(a.x+dx,a.y+dy))||[]){
         if(a.type==='ramp'&&Math.abs(DIRS[a.rot][0]*dx+DIRS[a.rot][1]*dy)!==1)continue;
@@ -108,11 +124,12 @@
   }
   function startId(){return 'g:'+GATE.x+':'+GATE.y;}
   function lookout(graph,from=startId()){
-    let best=null,bestDistance=-1;
+    let best=null,bestDistance=-1;const distances=new Map([[from,0]]),queue=[from];
+    for(let i=0;i<queue.length;i++)for(const next of graph.edges.get(queue[i])||[])if(!distances.has(next)){distances.set(next,distances.get(queue[i])+1);queue.push(next);}
     for(const node of graph.nodes.values()){
-      if(node.type!=='block')continue;
-      const path=route(graph,from,node.id);
-      if(path.length>bestDistance&&path.length>1){best=node.id;bestDistance=path.length;}
+      if(!['block','platform'].includes(node.type))continue;
+      const distance=distances.get(node.id);
+      if(distance>0&&distance>bestDistance){best=node.id;bestDistance=distance;}
     }
     return best;
   }
@@ -154,7 +171,7 @@
       if(fraction===1){
         this.index++;this.current=to.id;
         if(to.type==='ramp'){this.metrics.ramps++;this.emit('ramp',to.owner);}
-        if(to.type==='bridge'){this.metrics.bridges++;this.emit('bridge',to.owner);}
+        if(isBridge(to)){this.metrics.bridges++;this.emit('bridge',to.owner);}
         if(this.index===this.path.length-1){
           this.cat.state='dance';this.wait=1.1;
           if(this.phase===0){this.metrics.lookouts++;this.emit('lookout','garden');}
@@ -170,6 +187,6 @@
     drain(){const events=this.events;this.events=[];return events;}
     snapshot(){return clone({time:this.time,cat:this.cat,phase:this.phase,current:this.current,goal:this.goal,path:this.path,index:this.index,wait:this.wait,metrics:this.metrics,paused:this.paused});}
   }
-  const api={SIZE,LIMIT,STEP,DIRS,TYPES,GATE,FLOWER,clone,cells,validate,example,read,Editor,height,buildGraph,route,startId,lookout,Simulation,toView,fromView,viewDelta};
+  const api={SIZE,LIMIT,VERSION,STEP,DIRS,TYPES,GATE,FLOWER,isBridge,clone,cells,validate,example,legacyExample,read,Editor,height,buildGraph,route,startId,lookout,Simulation,toView,fromView,viewDelta};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.IsoBuilder=api;
 })(typeof window!=='undefined'?window:globalThis);

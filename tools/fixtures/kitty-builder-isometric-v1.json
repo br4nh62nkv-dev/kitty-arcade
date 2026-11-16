@@ -1,0 +1,1 @@
+{"version":1,"objects":[{"id":"i1","type":"ramp","x":1,"y":4,"rot":0},{"id":"i2","type":"block","x":2,"y":4,"rot":0},{"id":"i3","type":"block","x":5,"y":4,"rot":0},{"id":"i4","type":"bridge","x":3,"y":4,"rot":0},{"id":"i5","type":"ramp","x":5,"y":3,"rot":1}]}

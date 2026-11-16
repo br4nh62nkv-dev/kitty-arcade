@@ -1,5 +1,7 @@
 # Kitty Builder: isometric experiment
 
+This guide records the initial small prototype. The [garden expansion guide](kitty-builder-expansion.md) covers the subsequent 12×12 garden and additional building pieces on its separate feature branch.
+
 An independent, playable 2.5D experiment on `codex/kitty-builder-isometric`, based on main `5e72e4c4e79c1140ba0b487efecc9b6a44981c6f`. It tests isometric construction before converting the larger Builder prototype. The published control revision adds quarter-turn views, zoom, panning, explicit placement previews, and orientation markers. The owner-only private playtest hosts this revision alongside the original 2D Builder. Neither Builder PR has been merged, and the public website remains unchanged.
 
 ## Private playtest
