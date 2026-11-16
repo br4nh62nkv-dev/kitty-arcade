@@ -1,6 +1,12 @@
 # Kitty Builder: slides, trampolines, and adjustable stairs
 
-This phase is on `codex/kitty-builder-playground`, created from latest main `5e72e4c` and advanced to reviewed stairs/adventure commit `6a31543` before editing. Its review is stacked on PR #12, with the preceding isometric, expansion, and multi-story reviews as dependencies. It has not been merged or published. The existing private latest still serves the approved stairs/yarn update, Sites version 8.
+This phase is on `codex/kitty-builder-playground`, created from latest main `5e72e4c` and advanced to reviewed stairs/adventure commit `6a31543` before editing. Its review is stacked on PR #12, with the preceding isometric, expansion, and multi-story reviews as dependencies. With express owner approval, this phase is now published to the existing owner-only private playtest, Sites version 9. It remains unmerged; GitHub main and the public website are unchanged.
+
+## Private publication
+
+[Play the updated Builder](https://kitty-tower-playtest-61f2fac.ben-jenkins44.chatgpt.site/kitty-builder-isometric/index.html). Sign in with the owning ChatGPT account. Choose New garden → Playground starter to try the slide and trampoline, or choose Stairs and its height to build a climb. Existing saved gardens load in place; switching examples is undoable and Save remains explicit.
+
+Published 2026-11-16 at 15:03 UTC through Sites, version **9**. Deployment `appgdep_6afb1b55fac08191a32c49edf370ab55` succeeded; saved version `appgprj_6af9ce260d608191aa4cf1e5127db735~appgver_8ef986630a588191ad3a2cdf5356fedb`. Hosted source `57205a5a0da728a352d33fd864f46e50d5dbd46d` updates only the five isometric game files from tested game commit `ad1ca19e41b8fb4a2d6fed310ad3c97095c12320`. All 154 other runtime files were preserved exactly, and all 159 packaged runtime files plus hosting identity were byte-verified against pushed source. Post-publication access remains owner-only with no groups or external visitors. Deployment was verified by the successful native result and package checks; authenticated hosted-browser QA was not performed.
 
 ## New playground pieces
 
@@ -66,4 +72,4 @@ Results on 2026-11-16: **65/65 model checks and 1,720/1,720 browser checks passe
 
 [Stairs height selection](kitty-builder-playground-screenshots/desktop-height.webp) · [Phone slide](kitty-builder-playground-screenshots/phone-slide.webp) · [Phone bounce](kitty-builder-playground-screenshots/phone-bounce.webp) · [Desktop bounce](kitty-builder-playground-screenshots/desktop-bounce.webp) · [Raised-floor pieces](kitty-builder-playground-screenshots/elevated-toys.webp) · [Landscape](kitty-builder-playground-screenshots/landscape.webp) · [Build and playground demo](kitty-builder-playground-screenshots/build-play-demo.mp4)
 
-Review media is outside `deploy/` and adds no runtime download weight. Publishing this phase, merging it, or releasing publicly requires express approval under [AGENTS.md](../AGENTS.md).
+Review media is outside `deploy/` and adds no runtime download weight. This private publication was expressly approved. Merging or releasing publicly still requires express approval under [AGENTS.md](../AGENTS.md).
