@@ -2,6 +2,8 @@
 
 This phase is on `codex/kitty-builder-stairs`, created from current main `5e72e4c` and advanced to multi-story commit `a323d56` before editing. Its review is stacked on multi-story PR #11, which depends on the expansion and isometric reviews. Existing branches remain independent. With express owner approval, this phase and its preceding multi-story changes are now published to the existing owner-only private playtest. It remains unmerged; GitHub main and the public website are unchanged.
 
+For the current private playtest with slides, trampolines, adjustable stairs, and version 4 saves, see the [playground phase](kitty-builder-playground.md#private-publication). The publication below records this earlier phase.
+
 ## Private publication
 
 [Play the updated Builder](https://kitty-tower-playtest-61f2fac.ben-jenkins44.chatgpt.site/kitty-builder-isometric/index.html). Sign in with the owning ChatGPT account. Existing gardens load in place; New garden → Stairs starter opens the smaller introduction as an undoable edit. Try Stairs to build a complete climb or Find the yarn to guide Pip. Save remains explicit. The original 2D Builder remains alongside this experiment.

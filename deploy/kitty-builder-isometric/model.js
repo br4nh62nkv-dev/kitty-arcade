@@ -1,11 +1,12 @@
 /* Isometric construction experiment: real grid depth, fixed elevations and explicit surface connections. */
 (function(root){
   'use strict';
-  const SIZE=12,LIMIT=72,STORIES=3,VERSION=3,STEP=1/120;
+  const SIZE=12,LIMIT=72,STORIES=3,VERSION=4,STEP=1/120;
   const DIRS=[[1,0],[0,1],[-1,0],[0,-1]];
   const TYPES={
     block:{name:'Block',surface:true},ramp:{name:'Ramp',surface:true,turnable:true},
     stairs:{name:'Stairs',prefab:true,span:6,turnable:true},
+    slide:{name:'Slide',surface:true,span:2,turnable:true},trampoline:{name:'Trampoline',surface:true},
     bridge:{name:'Bridge',surface:true,bridge:true,span:2,ground:true,turnable:true},
     longbridge:{name:'Long bridge',surface:true,bridge:true,span:4,ground:true,turnable:true},
     platform:{name:'Platform',surface:true,ground:true},
@@ -17,9 +18,11 @@
   const key=(x,y)=>x+','+y;
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
   const base=p=>p.z===undefined?0:p.z;
-  const top=p=>base(p)+1;
+  const top=p=>base(p)+(p.type==='trampoline'?0:1);
+  const isSlope=p=>p.type==='ramp'||p.type==='slide';
+  const stairStories=p=>p.stories===undefined?STORIES:p.stories;
   const normalize=objects=>objects.map(p=>({...p,z:base(p||{})}));
-  function volume(p){return {low:base(p)+(isBridge(p)||p.type==='platform'?.86:0),high:base(p)+(p.type==='flowers'?.28:p.type==='tree'?1.5:1)};}
+  function volume(p){return {low:base(p)+(isBridge(p)||p.type==='platform'?.86:0),high:base(p)+(p.type==='flowers'?.28:p.type==='tree'?1.5:p.type==='trampoline'?.18:1)};}
   // Rotate points around the garden, without changing saved world coordinates.
   function toView(x,y,turn=0){switch(((turn%4)+4)%4){case 1:return {x:SIZE-y,y:x};case 2:return {x:SIZE-x,y:SIZE-y};case 3:return {x:y,y:SIZE-x};default:return {x,y};}}
   function fromView(x,y,turn=0){return toView(x,y,4-turn);}
@@ -27,21 +30,21 @@
   function cells(p){
     const d=DIRS[p?.rot];if(!d||!Object.hasOwn(TYPES,p?.type))return [];
     if(p.type==='platform')return [{x:p.x,y:p.y},{x:p.x+1,y:p.y},{x:p.x,y:p.y+1},{x:p.x+1,y:p.y+1}];
-    return Array.from({length:TYPES[p.type].span||1},(_,i)=>({x:p.x+d[0]*i,y:p.y+d[1]*i}));
+    return Array.from({length:p.type==='stairs'?stairStories(p)*2:TYPES[p.type].span||1},(_,i)=>({x:p.x+d[0]*i,y:p.y+d[1]*i}));
   }
   // A tool stamp, not a saved object: ordinary blocks and ramps remain editable.
   function staircase(p,existing=[]){
     const [dx,dy]=DIRS[p.rot],parts=[];let next=99999999;
     const used=new Set(existing.map(q=>q.id));
     const add=(type,offset,z)=>{while(used.has('i'+next))next--;const id='i'+next--;used.add(id);parts.push({id,type,x:p.x+dx*offset,y:p.y+dy*offset,rot:type==='ramp'?p.rot:0,z});};
-    for(let floor=0;floor<STORIES;floor++){
+    for(let floor=0;floor<stairStories(p);floor++){
       for(let z=0;z<floor;z++)add('block',floor*2,z);
       add('ramp',floor*2,floor);
       for(let z=0;z<=floor;z++)add('block',floor*2+1,z);
     }
     return parts;
   }
-  function previewObjects(objects,p){return TYPES[p.type]?.prefab?objects.concat(staircase(p,objects)):objects.filter(q=>q.id!==p.id).concat(p);}
+  function previewObjects(objects,p){if(TYPES[p.type]?.prefab&&(!Number.isInteger(stairStories(p))||stairStories(p)<1||stairStories(p)>STORIES))return objects.concat(p);return TYPES[p.type]?.prefab?objects.concat(staircase(p,objects)):objects.filter(q=>q.id!==p.id).concat(p);}
   function validate(objects){
     if(!Array.isArray(objects)||objects.length>LIMIT)return 'Your garden has room for 72 pieces. Put one away to add another.';
     const occupied=new Map(),ids=new Set();
@@ -61,9 +64,22 @@
       }
     }
     for(const p of objects){
+      if(p.type==='slide'&&slideLandings(objects,p).some(c=>!c.supported))return 'Leave a clear, flat landing at both ends of the slide.';
       if(supportPoints(objects,p).some(c=>!c.supported))return isBridge(p)?'A bridge needs a block or platform at each end, at the same height.':p.type==='flowers'?'Flowers need a flat roof underneath.':'Give every diamond a flat block or platform underneath.';
     }
+    for(const p of objects){
+      if(p.type==='trampoline'&&objects.some(q=>q.id!==p.id&&cells(q).some(c=>c.x===p.x&&c.y===p.y)&&volume(q).low<base(p)+1.65&&volume(q).high>base(p)+.18))return 'Leave clear space above the trampoline for a bounce.';
+    }
     return '';
+  }
+  function slideLandings(objects,p){
+    const [dx,dy]=DIRS[p.rot],z=base(p);
+    return [{x:p.x-dx,y:p.y-dy},{x:p.x+dx*2,y:p.y+dy*2}].map(c=>{
+      const at=objects.filter(q=>q.id!==p.id&&cells(q).some(v=>v.x===c.x&&v.y===c.y));
+      const foundation=z===0||at.some(q=>['block','platform','bridge','longbridge'].includes(q.type)&&top(q)===z);
+      const clear=!at.some(q=>q.type!=='flowers'&&volume(q).high>z+1e-8&&volume(q).low<z+.8-1e-8);
+      return {...c,z,supported:c.x>=0&&c.x<SIZE&&c.y>=0&&c.y<SIZE&&foundation&&clear};
+    });
   }
   function supportPoints(objects,p){
     if(TYPES[p.type]?.prefab)return cells(p).map(c=>({...c,z:0,supported:!objects.some(q=>cells(q).some(v=>v.x===c.x&&v.y===c.y))}));
@@ -73,7 +89,8 @@
       return [{x:p.x-dx,y:p.y-dy},{x:p.x+dx*span,y:p.y+dy*span}].map(c=>({...c,z,supported:flat(c,z,['block','platform'])}));
     }
     const z=base(p),types=p.type==='flowers'?['block','platform','bridge','longbridge']:['block','platform'];
-    return cells(p).map(c=>({...c,z,supported:z===0||flat(c,z,types)}));
+    const under=cells(p).map(c=>({...c,z,supported:z===0||flat(c,z,types)}));
+    return p.type==='slide'?under.concat(slideLandings(objects,p)):under;
   }
   function legacyExample(){return [
     {id:'i1',type:'ramp',x:1,y:4,rot:0},
@@ -98,17 +115,21 @@
     for(const [x,y] of [[10,10],[11,10],[10,11],[11,11]]){add('block',x,y);add('block',x,y,1);}
     add('platform',10,10,2);add('bridge',8,10,2);return objects;
   }
+  function playgroundExample(){return staircase({x:2,y:7,rot:0,stories:1}).concat([
+    {id:'i1',type:'slide',x:4,y:4,rot:0,z:0},{id:'i2',type:'trampoline',x:7,y:7,rot:0,z:0}
+  ]);}
   function read(raw){
     if(raw===null)return {objects:example(),status:'new'};
     let value;
     try{if(typeof raw!=='string'||raw.length>32768)throw Error();value=JSON.parse(raw);}catch(e){return {objects:example(),status:'invalid'};}
     if(value&&Number.isInteger(value.version)&&value.version>VERSION)return {objects:example(),status:'future'};
-    if(!value||![1,2,VERSION].includes(value.version)||!Array.isArray(value.objects)||value.objects.length>LIMIT)return {objects:example(),status:'invalid'};
-    const clean=value.objects.map(p=>p&&({id:p.id,type:p.type,x:p.x,y:p.y,rot:p.rot,z:value.version===VERSION?p.z:0}));
-    if(value.version===VERSION&&clean.some(p=>!p||!Number.isInteger(p.z)))return {objects:example(),status:'invalid'};
+    if(!value||![1,2,3,VERSION].includes(value.version)||!Array.isArray(value.objects)||value.objects.length>LIMIT)return {objects:example(),status:'invalid'};
+    const clean=value.objects.map(p=>p&&({id:p.id,type:p.type,x:p.x,y:p.y,rot:p.rot,z:value.version>=3?p.z:0}));
+    if(value.version>=3&&clean.some(p=>!p||!Number.isInteger(p.z)))return {objects:example(),status:'invalid'};
     if(validate(clean))return {objects:example(),status:'invalid'};
     if(value.version===1&&(clean.length>18||clean.some(p=>!['block','ramp','bridge'].includes(p.type)||cells(p).some(c=>c.x>=6||c.y>=6))))return {objects:example(),status:'invalid'};
-    if(value.version<VERSION){const seen=new Set();for(const p of clean)for(const c of cells(p)){const k=key(c.x,c.y);if(seen.has(k))return {objects:example(),status:'invalid'};seen.add(k);}}
+    if(value.version<4&&clean.some(p=>['slide','trampoline'].includes(p.type)))return {objects:example(),status:'invalid'};
+    if(value.version<3){const seen=new Set();for(const p of clean)for(const c of cells(p)){const k=key(c.x,c.y);if(seen.has(k))return {objects:example(),status:'invalid'};seen.add(k);}}
     return {objects:clean,status:'loaded',legacy:value.version===1,version:value.version};
   }
   class Editor{
@@ -131,31 +152,34 @@
   }
   function height(node,x,y){
     if(node.type==='ground')return 0;
-    if(node.type!=='ramp')return top(node);
+    if(!isSlope(node))return top(node);
     const [dx,dy]=DIRS[node.rot];
-    return base(node)+clamp((x-(node.x+.5))*dx+(y-(node.y+.5))*dy+.5,0,1);
+    const u=clamp((x-(node.x+.5))*dx+(y-(node.y+.5))*dy+.5,0,1);
+    return base(node)+(node.type==='slide'&&node.part===1?1-u:u);
   }
   function buildGraph(objects){
     const occupying=new Map(),nodes=new Map(),at=new Map(),edges=new Map();
     for(const p of objects)for(const c of cells(p)){const k=key(c.x,c.y);if(!occupying.has(k))occupying.set(k,[]);occupying.get(k).push(p);}
     function clear(node){
-      const low=node.type==='ramp'?base(node):height(node,node.x+.5,node.y+.5),high=node.type==='ramp'?top(node):low;
+      const low=isSlope(node)?base(node):height(node,node.x+.5,node.y+.5),high=isSlope(node)?top(node):low;
       return !(occupying.get(key(node.x,node.y))||[]).some(p=>{if(p.id===node.owner||p.type==='flowers')return false;const v=volume(p);return v.high>low+1e-8&&v.low<high+.8-1e-8;});
     }
     function add(node){nodes.set(node.id,node);const k=key(node.x,node.y);if(!at.has(k))at.set(k,[]);at.get(k).push(node);edges.set(node.id,[]);}
     for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
       const node={id:'g:'+x+':'+y,type:'ground',x,y,rot:0,z:0};if(clear(node))add(node);
     }
-    for(const p of objects.filter(p=>TYPES[p.type].surface))cells(p).forEach((c,i)=>{const node={id:'p:'+p.id+':'+i,owner:p.id,type:p.type,x:c.x,y:c.y,rot:p.rot,z:base(p)};if(clear(node))add(node);});
+    for(const p of objects.filter(p=>TYPES[p.type].surface))cells(p).forEach((c,i)=>{const node={id:'p:'+p.id+':'+i,owner:p.id,type:p.type,x:c.x,y:c.y,rot:p.rot,z:base(p),part:i};if(clear(node))add(node);});
     for(const a of nodes.values())for(const [dx,dy] of DIRS){
       for(const b of at.get(key(a.x+dx,a.y+dy))||[]){
-        if(a.type==='ramp'&&Math.abs(DIRS[a.rot][0]*dx+DIRS[a.rot][1]*dy)!==1)continue;
-        if(b.type==='ramp'&&Math.abs(DIRS[b.rot][0]*dx+DIRS[b.rot][1]*dy)!==1)continue;
+        if(isSlope(a)&&Math.abs(DIRS[a.rot][0]*dx+DIRS[a.rot][1]*dy)!==1)continue;
+        if(isSlope(b)&&Math.abs(DIRS[b.rot][0]*dx+DIRS[b.rot][1]*dy)!==1)continue;
+        if(b.type==='slide'&&b.part===1&&!(a.owner===b.owner&&a.part===0))continue;
+        if(a.type==='slide'&&a.part===1&&b.owner===a.owner)continue;
         const x=(a.x+b.x+1)/2,y=(a.y+b.y+1)/2;
         if(Math.abs(height(a,x,y)-height(b,x,y))<1e-8)edges.get(a.id).push(b.id);
       }
     }
-    return {nodes,edges,at};
+    return {nodes,edges,at,objects};
   }
   function route(graph,start,goal){
     if(!graph.nodes.has(start)||!graph.nodes.has(goal))return [];
@@ -167,6 +191,14 @@
     if(!previous.has(goal))return [];
     const path=[];for(let p=goal;p!==null;p=previous.get(p))path.push(p);return path.reverse();
   }
+  function slideRoute(graph,from,owner){
+    const low=graph.nodes.get('p:'+owner+':0'),chute=graph.nodes.get('p:'+owner+':1');if(!low||!chute)return [];
+    const entry=(graph.edges.get(low.id)||[]).find(id=>graph.nodes.get(id).owner!==owner);
+    const exit=(graph.edges.get(chute.id)||[]).find(id=>graph.nodes.get(id).owner!==owner);
+    if(!entry||!exit||!route(graph,exit,startId()).length)return [];
+    const approach=route(graph,from,entry);return approach.length?approach.concat(low.id,chute.id,exit):[];
+  }
+  function plan(graph,from,target){const node=graph.nodes.get(target);return node?.type==='slide'?slideRoute(graph,from,node.owner):route(graph,from,target);}
   function startId(){return 'g:'+GATE.x+':'+GATE.y;}
   function lookout(graph,from=startId()){
     let best=null,bestDistance=-1,bestHeight=-1;const distances=new Map([[from,0]]),queue=[from];
@@ -183,8 +215,8 @@
     constructor(objects){
       this.design=clone(objects);this.graph=buildGraph(this.design);this.current=startId();this.phase=0;
       this.cat={x:GATE.x+.5,y:GATE.y+.5,z:0,dx:1,dy:0,state:'walk'};
-      this.time=0;this.accumulator=0;this.paused=false;this.wait=0;this.events=[];this.seen=new Set();
-      this.metrics={ramps:0,bridges:0,lookouts:0,flowers:0,maxHeight:0};
+      this.time=0;this.accumulator=0;this.activity=null;this.pendingTarget=null;this.paused=false;this.wait=0;this.events=[];this.seen=new Set();
+      this.metrics={ramps:0,bridges:0,lookouts:0,flowers:0,maxHeight:0,slides:0,bounces:0};
       this.path=[];this.index=0;this.goal=null;this.choose();
     }
     emit(type,owner){
@@ -192,6 +224,7 @@
       this.seen.add(type+':'+owner);if(this.events.length<16)this.events.push({type});
     }
     choose(){
+      if(this.design.some(p=>['slide','trampoline'].includes(p.type)))return this.choosePlayground();
       const high=lookout(this.graph,this.current),flower='g:'+FLOWER.x+':'+FLOWER.y;
       const goals=[high,flower,startId()];
       for(let attempts=0;attempts<3;attempts++){
@@ -202,33 +235,65 @@
       }
       this.path=[this.current];this.index=0;this.cat.state='idle';this.emit('blocked','garden');
     }
+    choosePlayground(){
+      const goals=this.design.filter(p=>['slide','trampoline'].includes(p.type)).map(p=>({kind:p.type,id:'p:'+p.id+':0'})).concat([{kind:'lookout',id:lookout(this.graph,this.current)},{kind:'flower',id:'g:'+FLOWER.x+':'+FLOWER.y},{kind:'gate',id:startId()}]);
+      this.cycleLength=goals.length;
+      for(let i=0;i<goals.length;i++){
+        const goal=goals[this.phase],path=goal.id?plan(this.graph,this.current,goal.id):[];
+        if(path.length>1&&route(this.graph,path.at(-1),startId()).length){this.path=path;this.index=0;this.goal=path.at(-1);this.goalKind=goal.kind;this.cat.state='walk';return;}
+        this.phase=(this.phase+1)%goals.length;
+      }
+      this.path=[this.current];this.index=0;this.goal=null;this.cat.state='idle';this.emit('blocked','garden');
+    }
+    onSlide(){
+      const from=this.graph.nodes.get(this.path[this.index]),to=this.graph.nodes.get(this.path[this.index+1]);
+      const node=[from,to].find(n=>n&&Math.floor(this.cat.x+1e-9)===n.x&&Math.floor(this.cat.y+1e-9)===n.y);
+      return node?.type==='slide';
+    }
     step(dt){
       this.time+=dt;
-      if(this.wait>0){this.wait=Math.max(0,this.wait-dt);if(!this.wait){this.phase=(this.phase+1)%3;this.choose();}return;}
+      if(this.activity){
+        this.activity.elapsed=Math.min(this.activity.duration,this.activity.elapsed+dt);
+        const t=this.activity.elapsed/.6,part=Math.min(1,Math.floor(t));this.cat.lift=Math.sin(Math.PI*Math.min(1,t-part))*(part===0?.85:.5);
+        if(this.activity.elapsed>=this.activity.duration-1e-8){this.cat.lift=0;this.activity=null;this.cat.state='walk';if(this.index===this.path.length-1)this.arrive();}
+        return;
+      }
+      if(this.pendingTarget&&!this.onSlide()&&this.go){const target=this.pendingTarget,guided=this.guided;this.pendingTarget=null;this.go(target);this.guided=guided;}
+      if(this.wait>0){this.wait=Math.max(0,this.wait-dt);if(!this.wait){this.phase=(this.phase+1)%(this.cycleLength||3);this.choose();}return;}
       if(this.cat.state==='idle')return;
       const from=this.graph.nodes.get(this.path[this.index]),to=this.graph.nodes.get(this.path[this.index+1]);
       if(!to)return;
-      const tx=to.x+.5,ty=to.y+.5,dx=tx-this.cat.x,dy=ty-this.cat.y,distance=Math.hypot(dx,dy),travel=1.35*dt;
+      const occupied=[from,to].find(n=>Math.floor(this.cat.x+1e-9)===n.x&&Math.floor(this.cat.y+1e-9)===n.y)||from;
+      let speed=1.35;
+      if(occupied.type==='slide'){
+        const [dx,dy]=DIRS[occupied.rot],down=clamp((this.cat.x-occupied.x-.5)*dx+(this.cat.y-occupied.y-.5)*dy+.5,0,1);
+        speed=occupied.part===1?.95+2.35*down:.95;
+      }
+      const tx=to.x+.5,ty=to.y+.5,dx=tx-this.cat.x,dy=ty-this.cat.y,distance=Math.hypot(dx,dy),travel=speed*dt;
       if(distance>1e-10){this.cat.dx=dx/distance;this.cat.dy=dy/distance;}
       const fraction=distance?Math.min(1,travel/distance):1;
       this.cat.x+=dx*fraction;this.cat.y+=dy*fraction;
       const here=Math.floor(this.cat.x+1e-9)===to.x&&Math.floor(this.cat.y+1e-9)===to.y?to:from;
+      this.cat.state=here.type==='slide'?(here.part===1?'slide':'climb'):'walk';
       this.cat.z=height(here,this.cat.x,this.cat.y);this.metrics.maxHeight=Math.max(this.metrics.maxHeight,this.cat.z);
       if(fraction===1){
         this.index++;this.current=to.id;
         this.visit(to);
         if(to.type==='ramp'){this.metrics.ramps++;this.emit('ramp',to.owner);}
+        if(to.type==='slide'&&to.part===1){this.metrics.slides++;if(this.events.length<16)this.events.push({type:'slide'});}
+        if(to.type==='trampoline'){this.bounce(to.owner);return;}
         if(isBridge(to)){this.metrics.bridges++;this.emit('bridge',to.owner);}
         if(this.index===this.path.length-1){
           this.arrive();
         }
       }
     }
+    bounce(owner){this.metrics.bounces++;if(this.events.length<16)this.events.push({type:'bounce'});this.activity={type:'bounce',owner,elapsed:0,duration:1.2};this.cat.lift=0;this.cat.state='bounce';}
     visit(){}
     arrive(){
       this.cat.state='dance';this.wait=1.1;
-      if(this.phase===0){this.metrics.lookouts++;this.emit('lookout','garden');}
-      else if(this.phase===1){this.metrics.flowers++;this.emit('flower','garden');}
+      if(this.goalKind==='lookout'||(!this.goalKind&&this.phase===0)){this.metrics.lookouts++;this.emit('lookout','garden');}
+      else if(this.goalKind==='flower'||(!this.goalKind&&this.phase===1)){this.metrics.flowers++;this.emit('flower','garden');}
     }
     advance(seconds){
       if(this.paused||!Number.isFinite(seconds)||seconds<=0)return;
@@ -236,14 +301,14 @@
       while(this.accumulator>=STEP-1e-10){this.step(STEP);this.accumulator=Math.max(0,this.accumulator-STEP);}
     }
     drain(){const events=this.events;this.events=[];return events;}
-    snapshot(){return clone({time:this.time,cat:this.cat,phase:this.phase,current:this.current,goal:this.goal,path:this.path,index:this.index,wait:this.wait,metrics:this.metrics,paused:this.paused});}
+    snapshot(){return clone({time:this.time,cat:this.cat,phase:this.phase,current:this.current,goal:this.goal,path:this.path,index:this.index,wait:this.wait,metrics:this.metrics,activity:this.activity,pendingTarget:this.pendingTarget,paused:this.paused});}
   }
   class Hunt extends Simulation{
     constructor(objects,seed=1){
       super(objects);this.kind='hunt';this.guided=false;this.completed=false;this.metrics.yarn=0;
       const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
       const candidates=[...this.graph.nodes.values()].filter(n=>{
-        if(n.type==='ramp'||!route(this.graph,startId(),n.id).slice(1).length)return false;
+        if(isSlope(n)||n.type==='trampoline'||!route(this.graph,startId(),n.id).slice(1).length||!route(this.graph,n.id,startId()).length)return false;
         const z=height(n,n.x+.5,n.y+.5);
         // No pickups under decks or behind a higher surface on the same diamond.
         return !objects.some(p=>cells(p).some(c=>c.x===n.x&&c.y===n.y)&&volume(p).high>z+.3&&p.type!=='flowers');
@@ -264,10 +329,12 @@
     choose(){if(!this.pickups)return super.choose();this.path=[this.current];this.index=0;this.goal=null;this.cat.state='idle';}
     go(target){
       if(this.paused||this.completed)return false;
-      const moving=this.cat.state==='walk'&&this.path[this.index+1],from=moving||this.current;
-      const next=route(this.graph,from,target);if(!next.length)return false;
+      if(!this.graph.nodes.has(target)||!route(this.graph,target,startId()).length)return false;
+      if(this.activity||this.onSlide()){this.pendingTarget=target;return true;}
+      const moving=['walk','climb','slide'].includes(this.cat.state)&&this.path[this.index+1],from=moving||this.current;
+      const next=plan(this.graph,from,target);if(!next.length)return false;
       this.path=moving?[this.path[this.index],...next]:next;this.index=0;this.goal=target;this.wait=0;this.guided=false;
-      this.cat.state=this.path.length>1?'walk':'idle';return this.path.length>1;
+      this.cat.state=this.path.length>1?'walk':'idle';if(this.path.length===1&&this.graph.nodes.get(target)?.type==='trampoline'){this.bounce(this.graph.nodes.get(target).owner);return true;}return this.path.length>1;
     }
     nextTarget(){
       if(this.completed||!this.pickups.length)return null;
@@ -286,6 +353,6 @@
     arrive(){this.cat.state=this.completed?'dance':'idle';this.wait=this.completed?1.1:0;}
     snapshot(){return {...super.snapshot(),kind:this.kind,pickups:clone(this.pickups),completed:this.completed,guided:this.guided};}
   }
-  const api={SIZE,LIMIT,STORIES,VERSION,STEP,DIRS,TYPES,GATE,FLOWER,base,top,volume,supportPoints,isBridge,clone,cells,staircase,previewObjects,validate,example,expansionExample,legacyExample,read,Editor,height,buildGraph,route,startId,lookout,Simulation,Hunt,toView,fromView,viewDelta};
+  const api={SIZE,LIMIT,STORIES,VERSION,STEP,DIRS,TYPES,GATE,FLOWER,base,top,volume,isSlope,stairStories,slideLandings,supportPoints,isBridge,clone,cells,staircase,previewObjects,validate,example,playgroundExample,expansionExample,legacyExample,read,Editor,height,buildGraph,route,plan,slideRoute,startId,lookout,Simulation,Hunt,toView,fromView,viewDelta};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.IsoBuilder=api;
 })(typeof window!=='undefined'?window:globalThis);

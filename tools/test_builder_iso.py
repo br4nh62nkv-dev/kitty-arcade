@@ -10,6 +10,7 @@ BASE, SHOT = test_options('builder_iso')
 KEY='kittyarcade-kitty-builder-isometric-v1'
 BACKUP='kittyarcade-kitty-builder-isometric-backup-v1'
 BACKUP2='kittyarcade-kitty-builder-isometric-backup-v2'
+BACKUP3='kittyarcade-kitty-builder-isometric-backup-v3'
 LEGACY=(Path(__file__).parent/'fixtures/kitty-builder-isometric-v1.json').read_text().strip()
 EXPANDED=(Path(__file__).parent/'fixtures/kitty-builder-isometric-v2.json').read_text().strip()
 def canon(objects):return [{**p,'z':p.get('z',0)} for p in objects]
@@ -20,8 +21,8 @@ def snap(p):return p.evaluate('KittyIsometric.snapshot()')
 def point(p,x,y,z=0):return p.evaluate('a=>KittyIsometric.screen(...a)',[x,y,z])
 def tap(p,x,y,z=0,touch=False):
     a=point(p,x,y,z);(p.touchscreen.tap if touch else p.mouse.click)(a['x'],a['y'])
-def open_page(b,w=390,h=844,init=None,legacy=True,modern=False):
-    c=b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=2,reduced_motion='reduce')
+def open_page(b,w=390,h=844,init=None,legacy=True,modern=False,motion='reduce'):
+    c=b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=2,reduced_motion=motion)
     scripts=[]
     if legacy:scripts.append('if(!sessionStorage.legacySeed){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(LEGACY)+');sessionStorage.legacySeed="1";}')
     if not legacy and not modern:scripts.append('if(!sessionStorage.expansionSeed){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(EXPANDED)+');sessionStorage.expansionSeed="1";}')
@@ -121,7 +122,7 @@ def run(b,engine):
     p.locator('#look').click();p.locator('#cancel').click();p.locator('#fit').click()
     rec(engine+' Fit restores original camera',snap(p)['camera']=={'turn':0,'zoom':1,'panX':0,'panY':0})
     p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY)
-    rec(engine+' save uses isolated versioned namespace',json.loads(saved)['version']==3 and len(json.loads(saved)['objects'])==6)
+    rec(engine+' save uses isolated versioned namespace',json.loads(saved)['version']==4 and len(json.loads(saved)['objects'])==6)
     rec(engine+' version 1 backup keeps the exact original saved bytes',p.evaluate('k=>localStorage.getItem(k)',BACKUP)==LEGACY)
     p.reload();rec(engine+' save survives reload',len(snap(p)['objects'])==6)
     rec(engine+' existing creations and progress untouched',all(p.evaluate('k=>localStorage.getItem(k)',k)==v for k,v in keep.items()))
@@ -147,24 +148,23 @@ def run(b,engine):
 
     c,p,errors=open_page(b,init='localStorage.setItem('+json.dumps(KEY)+',\'{"version":9,"objects":[]}\');')
     p.locator('#save').click();rec(engine+' future save requires explicit replacement',p.locator('#confirm').is_visible() and json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==9)
-    p.locator('#close').click();p.locator('#save').click();p.locator('#confirm').click();rec(engine+' confirmed replacement only updates experiment',json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==3);c.close()
+    p.locator('#close').click();p.locator('#save').click();p.locator('#confirm').click();rec(engine+' confirmed replacement only updates experiment',json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==4);c.close()
     c,p,errors=open_page(b,init='localStorage.setItem('+json.dumps(KEY)+',"broken save");')
     rec(engine+' corrupt experiment falls back with a visible notice',len(snap(p)['objects'])==36 and 'could not be read' in p.locator('#saveState').inner_text() and not errors);c.close()
     c,p,errors=open_page(b,init="Object.defineProperty(Storage.prototype,'setItem',{value(){throw new DOMException('blocked','SecurityError')}})")
     p.locator('#save').click();rec(engine+' unavailable storage allows play',snap(p)['storageBlocked']);p.locator('#play').click();rec(engine+' unavailable storage does not break simulation',bool(snap(p)['simulation']) and not errors);c.close()
 
 def capture_demo(b):
-    c=b.new_context(viewport={'width':1024,'height':850},has_touch=True,record_video_dir=str(SHOT/'video'),record_video_size={'width':1024,'height':850})
+    c=b.new_context(viewport={'width':1024,'height':850},has_touch=True,record_video_dir=str(SHOT/'video'),record_video_size={'width':1024,'height':850},reduced_motion='no-preference')
     c.add_init_script("localStorage.setItem('kittyArcadeMuted','1')")
     p=c.new_page();p.goto(BASE+'/kitty-builder-isometric/',wait_until='networkidle');video=p.video
-    p.locator('#new').click();p.locator('#empty').click();p.locator('[data-piece=stairs]').click();p.wait_for_timeout(900);p.locator('#turn').click();p.wait_for_timeout(700);p.locator('#turn').click();p.locator('#turn').click();p.locator('#turn').click();p.wait_for_timeout(600)
-    p.locator('#place').click();p.locator('#fit').click();p.wait_for_timeout(800);p.screenshot(path=str(SHOT/'stairs-desktop-build.png'));p.locator('#save').click();p.locator('#hunt').click();p.locator('#fit').click();p.wait_for_timeout(900);p.screenshot(path=str(SHOT/'hunt-desktop-overview.png'))
-    state=snap(p)['simulation'];i=next(i for i,x in enumerate(state['pickups']) if x['z']==3);a=p.evaluate('i=>KittyIsometric.yarnScreen(i)',i);p.touchscreen.tap(a['x'],a['y']);p.mouse.move(10,10)
-    p.wait_for_function('KittyIsometric.snapshot().simulation.pickups.some(p=>p.z===3&&p.found)',timeout=40000);p.screenshot(path=str(SHOT/'hunt-desktop-roof.png'));p.wait_for_timeout(600)
-    for _ in range(5):
-        if snap(p)['simulation']['completed']:break
-        p.locator('#helpPip').click();p.wait_for_function("KittyIsometric.snapshot().simulation.cat.state!=='walk'",timeout=40000)
-    p.wait_for_timeout(900);p.screenshot(path=str(SHOT/'hunt-desktop-complete.png'));c.close();video.save_as(str(SHOT/'stairs-hunt-demo.webm'))
+    p.locator('#new').click();p.locator('#empty').click();p.locator('[data-piece=stairs]').click()
+    for height in [1,2,3,1]:p.locator('[data-level="'+str(height-1)+'"]').click();p.wait_for_timeout(650)
+    p.screenshot(path=str(SHOT/'playground-desktop-height.png'));p.locator('#place').click();p.wait_for_timeout(500)
+    p.locator('#new').click();p.locator('#playground').click();p.wait_for_timeout(700);p.screenshot(path=str(SHOT/'playground-desktop-build.png'));p.locator('#save').click();p.locator('#play').click();p.mouse.move(10,10)
+    p.wait_for_function('KittyIsometric.snapshot().simulation.cat.state==="slide"',timeout=20000);p.screenshot(path=str(SHOT/'playground-desktop-slide.png'))
+    p.wait_for_function('KittyIsometric.snapshot().simulation.activity?.type==="bounce" && KittyIsometric.snapshot().simulation.cat.lift>.6',timeout=20000);p.screenshot(path=str(SHOT/'playground-desktop-bounce.png'));p.locator('#pause').click();p.wait_for_timeout(650);p.locator('#pause').click();p.wait_for_timeout(1200);p.locator('#play').click();p.wait_for_timeout(500)
+    c.close();video.save_as(str(SHOT/'playground-demo.webm'))
 
 def run_expansion(b,engine):
     for label,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('small-landscape',667,375),('tablet',768,1024),('tablet-landscape',1024,768),('desktop',1440,1000)]:
@@ -199,7 +199,7 @@ def run_expansion(b,engine):
         p.locator('[data-piece='+kind+']').click();before=len(snap(p)['objects']);p.locator('#place').click()
         rec(engine+' '+kind+' can be previewed and placed',len(snap(p)['objects'])==before+1)
     p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.reload()
-    rec(engine+' expanded save round trip preserves every piece',snap(p)['objects']==json.loads(saved)['objects'] and json.loads(saved)['version']==3)
+    rec(engine+' expanded save round trip preserves every piece',snap(p)['objects']==json.loads(saved)['objects'] and json.loads(saved)['version']==4)
     p.locator('#play').click();p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.lookouts>0',timeout=18000)
     rec(engine+' Pip traverses long bridges to a raised platform',snap(p)['simulation']['metrics']['bridges']>=6 and snap(p)['simulation']['metrics']['maxHeight']==1)
     box=p.locator('#garden').bounding_box();cat=snap(p)['simulation']['cat'];a=point(p,cat['x'],cat['y'],cat['z'])
@@ -273,7 +273,7 @@ def run_stories(b,engine):
     rec(engine+' lower cube cannot be removed from under the stack',snap(p)['objects']==before)
     p.locator('#pieces').select_option(ids[2]);p.locator('#remove').click();p.locator('#undo').click();rec(engine+' Undo restores the full supported stack',snap(p)['objects']==before)
     p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.reload()
-    rec(engine+' height save/reload round trip is exact',json.loads(saved)['version']==3 and snap(p)['objects']==json.loads(saved)['objects'])
+    rec(engine+' height save/reload round trip is exact',json.loads(saved)['version']==4 and snap(p)['objects']==json.loads(saved)['objects'])
     p.locator('#new').click();p.locator('#example').click();p.locator('#play').click()
     p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.lookouts>0',timeout=25000)
     state=snap(p)['simulation'];rec(engine+' Pip reaches the third-story roof by ramps and bridge',state['cat']['z']==3 and state['metrics']['ramps']>=3 and state['metrics']['bridges']>=2)
@@ -313,7 +313,7 @@ def run_stairs_hunt(b,engine):
         p.locator('#undo').click();rec(f'{engine} stairs {label} one Undo removes complete stamp',not snap(p)['objects']);p.locator('#redo').click()
         rec(f'{engine} stairs {label} Redo restores exact stamp',snap(p)['objects']==built)
         p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.reload()
-        rec(f'{engine} stairs {label} ordinary version 3 save reloads exactly',snap(p)['objects']==built and json.loads(saved)['version']==3)
+        rec(f'{engine} stairs {label} ordinary parts reload exactly',snap(p)['objects']==built and json.loads(saved)['version']==4)
         p.locator('#hunt').click()
         rec(f'{engine} hunt {label} starts without moving construction',snap(p)['simulation']['kind']=='hunt' and snap(p)['objects']==built and p.evaluate('k=>localStorage.getItem(k)',KEY)==saved)
         rec(f'{engine} hunt {label} essential controls fit',all((box:=p.locator(sel).bounding_box()) and 0<=box['y'] and box['y']+box['height']<=h+1 for sel in ['#pause','#helpPip','#fit']))
@@ -369,6 +369,80 @@ def run_stairs_hunt(b,engine):
     c,p,errors=open_page(b,legacy=False,modern=True,init='localStorage.setItem('+json.dumps(KEY)+','+json.dumps(json.dumps({'version':3,'objects':walls}))+');');p.locator('#hunt').click()
     rec(engine+' blocked gate offers building help without an impossible quest',not snap(p)['simulation']['pickups'] and not snap(p)['simulation']['completed'] and p.locator('#helpPip').is_disabled() and 'path' in p.locator('#huntProgress').inner_text());c.close()
 
+def run_playground(b,engine):
+    for label,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('small-landscape',667,375),('tablet',768,1024),('tablet-landscape',1024,768),('desktop',1440,1000)]:
+        c,p,errors=open_page(b,w,h,legacy=False,modern=True)
+        p.locator('#new').click();p.locator('#empty').click();p.locator('[data-piece=stairs]').click()
+        for height in [1,2,3]:
+            p.locator('[data-level="'+str(height-1)+'"]').click()
+            rec(f'{engine} playground {label} stairs height {height} stays a draft',not snap(p)['objects'] and snap(p)['ghost']['stories']==height and p.locator('#place').is_enabled() and 'height' in p.locator('#floorLabel').inner_text())
+            box=p.locator('#place').bounding_box();rec(f'{engine} playground {label} height {height} confirmation fits',box and 0<=box['y'] and box['y']+box['height']<=h+1,box)
+        p.locator('[data-level="0"]').click();p.locator('#place').click()
+        rec(f'{engine} playground {label} one-story stamp places two ordinary parts',len(snap(p)['objects'])==2 and all(o['z']==0 for o in snap(p)['objects']))
+        p.locator('#undo').click();rec(f'{engine} playground {label} adjustable stamp undoes atomically',not snap(p)['objects']);p.locator('#redo').click()
+        p.locator('#select').click();rec(f'{engine} playground {label} floor controls return to building height',p.locator('#floorLabel').inner_text()=='Build story')
+        for kind in ['slide','trampoline']:
+            p.locator('[data-piece='+kind+']').click();before=len(snap(p)['objects'])
+            rec(f'{engine} playground {label} {kind} offers a valid preview',snap(p)['ghost']['type']==kind and p.locator('#place').is_enabled())
+            p.locator('#place').click();rec(f'{engine} playground {label} {kind} confirms one complete toy',len(snap(p)['objects'])==before+1)
+        rec(f'{engine} playground {label} palette does not overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        rec(f'{engine} playground {label} controls stay at least 44px',p.eval_on_selector_all('button:not([hidden]),select','els=>els.filter(e=>e.getBoundingClientRect().width).every(e=>e.getBoundingClientRect().height>=43.5&&e.getBoundingClientRect().width>=43.5)'))
+        p.locator('#fit').click();p.screenshot(path=str(SHOT/f'{engine}-playground-{label}-build.png'),full_page=True)
+        p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);objects=snap(p)['objects'];p.reload()
+        rec(f'{engine} playground {label} version 4 preserves new toys on reload',snap(p)['objects']==objects and json.loads(saved)['version']==4)
+        p.locator('#play').click();p.locator('#pause').click();state=snap(p)['simulation']
+        rec(f'{engine} playground {label} automatic exploration includes the slide',any(n.startswith('p:'+next(o['id'] for o in objects if o['type']=='slide')+':') for n in state['path']))
+        for _ in range(4):p.locator('#viewRight').click()
+        rec(f'{engine} playground {label} paused view never advances toys',snap(p)['simulation']==state)
+        rec(f'{engine} playground {label} essential play controls fit',all((box:=p.locator(sel).bounding_box()) and box['y']>=0 and box['y']+box['height']<=h+1 for sel in ['#play','#pause','#fit']))
+        p.locator('#play').click();p.locator('#hunt').click();p.locator('#fit').click()
+        for turn in range(4):
+            ok=True
+            for toy in [o for o in objects if o['type'] in ['slide','trampoline']]:
+                dx,dy=[(1,0),(0,1),(-1,0),(0,-1)][toy['rot']];x=toy['x']+.5+(dx if toy['type']=='slide' else 0);y=toy['y']+.5+(dy if toy['type']=='slide' else 0);z=toy['z']+(.5 if toy['type']=='slide' else .1)
+                a=point(p,x,y,z);target=p.evaluate('a=>KittyIsometric.destination(a.x,a.y)',a);ok=ok and bool(target and target.startswith('p:'+toy['id']+':'))
+            rec(f'{engine} playground {label} view {turn} both toy surfaces pick correctly',ok)
+            p.locator('#viewRight').click()
+        rec(f'{engine} playground {label} no assets or script errors',not errors,errors);c.close()
+
+    c,p,errors=open_page(b,legacy=False,modern=True,motion='no-preference')
+    p.locator('#new').click();p.locator('#playground').click();objects=snap(p)['objects'];rec(engine+' playground starter includes stairs and both new toys',len(objects)==4 and {o['type'] for o in objects}=={'ramp','block','slide','trampoline'})
+    p.locator('#play').click();p.wait_for_function('KittyIsometric.snapshot().simulation.cat.state==="slide"',timeout=20000)
+    rec(engine+' automatic kitty visibly slides down the chute',snap(p)['simulation']['cat']['z']>0)
+    p.screenshot(path=str(SHOT/f'{engine}-playground-slide.png'))
+    p.locator('#pause').click();sliding=snap(p)['simulation'];p.wait_for_timeout(100);p.locator('#viewRight').click()
+    rec(engine+' mid-slide pause and camera turn preserve the complete state',snap(p)['simulation']==sliding)
+    p.locator('#pause').click()
+    p.wait_for_function('KittyIsometric.snapshot().simulation.activity?.type==="bounce" && KittyIsometric.snapshot().simulation.cat.lift>.5',timeout=20000)
+    p.locator('#pause').click();state=snap(p)['simulation'];p.wait_for_timeout(150)
+    rec(engine+' pause freezes the kitty in mid-bounce',snap(p)['simulation']==state and state['cat']['lift']>.5)
+    p.screenshot(path=str(SHOT/f'{engine}-playground-bounce.png'))
+    p.set_viewport_size({'width':844,'height':390});p.wait_for_timeout(100);rec(engine+' landscape rotation preserves the exact bounce state',snap(p)['simulation']==state)
+    p.screenshot(path=str(SHOT/f'{engine}-playground-landscape.png'))
+    p.locator('#pause').click();p.wait_for_function('!KittyIsometric.snapshot().simulation.activity',timeout=3000)
+    rec(engine+' trampoline lands without moving construction',snap(p)['simulation']['cat']['lift']==0 and snap(p)['objects']==objects)
+    p.locator('#play').click();p.set_viewport_size({'width':390,'height':844});p.locator('#hunt').click();p.locator('#fit').click()
+    tap(p,5.5,4.5,.5,touch=True)
+    rec(engine+' real touch on chute plans the complete ladder and slide',all(x in snap(p)['simulation']['path'] for x in ['p:i1:0','p:i1:1','g:6:4']))
+    p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.slides>0',timeout=20000);p.wait_for_function('KittyIsometric.snapshot().simulation.cat.state==="idle"',timeout=5000)
+    p.locator('#fit').click();tap(p,7.5,7.5,.1,touch=True)
+    p.wait_for_function('KittyIsometric.snapshot().simulation.activity?.type==="bounce"',timeout=20000);p.locator('#pause').click();before=snap(p)['simulation'];p.set_viewport_size({'width':1440,'height':1000});p.wait_for_timeout(100)
+    rec(engine+' controlled bounce also freezes exactly across desktop resize',snap(p)['simulation']==before)
+    p.locator('#pause').click();p.wait_for_function('KittyIsometric.snapshot().simulation.cat.state==="idle"',timeout=3000)
+    rec(engine+' controlled toy play returns safely to the pad',snap(p)['simulation']['cat']['z']==0 and snap(p)['simulation']['cat']['lift']==0)
+    rec(engine+' real-time toy interactions have no console errors',not errors,errors);c.close()
+
+    earlier=(Path(__file__).parent/'fixtures/kitty-builder-isometric-v3.json').read_text().strip()
+    seed='if(!sessionStorage.v3Seed){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(earlier)+');sessionStorage.v3Seed="1";}'
+    c,p,errors=open_page(b,legacy=False,modern=True,init=seed)
+    rec(engine+' existing version 3 loads untouched before upgrade',snap(p)['objects']==json.loads(earlier)['objects'] and p.evaluate('k=>localStorage.getItem(k)',KEY)==earlier)
+    p.locator('#save').click();rec(engine+' first version 4 save retains exact version 3 backup',p.evaluate('k=>localStorage.getItem(k)',BACKUP3)==earlier and json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==4)
+    p.locator('#new').click();p.locator('#empty').click();p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.locator('#new').click();p.locator('#restoreStairs').click()
+    rec(engine+' previous stairs garden restores without overwriting current save',snap(p)['objects']==json.loads(earlier)['objects'] and p.evaluate('k=>localStorage.getItem(k)',KEY)==saved and p.evaluate('k=>localStorage.getItem(k)',BACKUP3)==earlier)
+    p.locator('#undo').click();rec(engine+' old garden restoration remains undoable',not snap(p)['objects']);c.close()
+    c,p,errors=open_page(b,legacy=False,modern=True,init=seed+"const nativeSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='"+BACKUP3+"')throw new DOMException('full','QuotaExceededError');return nativeSet.call(this,k,v)}")
+    p.locator('#save').click();rec(engine+' failed version 3 backup preserves saved bytes',p.evaluate('k=>localStorage.getItem(k)',KEY)==earlier and snap(p)['storageBlocked']);c.close()
+
 with sync_playwright() as p:
     for name,launch in [('chromium',lambda:launch_chromium(p)),('webkit',p.webkit.launch)]:
         b=launch()
@@ -377,6 +451,7 @@ with sync_playwright() as p:
             run_expansion(b,name)
             run_stories(b,name)
             run_stairs_hunt(b,name)
+            run_playground(b,name)
             if name=='chromium' and os.environ.get('KITTY_ISO_CAPTURE_DEMO')=='1':capture_demo(b)
         finally:b.close()
 print(f'{sum(results)}/{len(results)} checks passed',flush=True)

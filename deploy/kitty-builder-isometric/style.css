@@ -29,3 +29,6 @@
 body.hunting .stage{height:clamp(230px,calc(100svh - 374px),596px)}
 @media(max-width:760px){.hunt-start{grid-column:1/-1;margin:0}body.hunting .stage{height:calc(100svh - 357px);min-height:205px}}
 @media(max-height:520px) and (min-width:600px){body.hunting .heading,body.hunting .tools{display:none}body.hunting .workspace{grid-template-columns:1fr}body.hunting .stage{height:calc(100svh - 230px);min-height:140px}.huntbar{font-size:10px;padding:3px 8px;min-height:50px}}
+
+.palette .tray{grid-template-columns:repeat(6,minmax(44px,1fr));overflow-x:auto}.palette .tray strong{overflow-wrap:anywhere}
+@media(min-width:1000px){.palette .tray{grid-template-columns:repeat(11,minmax(44px,1fr))}}
