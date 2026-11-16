@@ -15,6 +15,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 - [Kitty Builder isometric experiment](docs/kitty-builder-isometric.md): separate trial route, controls, demo, preservation, and scope.
+- [Kitty Builder expansion](docs/kitty-builder-expansion.md): larger garden, long bridges, platforms, scenery, camera access, and saved-layout compatibility.
 
 The catalog grows through `deploy/games.js`; the homepage organizes it automatically. Preserve the existing covers and in-game artwork as the collection grows.
 

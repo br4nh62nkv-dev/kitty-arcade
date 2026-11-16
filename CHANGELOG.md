@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-16 — Larger Kitty Builder garden and pieces (feature branch; not published)
+
+- Expanded the isometric garden from 6×6 to 12×12, retaining existing coordinates and adding room for up to 72 pieces. Added four-diamond bridges, 2×2 raised platforms, flower beds, and trees.
+- Added 4× zoom, full-world panning, Find for a selected piece/gate, and a camera that follows Pip during Play. Preserved preview/confirm editing and made the placed-piece selector clearer.
+- Added version 2 saves with unchanged version 1 layout loading. Explicit upgrade saves first retain an original version 1 backup when absent; earlier gardens can be restored through New without automatically overwriting the current save.
+- Kept static scenery lightweight with a bounded play-rendering cache. Added larger-world model/browser coverage and review media. The current private playtest, public website, original 2D Builder, and shared game runtime are unchanged. See `docs/kitty-builder-expansion.md`.
+- Passed 29 model checks and 724 Chromium/WebKit browser checks across eight screen sizes, including version 1 backup/restoration, four-angle platform focus, far-corner placement, long-bridge traversal, full 72-piece play, and bounded rendering memory.
+
 ## 2026-11-15 — Isometric Builder control improvements (private playtest; not merged or released publicly)
 
 - Added four camera angles, zoom, bounded panning in an explicit Look mode, and Fit to restore the view. Picking, draw order, kitty facing, and move directions follow the camera.

@@ -1,12 +1,15 @@
 """Isometric experiment: real input, projection, traversal, saved-data isolation and lifecycle."""
 import json
 import os
+from pathlib import Path
 import sys
 from playwright.sync_api import sync_playwright
 from test_support import test_options, launch_chromium
 
 BASE, SHOT = test_options('builder_iso')
 KEY='kittyarcade-kitty-builder-isometric-v1'
+BACKUP='kittyarcade-kitty-builder-isometric-backup-v1'
+LEGACY=(Path(__file__).parent/'fixtures/kitty-builder-isometric-v1.json').read_text().strip()
 results=[]
 def rec(name,ok,detail=''):
     results.append(bool(ok));print(('OK ' if ok else 'FAIL ')+name+(' '+str(detail) if detail else ''),flush=True)
@@ -14,9 +17,12 @@ def snap(p):return p.evaluate('KittyIsometric.snapshot()')
 def point(p,x,y,z=0):return p.evaluate('a=>KittyIsometric.screen(...a)',[x,y,z])
 def tap(p,x,y,z=0,touch=False):
     a=point(p,x,y,z);(p.touchscreen.tap if touch else p.mouse.click)(a['x'],a['y'])
-def open_page(b,w=390,h=844,init=None):
+def open_page(b,w=390,h=844,init=None,legacy=True):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=2,reduced_motion='reduce')
-    if init:c.add_init_script(init)
+    scripts=[]
+    if legacy:scripts.append('if(!sessionStorage.legacySeed){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(LEGACY)+');sessionStorage.legacySeed="1";}')
+    if init:scripts.append(init)
+    if scripts:c.add_init_script("\n".join(scripts))
     p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None);p.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
     p.goto(BASE+'/kitty-builder-isometric/',wait_until='networkidle');return c,p,errors
 def run(b,engine):
@@ -91,7 +97,7 @@ def run(b,engine):
     p.locator('#garden').dispatch_event('pointercancel',{'pointerId':1,'isPrimary':True});p.mouse.up()
     rec(engine+' cancelled drag leaves construction intact',snap(p)['objects']==before and snap(p)['ghost'] is None)
     p.locator('#pieces').select_option('i2');p.locator('#remove').click()
-    rec(engine+' bridge support cannot be removed',len(snap(p)['objects'])==6 and 'block at each end' in p.locator('#hint').inner_text())
+    rec(engine+' bridge support cannot be removed',len(snap(p)['objects'])==6 and 'block or platform at each end' in p.locator('#hint').inner_text())
     p.locator('[data-piece=bridge]').click();before=snap(p)['objects'];tap(p,.5,.5,touch=True)
     rec(engine+' unsupported placement cannot be committed',snap(p)['objects']==before and p.locator('#place').is_disabled())
     p.locator('#cancel').click()
@@ -105,13 +111,14 @@ def run(b,engine):
     p.locator('#viewRight').click();before=snap(p);p.locator('[data-nudge="1,0"]').click();after=snap(p)
     rec(engine+' nudge follows rotated camera',after['ghost']['x']==before['ghost']['x'] and after['ghost']['y']==before['ghost']['y']-1 and after['objects']==before['objects'])
     p.locator('#zoomIn').click();rec(engine+' zoom enlarges garden',snap(p)['camera']['zoom']>1)
-    p.locator('#look').click();a=point(p,3,3);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(a['x']+40,a['y']+25,steps=5);p.mouse.up()
-    rec(engine+' Look drags view without editing pieces or preview',snap(p)['camera']['panX']>0 and snap(p)['objects']==before['objects'] and snap(p)['ghost']==after['ghost'])
+    p.locator('#look').click();camera=snap(p)['camera'];box=p.locator('#garden').bounding_box();a={'x':box['x']+box['width']/2,'y':box['y']+box['height']/2};p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(a['x']+40,a['y']+25,steps=5);p.mouse.up()
+    rec(engine+' Look drags view without editing pieces or preview',abs(snap(p)['camera']['panX']-camera['panX']-40)<1 and snap(p)['objects']==before['objects'] and snap(p)['ghost']==after['ghost'])
     a=point(p,3.5,2.5);rec(engine+' zoomed and panned projection remains accurate',p.evaluate('a=>KittyIsometric.cell(a.x,a.y)',a)=={'x':3,'y':2})
     p.locator('#look').click();p.locator('#cancel').click();p.locator('#fit').click()
     rec(engine+' Fit restores original camera',snap(p)['camera']=={'turn':0,'zoom':1,'panX':0,'panY':0})
     p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY)
-    rec(engine+' save uses isolated versioned namespace',json.loads(saved)['version']==1 and len(json.loads(saved)['objects'])==6)
+    rec(engine+' save uses isolated versioned namespace',json.loads(saved)['version']==2 and len(json.loads(saved)['objects'])==6)
+    rec(engine+' version 1 backup keeps the exact original saved bytes',p.evaluate('k=>localStorage.getItem(k)',BACKUP)==LEGACY)
     p.reload();rec(engine+' save survives reload',len(snap(p)['objects'])==6)
     rec(engine+' existing creations and progress untouched',all(p.evaluate('k=>localStorage.getItem(k)',k)==v for k,v in keep.items()))
     rec(engine+' contextual Home link preserved',p.locator('.home-link').get_attribute('href')=='../index.html#create')
@@ -128,16 +135,17 @@ def run(b,engine):
     p.locator('#pause').click();p.evaluate("Object.defineProperty(document,'hidden',{configurable:true,get:()=>true});document.dispatchEvent(new Event('visibilitychange'))")
     rec(engine+' hidden page automatically pauses',snap(p)['simulation']['paused'])
     p.evaluate("delete document.hidden")
-    p.locator('#play').click();p.locator('#new').click();p.locator('#empty').click();rec(engine+' empty garden works',not snap(p)['objects'])
-    p.locator('#undo').click();rec(engine+' new garden is undoable',len(snap(p)['objects'])==5)
+    p.locator('#play').click();before=snap(p)['objects'];p.locator('#new').click();p.locator('#empty').click();rec(engine+' empty garden works',not snap(p)['objects'])
+    p.locator('#undo').click();rec(engine+' new garden is undoable',snap(p)['objects']==before)
+    p.locator('#new').click();p.locator('#restore').click();rec(engine+' earlier garden can be restored without overwriting the current save',snap(p)['objects']==json.loads(LEGACY)['objects'] and p.evaluate('k=>localStorage.getItem(k)',KEY)==saved);p.locator('#undo').click()
     p.locator('#play').click();p.locator('#help').click();rec(engine+' help pauses exploration',snap(p)['simulation']['paused'] and p.locator('#dialog').is_visible());p.locator('#close').click()
     rec(engine+' interaction checks have no errors',not errors,errors);c.close()
 
     c,p,errors=open_page(b,init='localStorage.setItem('+json.dumps(KEY)+',\'{"version":9,"objects":[]}\');')
     p.locator('#save').click();rec(engine+' future save requires explicit replacement',p.locator('#confirm').is_visible() and json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==9)
-    p.locator('#close').click();p.locator('#save').click();p.locator('#confirm').click();rec(engine+' confirmed replacement only updates experiment',json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==1);c.close()
+    p.locator('#close').click();p.locator('#save').click();p.locator('#confirm').click();rec(engine+' confirmed replacement only updates experiment',json.loads(p.evaluate('k=>localStorage.getItem(k)',KEY))['version']==2);c.close()
     c,p,errors=open_page(b,init='localStorage.setItem('+json.dumps(KEY)+',"broken save");')
-    rec(engine+' corrupt experiment falls back with a visible notice',len(snap(p)['objects'])==5 and 'could not be read' in p.locator('#saveState').inner_text() and not errors);c.close()
+    rec(engine+' corrupt experiment falls back with a visible notice',len(snap(p)['objects'])==14 and 'could not be read' in p.locator('#saveState').inner_text() and not errors);c.close()
     c,p,errors=open_page(b,init="Object.defineProperty(Storage.prototype,'setItem',{value(){throw new DOMException('blocked','SecurityError')}})")
     p.locator('#save').click();rec(engine+' unavailable storage allows play',snap(p)['storageBlocked']);p.locator('#play').click();rec(engine+' unavailable storage does not break simulation',bool(snap(p)['simulation']) and not errors);c.close()
 
@@ -145,19 +153,83 @@ def capture_demo(b):
     c=b.new_context(viewport={'width':1024,'height':850},record_video_dir=str(SHOT/'video'),record_video_size={'width':1024,'height':850})
     c.add_init_script("localStorage.setItem('kittyArcadeMuted','1')")
     p=c.new_page();p.goto(BASE+'/kitty-builder-isometric/',wait_until='networkidle');video=p.video
-    p.locator('#viewRight').click();p.wait_for_timeout(600);p.locator('#zoomIn').click();p.wait_for_timeout(500)
-    p.locator('#look').click();a=point(p,3,3);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(a['x']+30,a['y']+20,steps=12);p.mouse.up();p.wait_for_timeout(400);p.locator('#look').click()
-    p.locator('[data-piece=ramp]').click();tap(p,2.5,2.5);p.locator('[data-nudge="1,0"]').click();p.locator('#turn').click();p.wait_for_timeout(600)
-    p.screenshot(path=str(SHOT/'desktop-controls.png'));p.locator('#place').click();p.locator('#fit').click();p.locator('#play').click()
-    p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.lookouts>0',timeout=12000);p.mouse.move(10,10);p.screenshot(path=str(SHOT/'desktop-lookout.png'))
-    p.locator('#pause').click();p.wait_for_timeout(600);p.locator('#pause').click();p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.flowers>0',timeout=12000)
-    p.wait_for_timeout(500);p.locator('#play').click();p.locator('#save').click();p.wait_for_timeout(500);c.close();video.save_as(str(SHOT/'controls-demo.webm'))
+    p.wait_for_timeout(500);p.locator('#pieces').select_option('i7');p.wait_for_timeout(500);p.locator('#viewRight').click();p.wait_for_timeout(500);p.screenshot(path=str(SHOT/'desktop-controls.png'));p.locator('#cancel').click()
+    for kind in ['flowers','tree']:
+        p.locator('[data-piece='+kind+']').click();p.wait_for_timeout(400);p.locator('#place').click()
+    p.locator('#fit').click();p.locator('#play').click()
+    p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.lookouts>0',timeout=18000);p.mouse.move(10,10);p.screenshot(path=str(SHOT/'desktop-lookout.png'))
+    p.locator('#pause').click();p.wait_for_timeout(600);p.locator('#pause').click();p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.flowers>0',timeout=18000)
+    p.wait_for_timeout(500);p.locator('#fit').click();p.locator('#play').click();p.locator('#save').click();p.wait_for_timeout(500);c.close();video.save_as(str(SHOT/'expansion-demo.webm'))
+
+def run_expansion(b,engine):
+    for label,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('small-landscape',667,375),('tablet',768,1024),('tablet-landscape',1024,768),('desktop',1440,1000)]:
+        c,p,errors=open_page(b,w,h,legacy=False);initial=snap(p)['objects']
+        rec(f'{engine} expanded {label} full example uses seven piece types',len(initial)==14 and len({o['type'] for o in initial})==7)
+        rec(f'{engine} expanded {label} no horizontal overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        rec(f'{engine} expanded {label} no automatic save migration',p.evaluate('k=>localStorage.getItem(k)',KEY) is None)
+        p.screenshot(path=str(SHOT/f'{engine}-expanded-{label}-overview.png'),full_page=True)
+        p.locator('#pieces').select_option('i7')
+        rec(f'{engine} expanded {label} platform orientation is symmetric',p.locator('#turn').is_disabled())
+        for turn in range(4):
+            center=point(p,11,5,1);box=p.locator('#garden').bounding_box()
+            rec(f'{engine} expanded {label} view {turn} selected platform stays visible',box['x']<=center['x']<=box['x']+box['width'] and box['y']<=center['y']<=box['y']+box['height'])
+            for x,y in [(0,0),(11,0),(0,11),(11,11)]:
+                a=point(p,x+.5,y+.5);assert p.evaluate('a=>KittyIsometric.cell(a.x,a.y)',a)=={'x':x,'y':y}
+            p.locator('#viewRight').click()
+        p.locator('#focus').click();p.screenshot(path=str(SHOT/f'{engine}-expanded-{label}-platform.png'),full_page=True)
+        rec(f'{engine} expanded {label} camera preserves the construction',snap(p)['objects']==initial and not snap(p)['dirty'])
+        p.locator('#cancel').click();p.locator('#play').click()
+        rec(f'{engine} expanded {label} starts with camera following Pip',snap(p)['following'] and snap(p)['camera']['zoom']>=2)
+        p.locator('#pause').click();state=snap(p)['simulation'];p.locator('#viewRight').click();p.locator('#zoomIn').click();p.locator('#focus').click()
+        rec(f'{engine} expanded {label} paused camera controls freeze the simulation',snap(p)['simulation']==state)
+        rec(f'{engine} expanded {label} clean scripts and assets',not errors,errors);c.close()
+
+    c,p,errors=open_page(b,legacy=False)
+    p.locator('#pieces').select_option('i6');p.locator('#remove').click();p.locator('[data-piece=longbridge]').click()
+    rec(engine+' long bridge finds a valid four-diamond span',snap(p)['ghost']['x']==6 and snap(p)['ghost']['y']==4 and p.locator('#place').is_enabled())
+    p.locator('#place').click();p.locator('#pieces').select_option('i7');before=snap(p)['objects'];p.locator('#remove').click()
+    rec(engine+' dependent long bridge protects platform supports',snap(p)['objects']==before and 'platform at each end' in p.locator('#hint').inner_text())
+    p.locator('#cancel').click()
+    for kind in ['platform','flowers','tree']:
+        p.locator('[data-piece='+kind+']').click();before=len(snap(p)['objects']);p.locator('#place').click()
+        rec(engine+' '+kind+' can be previewed and placed',len(snap(p)['objects'])==before+1)
+    p.locator('#save').click();saved=p.evaluate('k=>localStorage.getItem(k)',KEY);p.reload()
+    rec(engine+' expanded save round trip preserves every piece',snap(p)['objects']==json.loads(saved)['objects'] and json.loads(saved)['version']==2)
+    p.locator('#play').click();p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.lookouts>0',timeout=18000)
+    rec(engine+' Pip traverses long bridges to a raised platform',snap(p)['simulation']['metrics']['bridges']>=6 and snap(p)['simulation']['metrics']['maxHeight']==1)
+    box=p.locator('#garden').bounding_box();cat=snap(p)['simulation']['cat'];a=point(p,cat['x'],cat['y'],cat['z'])
+    rec(engine+' follow camera keeps the far lookout visible',box['x']<=a['x']<=box['x']+box['width'] and box['y']<=a['y']<=box['y']+box['height'])
+    p.screenshot(path=str(SHOT/f'{engine}-expanded-lookout.png'))
+    p.locator('#play').click();p.locator('#new').click();p.locator('#empty').click();p.locator('[data-piece=flowers]').click();p.locator('#fit').click();tap(p,11.5,11.5,touch=True);p.locator('#place').click()
+    rec(engine+' far garden corner accepts a real touch placement',snap(p)['objects'][0]['x']==11 and snap(p)['objects'][0]['y']==11)
+    p.locator('#pieces').select_option(snap(p)['objects'][0]['id']);p.locator('#focus').click();a=point(p,11.5,11.5);box=p.locator('#garden').bounding_box()
+    rec(engine+' far corner is reachable with Find and 4x zoom',box['x']<a['x']<box['x']+box['width'] and box['y']<a['y']<box['y']+box['height'])
+    for _ in range(5):
+        if p.locator('#zoomIn').is_enabled():p.locator('#zoomIn').click()
+    rec(engine+' zoom reaches a bounded 4x',snap(p)['camera']['zoom']==4)
+    rec(engine+' expansion interaction checks have no errors',not errors,errors);c.close()
+
+    c,p,errors=open_page(b,init="const nativeSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='"+BACKUP+"')throw new DOMException('full','QuotaExceededError');return nativeSet.call(this,k,v)}")
+    p.locator('#save').click();rec(engine+' failed legacy backup preserves the primary saved garden',p.evaluate('k=>localStorage.getItem(k)',KEY)==LEGACY and snap(p)['storageBlocked']);c.close()
+    objects=[]
+    for y in range(12):
+        for x in range(12):
+            if (x,y) not in [(0,4),(4,1)] and len(objects)<72:objects.append({'id':'i'+str(len(objects)+1),'type':'flowers','x':x,'y':y,'rot':0})
+    c,p,errors=open_page(b,legacy=False,init='localStorage.setItem('+json.dumps(KEY)+','+json.dumps(json.dumps({'version':2,'objects':objects}))+');')
+    rec(engine+' full 72-piece garden loads',len(snap(p)['objects'])==72)
+    p.locator('[data-sfx-toggle]').click();rec(engine+' expanded game reuses shared sound preference',p.evaluate("localStorage.getItem('kittyArcadeMuted')")=='1')
+    p.locator('#play').click();p.wait_for_timeout(300)
+    for _ in range(3):p.locator('#viewRight').click();p.locator('#zoomIn').click();p.wait_for_timeout(100)
+    state=snap(p);rec(engine+' full garden play progresses with a bounded render cache',state['simulation']['time']>0 and 0<state['renderCache']['bytes']<=20*1024*1024,state['renderCache'])
+    p.locator('#play').click();rec(engine+' returning to Build releases play bitmaps',snap(p)['renderCache']['bytes']==0)
+    rec(engine+' full garden has no console or asset errors',not errors,errors);c.close()
 
 with sync_playwright() as p:
     for name,launch in [('chromium',lambda:launch_chromium(p)),('webkit',p.webkit.launch)]:
         b=launch()
         try:
             run(b,name)
+            run_expansion(b,name)
             if name=='chromium' and os.environ.get('KITTY_ISO_CAPTURE_DEMO')=='1':capture_demo(b)
         finally:b.close()
 print(f'{sum(results)}/{len(results)} checks passed',flush=True)

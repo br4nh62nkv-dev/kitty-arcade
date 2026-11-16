@@ -1,10 +1,11 @@
 (function(){
   'use strict';
-  const M=IsoBuilder,$=id=>document.getElementById(id),KEY='kittyarcade-kitty-builder-isometric-v1';
+  const M=IsoBuilder,$=id=>document.getElementById(id),KEY='kittyarcade-kitty-builder-isometric-v1',BACKUP='kittyarcade-kitty-builder-isometric-backup-v1';
   let raw=null,storageBlocked=false;
   try{raw=localStorage.getItem(KEY);}catch(e){storageBlocked=true;}
   const loaded=M.read(raw),editor=new M.Editor(loaded.objects),art=new IsoArt.Renderer($('garden'));
-  let selected='',tool='',rotation=0,sim=null,ghost=null,gesture=null,looking=false,dirty=false,future=loaded.status==='future',prior=0,graph,path;
+  let selected='',tool='',rotation=0,sim=null,ghost=null,gesture=null,looking=false,following=false,legacyBackup=null,dirty=false,future=loaded.status==='future',prior=0,graph,path;
+  try{const backup=M.read(localStorage.getItem(BACKUP));if(backup.status==='loaded'&&backup.legacy)legacyBackup=backup.objects;}catch(e){}
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const say=text=>{$('hint').textContent=text;};
   const sound=name=>KittySFX.play(name);
@@ -22,16 +23,18 @@
     $('place').disabled=!ghost||!!errorFor(ghost);
     $('place').textContent=tool?'Place':'Done';
     $('save').disabled=!!sim||pending;$('play').disabled=!sim&&pending;
-    $('zoomOut').disabled=art.camera.zoom<=1.001;$('zoomIn').disabled=art.camera.zoom>=1.799;
+    $('zoomOut').disabled=art.camera.zoom<=1.001;$('zoomIn').disabled=art.camera.zoom>=3.999;
+    $('focus').setAttribute('aria-pressed',String(!!sim&&following));$('focusLabel').textContent=sim?'Pip':ghost||selected?'Piece':'Gate';
+    $('focus').setAttribute('aria-label',sim?(following?'Stop following Pip':'Find and follow Pip'):ghost||selected?'Find selected piece':'Find the kitty gate');
     $('look').setAttribute('aria-pressed',String(looking));document.body.classList.toggle('looking',looking);
     $('stageLabel').textContent=looking?'LOOK MODE · DRAG TO EXPLORE':sim?'PIP’S GARDEN ADVENTURE':ghost?'PREVIEW · TAP PLACE WHEN READY':'BUILD & EXPLORE';
     const active=ghost||editor.objects.find(p=>p.id===selected);
-    $('turn').disabled=!!sim||!active||active.type==='block';
+    $('turn').disabled=!!sim||!active||!M.TYPES[active.type].turnable;
     $('turn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10a7 7 0 1 0-1 8M19 4v6h-6"/></svg><span>Turn piece</span>';
   }
   function refresh(){
     if(selected&&!editor.objects.some(p=>p.id===selected))selected='';
-    $('pieces').replaceChildren(new Option('Choose a piece in the garden',''),...editor.objects.map(p=>new Option(M.TYPES[p.type].name+' · '+(p.x+1)+', '+(p.y+1),p.id)));
+    $('pieces').replaceChildren(new Option('Select a placed piece',''),...editor.objects.map(p=>new Option(M.TYPES[p.type].name+' · '+(p.x+1)+', '+(p.y+1),p.id)));
     $('pieces').value=selected;
     for(const b of document.querySelectorAll('[data-piece]')){b.setAttribute('aria-pressed',String(b.dataset.piece===tool));b.disabled=!!sim;}
     $('select').setAttribute('aria-pressed',String(!tool));
@@ -41,7 +44,7 @@
     $('play').textContent=sim?'Back to building':'Let Pip play';$('pause').hidden=!sim;
     document.body.classList.toggle('playing',!!sim);$('paused').hidden=!sim?.paused;
     const active=ghost||editor.objects.find(p=>p.id===selected),type=tool||active?.type;
-    $('toolNote').textContent=type==='bridge'?'The two dots mark the bridge ends. Turn piece changes which way it spans.':type==='ramp'?'Paw = low end. Flag = high end. Pip climbs along the arrow. Turn piece changes the slope.':type==='block'?'Blocks look the same from every side. Use the arrows to aim, then Place.':'Tap a piece to preview a move. Arrows help you aim. Done confirms it.';
+    $('toolNote').textContent=M.isBridge({type})?'The dots mark the bridge ends. Put a block or platform just beyond each end.':type==='ramp'?'Paw = low end. Flag = high end. Pip climbs along the arrow. Turn piece changes the slope.':type==='platform'?'A big raised deck! Ramps reach the top. Kitties can walk underneath.':type==='tree'?'Plant a shady tree. Pip walks around its marked patch.':type==='flowers'?'A colorful flower bed. Pip can walk through it.':type==='block'?'Blocks look the same from every side. Use the arrows to aim, then Place.':'Tap a piece to preview a move. Arrows help you aim. Done confirms it.';
     controls();recompute();paint();
   }
   function changed(error,message,before){
@@ -54,14 +57,17 @@
     let id=99999999;while(editor.objects.some(p=>p.id==='i'+id))id--;
     return tool?{id:'i'+id,type:tool,x:cell.x,y:cell.y,rot:rotation}:{...(ghost?.id===selected?ghost:editor.objects.find(p=>p.id===selected)),x:cell.x,y:cell.y};
   }
-  function previewMessage(){say(ghost?(errorFor(ghost)||(ghost.type==='ramp'?'Paw to flag: this is the uphill direction. ':ghost.type==='bridge'?'The dots show both bridge ends. ':'')+'Use the arrows, then '+(tool?'Place.':'Done.')):'Choose a toy or tap a piece.');}
+  function previewMessage(){say(ghost?(errorFor(ghost)||(ghost.type==='ramp'?'Paw to flag: this is the uphill direction. ':M.isBridge(ghost)?'The dots show both bridge ends. ':'')+'Use the arrows, then '+(tool?'Place.':'Done.')):'Choose a toy or tap a piece.');}
+  function focusPiece(p,zoom=Math.max(2,art.camera.zoom)){const cells=M.cells(p);if(!cells.length)return;art.focus(cells.reduce((n,c)=>n+c.x+.5,0)/cells.length,cells.reduce((n,c)=>n+c.y+.5,0)/cells.length,M.TYPES[p.type].surface?.7:0,zoom);}
   function choose(type){
     cancelGesture();tool=type;selected='';ghost=null;looking=false;
     if(type){
       const options=[];
       for(let y=0;y<M.SIZE;y++)for(let x=0;x<M.SIZE;x++)options.push(candidate({x,y}));
-      options.sort((a,b)=>Math.hypot(a.x-2.5,a.y-2.5)-Math.hypot(b.x-2.5,b.y-2.5));
+      const rect=$('garden').getBoundingClientRect(),center=art.cell(rect.left+rect.width/2,rect.top+rect.height/2);
+      options.sort((a,b)=>Math.hypot(a.x-center.x,a.y-center.y)-Math.hypot(b.x-center.x,b.y-center.y));
       ghost=options.find(p=>!errorFor(p))||candidate({x:2,y:2});
+      focusPiece(ghost);
     }
     previewMessage();refresh();
   }
@@ -69,14 +75,14 @@
     if(!ghost)return;
     const p={...ghost},before=JSON.stringify(editor.objects),error=errorFor(p);
     if(error){say(error);return;}
-    if(tool){const result=editor.place(tool,p.x,p.y,p.rot);changed(result.error,'A '+tool+' for Pip! Tap another diamond to preview.',before);}
+    if(tool){const result=editor.place(tool,p.x,p.y,p.rot);changed(result.error,M.TYPES[tool].name+' placed! Tap another diamond to preview.',before);}
     else changed(editor.change(editor.objects.map(o=>o.id===p.id?p:o)),'Piece placed. Let Pip try it!',before);
   }
   for(const b of document.querySelectorAll('[data-piece]')){b.querySelector('.icon').innerHTML=IsoArt.icon(b.dataset.piece);b.onclick=()=>choose(b.dataset.piece);}
   $('select').onclick=()=>choose('');
-  $('pieces').onchange=()=>{cancelGesture();selected=$('pieces').value;tool='';looking=false;ghost=selected?M.clone(editor.objects.find(p=>p.id===selected)):null;previewMessage();refresh();};
+  $('pieces').onchange=()=>{cancelGesture();selected=$('pieces').value;tool='';looking=false;ghost=selected?M.clone(editor.objects.find(p=>p.id===selected)):null;if(ghost)focusPiece(ghost);previewMessage();refresh();};
   $('turn').onclick=()=>{
-    const active=ghost||editor.objects.find(p=>p.id===selected);if(!active||active.type==='block')return;
+    const active=ghost||editor.objects.find(p=>p.id===selected);if(!active||!M.TYPES[active.type].turnable)return;
     if(tool){rotation=(rotation+1)%4;if(ghost)ghost.rot=rotation;}
     else if(selected){if(!ghost)ghost=M.clone(editor.objects.find(p=>p.id===selected));ghost.rot=(ghost.rot+1)%4;}
     previewMessage();controls();paint();
@@ -95,31 +101,37 @@
   $('remove').onclick=()=>{if(selected){const before=JSON.stringify(editor.objects),error=editor.remove(selected);if(!error)ghost=null;changed(error,'Piece put away. You can use Undo.',before);}};
   $('undo').onclick=()=>{if(editor.undo()){ghost=null;changed('','Undone.');}};$('redo').onclick=()=>{if(editor.redo()){ghost=null;changed('','Back again!');}};
   function save(){
-    try{localStorage.setItem(KEY,JSON.stringify(editor.save()));dirty=false;future=false;storageBlocked=false;$('saveState').textContent='Garden saved in this browser.';say('Your little garden is saved.');sound('good');}
+    try{
+      const previous=localStorage.getItem(KEY),parsed=M.read(previous);
+      if(parsed.status==='loaded'&&parsed.legacy&&localStorage.getItem(BACKUP)===null){localStorage.setItem(BACKUP,previous);legacyBackup=parsed.objects;}
+      localStorage.setItem(KEY,JSON.stringify(editor.save()));dirty=false;future=false;storageBlocked=false;$('saveState').textContent='Garden saved in this browser.';say('Your garden is saved.');sound('good');
+    }
     catch(e){storageBlocked=true;$('saveState').textContent='This browser could not save. You can still build and play.';}
   }
   function openDialog(title,text,kind){
     if(sim)pause.pause();cancelGesture();$('dialogTitle').textContent=title;$('dialogText').textContent=text;
-    $('newChoices').hidden=kind!=='new';$('confirm').hidden=kind!=='future';$('dialog').showModal();
+    $('newChoices').hidden=kind!=='new';$('restore').hidden=!legacyBackup;$('confirm').hidden=kind!=='future';$('dialog').showModal();
   }
   $('save').onclick=()=>{if(future)openDialog('Replace a newer experiment?','This browser has a garden saved by a newer version. Replace only that isometric experiment with this garden? Other games and creations stay safe.','future');else save();};
   $('confirm').onclick=()=>{save();$('dialog').close();};
-  $('new').onclick=()=>openDialog('A fresh little garden?','Choose an empty garden or the bridge example. Your current edits can be restored with Undo. The saved garden changes only when you tap Save garden.','new');
+  $('new').onclick=()=>openDialog('A fresh garden?','Choose an empty garden or the big playground example. Undo can restore your edits. The saved garden changes only when you tap Save garden.','new');
   $('empty').onclick=()=>{ghost=null;selected='';tool='';changed(editor.change([]),'An empty garden, ready for your ideas.');$('dialog').close();};
-  $('example').onclick=()=>{ghost=null;selected='';tool='';changed(editor.change(M.example()),'Try the ramp and bridge with Pip!');$('dialog').close();};
-  $('help').onclick=()=>openDialog('Let’s build with Pip!','Choose a toy, then tap or drag to preview. Big arrow buttons move the preview one diamond. Turn piece changes its direction. Place or Done confirms it; Cancel leaves the garden unchanged.\n\nFor ramps, the paw marks the low end and the flag marks the high end. The arrow shows the climb. Bridge dots show both ends. Blocks face every way.\n\nThe View buttons show another side without turning any pieces. + brings you closer. Choose Look, then drag to move the view. Choose Look again to build. Fit brings the whole garden back.\n\nRamps climb one block high. Bridges span two diamonds and need a block at each end.\n\nKeyboard: arrows adjust the preview relative to the view. Enter confirms, Escape cancels, R turns, Delete puts away, Ctrl / Command + Z undoes. P pauses exploration.','help');
+  $('example').onclick=()=>{ghost=null;selected='';tool='';changed(editor.change(M.example()),'A bigger playground for Pip!');$('dialog').close();};
+  $('restore').onclick=()=>{if(!legacyBackup)return;ghost=null;selected='';tool='';changed(editor.change(M.clone(legacyBackup)),'Your earlier garden is back, with more room around it.');$('dialog').close();};
+  $('help').onclick=()=>openDialog('Let’s build with Pip!','Choose a toy, then tap or drag to preview. Big arrow buttons move the preview one diamond. Turn piece changes its direction. Place or Done confirms it; Cancel leaves the garden unchanged.\n\nFor ramps, the paw marks the low end and the flag marks the high end. The arrow shows the climb. Bridge dots show both ends. Blocks face every way.\n\nThe View buttons show another side without turning any pieces. + brings you closer. Choose Look, then drag to move the view. Choose Look again to build. Fit brings the whole garden back. Find brings your piece or the gate closer. During Play, Pip follows the kitty; Look and Fit stop following.\n\nRamps climb one block high. Short bridges span two diamonds; long bridges span four. Both need a block or platform beyond each end. Platforms are big raised decks. Flowers are walkable; trees need a clear patch.\n\nKeyboard: arrows adjust the preview relative to the view. Enter confirms, Escape cancels, R turns, Delete puts away, Ctrl / Command + Z undoes. P pauses exploration.','help');
   const pause=KittyUI.bindPause({button:$('pause'),isPlaying:()=>!!sim,isPaused:()=>!!sim?.paused,pause:()=>{sim.paused=true;prior=0;refresh();},resume:()=>{sim.paused=false;prior=0;refresh();}});
   window.__kaSkipPauseKey=true;
   $('play').onclick=()=>{
     cancelGesture();ghost=null;looking=false;
-    if(sim){sim=null;say('Welcome back! Build something new for Pip.');}else{sim=new M.Simulation(editor.objects);say('Off we go! Pip is exploring your garden.');sound('good');}
+    if(sim){sim=null;following=false;say('Welcome back! Build something new for Pip.');}else{sim=new M.Simulation(editor.objects);following=true;art.focus(sim.cat.x,sim.cat.y,sim.cat.z);say('Off we go! Pip is exploring your garden.');sound('good');}
     prior=0;refresh();pause.refresh();resize();
   };
-  function viewChange(change){cancelGesture();art.setView({...art.camera,...change});controls();paint();}
+  function viewChange(change){cancelGesture();art.setView({...art.camera,...change});if(sim&&following)art.focus(sim.cat.x,sim.cat.y,sim.cat.z,art.camera.zoom);else if(!('panX' in change)){const p=ghost||editor.objects.find(p=>p.id===selected);if(p)focusPiece(p,art.camera.zoom);}controls();paint();}
   $('viewLeft').onclick=()=>viewChange({turn:art.camera.turn-1});$('viewRight').onclick=()=>viewChange({turn:art.camera.turn+1});
-  $('zoomIn').onclick=()=>viewChange({zoom:art.camera.zoom+.4});$('zoomOut').onclick=()=>viewChange({zoom:art.camera.zoom-.4});
-  $('fit').onclick=()=>{viewChange({turn:0,zoom:1,panX:0,panY:0});say(looking?'Whole garden in view. Drag to look around.':'Whole garden in view. Your pieces have not moved.');};
-  $('look').onclick=()=>{cancelGesture();looking=!looking;say(looking?'Drag the garden to move the view. Tap Look again to build.':'Back to building. Your preview is still here.');controls();paint();};
+  $('zoomIn').onclick=()=>viewChange({zoom:art.camera.zoom+.5});$('zoomOut').onclick=()=>viewChange({zoom:art.camera.zoom-.5});
+  $('fit').onclick=()=>{following=false;viewChange({turn:0,zoom:1,panX:0,panY:0});say(looking?'Whole garden in view. Drag to look around.':'Whole garden in view. Your pieces have not moved.');};
+  $('look').onclick=()=>{cancelGesture();looking=!looking;if(looking)following=false;say(looking?'Drag the garden to move the view. Tap Look again to build.':'Look mode is off. Your garden is unchanged.');controls();paint();};
+  $('focus').onclick=()=>{cancelGesture();looking=false;if(sim){following=!following;if(following)art.focus(sim.cat.x,sim.cat.y,sim.cat.z);say(following?'Following Pip! Look or Fit lets you explore freely.':'Camera follow is off.');}else{const p=ghost||editor.objects.find(p=>p.id===selected);if(p)focusPiece(p);else art.focus(M.GATE.x+.5,M.GATE.y+.5);say(p?'Here is your piece.':'Here is Pip’s little gate.');}controls();paint();};
   function cancelGesture(){
     if(gesture){
       ghost=gesture.beforeGhost?M.clone(gesture.beforeGhost):null;selected=gesture.beforeSelected;gesture=null;
@@ -171,15 +183,15 @@
   new ResizeObserver(resize).observe($('garden'));
   window.addEventListener('blur',cancelGesture);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelGesture();});
   function frame(now){
-    if(sim&&!sim.paused){sim.advance(prior?(now-prior)/1000:0);for(const event of sim.drain()){
+    if(sim&&!sim.paused){const dt=prior?(now-prior)/1000:0;sim.advance(dt);if(following){const q=art.project(sim.cat.x,sim.cat.y,sim.cat.z),factor=Math.min(1,Math.max(0,dt)*8),dx=art.width/2-q.x,dy=art.height*.6-q.y;if(Math.abs(dx)+Math.abs(dy)>.3)art.setView({...art.camera,panX:art.camera.panX+dx*factor,panY:art.camera.panY+dy*factor});}for(const event of sim.drain()){
       const messages={ramp:'Up the ramp! Pip can climb.',bridge:'Across the bridge! Nice building.',lookout:'What a lovely view from up here!',flower:'Pip found the flowers!',blocked:'Pip is waiting. Add a connected path to explore.'};
       say(messages[event.type]);sound(event.type==='blocked'?'tap':'sparkle');
     }paint();}prior=now;requestAnimationFrame(frame);
   }
   if(storageBlocked)$('saveState').textContent='Saving is unavailable here. You can still build and play.';
-  else if(loaded.status==='loaded')$('saveState').textContent='Your saved experiment is ready.';
+  else if(loaded.status==='loaded')$('saveState').textContent=loaded.legacy?'Your earlier garden is ready, with more space to build.':'Your saved garden is ready.';
   else if(future)$('saveState').textContent='A newer saved experiment is protected. This is an example.';
   else if(loaded.status==='invalid')$('saveState').textContent='The saved experiment could not be read. Here is a fresh example.';
   art.resize();refresh();requestAnimationFrame(frame);
-  window.KittyIsometric={snapshot:()=>({objects:M.clone(editor.objects),selected,tool,rotation,dirty,storageBlocked,looking,camera:{...art.camera},simulation:sim?.snapshot()||null,ghost:ghost?M.clone(ghost):null}),screen:(x,y,z)=>art.screen(x,y,z),cell:(x,y)=>art.cell(x,y),pick:(x,y)=>art.pick(x,y)};
+  window.KittyIsometric={snapshot:()=>({objects:M.clone(editor.objects),selected,tool,rotation,dirty,storageBlocked,looking,following,renderCache:{bytes:art.spriteBytes,fragments:art.sprites.size},camera:{...art.camera},simulation:sim?.snapshot()||null,ghost:ghost?M.clone(ghost):null}),screen:(x,y,z)=>art.screen(x,y,z),cell:(x,y)=>art.cell(x,y),pick:(x,y)=>art.pick(x,y)};
 })();
