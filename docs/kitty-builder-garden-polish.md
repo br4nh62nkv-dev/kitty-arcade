@@ -1,6 +1,12 @@
 # Kitty Builder: a brighter garden and your own yarn hunt
 
-This phase is on `codex/kitty-builder-garden-polish`, created from latest main `5e72e4c` and advanced to reviewed playground commit `742894c` before editing. Its draft review is stacked on the playground branch (PR #13). The preceding isometric, expansion, multi-story, stairs, and playground changes remain dependencies. This phase is not merged or deployed. The owner-only private playtest still contains the preceding playground release, Sites version 9.
+This phase is on `codex/kitty-builder-garden-polish`, created from latest main `5e72e4c` and advanced to reviewed playground commit `742894c` before editing. Its draft review is stacked on the playground branch (PR #13). The preceding isometric, expansion, multi-story, stairs, and playground changes remain dependencies. With express owner approval, this phase is now published to the existing owner-only private playtest, Sites version 10. It remains unmerged; GitHub main and the public website are unchanged.
+
+## Private publication
+
+[Play the updated Builder](https://kitty-tower-playtest-61f2fac.ben-jenkins44.chatgpt.site/kitty-builder-isometric/index.html). Sign in with the owning ChatGPT account. Refresh an already-open game tab to load the updated version. Existing saved gardens stay in place; choose Yarn to make a hunt, or Let Pip play to try automatic fading.
+
+Published 2026-11-23 at 03:39 UTC through Sites, version **10**. Deployment `appgdep_6b03b55724188191809eff92e9310899` succeeded; saved version `appgprj_6af9ce260d608191aa4cf1e5127db735~appgver_763b0773ac148191bcf37205fba5455a`. Hosted source `cb811ceda20553321dba871f003aeec9d2728496` updates only the five isometric game files from tested game commit `83217adab104600994d687ba1da19185c11631e6`. All 154 other runtime files were preserved exactly, and all 159 packaged runtime files plus hosting identity were byte-verified against pushed source. Post-publication access remains owner-only with no groups or external visitors. The successful native deployment result and package checks verify publication; fresh authenticated hosted-browser QA was unavailable in this environment and was not performed. The published source is the previously tested build.
 
 ## Play and build
 
@@ -53,4 +59,4 @@ Eight screenshots and a 16-second real-time demo were reviewed. Review media use
 
 For local play, run `python3 -m http.server 8770 --bind 127.0.0.1 --directory deploy` and open http://127.0.0.1:8770/kitty-builder-isometric/. Try a goal under a platform, a goal on the third roof, an unreachable roof followed by adding stairs, and a complete custom hunt. Compare camera turns while Pip is below a deck and standing on top of it. Reload a saved garden and verify the goals return with the construction.
 
-Next playtest priority is children's understanding of the four yarn floor choices and visibility in dense gardens. Further character or scenery artwork can build on this material palette after that feedback. This phase requires separate approval before updating any hosted playtest or the public website.
+Next playtest priority is children's understanding of the four yarn floor choices and visibility in dense gardens. Further character or scenery artwork can build on this material palette after that feedback. Further hosted updates, merging, or a public release require separate approval.
