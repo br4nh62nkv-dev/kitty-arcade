@@ -76,7 +76,10 @@ with sync_playwright() as pw:
    p.mouse.move(x,y);p.mouse.down();p.locator('.balloon-target:visible').first.dispatch_event('pointerdown',{'pointerId':5,'isPrimary':False,'clientX':x,'clientY':y});p.mouse.up();rec(engine+' a second touch cancels without connecting contacts',snap(p)['popped']==0 and not snap(p)['gesture'])
    p.mouse.move(x,y);p.mouse.down();p.mouse.move(x+65,y+20);p.mouse.up();rec(engine+' dragging away cancels the tap gently',snap(p)['popped']==0)
    p.locator('.balloon-target:visible').first.focus();p.keyboard.press('Space');rec(engine+' keyboard Space pops a focused balloon',snap(p)['popped']==1)
-   before=snap(p)['balloons'][1]['y'];p.wait_for_timeout(160);rec(engine+' normal motion drifts upward with time',snap(p)['balloons'][1]['y']<before)
+   p.wait_for_function('KittyBalloons.snapshot().time>.12')
+   moving=max((v for v in live(p) if not v['held']),key=lambda v:v['y']);p.wait_for_timeout(160)
+   after=next((v for v in snap(p)['balloons'] if v['id']==moving['id']),None)
+   rec(engine+' normal motion drifts upward or floats out naturally',after is None or after['y']<moving['y'])
    for _ in range(44):
     if not live(p):p.wait_for_timeout(260)
     pop(p)

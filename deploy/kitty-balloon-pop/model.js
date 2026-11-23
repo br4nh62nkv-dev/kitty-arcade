@@ -32,12 +32,31 @@
       this.popped=saved.popped;this.completed=saved.completed;this.mode='free';this.paused=false;
       this.time=0;this.serial=0;this.particles=[];this.surprises=[];this.events=[];
       this.reaction=0;this.roundIndex=this.completed%ROUNDS.length;this.round=null;
+      this.motion={escape:-.5,speed:.08,gap:.6,columns:2};
       this.balloons=Array.from({length:4},(_,i)=>this.make(i));
     }
     make(slot, y) {
       const id=++this.serial;
       return {id,slot,color:COLORS[(id-1)%COLORS.length].id,shape:SHAPES[(id-1)%3],
-        y:y??(slot<2?.10:.78),alive:true,wait:0};
+        y:y??(slot<2?.10:.78),alive:true,wait:0,phase:id*1.73,flight:0,age:1,held:false};
+    }
+    configureMotion(motion) {
+      if(!motion||![motion.escape,motion.speed,motion.gap].every(Number.isFinite)||
+        motion.escape>=0||motion.speed<=0||motion.gap<=0||![2,4].includes(motion.columns))return false;
+      this.motion={...motion};this.separate();return true;
+    }
+    hold(id,value) {const b=this.balloons.find(b=>b.id===id&&b.alive);if(b)b.held=!!value;}
+    separate() {
+      for(let lane=0;lane<this.motion.columns;lane++) {
+        const group=this.balloons.filter(b=>b.alive&&b.slot%this.motion.columns===lane).sort((a,b)=>a.y-b.y);
+        for(let i=1;i<group.length;i++) {
+          const upper=group[i-1],lower=group[i];
+          if(lower.y-upper.y<this.motion.gap) {
+            if(lower.held&&!upper.held)upper.y=lower.y-this.motion.gap;
+            else lower.y=upper.y+this.motion.gap;
+          }
+        }
+      }
     }
     matches(b) { return !!this.round&&(this.round.kind==='any'||b[this.round.kind]===this.round.value); }
     ensureTarget() {
@@ -93,14 +112,27 @@
       }
       this.ensureTarget();return {...b,hit};
     }
-    advance(seconds,reduced=false,escape=-.5) {
+    advance(seconds,reduced=false) {
       if(this.paused||!Number.isFinite(seconds)||seconds<=0)return;
       const dt=Math.min(.05,seconds);this.time+=dt;this.reaction=Math.max(0,this.reaction-dt);
       for(let i=0;i<this.balloons.length;i++) {
         let b=this.balloons[i];
-        if(!b.alive) {b.wait-=dt;if(b.wait<=0)this.balloons[i]=this.make(b.slot,b.y);}
-        else if(!reduced) {b.y-=dt*.016;if(b.y<escape)this.balloons[i]=this.make(b.slot,.77);}
+        if(!b.alive) {
+          b.wait-=dt;
+          if(b.wait<=0){const next=this.make(b.slot,b.y);Object.assign(next,{phase:b.phase,flight:b.flight,age:0});this.balloons[i]=next;}
+        } else if(!b.held) {
+          b.age+=dt;
+          if(!reduced) {
+            b.flight+=dt;b.y-=dt*this.motion.speed*(b.slot%2?.94:1.06);
+            if(b.y<this.motion.escape) {
+              const siblings=this.balloons.filter(v=>v.alive&&v.id!==b.id&&v.slot%this.motion.columns===b.slot%this.motion.columns);
+              const y=Math.max(.80,...siblings.map(v=>v.y+this.motion.gap));
+              const next=this.make(b.slot,y);next.age=0;this.balloons[i]=next;
+            }
+          }
+        }
       }
+      this.separate();
       this.ensureTarget();
       this.particles=this.particles.filter(p=>(p.age+=dt)<p.life);
       for(const p of this.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=45*dt;p.angle+=dt*2;}

@@ -19,10 +19,11 @@
       for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,d=i%2?r*.57:r*1.16;c.lineTo(Math.cos(a)*d,Math.sin(a)*d);}c.closePath();
     } else c.ellipse(0,0,r*.92,r*1.13,0,0,Math.PI*2);
   }
-  function balloon(c,b,x,y,r,thread=true) {
+  function balloon(c,b,x,y,r,thread=true,angle=0,sway=0,scale=1,sprite=null) {
     const col=M.COLORS.find(v=>v.id===b.color)||M.COLORS[0];
-    c.save();c.translate(x,y);
-    if(thread){c.strokeStyle='#5d71967a';c.lineWidth=1.4;c.beginPath();c.moveTo(0,r);c.bezierCurveTo(15,r+17,-14,r+35,3,r+51);c.stroke();}
+    c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);
+    if(thread){c.strokeStyle='#5d71967a';c.lineWidth=1.4;c.beginPath();c.moveTo(0,r);c.bezierCurveTo(15+sway,r+17,-14+sway,r+35,3+sway,r+51);c.stroke();}
+    if(sprite){const d=sprite.pixelRatio;c.drawImage(sprite,-sprite.width/d/2,-sprite.height/d/2,sprite.width/d,sprite.height/d);c.restore();return;}
     c.save();c.shadowColor=col.dark+'35';c.shadowBlur=8;c.shadowOffsetY=5;
     balloonPath(c,b.shape,r);const g=c.createRadialGradient(-r*.38,-r*.48,r*.05,r*.2,r*.3,r*1.7);
     g.addColorStop(0,col.light);g.addColorStop(.4,col.hex);g.addColorStop(1,col.dark);
@@ -47,19 +48,40 @@
   }
   class Art {
     constructor(canvas) {
-      this.canvas=canvas;this.c=canvas.getContext('2d');this.atlas=new Image();this.atlas.src='../assets/kitty-celebrations-v4.png';
+      this.canvas=canvas;this.c=canvas.getContext('2d');this.backdrop=document.createElement('canvas');this.sprites=new Map();this.atlas=new Image();this.atlas.src='../assets/kitty-celebrations-v4.png';
       this.atlas.onload=()=>this.onready?.();this.resize();
     }
     resize() {
-      const box=this.canvas.getBoundingClientRect();this.w=box.width;this.h=box.height;this.dpr=Math.min(devicePixelRatio||1,2);
+      const box=this.canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+      if(this.w===box.width&&this.h===box.height&&this.dpr===d&&this.backdrop.width)return;
+      this.w=box.width;this.h=box.height;this.dpr=d;this.sprites.clear();
       this.canvas.width=Math.round(this.w*this.dpr);this.canvas.height=Math.round(this.h*this.dpr);
       this.r=Math.max(33,Math.min(52,this.w/10));this.kittySize=Math.max(70,Math.min(170,this.h*.3));
       this.top=this.r*1.4+8;this.span=Math.max(55,this.h-this.kittySize*.8-this.top-12);
       this.escape=(-this.r*1.8-this.top)/this.span;
+      this.columns=this.w>=640||this.w/this.h>2?4:2;
+      const spacing=this.w*(this.columns===4?.24:.46),target=this.r*2.35+12;
+      this.weave=Math.max(2,Math.min(32,(spacing-target-12)/2));
+      this.backdrop.width=this.canvas.width;this.backdrop.height=this.canvas.height;
+      const bg=this.backdrop.getContext('2d');bg.setTransform(d,0,0,d,0,0);this.background(bg,this.w,this.h);
     }
+    sprite(b) {
+      const key=b.color+':'+b.shape;
+      if(!this.sprites.has(key)) {
+        const sprite=document.createElement('canvas'),d=this.dpr;
+        sprite.width=sprite.height=Math.ceil((this.r*2.6+24)*d);sprite.pixelRatio=d;
+        const c=sprite.getContext('2d');c.setTransform(d,0,0,d,sprite.width/2,sprite.height/2);
+        balloon(c,b,0,0,this.r,false);this.sprites.set(key,sprite);
+      }
+      return this.sprites.get(key);
+    }
+    motion(){return {escape:this.escape,speed:14/this.span,gap:(this.r*2.35+26)/this.span,columns:this.columns};}
     position(b,time,reduced) {
-      const wide=this.w>=640||this.w/this.h>2,base=wide?.14+(b.slot*.24):b.slot%2?.73:.27;
-      return {x:this.w*base+(reduced?0:Math.sin(time*.8+b.slot*1.5)*Math.min(6,this.w*.012)),y:this.top+b.y*this.span,r:this.r};
+      const base=this.columns===4?.14+(b.slot*.24):b.slot%2?.73:.27,t=b.flight||0,phase=b.phase||0;
+      return {x:this.w*base+(reduced?0:Math.sin(t*.9+phase)*this.weave),
+        y:this.top+b.y*this.span+(reduced?0:Math.sin(t*1.4+phase)*3),r:this.r,
+        angle:reduced?0:Math.sin(t*1.3+phase)*.065,sway:reduced?0:Math.sin(t*1.6+phase)*9,
+        scale:reduced?1:.88+.12*Math.min(1,(b.age??1)/.22)};
     }
     background(c,w,h) {
       const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#6cd4f4');sky.addColorStop(1,'#d1fff0');c.fillStyle=sky;c.fillRect(0,0,w,h);
@@ -84,9 +106,9 @@
       if(!reduced&&happy)KittyCelebrate.drawKitty(c,this.atlas,col,x,y,size,'sway',time);
       else {const sw=this.atlas.naturalWidth/4,sh=this.atlas.naturalHeight/4;c.drawImage(this.atlas,col*sw,0,sw,sh,x-size/2,y-size,size,size);}
     }
-    draw(game,reduced) {
-      const c=this.c,w=this.w,h=this.h;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,w,h);this.background(c,w,h);
-      for(const b of game.balloons)if(b.alive){const p=this.position(b,game.time,reduced);balloon(c,b,p.x,p.y,p.r);}
+    draw(game,reduced,calm=reduced) {
+      const c=this.c,w=this.w,h=this.h;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,w,h);c.drawImage(this.backdrop,0,0,w,h);
+      for(const b of game.balloons)if(b.alive){const p=this.position(b,game.time,calm);balloon(c,b,p.x,p.y,p.r,true,p.angle,p.sway,p.scale,this.sprite(b));}
       for(const p of game.particles) {
         c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.globalAlpha=Math.max(0,1-p.age/p.life);
         if(p.kind===0)star(c,0,0,5,p.color);else if(p.kind===1)paw(c,0,0,5,'#fff');

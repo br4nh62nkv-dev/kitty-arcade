@@ -9,3 +9,5 @@
 @media(max-height:520px) and (min-width:600px){[data-sfx-toggle] .sfx-label{display:none}[data-sfx-toggle]{padding:8px!important;min-width:44px}.ka-home{font-size:12px;padding:8px}.ka-pausebtn{min-width:63px;padding:8px;font-size:12px}.ka-nav-actions{gap:5px}.modes{top:6px}.modes button{font-size:11px;padding:4px 10px}}
 
 @media(max-width:600px){.ka-home,[data-sfx-toggle]{white-space:nowrap}.ka-pausebtn{width:68px;flex:none}}@media(max-width:380px){.ka-home{font-size:11px;padding:8px 7px}[data-sfx-toggle]{font-size:11px!important;padding:8px 6px!important}}
+
+[data-balloon-motion][aria-pressed=true]{background:#efe4ff;border-color:#b995e8;color:#6338a2}.footer [data-balloon-motion]{flex-shrink:0}.footer #saveNote{min-width:0}

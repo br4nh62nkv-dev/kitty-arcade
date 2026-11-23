@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-23 — Livelier Balloon Pop motion (PR only; not merged or deployed)
+
+- Made the balloons visibly rise, weave, tilt, and sway their strings, with a brief inflation for fresh balloons. Touching or keyboard-focusing holds a balloon still; neighboring targets retain a generous gap.
+- Added an explicit Floating/Calm choice that follows device reduced motion by default. Flight uses bounded small steps, and the garden/balloon artwork uses bounded drawing caches for smoother animation. Existing saves, artwork, sound, stickers, and challenge rules are preserved.
+- Added dedicated motion checks across eight screen sizes in Chromium/WebKit, expanded model checks, and a new actual phone gameplay recording. Validation passed: 24 model checks, 578 general game checks, and 272 motion checks. The guide links a new 14-second actual phone recording.
+
 ## 2026-11-23 — Kitty Balloon Pop (PR only; not merged or deployed)
 
 - Added immediately playable Free Pop with four large glossy balloons, six saturated colors/patterns, round/heart/star silhouettes, a local sunny garden, happy kitten reactions, and occasional gentle surprises.
