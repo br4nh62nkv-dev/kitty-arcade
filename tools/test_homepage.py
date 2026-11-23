@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 from test_support import test_options, launch_chromium
 
 BASE, SHOT = test_options('homepage')
-REQUIRED = {'color','racing','maze','catch','claw','memory','dressup','feed','wheres','yarn','pong','blocks','invaders','mazecat','parade'}
+REQUIRED = {'builder','color','racing','maze','catch','claw','memory','dressup','feed','wheres','yarn','pong','blocks','invaders','mazecat','parade'}
 if os.environ.get('KITTY_HOME_WITH_TOWER')=='1':
     REQUIRED.add('tower')
 results=[]

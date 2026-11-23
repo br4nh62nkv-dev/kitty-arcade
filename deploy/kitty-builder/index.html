@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7357ec">
+<meta name="description" content="Build a colorful playground, then watch Pip and Mochi explore! A free creative garden for little builders.">
+<title>Kitty Builder | Kitty Arcade</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M4 11h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m5-6H10a6 6 0 0 0 0 12" transform="translate(0 -3)"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M12 3v18M3 18V7l6 11zm18 0V7l-6 11z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M5 16H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-delete" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zm3 0v6h10V3M7 21v-8h10v8"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-build" viewBox="0 0 24 24"><path d="m4 20 7-7m-5-7 4-4 10 10-4 4zM4 5l3-3"/></symbol>
+<symbol id="i-new" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zm7 6v8m-4-4h8"/></symbol>
+<symbol id="i-hat" viewBox="0 0 32 32"><path d="M5 23v-4a11 11 0 0 1 22 0v4" fill="#ffcb55" stroke="#cc8b24" stroke-width="2"/><path d="M14 8v12h4V8" fill="#fff09e"/><rect x="2" y="21" width="28" height="6" rx="3" fill="#ffdf83"/></symbol>
+</defs></svg>
+<main class="app">
+<nav class="nav" aria-label="Game controls">
+<a class="ka-home" href="../index.html#create">&larr; Kitty Arcade</a>
+<div class="nav-actions"><button type="button" data-sfx-toggle></button><button type="button" id="pause" disabled>Pause</button></div>
+</nav>
+<header class="heading">
+<div class="title"><span class="title-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-hat"/></svg></span><div><p class="eyebrow">LITTLE BUILDERS. BIG IDEAS.</p><h1>Kitty Builder</h1></div></div>
+<span class="mode-badge" id="modeBadge">Free Build</span><button type="button" id="help" aria-label="How to play Kitty Builder" title="How to play">?</button>
+</header>
+<div class="editbar" id="editbar" role="group" aria-label="Building tools">
+<label for="pieceSelect" class="sr-only">Selected piece</label><select id="pieceSelect"><option value="">Pick a piece</option></select>
+<button type="button" id="undo" aria-label="Undo" title="Undo (Ctrl or Command Z)"><svg class="icon"><use href="#i-undo"/></svg><span>Undo</span></button>
+<button type="button" id="redo" aria-label="Redo" title="Redo (Ctrl or Command Shift Z)"><svg class="icon"><use href="#i-redo"/></svg><span>Redo</span></button>
+<button type="button" id="flip" aria-label="Flip selected ramp or slide" title="Flip ramp or slide (F)"><svg class="icon"><use href="#i-flip"/></svg><span>Flip</span></button>
+<button type="button" id="duplicate" aria-label="Duplicate selected piece" title="Copy piece (D)"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
+<button type="button" id="delete" aria-label="Delete selected piece" title="Delete piece"><svg class="icon"><use href="#i-delete"/></svg><span>Delete</span></button>
+</div>
+<p class="message" id="message" role="status" aria-live="polite">Try the playground, or pick a piece to make it yours.</p>
+<section class="stage" id="stage" aria-label="Your garden playground">
+<canvas id="garden" width="800" height="480" tabindex="0" role="application" aria-label="Playground editor" aria-describedby="keyboardHint"></canvas>
+</section>
+<p id="keyboardHint" class="sr-only">Choose a tray piece, then tap or drag in the garden. With the garden focused, arrow keys move a piece or placement preview. Enter places a new piece. F flips ramps and slides, D duplicates, Delete removes. Escape cancels a placement. P pauses play.</p>
+<section class="tray" id="tray" aria-label="Choose a construction piece">
+<button type="button" data-piece="block" aria-label="Add a block" aria-pressed="false"><span class="piece-icon"></span><span>Block</span></button>
+<button type="button" data-piece="ramp" aria-label="Add a ramp" aria-pressed="false"><span class="piece-icon"></span><span>Ramp</span></button>
+<button type="button" data-piece="bridge" aria-label="Add a bridge" aria-pressed="false"><span class="piece-icon"></span><span>Bridge</span></button>
+<button type="button" data-piece="slide" aria-label="Add a slide" aria-pressed="false"><span class="piece-icon"></span><span>Slide</span></button>
+<button type="button" data-piece="trampoline" aria-label="Add a trampoline" aria-pressed="false"><span class="piece-icon"></span><span>Bounce</span></button>
+<button type="button" data-piece="ball" aria-label="Add a toy ball" aria-pressed="false"><span class="piece-icon"></span><span>Ball</span></button>
+</section>
+<div class="main-actions">
+<button type="button" class="primary" id="play"><svg class="icon"><use href="#i-play"/></svg><span>Play!</span></button>
+<button type="button" id="save"><svg class="icon"><use href="#i-save"/></svg><span>Save</span></button>
+<button type="button" id="new"><svg class="icon"><use href="#i-new"/></svg><span>New</span></button>
+</div>
+<div class="save-line"><span id="saveStatus" role="status" aria-live="polite">Creations stay in this browser.</span><span class="crew">Pip &amp; Mochi's garden</span></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+<span class="dialog-hat"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-hat"/></svg></span>
+<h2 id="dialogTitle"></h2><p id="dialogText"></p>
+<div id="helpSteps" hidden><p><strong>1</strong> Pick a piece. Tap or drag it into the garden.</p><p><strong>2</strong> Move, flip, or copy it. Undo is always here.</p><p><strong>3</strong> Press Play! Watch your friends explore.</p><small>Ramps and slides can face either way. Bridges need support under both ends. Keep the kitty gate on the left clear.</small><p class="builder-versions"><a id="gardenBuilder" href="../kitty-builder-isometric/index.html">Play the 3D garden</a></p></div>
+<div class="dialog-actions"><button type="button" class="primary" id="dialogPrimary"></button><button type="button" id="dialogSecondary" hidden></button><button type="button" class="quiet" id="dialogCancel" hidden>Keep mine</button></div>
+</dialog>
+<noscript><p>Turn on JavaScript to build a playground.</p></noscript>
+<script src="../games.js"></script>
+<script src="../assets/sfx.js"></script>
+<script src="../assets/kitty-ui.js"></script>
+<script src="../assets/stickers.js"></script>
+<script src="../assets/celebrate.js"></script>
+<script src="model.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body></html>

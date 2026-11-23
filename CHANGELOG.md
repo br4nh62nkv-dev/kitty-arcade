@@ -1,5 +1,83 @@
 # Changelog
 
+## 2026-11-23 — Kitty Builder public release
+
+- Prepared the approved original and latest Builder phases for playkittyarcade.com in one release. The homepage opens the latest garden, with the original Builder retained alongside it through version links. Existing game IDs, artwork, routes, and separate saved creations are preserved.
+- Passed 1,570 release integration browser checks and both model suites (19 original / 79 isometric checks). Combined both Builder test suites and retained their legacy-save, support, physics, navigation, and progress assertions. Added release navigation/save-isolation coverage and documented the production release in `docs/builder-production-release-2026-11-23.md`.
+
+## 2026-11-23 — Storybook Builder published to private playtest
+
+- Published the approved automatic fading, custom yarn hunts, and illustrated storybook update to the existing owner-only playtest, Sites version 10, at 03:39 UTC. Deployment `appgdep_6b03b55724188191809eff92e9310899` succeeded from hosted source `cb811ceda20553321dba871f003aeec9d2728496`, containing tested game commit `83217ad`.
+- Only five isometric game files changed. All 154 other runtime files were preserved, and all 159 packaged runtime files plus hosting identity were verified against pushed source. Sharing remains owner-only. Fresh authenticated hosted-browser QA was unavailable; publication was verified by the native success result and package checks.
+- GitHub main, the public website, and all pull-request merge states remain unchanged. See `docs/kitty-builder-garden-polish.md` for the link, release identifiers, saved-data behavior, and prior 79 model / 1,962 browser check results.
+
+## 2026-11-16 — Storybook garden, automatic fading, and custom yarn (private playtest; not merged or released publicly)
+
+- Pieces covering Pip fade automatically while playing and return to full opacity when clear. Camera direction, roof height, reduced motion, and paused views are respected; the supporting floor stays solid and construction does not change.
+- Added player-placed yarn on grass and all three roof levels, exact custom hunts, colored collection tokens, replay, and a separate Surprise hunt retaining randomized adventures. Existing placement, move, undo, and save controls work for yarn. Custom hunts require a safe route to every goal and home.
+- Refreshed the game in the requested illustrated storybook direction: a warm meadow, daisies and grass tufts, detailed leaves/bark/flowers, pastel shaded blocks, wood grain and knots, layered island shadows, and a more detailed Pip. Updated cream/mint/lilac controls and full-width play layouts without new dependencies or runtime downloads.
+- Added version 5 saves and exact version 4 upgrade backups with undoable restoration. Earlier gardens load untouched; failed backup creation preserves the primary. Other artwork, games, and progress remain unchanged.
+- Passed 79 model checks and 1,962 Chromium/WebKit browser checks across eight viewport sizes. The expanded suite has a 20-minute budget; its initial run reached the previous 10-minute limit without a failed assertion. Added eight screenshots, a 16-second real-time demo, and the review guide at `docs/kitty-builder-garden-polish.md`. Published privately on 2026-11-23; no merge or public release.
+
+## 2026-11-16 — Slides, trampolines, and adjustable stairs (private playtest; not merged or released publicly)
+
+- Added a two-diamond slide with its own ladder and chute, directional climbing/sliding, and protected landing space. Added trampolines with a contained two-bounce animation and checked overhead clearance. Both can stand on supported upper floors.
+- Automatic exploration visits connected playground pieces. In yarn hunts, tapping a toy uses it; destination changes wait until the slide exit or trampoline landing. Hunts choose reachable, returnable pickups away from moving toys.
+- Added one-, two-, and three-story stair previews, placing two, six, or twelve ordinary parts in one undoable action. Added a smaller Playground starter and kept the earlier starters and examples.
+- Added version 4 saves, an exact version 3 upgrade backup, and undoable restoration. Earlier layouts load unchanged and are never written automatically. Existing progress, artwork, original Builder, and shared runtime are preserved. See `docs/kitty-builder-playground.md` for implementation, validation, and review media.
+- Passed 65 model checks and 1,720 Chromium/WebKit browser checks across eight screen sizes, including all stair heights, real toy interaction, mid-action pause/resize, version 3 backup/restoration and write failures, and the prior regressions. Additional elevated slide/trampoline checks passed in both engines. Added screenshots and a 17-second real-time demo.
+- Published the expressly approved playground update to the existing owner-only private playtest at 15:03 UTC, Sites version 9. Deployment `appgdep_6afb1b55fac08191a32c49edf370ab55` succeeded from hosted source `57205a5a0da728a352d33fd864f46e50d5dbd46d`, containing tested game commit `ad1ca19`. Only five isometric files changed; all 154 other runtime files were preserved. GitHub main, the public website, and owner-only sharing remain unchanged.
+
+## 2026-11-16 — Ready-made stairs and garden adventures (private playtest; not merged or released publicly)
+
+- Added a ready-made three-story Stairs tool with a complete preview, turn/confirm/cancel controls, and atomic placement/undo. It places twelve ordinary blocks and ramps that remain individually editable and readable by earlier version 3 builds.
+- Added a small Stairs starter garden and an optional Find the yarn adventure in the player's creation: tap-to-walk, randomized reachable pickups, a rooftop destination, Help Pip guidance, return to the basket, shared celebration, and replay. Existing automatic exploration remains available.
+- Adapted low-stress collecting and navigation ideas from King Boo's official Steam description and developer updates, using Kitty Arcade's own artwork and construction model. See `docs/kitty-builder-stairs.md` for the research and implementation choices.
+- Added height-aware walking destination selection, generous yarn tap targets, camera-relative keyboard walking, and a landscape adventure layout. Hunt progress stays in memory; saved creations and other games are preserved. The public website and GitHub main remain unchanged.
+- Passed 53 model checks and 1,306 Chromium/WebKit browser checks across eight screen sizes, including whole-stamp history/reload, four-view yarn picking, real touch on rooftop yarn, controlled stair climbing, complete guided hunts, pause/keyboard behavior, and earlier-save preservation. Added review screenshots and a 41-second real-time demo.
+- Published the expressly approved update, including the preceding multi-story phase, to the existing owner-only private playtest at 04:17 UTC, Sites version 8. Deployment `appgdep_6afa83ba71b081918dd1db50acbd8bd7` succeeded from hosted source `70a050a0d2cc40a2f5908018317585216f311e0a`, containing tested game commit `fe19849`. Only five isometric files changed; all 154 other runtime files were preserved. Sharing remains owner-only.
+
+## 2026-11-16 — Multi-story Kitty Builder (feature branch; not published or merged)
+
+- Added supported construction up to three stories: stacked blocks, higher ramps, elevated bridges/platforms, and flowers on flat roofs. Unsupported pieces and removal of needed foundations are rejected without changing the garden.
+- Added Story 1/2/3 controls that fade higher pieces, All to reveal the whole creation, tap-to-stack previews, and green/red support diamonds. All edits retain explicit Place/Done confirmation, cancellation, and undo/redo.
+- Added height-aware navigation with safe headroom and a three-story example that Pip climbs using three ramps and an elevated bridge. Retained the 12×12 garden, camera follow, existing pieces, and bounded rendering cache.
+- Added version 3 saves with explicit `z` values. Versions 1/2 load without moving pieces or writing storage; the first explicit upgrade save preserves the exact earlier record in its version-specific backup. Added restoration of the expanded version 2 garden.
+- Added model/browser regression coverage and review media. See `docs/kitty-builder-multistory.md` for validation and scope. This phase has not updated the private playtest, public site, or GitHub main.
+- Passed 43 model checks and 986 Chromium/WebKit browser checks across eight screen sizes, including third-story picking from all four views, real touch stacking, old-save backups/restoration, height-preserving reload, and full 72-piece multi-story rendering.
+
+## 2026-11-16 — Larger Kitty Builder garden and pieces (private playtest; not merged or released publicly)
+
+- Expanded the isometric garden from 6×6 to 12×12, retaining existing coordinates and adding room for up to 72 pieces. Added four-diamond bridges, 2×2 raised platforms, flower beds, and trees.
+- Added 4× zoom, full-world panning, Find for a selected piece/gate, and a camera that follows Pip during Play. Preserved preview/confirm editing and made the placed-piece selector clearer.
+- Added version 2 saves with unchanged version 1 layout loading. Explicit upgrade saves first retain an original version 1 backup when absent; earlier gardens can be restored through New without automatically overwriting the current save.
+- Kept static scenery lightweight with a bounded play-rendering cache. Added larger-world model/browser coverage and review media. The public website, original 2D Builder, and shared game runtime are unchanged. See `docs/kitty-builder-expansion.md`.
+- Passed 29 model checks and 724 Chromium/WebKit browser checks across eight screen sizes, including version 1 backup/restoration, four-angle platform focus, far-corner placement, long-bridge traversal, full 72-piece play, and bounded rendering memory.
+- Published the expressly approved expansion to the existing owner-only playtest at 00:28 UTC. Deployment `appgdep_6afa4e407200819184bf455a3bf0c54c` succeeded from hosted source `4e63e2b64c55ea9788683a8bd011681d7ddd0263`, containing tested game commit `ce2a22b`. All 154 other runtime files remain unchanged; only the five isometric game files were updated. GitHub main remains unchanged.
+
+## 2026-11-15 — Isometric Builder control improvements (private playtest; not merged or released publicly)
+
+- Added four camera angles, zoom, bounded panning in an explicit Look mode, and Fit to restore the view. Picking, draw order, kitty facing, and move directions follow the camera.
+- Replaced immediate placement with a visible draft, large directional nudge buttons, Turn, and Place/Done confirmation. Cancel leaves the construction unchanged. Moved the toy palette next to the garden and kept preview controls visible on tested phone layouts.
+- Added a low-end paw, high-end flag, and climbing arrow to ramp previews, plus endpoint markers for bridges. Labelled View and Turn piece separately; symmetric blocks no longer offer a misleading Turn action. Existing saved orientations remain intact.
+- Preserved the existing save format and original 2D Builder. Camera changes do not edit saved constructions or advance paused play. Added model/browser coverage and refreshed the review screenshots/demo in `docs/kitty-builder-isometric.md`.
+- Passed 19 model checks and 492 Chromium/WebKit browser checks across eight screen sizes, covering camera transforms, picking, orientation, explicit placement, gesture cancellation, paused view changes, and existing saved-data preservation.
+- Published the expressly approved control/orientation update to the existing owner-only playtest at 21:55 UTC. Deployment `appgdep_6afa2a36e5fc8191bad58481b8ed44a4` succeeded from hosted source `a1d201f1072bbc12d40c1301310adcfd5381808a`, containing tested game commit `54dd4da21ed300ca20aff1f5aa47e18de33c24b1`. All 154 other runtime files, including original Builder, were preserved exactly. GitHub main and the public website remain unchanged.
+
+## 2026-11-15 — Kitty Builder isometric experiment (private playtest; not merged or released publicly)
+
+- Added a separate isometric garden trial at `kitty-builder-isometric/`, with blocks, four-way ramps, supported bridges, one animated kitty, and connected width/depth/height navigation.
+- Added touch placement, raised-piece dragging, keyboard editing, orientation feedback, undo/redo, explicit isolated saves, new/example gardens, pause/auto-pause, and reduced motion. Existing Builder PR #8, the original Builder files and creations, all existing game artwork/progress, and the homepage catalog remain unchanged.
+- Added focused model/browser checks and phone/desktop review images plus a short real-time demo. See `docs/kitty-builder-isometric.md` for the scope, local route, commands, limitations, and next steps.
+- With express owner approval, published the experiment alongside the original Builder in the existing owner-only Sites playtest at 20:59 UTC. Deployment `appgdep_6afa1d2bbb7c81918c9f90cc50625e59` succeeded from hosted source `3dbe4a1cec2909139303de881c308c8d94f99e36`. All 154 prior runtime files remain byte-for-byte unchanged; only five experiment files were added. GitHub main and the public website were not changed.
+
+## 2026-11-15 — Kitty Builder Free Build prototype (feature branch; not merged or hosted)
+
+- Added an independent garden construction sandbox with blocks, ramps, bridges, slides, trampolines and toy balls. Includes tap/drag placement, support rules, selection, flip/copy/delete, undo/redo, confirmed New/example reset and Build/Play switching.
+- Added two animated kitty personalities, predictable surface movement, sit-and-slide behavior, bounded bounces, rolling/colliding toys and a small celebration. Fixed-step simulation keeps structures and saved designs separate.
+- Added versioned local saving, safe recovery, protected newer saves, storage-failure behavior, shared navigation/sound/pause, a title-bearing compressed cover and two existing-system stickers.
+- Added pure model and Chromium/WebKit acceptance checks, including touch, responsive layouts, saved-data preservation and pause/rotation. See docs/kitty-builder.md for scope, evidence, files and review priorities. Challenges and named save slots remain deferred.
+
 ## 2026-11-15 — Supplied Claw and Parade cover art (feature branch; not merged or live)
 
 - Replaced the homepage cards for Kitty Claw and Kitten Parade with the owner-supplied artwork, optimized to 800×600 WebP without cropping the composition.

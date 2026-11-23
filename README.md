@@ -14,6 +14,15 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [AGENTS.md](AGENTS.md): contribution and approval rules.
 - [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
+- [Builder production release](docs/builder-production-release-2026-11-23.md): latest garden, original version, preservation, and release verification.
+- [Kitty Builder prototype guide](docs/kitty-builder.md): controls, saving, physics limits, and review evidence.
+
+- [Kitty Builder isometric experiment](docs/kitty-builder-isometric.md): separate trial route, controls, demo, preservation, and scope.
+- [Kitty Builder expansion](docs/kitty-builder-expansion.md): larger garden, long bridges, platforms, scenery, camera access, and saved-layout compatibility.
+- [Kitty Builder multi-story phase](docs/kitty-builder-multistory.md): supported stacking, three-story exploration, floor visibility, and preserved earlier gardens.
+- [Kitty Builder stairs and yarn hunt](docs/kitty-builder-stairs.md): ready-made stairs, tap-to-walk adventures, King Boo design review, and validation.
+- [Kitty Builder playground pieces](docs/kitty-builder-playground.md): slides, trampolines, adjustable stair height, and version 4 save preservation.
+- [Kitty Builder garden polish](docs/kitty-builder-garden-polish.md): automatic fading near Pip, player-placed yarn hunts, refreshed artwork, and version 5 save preservation.
 
 The catalog grows through `deploy/games.js`; the homepage organizes it automatically. Preserve the existing covers and in-game artwork as the collection grows.
 
@@ -53,11 +62,14 @@ python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
 node tools/test_tower_model.cjs
+python tools/run_tests.py builder builder_iso
+node tools/test_builder_model.cjs
+node tools/test_builder_iso_model.cjs
 ```
 
-The optional Node command checks pure Tower geometry and 60/120 Hz simulation equivalence (Node 18+; no npm dependencies). The default browser run includes Tower and the homepage.
+The optional Node commands check Tower and both Builder models, safe persistence, and 60/120 Hz simulation equivalence (Node 18+; no npm dependencies). The default browser run includes Tower, original Builder, and the homepage; use builder_iso explicitly for the expanded isometric suite.
 
-All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its ten-minute limit. Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
+All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
 | Suite | Coverage |
 | --- | --- |
@@ -66,9 +78,11 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
 | `tower` | Kitty Tower: both modes, stacking, persistence, mobile/tablet/desktop fit, pause, input, reduced motion, Chromium and WebKit |
+| `builder` | Kitty Builder: construction, support rules, kitty/toy interactions, saving, touch/keyboard, pause, responsive Chromium/WebKit checks |
 | `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |
 | `over` | Older five-game game-over checks; can take several minutes |
 | `homepage` | Homepage groups, search, category links, favorites, stickers, storage failures, and mobile/desktop Chromium/WebKit checks |
+| `builder_iso` | Optional independent isometric Builder trial: surface traversal, editing, isolated saves, pause, touch/keyboard, phone/tablet/desktop Chromium/WebKit |
 
 Each suite also accepts an existing server URL and an optional screenshot directory:
 
