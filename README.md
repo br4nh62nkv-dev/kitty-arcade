@@ -19,6 +19,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Kitty Builder multi-story phase](docs/kitty-builder-multistory.md): supported stacking, three-story exploration, floor visibility, and preserved earlier gardens.
 - [Kitty Builder stairs and yarn hunt](docs/kitty-builder-stairs.md): ready-made stairs, tap-to-walk adventures, King Boo design review, and validation.
 - [Kitty Builder playground pieces](docs/kitty-builder-playground.md): slides, trampolines, adjustable stair height, and version 4 save preservation.
+- [Kitty Builder garden polish](docs/kitty-builder-garden-polish.md): automatic fading near Pip, player-placed yarn hunts, refreshed artwork, and version 5 save preservation.
 
 The catalog grows through `deploy/games.js`; the homepage organizes it automatically. Preserve the existing covers and in-game artwork as the collection grows.
 
