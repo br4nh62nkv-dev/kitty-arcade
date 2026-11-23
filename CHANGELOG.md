@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-23 — Kitty Car Wash (PR only; not merged or deployed)
+
+- Added a complete, independent five-stage car wash with three vehicles, real contact-erased dirt/foam/water masks, broad touch strokes, a tap/keyboard alternative, generous completion feedback, and a visible Next shortcut.
+- Added six paint colors, three wheel finishes, five picture decals, a drive-away/show-off result, preserved decoration revisits, and fresh-dirt replay. Local shaded vehicle/wash-bay artwork reuses the shared detailed kitten atlas and adds an optimized matching cover.
+- Added compact validated version 1 progress/design storage, partial-mask reload, future-record protection, storage-failure play, and two appended shared-system stickers. Existing routes, game artwork, saves, and cache scopes remain unchanged.
+- Integrated Create catalog/Home navigation and the shared sound, pause, and celebration helpers. Added model and Chromium/WebKit interaction checks, updated intentional catalog-count assertions, and added screenshots/demo in `docs/kitty-car-wash.md`. Validation passed: 19 model checks, 556 Car Wash Chromium/WebKit checks, and 2,001 existing maintained browser checks. Bakery, Balloon Pop, and Rescue are not started.
+
 ## 2026-11-23 — Kitty Builder public release
 
 - Prepared the approved original and latest Builder phases for playkittyarcade.com in one release. The homepage opens the latest garden, with the original Builder retained alongside it through version links. Existing game IDs, artwork, routes, and separate saved creations are preserved.

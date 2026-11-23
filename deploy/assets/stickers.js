@@ -42,9 +42,11 @@ var CATALOG=[
   {id:'claw-lucky',game:'claw',title:'Lucky Paw',hint:'Win 3 prizes in one round'},
   {id:'parade-first',game:'parade',title:'First Parade',hint:'Play Kitten Parade'},
   {id:'parade-ten',game:'parade',title:'Ten Kittens',hint:'Grow a parade of 10 kittens'},
-  {id:'parade-best',game:'parade',title:'Long Parade',hint:'Set a new longest parade'}
+  {id:'parade-best',game:'parade',title:'Long Parade',hint:'Set a new longest parade'},
+  {id:'carwash-first',game:'carwash',title:'Sparkle Paws',hint:'Show off your first shiny car'},
+  {id:'carwash-custom',game:'carwash',title:'My Dream Car',hint:'Show off a car with your own colors, wheels or decal'}
 ];
-var GAME_NAMES={
+var GAME_NAMES={carwash:'Kitty Car Wash',
   color:'Color Kitty',racing:'Kitty Racing',maze:'Kitty Maze',
   catch:'Kitty Fish Catch',memory:'Kitty Memory',dressup:'Kitty Dress-Up',
   feed:'Feed the Kitty',wheres:"Where's Kitty?",yarn:'Yarn Breaker',
@@ -53,6 +55,8 @@ var GAME_NAMES={
 };
 /* Unique inner pictures. All sit in a 64x64 viewBox, roughly 16-48. */
 var ICONS={
+  'carwash-first':{bg:'#d2f7ff',shape:'circle',svg:'<path d="m11 33 6-5 9-12h14l9 15 4 3v12H11z" fill="#22a9db" stroke="#177299" stroke-width="1.5"/><path d="m27 20-6 10h23l-6-10z" fill="#c6f5ff"/><circle cx="21" cy="45" r="6" fill="#344763"/><circle cx="44" cy="45" r="6" fill="#344763"/><g fill="#fff" stroke="#8edeee"><circle cx="13" cy="18" r="5"/><circle cx="20" cy="12" r="4"/></g><path d="m48 7 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd43e"/>'},
+  'carwash-custom':{bg:'#ffe5f6',shape:'scallop',svg:'<path d="m9 34 8-7 7-11h15l9 14 7 6v10H9z" fill="#9653df" stroke="#6834a1" stroke-width="1.5"/><path d="m25 20-5 10h23l-6-10z" fill="#c6f5ff"/><circle cx="20" cy="46" r="6" fill="#ffcc41" stroke="#344763" stroke-width="3"/><circle cx="44" cy="46" r="6" fill="#ffcc41" stroke="#344763" stroke-width="3"/><path d="m33 30 2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#ffe448"/>'},
   'builder-first-save':{bg:'#e6dbff',shape:'square',svg:'<rect x="13" y="35" width="20" height="17" rx="3" fill="#9666da"/><path d="m33 52 18-25v25z" fill="#ffbf48" stroke="#c78b27" stroke-width="1.5"/><path d="M15 23a17 17 0 0 1 34 0" fill="#ffdb6d" stroke="#d59e30" stroke-width="1.5"/><rect x="11" y="22" width="42" height="6" rx="3" fill="#ffc851"/><path d="M29 8v13h6V8" fill="#fff2a6"/>'},
   'builder-bouncy':{bg:'#d9f4fa',shape:'scallop',svg:'<path d="m19 44-4 10m30-10 4 10" stroke="#507fbe" stroke-width="3"/><ellipse cx="32" cy="43" rx="22" ry="7" fill="#568fd5"/><ellipse cx="32" cy="41" rx="18" ry="4" fill="#ff9cce"/><path d="m22 20 1-11 9 6 9-6 1 11" fill="#ffca7c" stroke="#c99048" stroke-width="1.4"/><ellipse cx="32" cy="24" rx="13" ry="10" fill="#ffcf8c"/><circle cx="27" cy="23" r="1.5" fill="#4c4558"/><circle cx="37" cy="23" r="1.5" fill="#4c4558"/><path d="m29 28 3 3 3-3M11 24l4 3m34-3 4-3" fill="none" stroke="#a66e65" stroke-width="1.5" stroke-linecap="round"/>'},
   'tower-first':{bg:'#d6fbf0',shape:'square',svg:'<rect x="15" y="39" width="34" height="10" rx="3" fill="#26bcb0" stroke="#128d83"/><rect x="19" y="27" width="26" height="10" rx="3" fill="#9465e9" stroke="#6c43b2"/><rect x="23" y="15" width="18" height="10" rx="3" fill="#ffbf48" stroke="#cb8c20"/>'},

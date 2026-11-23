@@ -9,8 +9,8 @@ import sys
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage', 'builder', 'builder_iso', 'builder_release')
-DEFAULT_SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage', 'builder')
+SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage', 'builder', 'builder_iso', 'builder_release', 'car_wash')
+DEFAULT_SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage', 'builder', 'car_wash')
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
