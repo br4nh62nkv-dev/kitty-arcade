@@ -13,6 +13,8 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - `tools/`: browser checks and page/art helper scripts.
 - [AGENTS.md](AGENTS.md): contribution and approval rules.
 - [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
+- [Kitty Balloon Pop review guide](docs/kitty-balloon-pop.md): free play, pictured challenges, touch controls, safe records, screenshots, and checks.
+- [Car Wash production release](docs/car-wash-production-release-2026-11-23.md): approved live release and production verification.
 - [Kitty Car Wash review guide](docs/kitty-car-wash.md): tactile wash masks, three vehicles, customization, saves, screenshots, and checks.
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 - [Builder production release](docs/builder-production-release-2026-11-23.md): latest garden, original version, preservation, and release verification.
@@ -65,12 +67,14 @@ python tools/run_tests.py tower
 node tools/test_tower_model.cjs
 python tools/run_tests.py car_wash
 node tools/test_car_wash_model.cjs
+python tools/run_tests.py balloon_pop
+node tools/test_balloon_model.cjs
 python tools/run_tests.py builder builder_iso
 node tools/test_builder_model.cjs
 node tools/test_builder_iso_model.cjs
 ```
 
-The optional Node commands check Car Wash, Tower, and both Builder models, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Tower, original Builder, Car Wash, and the homepage; use builder_iso explicitly for the expanded isometric suite.
+The optional Node commands check Balloon Pop, Car Wash, Tower, and both Builder models, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Tower, original Builder, Car Wash, Balloon Pop, and the homepage; use builder_iso explicitly for the expanded isometric suite.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
@@ -85,6 +89,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |
 | `over` | Older five-game game-over checks; can take several minutes |
 | `homepage` | Homepage groups, search, category links, favorites, stickers, storage failures, and mobile/desktop Chromium/WebKit checks |
+| `balloon_pop` | Immediate free popping, pictured color/shape/count challenges, input/cancellation, records, pause/replay, reduced motion, and responsive Chromium/WebKit |
 | `car_wash` | Pointer-driven wet/scrub/rinse/polish masks, customization, persistence, pause, replay, storage failures, and mobile/desktop Chromium/WebKit |
 | `builder_iso` | Optional independent isometric Builder trial: surface traversal, editing, isolated saves, pause, touch/keyboard, phone/tablet/desktop Chromium/WebKit |
 

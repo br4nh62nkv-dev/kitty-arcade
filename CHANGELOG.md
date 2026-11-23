@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-23 — Kitty Balloon Pop (PR only; not merged or deployed)
+
+- Added immediately playable Free Pop with four large glossy balloons, six saturated colors/patterns, round/heart/star silhouettes, a local sunny garden, happy kitten reactions, and occasional gentle surprises.
+- Added optional picture-led color, shape, and counting challenges. Other pops remain welcome; completion offers the next challenge without forcing it. Touch/mouse/keyboard, broad separated targets, cancellation, pause/help, reduced motion, and fresh-balloon replay are supported.
+- Added bounded effects, compact validated optional records, future-data protection, storage-failure play, two appended shared stickers, an Action catalog entry, Home mapping, a matching cover, and automated model/browser checks. Existing art and saves are preserved. Validation passed: 18 model checks, 578 Balloon Pop browser checks, and 2,557 existing maintained browser checks. Actual screenshots and a 16-second recording are linked in `docs/kitty-balloon-pop.md`.
+
+## 2026-11-23 — Kitty Car Wash public release
+
+- With owner approval, merged PR #16 and published exact merged source `6e35e01a81cf6eae5f0dc0f968b223fee153d8ff` to the existing Cloudflare Pages project and playkittyarcade.com.
+- All 165 runtime files match the approved source, with all prior paths/art preserved. Live Chromium/WebKit phone and desktop checks passed for actual washing, saves, customization, completion, shared integration, Home, layout, and assets. See `docs/car-wash-production-release-2026-11-23.md` for deployment and rollback identifiers.
+
 ## 2026-11-23 — Kitty Car Wash (PR only; not merged or deployed)
 
 - Added a complete, independent five-stage car wash with three vehicles, real contact-erased dirt/foam/water masks, broad touch strokes, a tap/keyboard alternative, generous completion feedback, and a visible Next shortcut.

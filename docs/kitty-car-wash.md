@@ -1,6 +1,6 @@
 # Kitty Car Wash — review guide
 
-Complete first-release game on `codex/kitty-car-wash`, branched from latest main `10504a2132d0b5e78bdd74a3a4916ddc151f9324`. This implements **Car Wash only**, following the full four-game brief. Bakery, Balloon Pop, and Rescue remain future individual projects. **PR-only: no merge or deployment is authorized or performed.**
+Complete first-release game on `codex/kitty-car-wash`, branched from latest main `10504a2132d0b5e78bdd74a3a4916ddc151f9324`. This implements **Car Wash only**, following the full four-game brief. Bakery, Balloon Pop, and Rescue remain future individual projects. Originally delivered PR-only, then published with the owner’s approval through PR #16. See the [production release record](car-wash-production-release-2026-11-23.md).
 
 ## Play
 

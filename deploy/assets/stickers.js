@@ -44,9 +44,11 @@ var CATALOG=[
   {id:'parade-ten',game:'parade',title:'Ten Kittens',hint:'Grow a parade of 10 kittens'},
   {id:'parade-best',game:'parade',title:'Long Parade',hint:'Set a new longest parade'},
   {id:'carwash-first',game:'carwash',title:'Sparkle Paws',hint:'Show off your first shiny car'},
-  {id:'carwash-custom',game:'carwash',title:'My Dream Car',hint:'Show off a car with your own colors, wheels or decal'}
+  {id:'carwash-custom',game:'carwash',title:'My Dream Car',hint:'Show off a car with your own colors, wheels or decal'},
+  {id:'balloons-five',game:'balloons',title:'Pop Party',hint:'Pop five balloons'},
+  {id:'balloons-challenge',game:'balloons',title:'Little Star',hint:'Finish a little balloon challenge'}
 ];
-var GAME_NAMES={carwash:'Kitty Car Wash',
+var GAME_NAMES={balloons:'Kitty Balloon Pop',carwash:'Kitty Car Wash',
   color:'Color Kitty',racing:'Kitty Racing',maze:'Kitty Maze',
   catch:'Kitty Fish Catch',memory:'Kitty Memory',dressup:'Kitty Dress-Up',
   feed:'Feed the Kitty',wheres:"Where's Kitty?",yarn:'Yarn Breaker',
@@ -55,6 +57,8 @@ var GAME_NAMES={carwash:'Kitty Car Wash',
 };
 /* Unique inner pictures. All sit in a 64x64 viewBox, roughly 16-48. */
 var ICONS={
+  'balloons-five':{bg:'#d5faff',shape:'circle',svg:'<path d="M22 33q8 9 0 20m18-20q-7 9 1 20" stroke="#9784b5" fill="none" stroke-width="1.4"/><ellipse cx="21" cy="23" rx="12" ry="15" fill="#1eacf0" stroke="#207abb"/><ellipse cx="41" cy="26" rx="11" ry="14" fill="#f35caa" stroke="#c53783"/><ellipse cx="17" cy="17" rx="3" ry="5" fill="#fff9"/><path d="m40 18 2 4 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z" fill="#ffdd55"/>'},
+  'balloons-challenge':{bg:'#fff0be',shape:'scallop',svg:'<path d="m32 9 7 14 16 2-12 11 3 16-14-8-14 8 3-16L9 25l16-2z" fill="#ffd437" stroke="#dc9a22" stroke-width="1.6"/><path d="m23 31 6 6 13-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'},
   'carwash-first':{bg:'#d2f7ff',shape:'circle',svg:'<path d="m11 33 6-5 9-12h14l9 15 4 3v12H11z" fill="#22a9db" stroke="#177299" stroke-width="1.5"/><path d="m27 20-6 10h23l-6-10z" fill="#c6f5ff"/><circle cx="21" cy="45" r="6" fill="#344763"/><circle cx="44" cy="45" r="6" fill="#344763"/><g fill="#fff" stroke="#8edeee"><circle cx="13" cy="18" r="5"/><circle cx="20" cy="12" r="4"/></g><path d="m48 7 2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd43e"/>'},
   'carwash-custom':{bg:'#ffe5f6',shape:'scallop',svg:'<path d="m9 34 8-7 7-11h15l9 14 7 6v10H9z" fill="#9653df" stroke="#6834a1" stroke-width="1.5"/><path d="m25 20-5 10h23l-6-10z" fill="#c6f5ff"/><circle cx="20" cy="46" r="6" fill="#ffcc41" stroke="#344763" stroke-width="3"/><circle cx="44" cy="46" r="6" fill="#ffcc41" stroke="#344763" stroke-width="3"/><path d="m33 30 2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#ffe448"/>'},
   'builder-first-save':{bg:'#e6dbff',shape:'square',svg:'<rect x="13" y="35" width="20" height="17" rx="3" fill="#9666da"/><path d="m33 52 18-25v25z" fill="#ffbf48" stroke="#c78b27" stroke-width="1.5"/><path d="M15 23a17 17 0 0 1 34 0" fill="#ffdb6d" stroke="#d59e30" stroke-width="1.5"/><rect x="11" y="22" width="42" height="6" rx="3" fill="#ffc851"/><path d="M29 8v13h6V8" fill="#fff2a6"/>'},
