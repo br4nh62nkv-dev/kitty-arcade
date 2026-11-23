@@ -5,7 +5,7 @@ function homeHref(){
   var here=location.pathname||'';
   var id=null;
   var map={
-    'color-kitty':'color','kitty-builder':'builder','kitty-racing':'racing','kitty-maze':'maze','kitty-catch':'catch','kitty-tower':'tower',
+    'kitty-car-wash':'carwash','color-kitty':'color','kitty-builder':'builder','kitty-racing':'racing','kitty-maze':'maze','kitty-catch':'catch','kitty-tower':'tower',
     'kitty-memory':'memory','kitty-dressup':'dressup','kitty-feed':'feed','wheres-kitty':'wheres','kitty-claw':'claw',
     'classic-yarn':'yarn','classic-pong':'pong','classic-blocks':'blocks',
     'classic-invaders':'invaders','classic-maze':'mazecat','classic-parade':'parade'

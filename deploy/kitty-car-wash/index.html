@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7051d7">
+<meta name="description" content="Spray, scrub, rinse, and sparkle! Give three muddy kitty cars a colorful makeover in a gentle touchscreen car wash.">
+<title>Kitty Car Wash | Kitty Arcade</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+<nav class="ka-nav" aria-label="Game controls"><a class="ka-home" href="../index.html#create">Kitty Arcade</a><div class="ka-nav-actions"><button type="button" data-sfx-toggle></button><button id="pause" type="button">Pause</button><button id="help" class="icon-button" type="button" aria-label="How to wash"></button></div></nav>
+<header class="heading"><div><p class="eyebrow">LITTLE PAWS. BIG SPARKLE.</p><h1>Kitty Car Wash</h1></div><span class="station-badge"><i aria-hidden="true"></i> Pip’s sparkle station</span></header>
+<section class="workspace" aria-label="Car wash">
+<div class="scene">
+<ol class="steps" aria-label="Wash steps"><li><button type="button" data-step="0"><span class="step-icon"></span><span>Spray</span></button></li><li><button type="button" data-step="1"><span class="step-icon"></span><span>Bubbles</span></button></li><li><button type="button" data-step="2"><span class="step-icon"></span><span>Rinse</span></button></li><li><button type="button" data-step="3"><span class="step-icon"></span><span>Polish</span></button></li><li><button type="button" data-step="4"><span class="step-icon"></span><span>Decorate</span></button></li></ol>
+<div class="viewport"><canvas id="wash" width="800" height="500" tabindex="0" aria-label="Car wash. Swipe over the car, or use arrow keys and Space. The large tool button also washes a strip." aria-describedby="hint"></canvas><div id="pauseScreen" hidden><strong>A little pit stop</strong><button id="resume" type="button" class="primary">Resume</button></div><div id="driveBanner" hidden>Look at that sparkle!</div></div>
+<div class="scene-status"><span id="hint" role="status" aria-live="polite">Give the muddy car a shower.</span><div id="meter" class="meter" role="progressbar" aria-label="This wash step" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fill"></span></div></div>
+</div>
+<aside class="controls" aria-label="Tools and vehicles">
+<div class="vehicle-picker" role="group" aria-label="Choose a car"><button type="button" data-vehicle="sports" aria-label="Wash the orange sports car"><span></span><b>Sporty</b></button><button type="button" data-vehicle="truck" aria-label="Wash the small truck"><span></span><b>Truck</b></button><button type="button" data-vehicle="van" aria-label="Wash the happy van"><span></span><b>Van</b></button></div>
+<div id="washTools" class="wash-tools"><button id="toolAction" type="button" aria-label="Spray a wide strip"><span id="toolIcon"></span><span><strong id="toolTitle">Spray</strong><small>Swipe the car · or tap here</small></span></button><p id="toolNote">Big swipes make little sparkles.</p></div>
+<div id="customTools" class="custom-tools" hidden><fieldset><legend>Paint</legend><div id="paints" class="choices colors"></div></fieldset><div class="custom-row"><fieldset><legend>Wheels</legend><div id="wheels" class="choices"></div></fieldset><fieldset><legend>Decal</legend><div id="decals" class="choices decals"></div></fieldset></div></div>
+<div class="actions"><button id="next" type="button" class="primary"><span id="nextIcon"></span><span id="nextLabel">Next</span></button><button id="restart" type="button" class="icon-button" aria-label="Restart this wash"></button></div>
+<div id="resultActions" class="result-actions" hidden><button id="another" type="button" class="primary">Wash another</button><button id="more" type="button">Keep decorating</button></div>
+<p id="saveNote" class="save-note" role="status">Your car stays in this browser.</p>
+</aside>
+</section>
+</main>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><form method="dialog"><h2 id="helpTitle">Let’s make it sparkle!</h2><div id="helpPictures" aria-hidden="true"></div><p>Swipe the car with each big tool. Tap the big tool button for a helping hand. Next is always here when you’re ready.</p><p>Pick paint, wheels, and a decal. Show off your shiny car!</p><p class="key-help">Keyboard: arrows move the tool; Space washes. Pause takes a break. Every car keeps its own look.</p><button class="primary" value="close">Let’s wash!</button></form></dialog>
+<script src="../games.js"></script><script src="../assets/sfx.js" data-autotap="off"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/stickers.js"></script><script src="../assets/celebrate.js"></script><script src="model.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body>
+</html>
