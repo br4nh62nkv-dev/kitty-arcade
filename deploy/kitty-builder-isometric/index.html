@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7854ce">
+<meta name="robots" content="noindex">
+<title>Kitty Builder · Isometric Garden | Kitty Arcade</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="style.css?v=garden-1">
+</head>
+<body>
+<main class="app">
+<header><a class="home-link" href="../index.html#create">← Kitty Arcade</a><div><button data-sfx-toggle type="button"></button><button id="help" type="button" aria-label="How to build">Help</button></div></header>
+<section class="heading"><div><p class="eyebrow">PIP’S LITTLE PLAYGROUND</p><h1>Kitty Builder</h1></div><span class="badge">Make a little wonder</span></section>
+<div class="workspace">
+<section class="garden" aria-label="Construction garden">
+<div class="palette"><div class="tray" role="group" aria-label="Choose a building piece"><button type="button" data-piece="block" aria-pressed="false"><span class="icon"></span><strong>Block</strong></button><button type="button" data-piece="ramp" aria-pressed="false"><span class="icon"></span><strong>Ramp</strong></button><button type="button" data-piece="bridge" aria-pressed="false"><span class="icon"></span><strong>Bridge</strong></button><button type="button" data-piece="longbridge" aria-pressed="false"><span class="icon"></span><strong>Long bridge</strong></button><button type="button" data-piece="platform" aria-pressed="false"><span class="icon"></span><strong>Platform</strong></button><button type="button" data-piece="flowers" aria-pressed="false"><span class="icon"></span><strong>Flowers</strong></button><button type="button" data-piece="tree" aria-pressed="false"><span class="icon"></span><strong>Tree</strong></button><button type="button" data-piece="stairs" aria-pressed="false"><span class="icon"></span><strong>Stairs</strong></button><button type="button" data-piece="slide" aria-pressed="false"><span class="icon"></span><strong>Slide</strong></button><button type="button" data-piece="trampoline" aria-label="Trampoline" aria-pressed="false"><span class="icon"></span><strong>Bounce</strong></button><button type="button" data-piece="yarn" aria-pressed="false"><span class="icon"></span><strong>Yarn</strong></button><button id="select" type="button" aria-pressed="true">Move</button></div></div>
+<div class="floor-controls" role="group" aria-label="Build story"><span id="floorLabel">Build story</span><button type="button" data-level="0" aria-label="Build story 1 on the ground" aria-pressed="true">1</button><button type="button" data-level="1" aria-label="Build story 2" aria-pressed="false">2</button><button type="button" data-level="2" aria-label="Build story 3" aria-pressed="false">3</button><button type="button" id="yarnRoof3" aria-label="Yarn on roof 3" aria-pressed="false" hidden>3</button><button type="button" id="allFloors" aria-label="Show all stories" aria-pressed="true">All</button></div><div class="stage"><canvas id="garden" tabindex="0" aria-label="Isometric garden. Choose a piece, tap or drag to preview, then use the arrow buttons and Place. Look mode moves the camera." aria-describedby="hint"></canvas><span class="stage-label" id="stageLabel">BUILD &amp; EXPLORE</span><button id="cancel" type="button" hidden>Cancel</button><div id="paused" hidden><strong>Taking a little break</strong><span>Tap Resume when you’re ready.</span></div></div>
+<div id="huntbar" class="huntbar" hidden><span id="yarnDots" aria-hidden="true"></span><span id="huntProgress" role="status" aria-live="polite"></span><button id="helpPip" type="button">Help Pip</button></div>
+<div class="view-controls" role="group" aria-label="Camera controls">
+<button id="viewLeft" type="button" aria-label="Turn view left" title="Turn view left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 1 1 1 8M5 4v6h6"/></svg><span>View</span></button>
+<button id="viewRight" type="button" aria-label="Turn view right" title="Turn view right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10a7 7 0 1 0-1 8M19 4v6h-6"/></svg><span>View</span></button>
+<button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
+<button id="look" type="button" aria-pressed="false" title="Drag the garden to move the view">Look</button><button id="fit" type="button" aria-label="Fit whole garden and reset view">Fit</button><button id="focus" type="button" aria-label="Find the kitty gate" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg><span id="focusLabel">Gate</span></button>
+</div>
+<div class="placement" id="placement" role="group" aria-label="Adjust piece preview" hidden>
+<button type="button" data-nudge="-1,0" aria-label="Move preview up-left"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(225deg)"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button type="button" data-nudge="0,-1" aria-label="Move preview up-right"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(-45deg)"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button type="button" data-nudge="0,1" aria-label="Move preview down-left"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(135deg)"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button type="button" data-nudge="1,0" aria-label="Move preview down-right"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(45deg)"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button id="turn" type="button" aria-label="Turn piece" title="Turn piece">Turn</button><button id="place" type="button" class="primary">Place</button>
+</div>
+<div class="playbar"><p id="hint" role="status" aria-live="polite">Try the garden! Pip follows the golden dots.</p><button id="play" class="primary" type="button">Let Pip play</button><button id="pause" type="button" hidden>Pause</button></div>
+</section>
+<section class="tools" aria-label="Building tools">
+<div class="tool-heading"><h2>Build &amp; play</h2></div>
+<p class="tool-note" id="toolNote">Tap a piece to preview a move. Place confirms it.</p>
+<label class="piece-label" for="pieces">Picked piece</label><select id="pieces"><option value="">Select a placed piece</option></select>
+<button id="remove" type="button">Put away</button>
+<div class="pair"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button></div>
+<button id="hunt" type="button" class="hunt-start">Find the yarn</button>
+<button id="randomHunt" type="button" class="hunt-secondary" hidden>Surprise hunt</button><div class="save-row"><button id="save" type="button">Save garden</button><button id="new" type="button">New garden</button></div>
+<p id="saveState" class="save-note">Your experiment saves only in this browser.</p>
+</section>
+</div>
+<p class="footer-note">A garden full of little possibilities. Build something lovely.</p>
+<p class="version-nav"><a id="originalBuilder" class="version-link" href="../kitty-builder/index.html">Play original Builder</a></p>
+</main>
+<dialog id="dialog"><form method="dialog"><h2 id="dialogTitle">Let’s build!</h2><p id="dialogText"></p><div id="newChoices" hidden><button id="empty" type="button">Empty garden</button><button id="playground" type="button">Playground starter</button><button id="starter" type="button">Stairs starter</button><button id="example" type="button">Three-story example</button><button id="restore" type="button" hidden>Restore first garden</button><button id="restorePlayground" type="button" hidden>Restore earlier playground</button><button id="restoreStairs" type="button" hidden>Restore earlier stairs garden</button><button id="restoreExpansion" type="button" hidden>Restore earlier expanded garden</button></div><button id="confirm" type="button" hidden>Replace saved experiment</button><button id="close" value="close" class="primary">Keep building</button></form></dialog>
+<script src="../assets/sfx.js"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/celebrate.js"></script><script src="model.js?v=garden-1"></script><script src="art.js?v=garden-1"></script><script src="game.js?v=garden-1"></script>
+</body></html>
