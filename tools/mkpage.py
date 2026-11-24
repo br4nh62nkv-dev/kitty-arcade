@@ -13,7 +13,7 @@ def page(folder,title,desc,pad,hint):
 </head>
 <body>
 <div class="app">
-<nav><a class="back" href="../index.html#classic">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<nav><a class="back" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
 <h1>{title}</h1>
 <div class="hud"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span id="info"></span><button type="button" class="pausebtn" id="pause">Pause</button></div>
 <div class="stage"><canvas id="game" aria-label="{title} game board"></canvas><div class="overlay" id="overlay"></div></div>

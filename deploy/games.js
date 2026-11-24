@@ -32,10 +32,8 @@ window.KITTY_GAMES=GAMES;
 window.KittyGames={
   all:function(){return GAMES.slice();},
   byId:function(id){for(var i=0;i<GAMES.length;i++)if(GAMES[i].id===id)return GAMES[i];},
-  homeHash:function(id){
-    var g=this.byId(id);
-    if(!g)return '';
-    return g.category==='classic'?'#classic':'#'+g.category;
-  }
+  // Leaving any game returns to the full "All" homepage (Ben's request, Nov 2026).
+  // Category chips on the homepage still filter when tapped.
+  homeHash:function(id){return '';}
 };
 })();

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <title>Kitty Maze Adventure</title>
 <style>
 :root{--ink:#273149;--muted:#75809b;--paper:#fffaf2;--purple:#8172de;--purpleDark:#6553c7;--line:#e5e4ef;--wall:#4e5181;--floor:#f9f6ed}
@@ -37,7 +37,7 @@ nav a,nav .navbtn{display:inline-flex;align-items:center;justify-content:center;
 </head>
 <body>
 <main class="app">
-<nav class="ka-nav"><a class="ka-home" href="../index.html#puzzles">&larr; Kitty Arcade</a><button type="button" class="navbtn" id="openSetup">New Maze</button><button type="button" data-sfx-toggle></button></nav>
+<nav class="ka-nav"><a class="ka-home" href="../index.html">&larr; Kitty Arcade</a><button type="button" class="navbtn" id="openSetup">New Maze</button><button type="button" data-sfx-toggle></button></nav>
 <header class="top"><h1>Kitty Maze Adventure</h1><p>Help your kitty find the fish!</p></header>
 <section class="panel setup" aria-label="Game settings">
 <div><div class="section-title">1. Pick your maze</div><div class="choices" id="sizeChoices"><button class="choice active" data-size="small">Small<small>9 × 9</small></button><button class="choice" data-size="medium">Medium<small>15 × 15</small></button><button class="choice" data-size="large">Large<small>21 × 21</small></button></div><p id="setupBest" style="margin:0;font-weight:800;font-size:13px;color:#5b4cbb">Best for this size: none yet</p></div>

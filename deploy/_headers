@@ -1,0 +1,9 @@
+# Kitty Arcade cache rules. Every file is re-checked with the server on each
+# visit (cheap 304 answers when nothing changed), so updates show up right away.
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# The tiny version file is never stored, so open screens notice new releases.
+/version.json
+  ! Cache-Control
+  Cache-Control: no-store
