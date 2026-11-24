@@ -4,6 +4,7 @@ These are existing localStorage keys, not a proposed replacement schema. Values 
 
 | Key or pattern | Current value and meaning |
 | --- | --- |
+| `kittyarcade-kitty-balloon-pop-v1` | JSON version 1: `popped` and `completed`, each an integer from 0 to 1,000,000. Optional friendly record only; Free Pop never requires storage. Reader caps input at 512 characters and whitelists counters. Changes debounce and flush on pause/hide/leave. Future schemas are protected; malformed/full/denied storage leaves play available. Active balloons/challenges stay in memory. See [Balloon Pop guide](kitty-balloon-pop.md). |
 | `kittyarcade-kitty-car-wash-v1` | JSON version 1: known vehicle, stage 0–4, paint/wheels/decal IDs, completion flag, wash/result view, a 1,250-character hex coverage bitset, and up to three unique completed vehicle designs. Partial strokes and designs autosave with a debounce and flush on gesture end/page hide. Reader caps input at 6,000 characters and validates all fields. Invalid known data stays playable; higher versions are never overwritten automatically. Failed storage leaves play available. See [Car Wash guide](kitty-car-wash.md). |
 | `kitty-racing` | JSON object: `cat`, `world`, `sound`, `skill`, `races`, `outfit`, `garage`. Preserve nested progress and upgrades. |
 | `kittyarcade-favorites` | JSON array of game ID strings. The homepage preserves unknown IDs (including games added on other branches) when toggling a known favorite; no schema change or pruning occurs. Failed writes keep favorites usable for the current visit. |

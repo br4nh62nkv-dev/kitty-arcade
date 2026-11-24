@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 var GAMES=[
+  {id:'balloons',name:'Kitty Balloon Pop',url:'kitty-balloon-pop/index.html',cover:'assets/covers/balloons.webp',category:'action',tag:'Action',alt:'Kitty Balloon Pop',description:'A little pop of happy'},
   {id:'carwash',name:'Kitty Car Wash',url:'kitty-car-wash/index.html',cover:'assets/covers/carwash.webp',category:'create',tag:'Create',alt:'Kitty Car Wash',description:'Wash, sparkle, and make it yours'},
   {id:'color',name:'Color Kitty',url:'color-kitty/index.html',cover:'assets/covers/color.webp',category:'create',tag:'Create',alt:'Color Kitty'},
   {id:'builder',name:'Kitty Builder',url:'kitty-builder-isometric/index.html',cover:'assets/covers/builder.webp',category:'create',tag:'Create',alt:'Kitty Builder',description:'Build a playground for your kitty crew'},
