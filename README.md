@@ -128,6 +128,16 @@ Cloudflare Pages project: `kitty-arcade`; output directory: `deploy/`. Deploymen
 npx wrangler pages deploy deploy --project-name kitty-arcade --branch main
 ```
 
+### Letting open screens know about an update
+
+Every page loads `assets/kitty-ui.js`, which checks `deploy/version.json` when a page opens, when the screen wakes up, and every five minutes. `_headers` serves that file with `Cache-Control: no-store`, and all other files revalidate on each load. **Change the `version` value in `deploy/version.json` in every release** (for example `2026-12-01-new-game`). Screens already showing the homepage then show a "New games are ready! Tap to refresh" button; games are never interrupted, and the next Home tap loads the new files.
+
+Kitty Racing also keeps an offline copy through `kitty-racing/sw.js`. When any Racing file changes, bump its cache name (`kitty-racing-vN`) and the matching `client-version` number in `kitty-racing/app.js` together, or installed copies keep the old files.
+
+### Kid-safe touch
+
+`assets/kitty-ui.js` also turns off text selection, long-press menus, image dragging, double-tap and two-finger page zoom on every page. Two-finger touches inside a `<canvas>` or an element with `data-ka-gestures` still reach the game (for picture zoom). Text boxes stay selectable. `python tools/run_tests.py kid_safe` checks all of this.
+
 GitHub `main`, a branch preview, and the live website can differ. Historical changelog entries marked “preview only” are not authoritative deployment records; verify the deployed commit separately when planning a release.
 
 ## Homepage review

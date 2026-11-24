@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-24 — Kid-safe touch, Home to All, update banner, and screen-size pass (preview only; not merged or deployed to production)
+
+- Home from any game now returns to the All view; homepage filter chips still work. Updated the tests that expected the old category links.
+- Every page blocks accidental text selection, long-press menus, image dragging, double-tap zoom and two-finger page zoom. Text boxes still work, and two-finger touches inside game canvases still reach the game.
+- Added `deploy/version.json` (served `no-store`) and a homepage "New games are ready! Tap to refresh" button that appears when a new release is published. All other files revalidate on each load. Kitty Racing's offline cache moved from `kitty-racing-v5` to `kitty-racing-v6` so installed copies pick up the changes.
+- Screen-size pass for phone portrait, phone landscape, and 1280x800 / 1920x1080 touch screens: the six Classic games are no longer capped at a small size and stay crisp on sharp screens (same speed and rules); landscape screens put controls in a side column; Feed, Dress-Up, Memory, Color Kitty (layout CSS only), Where's Kitty (layout CSS only), Builder, Fish Catch, Maze and Racing were fitted so nothing needed to play is cut off and the page does not scroll.
+- Added `tools/check_layout_fit.py` and `tools/test_kid_safe.py`.
+
 ## 2026-11-24 — Kitty Rescue (PR only; not merged or deployed)
 
 - Added twelve handcrafted draw-a-path puzzles across backyard, park, and creek environments, with continuous segment collision checks, safe bridges, gentle stop/return behavior, temporary hints, and later sequential rescues of two kittens.
