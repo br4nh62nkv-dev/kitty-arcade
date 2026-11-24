@@ -90,4 +90,8 @@ body{overflow:hidden;min-height:0}
   .app .pair button,.app .save-row button,.app .tools>#remove,.app .hunt-start{padding:6px 4px;font-size:12px}
   .app .hunt-start{margin:0}
   .app .save-note{display:none;margin:0}
+  .app>.workspace{grid-template-columns:minmax(0,1fr) minmax(210px,34vw)}
+  .app .garden>.palette{width:120px;z-index:2}
+  .app .garden>.view-controls,.app .garden>.placement,.app .garden>.playbar{min-width:0}
+  .app .garden>.view-controls{flex-wrap:wrap;justify-content:center;gap:2px}
 }
