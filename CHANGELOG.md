@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-24 — Kitty Bakery (PR only; not merged or deployed)
+
+- Added a complete pretend bakery: three distinct treats, pictured ingredient taps/drags, real bowl mixing plus a Mix alternative, a short skippable oven, and six frosting colors/six individually positioned toppings. Serve delights three rotating kitty customers; Make Another, Decorate More, and local PNG export keep the full creation available.
+- Added optional forgiving Picture Orders with a small matching star, last-topping Undo, confirmed Clear, three recent creations, exact compact saved decorations, and safe play with malformed/future/denied/full storage. Integrated the Create catalog, local cover, Home, shared sound/pause/celebrations, and two appended stickers while preserving existing assets and progress.
+- Added model/browser checks, responsive review media, and the guide at `docs/kitty-bakery.md`. Bakery validation passes 24 model checks and 616 Chromium/WebKit browser checks; all ten existing maintained suites pass another 3,407 checks. Bakery is independent on `codex/kitty-bakery`; Rescue is not started.
+
+## 2026-11-24 — Kitty Balloon Pop public release
+
+- With owner approval, merged PR #17 with reviewed head `309b602df00e06fe6c1acaa99a991226909164d2` and published exact merged source `f656dc1393ec3abd8a751ea8afcbdd0e25bc4fd8` to the existing Cloudflare Pages project and playkittyarcade.com.
+- All 171 public runtime files match the approved release. Live Chromium/WebKit phone/desktop checks passed for automatic flight, held targets, real pops, Calm, picture challenges, stickers, saves, Home, layouts, old records, assets, and errors. All previous paths/art remain. See `docs/balloon-pop-production-release-2026-11-24.md` for deployment and rollback details.
+
 ## 2026-11-23 — Livelier Balloon Pop motion (PR only; not merged or deployed)
 
 - Made the balloons visibly rise, weave, tilt, and sway their strings, with a brief inflation for fresh balloons. Touching or keyboard-focusing holds a balloon still; neighboring targets retain a generous gap.
