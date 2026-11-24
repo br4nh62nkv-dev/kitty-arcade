@@ -17,7 +17,7 @@ body.playing .palette,body.playing .floor-controls,body.playing .tools,body.play
 
 .version-nav{text-align:center;margin:4px 0}body.playing .version-nav{display:none}
 /* Screen-size pass (Nov 2026): the whole builder fits the screen with no page scrolling.
-   The garden takes all spare room; the tools panel scrolls inside itself if it must. */
+   The garden takes leftover room; tools stay fully visible by packing tighter on phones. */
 html,body{height:100%}
 body{overflow:hidden;min-height:0}
 .app{height:100svh;display:flex;flex-direction:column;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));box-sizing:border-box}
@@ -30,50 +30,64 @@ body{overflow:hidden;min-height:0}
 .app .garden>*{flex:none}
 .app .garden>.stage{flex:1 1 auto;height:auto!important;min-height:150px}
 .app .tools{min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain}
-@media(max-width:760px){
-  .app>.heading{margin:4px 0 6px}
-  .app .eyebrow,.app .badge{display:none}
-  .app h1{font-size:24px}
-  .app>.workspace{grid-template-rows:minmax(0,1fr) auto;gap:8px}
-  .app .tools{max-height:30svh;padding:12px}
-  .app .playbar{min-height:60px;padding:8px 12px}
-}
-@media(max-height:520px) and (min-width:600px){
-  .app>.heading{display:none}
-  .app>.version-nav{display:none}
-  .app .garden>.stage{min-height:110px}
-  .app .playbar{min-height:52px;padding:6px 10px}
-  .app .tools{padding:10px}
-}
 @media(min-height:900px) and (min-width:1100px){
   .app{max-width:1800px}
   .app>.workspace{grid-template-columns:minmax(0,1fr) 330px}
 }
-/* Phone portrait: drop the big title (the header already names the arcade) and tighten the tools. */
+/* Phone portrait: hide the big title, pack the tools, and let the garden use the leftover height. */
 @media(max-width:760px) and (orientation:portrait){
   .app>.heading{display:none}
-  .app .tools{max-height:27svh}
-  .app .tool-heading{margin-bottom:4px}
-  .app .tool-heading h2{font-size:16px}
-  .app .tool-note{min-height:0;margin:4px 0 8px;font-size:11px;line-height:1.4}
+  .app>.workspace{display:flex;flex-direction:column;gap:8px}
+  .app>.workspace>.garden{flex:1 1 auto;min-height:0}
+  .app .garden>.stage{min-height:200px}
+  .app>.workspace>.tools{flex:0 0 auto;max-height:none;overflow:visible;padding:8px 10px;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;align-content:start}
+  .app .tool-heading,.app .tool-note,.app .piece-label,.app #pieces,.app .hunt-start,.app .hunt-secondary,.app .save-note{grid-column:1/-1}
+  .app .tool-heading{display:none}
+  .app .tool-note{min-height:0;margin:0;font-size:11px;line-height:1.3}
+  .app .piece-label{margin:0}
+  .app select{padding:8px 7px}
+  .app .tools>#remove{width:auto;margin:0}
+  .app .pair,.app .save-row{display:contents}
+  .app .pair button,.app .save-row button,.app .tools>#remove,.app .hunt-start{padding:8px 4px;font-size:12px}
+  .app .hunt-start{margin:0}
+  .app .save-note{display:none;margin:0}
+  .app .playbar{min-height:56px;padding:8px 12px}
   .app>.version-nav{margin:4px 0 0;font-size:12px}
+  .app .garden>.stage{min-height:200px}
+  .app .garden>.playbar{flex:none;overflow:visible}
+  body.playing .app .garden>.stage,body.hunting .app .garden>.stage{min-height:200px}
 }
-/* Short landscape phones: pieces move to a scrolling column on the left of the garden,
-   so the garden itself gets the height. */
+/* Short landscape phones: pieces in a left column, tools packed on the right,
+   and "Play original Builder" sits in the top bar so the garden can be taller. */
 @media(max-height:520px) and (min-width:600px){
-  .app{padding-top:max(4px,env(safe-area-inset-top))}
+  .app{padding-top:max(4px,env(safe-area-inset-top));position:relative}
   .app>header{min-height:40px}
+  .app>.heading{display:none}
+  .app>.version-nav{position:absolute;top:max(4px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);margin:0;height:44px;display:flex;align-items:center;z-index:2}
+  body.playing .app>.version-nav{display:none}
   .app .garden{display:grid;grid-template-columns:auto minmax(0,1fr);
     grid-template-rows:auto minmax(0,1fr) auto auto auto auto;
     grid-template-areas:"palette floor" "palette stage" "palette hunt" "palette view" "palette place" "palette play"}
-  .app .garden>.palette{grid-area:palette;width:150px;min-height:0;display:flex;flex-direction:column;border-bottom:0;border-right:1px solid #e7dfee;padding:4px}
-  .app .garden>.palette .tray{display:grid;grid-template-columns:1fr 1fr;flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;align-content:start}
-  .app .garden>.palette .tray button{flex:none;flex-direction:column;min-height:52px;min-width:0}
+  .app .garden>.palette{grid-area:palette;width:136px;min-height:0;display:flex;flex-direction:column;border-bottom:0;border-right:1px solid #e7dfee;padding:3px}
+  .app .garden>.palette .tray{display:grid;grid-template-columns:1fr 1fr;flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;align-content:start;gap:3px}
+  .app .garden>.palette .tray button{flex:none;flex-direction:column;min-height:44px;min-width:0;padding:2px}
   .app .garden>.floor-controls{grid-area:floor;padding:3px 6px}
-  .app .garden>.stage{grid-area:stage;min-height:0}
+  .app .garden>.stage{grid-area:stage;min-height:110px}
   .app .garden>.huntbar{grid-area:hunt}
   .app .garden>.view-controls{grid-area:view;padding:2px}
   .app .garden>.placement{grid-area:place;padding:3px 4px}
   .app .garden>.playbar{grid-area:play;min-height:48px;padding:4px 10px}
   .app .garden>.playbar p{font-size:11px;line-height:1.3}
+  .app .tools{padding:6px 8px;overflow:visible;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;align-content:start}
+  .app .tool-heading{display:none}
+  .app .tool-note,.app .piece-label,.app #pieces,.app .hunt-start,.app .hunt-secondary,.app .save-note{grid-column:1/-1}
+  .app .tool-note{min-height:0;margin:0;font-size:11px;line-height:1.3}
+  .app .piece-label{margin:0}
+  .app select{padding:6px 7px}
+  .app .tools>#remove{width:auto;margin:0}
+  .app .pair,.app .save-row{display:contents}
+  .app .pair button,.app .save-row button,.app .tools>#remove,.app .hunt-start{padding:6px 4px;font-size:12px}
+  .app .hunt-start{margin:0}
+  .app .save-note{display:none;margin:0}
 }
