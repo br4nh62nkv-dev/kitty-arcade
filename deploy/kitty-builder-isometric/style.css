@@ -103,3 +103,14 @@ body{overflow:hidden;min-height:0}
 @media(max-height:520px) and (min-width:600px){
   .app .garden>.stage{min-height:0}
 }
+
+/* Shorter phones (375x667): keep the garden fully on screen so taps land on the right square. */
+@media(max-width:760px) and (orientation:portrait) and (max-height:720px){
+  .app .tool-note{display:none}
+  .app .playbar{min-height:52px;padding:6px 10px}
+  .app .floor-controls{padding:3px 6px}
+  .app>.version-nav{margin:0}
+  .app .version-link{margin-top:0;padding:6px 10px}
+  .app .garden>.stage{min-height:180px}
+  .app .tray button{min-height:44px}
+}
