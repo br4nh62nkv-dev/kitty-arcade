@@ -43,6 +43,30 @@ button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2p
 @media(max-height:690px){.app{gap:4px}.tab,.btn:not(#zoomIn):not(#zoomOut),.back{min-height:32px!important;padding:5px 8px!important}#zoomIn,#zoomOut{min-width:44px!important;min-height:44px!important;padding:0!important}.found{padding:4px 3px}.kitty{max-width:40px}.kitty.done:after{width:5px;height:9px;right:2px;bottom:4px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style><link rel="stylesheet" href="../assets/kitty-ui.css">
+<style>
+/* Screen-size pass (Nov 2026): in landscape the buttons sit beside the picture so it stays big. */
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  .app{max-width:1800px;display:grid;grid-template-columns:minmax(280px,min(34%,460px)) minmax(0,1fr);
+    grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"head frame" "scenes frame" "hud frame" "gap frame" "found frame" "hint frame";column-gap:16px;row-gap:10px;
+    padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  header{grid-area:head}.scenes{grid-area:scenes}.hud{grid-area:hud;flex-wrap:wrap;justify-content:center}
+  .sceneFrame{grid-area:frame;height:100%}
+  .found{grid-area:found;flex-wrap:wrap;justify-content:center}
+  .kitty{flex:0 0 auto;width:calc(25% - 6px);max-width:64px}
+  .hint{grid-area:hint}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (max-height:520px){
+  .app{row-gap:5px;column-gap:10px}
+  h1{font-size:18px}
+  .kitty{max-width:38px}
+  .hint{display:none}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:760px){
+  .tab,.btn{min-height:48px;font-size:15px;padding:10px 14px}
+  .hud{font-size:16px;padding:10px 12px}
+  .hint{font-size:13px}
+}
+</style>
 </head><body>
 <div class="app">
 <header><a class="ka-home back" href="/index.html">&larr; Kitty Arcade</a><h1>Where's Kitty?</h1><button type="button" data-sfx-toggle></button></header>

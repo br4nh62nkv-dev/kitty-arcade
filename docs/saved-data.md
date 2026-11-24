@@ -37,7 +37,7 @@ These are existing localStorage keys, not a proposed replacement schema. Values 
 
 The shared Classic engine reads a legacy score as a fallback for `legacyOpt` (default `normal`) when that option's score is absent/zero. Preserve that fallback; do not silently reassign old scores to Easy. Kitty Claw uses this same engine/key family despite being in the children's collection.
 
-Racing also uses the scoped Cache Storage name `kitty-racing-v5` through `kitty-racing/sw.js`. Its activation cleanup targets only `kitty-racing-` caches. This offline cache is separate from localStorage progress. Do not broaden its cleanup to unrelated caches or change its scope without explicit need and offline-update validation.
+Racing also uses the scoped Cache Storage name `kitty-racing-v6` (bumped from v5 in Nov 2026 so the screen-size update reaches installed copies) through `kitty-racing/sw.js`. Its activation cleanup targets only `kitty-racing-` caches. This offline cache is separate from localStorage progress. Do not broaden its cleanup to unrelated caches or change its scope without explicit need and offline-update validation.
 
 Before changing persistence, inspect the relevant reader and writer, seed realistic old data, exercise save/reload, and check unrelated keys remain intact. Document any new keys here. If migration is necessary, retain existing data and verify older saves; do not use global `localStorage.clear()`.
 

@@ -44,6 +44,25 @@ h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#d35400}
 .peek img{width:46px;height:46px;border-radius:10px;box-shadow:0 2px 6px #0002}
 </style>
 <link rel="stylesheet" href="../assets/kitty-ui.css">
+<style>
+/* Screen-size pass (Nov 2026): wider on big screens, compact header on short landscape. */
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  html,body{height:100%;overflow:hidden}
+  body{padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .app{width:min(100%,1500px)}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (max-height:520px){
+  .app{gap:6px}
+  h1{display:none}
+  .pill{padding:6px 12px}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:760px){
+  h1{font-size:44px}
+  .pill{font-size:18px;padding:12px 18px}
+  .small{font-size:17px;min-height:52px}
+  .back::after{font-size:64px}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -95,11 +114,20 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function cols(n){return n<=8?4:n<=12?(innerWidth>innerHeight&&innerWidth>700?6:4):(innerWidth>innerHeight&&innerWidth>700?5:4);}
 function layout(){
   const n=cards.length;if(!n)return;
-  const c=cols(n),r=Math.ceil(n/c),gap=n>12?7:9;
-  const top=board.getBoundingClientRect().top+window.scrollY;
-  const availH=Math.max(260,window.innerHeight-top-16);
-  const availW=Math.min(document.querySelector('.app').clientWidth,560);
-  const cell=Math.floor(Math.min((availW-gap*(c-1))/c,(availH-gap*(r-1))/r,130));
+  const gap=n>12?7:9;
+  // Fit every card on screen (no scrolling), as large as the screen allows.
+  const top=board.getBoundingClientRect().top;
+  const availH=Math.max(90,window.innerHeight-top-12);
+  const availW=Math.max(120,document.querySelector('.app').clientWidth);
+  const maxCell=Math.min(240,Math.max(130,Math.round(window.innerHeight/4.2)));
+  let best=null;
+  for(let c=2;c<=Math.min(n,10);c++){
+    const r=Math.ceil(n/c),waste=r*c-n;if(waste>=c)continue;
+    const cell=Math.floor(Math.min((availW-gap*(c-1))/c,(availH-gap*(r-1))/r,maxCell));
+    const score=cell*(waste?0.85:1);
+    if(!best||score>best.score)best={c,cell,score};
+  }
+  const c=best.c,cell=Math.max(36,best.cell);
   board.style.gap=gap+'px';
   board.style.gridTemplateColumns=`repeat(${c},${cell}px)`;
   board.style.width=(cell*c+gap*(c-1))+'px';

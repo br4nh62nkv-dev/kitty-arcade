@@ -16,3 +16,36 @@ body.playing .palette,body.playing .floor-controls,body.playing .tools,body.play
 .version-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;margin-top:5px;color:#654493;font-size:14px;font-weight:750;text-underline-offset:3px}
 
 .version-nav{text-align:center;margin:4px 0}body.playing .version-nav{display:none}
+/* Screen-size pass (Nov 2026): the whole builder fits the screen with no page scrolling.
+   The garden takes all spare room; the tools panel scrolls inside itself if it must. */
+html,body{height:100%}
+body{overflow:hidden;min-height:0}
+.app{height:100svh;display:flex;flex-direction:column;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));box-sizing:border-box}
+.app>header,.app>.heading,.app>.version-nav{flex:none}
+.app>.heading{margin:8px 0 10px}
+.app>.footer-note{display:none}
+.app>.version-nav{margin:6px 0 0}
+.app>.workspace{flex:1 1 auto;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+.app .garden{display:flex;flex-direction:column;min-height:0}
+.app .garden>*{flex:none}
+.app .garden>.stage{flex:1 1 auto;height:auto!important;min-height:150px}
+.app .tools{min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain}
+@media(max-width:760px){
+  .app>.heading{margin:4px 0 6px}
+  .app .eyebrow,.app .badge{display:none}
+  .app h1{font-size:24px}
+  .app>.workspace{grid-template-rows:minmax(0,1fr) auto;gap:8px}
+  .app .tools{max-height:30svh;padding:12px}
+  .app .playbar{min-height:60px;padding:8px 12px}
+}
+@media(max-height:520px) and (min-width:600px){
+  .app>.heading{display:none}
+  .app>.version-nav{display:none}
+  .app .garden>.stage{min-height:110px}
+  .app .playbar{min-height:52px;padding:6px 10px}
+  .app .tools{padding:10px}
+}
+@media(min-height:900px) and (min-width:1100px){
+  .app{max-width:1800px}
+  .app>.workspace{grid-template-columns:minmax(0,1fr) 330px}
+}

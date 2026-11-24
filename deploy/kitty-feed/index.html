@@ -39,6 +39,37 @@ h1{color:#00b894;font-size:clamp(28px,6vw,36px)}
 .cele p{font-weight:700;color:#0b3d32}
 .btn{background:#55efc4;color:#2d3436;border:0;border-radius:14px;padding:14px 24px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #00b894;cursor:pointer;margin-top:10px;font-family:inherit;min-height:44px}
 </style>
+<style>
+/* Screen-size pass (Nov 2026): kitty on the left, food on the right when the screen is wide. */
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  html,body{height:100%;overflow:hidden}
+  body{height:100svh;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .app{width:min(100%,1500px);height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+    grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"nav nav" "title foods" "kitty foods" "hud foods";column-gap:28px;row-gap:10px;align-items:center;justify-items:center}
+  nav{grid-area:nav;justify-self:stretch}
+  h1{grid-area:title;margin:0}
+  .kitty-area{grid-area:kitty;width:clamp(130px,calc(100svh - 250px),440px);height:clamp(130px,calc(100svh - 250px),440px)}
+  .hud{grid-area:hud;max-width:440px}
+  .foods{grid-area:foods;align-self:center}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (max-height:520px){
+  .app{row-gap:6px;column-gap:16px}
+  h1{font-size:22px}
+  .hud{padding:6px 12px}
+  .foods{gap:8px}
+  .food{min-height:112px;padding:8px 6px}
+  .food .pic{height:62px}.food .pic svg{width:62px;height:62px}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:760px){
+  h1{font-size:46px}
+  .mood{font-size:30px;padding:6px 18px}
+  .hud{font-size:22px;padding:14px 22px}.hud .best{font-size:17px}
+  .foods{gap:20px}
+  .food{min-height:200px;border-radius:24px}
+  .food .pic{height:120px}.food .pic svg{width:120px;height:120px}
+  .food .fname{font-size:20px}
+}
+</style>
 </head>
 <body>
 <div class="app">

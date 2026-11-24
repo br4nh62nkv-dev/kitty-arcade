@@ -34,6 +34,24 @@ nav a,nav .navbtn{display:inline-flex;align-items:center;justify-content:center;
 }
 </style>
 <link rel="stylesheet" href="../assets/kitty-ui.css">
+<style>
+/* Screen-size pass (Nov 2026) */
+@media (max-width:430px){nav{gap:6px}nav a,nav .navbtn,nav [data-sfx-toggle]{padding:8px 10px;font-size:14px}}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:501px){
+  body{padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  .app{width:min(100%,1600px)}
+  .play-panel{flex-direction:row;align-items:center;justify-content:center;gap:28px;padding:16px}
+  .play-panel .status{flex:0 0 190px;flex-direction:column;align-items:flex-start;gap:8px;margin:0;align-self:flex-start}
+  .play-panel .status strong{font-size:20px}.play-panel .status span{font-size:15px}
+  .play-panel .board-wrap{height:100%;width:auto;margin:0}
+  .play-panel .play-side{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .play-panel .below-board{flex-direction:column;gap:10px;font-size:15px}
+  .play-panel .below-board button{font-size:16px;min-height:48px;min-width:140px}
+  .controls{grid-template-columns:repeat(3,88px);grid-template-rows:repeat(2,78px);gap:9px}
+  .arrow{width:88px;height:78px;font-size:34px}
+  .play-panel .hint{max-width:280px;font-size:13px}
+}
+</style>
 </head>
 <body>
 <main class="app">

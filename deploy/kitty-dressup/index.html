@@ -48,6 +48,39 @@ h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#e84393;flex-
 @media(prefers-reduced-motion:reduce){.dance,.star{animation:none}}
 </style>
 <link rel="stylesheet" href="../assets/kitty-ui.css">
+<style>
+/* Screen-size pass (Nov 2026): kitty on the left, clothes on the right when the screen is wide. */
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  body{padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .app{width:min(100%,1600px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"nav nav" "room title" "room tabs" "room choices" "room actions";
+    column-gap:20px;row-gap:10px;align-items:stretch}
+  nav{grid-area:nav}
+  h1{grid-area:title}
+  .room{grid-area:room;height:100%;align-items:center;min-height:0}
+  .room .stage{--sw:min(calc((100svh - 130px) / 2.1),36vw)}
+  .tabs{grid-area:tabs}
+  .choices{grid-area:choices;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+  .actions{grid-area:actions}
+  .actions .btn{flex:1 1 40%;min-width:0}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (max-height:520px){
+  .app{row-gap:5px;column-gap:12px}
+  h1{font-size:20px}
+  .room{padding:4px 0}
+  .room .stage{--sw:min(calc((100svh - 100px) / 2.1),36vw)}
+  .tab{min-height:44px;padding:6px 9px;font-size:13px}
+  .choices{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+  .actions{gap:6px}
+  .actions .btn{padding:6px 8px;font-size:14px;min-height:44px}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:760px){
+  h1{font-size:42px}
+  .tab{min-height:54px;font-size:18px;padding:10px 18px}
+  .choices{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+  .actions .btn{font-size:20px;min-height:60px}
+}
+</style>
 </head>
 <body>
 <div class="app">

@@ -29,3 +29,45 @@ h1{text-align:center;font-size:clamp(24px,6vw,32px);margin:2px 0 0;letter-spacin
 @media(max-height:500px){body{padding:6px 8px}h1{font-size:18px;margin:0}.app{gap:4px}.hud{padding:5px 8px;font-size:12px}.hint{display:none}.pad button{height:44px;min-height:44px}}
 @media(orientation:landscape) and (max-height:500px){h1{display:none}.app{width:min(100%,920px)}.overlay{padding:10px;gap:6px}.overlay h2{font-size:22px}.overlay p{font-size:13px}.overlay button{padding:10px 14px;min-height:44px}}
 
+/* ---- Screen-size pass (Nov 2026): the board fills any screen, phone to wall display ---- */
+.stage canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+@media (min-width:700px) and (min-height:760px) and (orientation:portrait){.app{width:min(100%,820px)}}
+/* Landscape: buttons and score move to a side column so the board can use the full height */
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  body{padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .app{width:100%;max-width:1800px;display:grid;grid-template-columns:clamp(200px,22vw,340px) minmax(0,1fr);
+    grid-template-rows:auto auto auto minmax(0,1fr) auto auto;
+    grid-template-areas:"nav stage" "title stage" "hud stage" "gap stage" "pad stage" "hint stage";column-gap:16px;row-gap:12px}
+  nav{grid-area:nav;flex-direction:column;align-items:stretch}
+  nav>*{width:100%}
+  h1{grid-area:title;display:block}
+  .hud{grid-area:hud;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;font-size:16px}
+  .hud #info{grid-column:1/-1}
+  .hud .pausebtn{grid-column:1/-1;width:100%}
+  .stage{grid-area:stage;height:100%;min-width:0}
+  .pad{grid-area:pad;align-self:end}
+  .hint{grid-area:hint;text-align:left}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:900px){
+  .hud{font-size:19px;padding:18px}
+  h1{font-size:40px}
+  .hint{font-size:15px}
+  .pad button{height:76px}
+}
+/* Short phone landscape: tighter side column, no title or hint */
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (max-height:520px){
+  body{padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+  .app{grid-template-columns:clamp(176px,27vw,250px) minmax(0,1fr);row-gap:6px;column-gap:10px}
+  h1,.hint{display:none}
+  nav{gap:6px}
+  .hud{gap:4px 8px;padding:7px 9px;font-size:13px}
+  .hud .pausebtn{min-height:44px;padding:6px}
+  .pad{gap:6px}
+  .pad button{height:46px;min-height:44px}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4){
+  .pad{flex-wrap:wrap}
+  .pad button{flex:1 1 28%;max-width:none}
+  .pad:has(> button:nth-child(4):last-child) button{flex-basis:40%}
+}
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:900px){.pad button{font-size:22px}}

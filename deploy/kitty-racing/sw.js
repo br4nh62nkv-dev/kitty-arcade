@@ -1,7 +1,7 @@
-const CACHE='kitty-racing-v5';
+const CACHE='kitty-racing-v6';
 const ASSETS=['./','./index.html','./style.css','./racing-v2.css','./racing-v4.css','./app.js','./race.js','./render.js','./facts.js','./closet.js','./garage.js','./manifest.webmanifest','./assets/kitty-atlas-v2.png','./assets/kitty-celebrations-v4.png','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png','../assets/sfx.js','../assets/celebrate.js'];
 const currentClients=new Set();
-self.addEventListener('message',event=>{if(event.data?.type==='client-version'&&event.data.version===5&&event.source?.id)currentClients.add(event.source.id);});
+self.addEventListener('message',event=>{if(event.data?.type==='client-version'&&event.data.version===6&&event.source?.id)currentClients.add(event.source.id);});
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);for(const asset of ASSETS){const url=new URL(asset,self.registration.scope),response=await fetch(url,{cache:'reload'});if(!response.ok||response.redirected)throw new Error('Game asset unavailable');await cache.put(url,response);}await self.skipWaiting();})());});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{
  await self.clients.claim();const clients=await self.clients.matchAll({type:'window'});
