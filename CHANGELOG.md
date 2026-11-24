@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-11-24 — Kitty Rescue (PR only; not merged or deployed)
+
+- Added twelve handcrafted draw-a-path puzzles across backyard, park, and creek environments, with continuous segment collision checks, safe bridges, gentle stop/return behavior, temporary hints, and later sequential rescues of two kittens.
+- Added exact path-distance walking with directional fur-marked kitten artwork, natural strides, happy nuzzles, replay, scene selection, and compact validated unlock/selection records. Mouse, touch drawing, tap-waypoint and keyboard alternatives, rotation-aware world mapping, deliberate pause/resume, reduced motion, and failed/future storage are supported.
+- Integrated Puzzles catalog/Home navigation, an optimized matching cover and local walking atlas, shared sound/celebrations, and two appended stickers. Existing art, routes, records, and cache scopes remain unchanged. Added model/browser checks and actual review media; see `docs/kitty-rescue.md` for final results.
+- Validation passed: 34 model checks, 604 Rescue Chromium/WebKit browser checks, and 4,023 existing maintained checks. Another 16 focused layouts confirm sticker notices leave controls clear. Actual phone/desktop/tablet screenshots and a gameplay recording accompany the review guide; physical iPhone/iPad playtesting remains recommended before release.
+
+## 2026-11-24 — Kitty Bakery public release
+
+- With owner approval, merged PR #18 with reviewed head `1866f334fcc82793cc0e7a9d1b69e639bb7de5d8` pinned and published exact merged source `126fa8928764fc7009835fa6c8728aed56b5242e` to the existing Cloudflare Pages project and playkittyarcade.com.
+- All 177 public runtime files match the approved release. Chromium/WebKit phone/desktop checks passed for actual ingredient/mixing interactions, baking, twelve positioned toppings, serving/redecoration, PNG preview, exact saved reload, shared integration, Home, layouts, old records, assets, and errors. All previous paths/art remain. See `docs/bakery-production-release-2026-11-24.md` for deployment and rollback details.
+
 ## 2026-11-24 — Kitty Bakery (PR only; not merged or deployed)
 
 - Added a complete pretend bakery: three distinct treats, pictured ingredient taps/drags, real bowl mixing plus a Mix alternative, a short skippable oven, and six frosting colors/six individually positioned toppings. Serve delights three rotating kitty customers; Make Another, Decorate More, and local PNG export keep the full creation available.

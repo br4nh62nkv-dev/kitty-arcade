@@ -99,7 +99,7 @@ def main():
         # ---- Homepage cards ----
         ctx, page, errs, bad = new_page(browser, 390, 844, True)
         page.goto(BASE + '/', wait_until='networkidle')
-        rec('home has 20 games', page.locator('#grid .game').count() == 20, str(page.locator('#grid .game').count()))
+        rec('home has 21 games', page.locator('#grid .game').count() == 21, str(page.locator('#grid .game').count()))
         rec('home has Kitty Claw card', page.locator('.game[data-id="claw"]').count() == 1)
         rec('home has Kitten Parade card', page.locator('.game[data-id="parade"]').count() == 1)
         rec('claw cover loads', page.evaluate("() => { const img=document.querySelector('.game[data-id=\"claw\"] img'); return !!(img && img.complete && img.naturalWidth>0); }"))

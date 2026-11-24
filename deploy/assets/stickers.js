@@ -48,9 +48,11 @@ var CATALOG=[
   {id:'balloons-five',game:'balloons',title:'Pop Party',hint:'Pop five balloons'},
   {id:'balloons-challenge',game:'balloons',title:'Little Star',hint:'Finish a little balloon challenge'},
   {id:'bakery-first',game:'bakery',title:'Little Baker',hint:'Serve your first treat in Kitty Bakery'},
-  {id:'bakery-artist',game:'bakery',title:'Sweet Creation',hint:'Serve a treat with your own frosting or toppings'}
+  {id:'bakery-artist',game:'bakery',title:'Sweet Creation',hint:'Serve a treat with your own frosting or toppings'},
+  {id:'rescue-first',game:'rescue',title:'Home Together',hint:'Bring your first kitten home in Kitty Rescue'},
+  {id:'rescue-all',game:'rescue',title:'Kind Paws',hint:'Finish every little Kitty Rescue adventure'}
 ];
-var GAME_NAMES={bakery:'Kitty Bakery',balloons:'Kitty Balloon Pop',carwash:'Kitty Car Wash',
+var GAME_NAMES={rescue:'Kitty Rescue',bakery:'Kitty Bakery',balloons:'Kitty Balloon Pop',carwash:'Kitty Car Wash',
   color:'Color Kitty',racing:'Kitty Racing',maze:'Kitty Maze',
   catch:'Kitty Fish Catch',memory:'Kitty Memory',dressup:'Kitty Dress-Up',
   feed:'Feed the Kitty',wheres:"Where's Kitty?",yarn:'Yarn Breaker',
@@ -59,6 +61,8 @@ var GAME_NAMES={bakery:'Kitty Bakery',balloons:'Kitty Balloon Pop',carwash:'Kitt
 };
 /* Unique inner pictures. All sit in a 64x64 viewBox, roughly 16-48. */
 var ICONS={
+  'rescue-first':{bg:'#e0f8e1',shape:'scallop',svg:'<path d="m12 31 20-19 20 19v23H12z" fill="#eac398" stroke="#c59465" stroke-width="1.5"/><path d="M8 31 32 9l24 22" fill="none" stroke="#a075d8" stroke-width="5" stroke-linecap="round"/><path d="M32 48C10 34 20 22 32 31 45 21 54 35 32 48" fill="#f280b3"/>'},
+  'rescue-all':{bg:'#fff1ca',shape:'circle',svg:'<path d="M32 54C0 34 12 5 32 21 53 5 64 34 32 54" fill="#f6a1c0" stroke="#d879a5" stroke-width="1.5"/><ellipse cx="32" cy="38" rx="10" ry="7" fill="#fff6dd"/><ellipse cx="21" cy="27" rx="4" ry="5" fill="#fff6dd"/><ellipse cx="32" cy="23" rx="4" ry="5" fill="#fff6dd"/><ellipse cx="43" cy="27" rx="4" ry="5" fill="#fff6dd"/>'},
   'bakery-first':{bg:'#ffe4f0',shape:'scallop',svg:'<path d="m17 34 6 20h19l6-20" fill="#ffc557" stroke="#d69935" stroke-width="1.5"/><path d="M15 34c-6-11 6-12 9-18 7 5 8-6 13 2 13-3 20 13 9 18H23" fill="#f879b5" stroke="#cd5397" stroke-width="1.5"/><path d="m25 39 2 10m8-10v11" stroke="#ffedbb" stroke-width="3"/><circle cx="33" cy="13" r="5" fill="#ed4b68"/>'},
   'bakery-artist':{bg:'#def8f2',shape:'circle',svg:'<ellipse cx="32" cy="48" rx="24" ry="6" fill="#b7c9d4"/><path d="M12 29v17c2 10 38 10 40 0V29" fill="#ae81de" stroke="#8455b2" stroke-width="1.5"/><ellipse cx="32" cy="29" rx="20" ry="10" fill="#cba4f0"/><path d="m32 13 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffdc51"/><circle cx="18" cy="29" r="3" fill="#f57bad"/><circle cx="44" cy="30" r="3" fill="#62c8ef"/><path d="M14 41q18 8 36 0" fill="none" stroke="#fff0b7" stroke-width="4"/>'},
   'balloons-five':{bg:'#d5faff',shape:'circle',svg:'<path d="M22 33q8 9 0 20m18-20q-7 9 1 20" stroke="#9784b5" fill="none" stroke-width="1.4"/><ellipse cx="21" cy="23" rx="12" ry="15" fill="#1eacf0" stroke="#207abb"/><ellipse cx="41" cy="26" rx="11" ry="14" fill="#f35caa" stroke="#c53783"/><ellipse cx="17" cy="17" rx="3" ry="5" fill="#fff9"/><path d="m40 18 2 4 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z" fill="#ffdd55"/>'},

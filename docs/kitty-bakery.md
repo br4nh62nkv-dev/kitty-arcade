@@ -1,6 +1,6 @@
 # Kitty Bakery — review guide
 
-Implemented independently on `codex/kitty-bakery` from latest main `f656dc1393ec3abd8a751ea8afcbdd0e25bc4fd8`, after the approved Balloon Pop release. **Bakery is PR-only: no Bakery merge, preview publication, or production deployment.** Kitty Rescue awaits separate review and authorization.
+Implemented independently on `codex/kitty-bakery` from latest main `f656dc1393ec3abd8a751ea8afcbdd0e25bc4fd8`, after the approved Balloon Pop release. **Bakery was approved and released publicly on 2026-11-24.** See the [production release record](bakery-production-release-2026-11-24.md). Rescue proceeds independently on its own feature branch.
 
 ## Play
 
@@ -67,7 +67,7 @@ Actual review media (input-driven play, not mock-ups):
 - [Short landscape](kitty-bakery-screenshots/landscape-decorate.webp) and [tablet](kitty-bakery-screenshots/tablet-decorate.webp).
 - [23-second actual baking recording](kitty-bakery-screenshots/bake-demo.mp4).
 
-No hosted preview has been published.
+The approved public version is playable at https://playkittyarcade.com/kitty-bakery/.
 
 ```sh
 python3 -m http.server 8770 --bind 127.0.0.1 --directory deploy

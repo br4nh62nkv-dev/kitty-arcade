@@ -9,8 +9,8 @@ import sys
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage', 'builder', 'builder_iso', 'builder_release', 'car_wash', 'balloon_pop', 'balloon_motion', 'bakery')
-DEFAULT_SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage', 'builder', 'car_wash', 'balloon_pop', 'balloon_motion', 'bakery')
+SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage', 'builder', 'builder_iso', 'builder_release', 'car_wash', 'balloon_pop', 'balloon_motion', 'bakery', 'rescue')
+DEFAULT_SUITES = ('phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage', 'builder', 'car_wash', 'balloon_pop', 'balloon_motion', 'bakery', 'rescue')
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -37,7 +37,7 @@ def main():
                 print(f'Running {suite} against {base}', flush=True)
                 # Isometric Builder covers successive construction phases and hunts
                 # at eight sizes in both engines, including real-time toy journeys.
-                suite_timeout = 1200 if suite == 'builder_iso' else 600
+                suite_timeout = 1200 if suite == 'builder_iso' else 900 if suite == 'rescue' else 600
                 try:
                     result = subprocess.run([sys.executable, '-u', str(ROOT / 'tools' / f'test_{suite}.py'),
                                              base, str(args.screenshots.resolve() / suite)],
