@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     p.locator('#pause').click();before=snap(p);p.wait_for_timeout(120);pop(p);after=snap(p);rec(name+' Pause freezes input and the full simulation',after==before,{k:[before[k],after[k]] for k in before if before[k]!=after[k]})
     p.set_viewport_size({'width':h,'height':w});p.wait_for_timeout(80);rec(name+' rotation preserves records and pauses while reflowing',snap(p)['paused'] and snap(p)['popped']==count and fit(p))
     p.set_viewport_size({'width':w,'height':h});p.locator('#resume').click();rec(name+' resumed balloons still have clear touch targets',targets_fit(p))
-    p.wait_for_timeout(350);before=snap(p)['popped'];p.locator('a.ka-home').click();p.wait_for_function('location.hash==="#action"');p.wait_for_selector('#grid .game[data-id=balloons]')
+    p.wait_for_timeout(350);before=snap(p)['popped'];p.locator('a.ka-home').click();p.wait_for_function('location.pathname.endsWith("/index.html")&&location.hash===""');p.wait_for_selector('#grid .game[data-id=balloons]')
     rec(name+' Home and the registered cover return to Action',p.locator('#grid .game[data-id=balloons] img').evaluate('im=>im.complete&&im.naturalWidth>0'))
     p.locator('#grid .game[data-id=balloons]>a').click();p.wait_for_url('**/kitty-balloon-pop/**');rec(name+' return preserves saved counters and begins in free play',snap(p)['popped']==before and snap(p)['completed']==3 and snap(p)['mode']=='free')
     for k,v in KEEP.items():

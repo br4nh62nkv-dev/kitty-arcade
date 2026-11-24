@@ -84,7 +84,7 @@ with sync_playwright() as pw:
      download=dl.value;download.save_as(str(SHOT/(engine+'-'+label+'-treat.png')));rec(name+' PNG download is a valid local file',Path(download.path()).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'))
     # Deliberate pause and help resume, at every viewport.
     p.locator('#pause').click();state=snap(p);p.wait_for_timeout(180);rec(name+' pause freezes clocks and interaction',snap(p)==state);p.locator('#resume').click();p.locator('#help').click();rec(name+' help pauses and explains pictured/tap controls',snap(p)['paused'] and p.locator('#dialog').is_visible());p.keyboard.press('Escape');rec(name+' closing help waits for deliberate resume',snap(p)['paused']);p.locator('#resume').click()
-    p.locator('a.ka-home').click();p.wait_for_function('location.hash==="#create"');rec(name+' shared Home returns to Create with its artwork',p.locator('#grid .game[data-id=bakery] img').evaluate('i=>i.complete&&i.naturalWidth>0'))
+    p.locator('a.ka-home').click();p.wait_for_function('location.pathname.endsWith("/index.html")&&location.hash===""');rec(name+' shared Home returns to All with its artwork',p.locator('#grid .game[data-id=bakery] img').evaluate('i=>i.complete&&i.naturalWidth>0'))
     for k,v in KEEP.items():
      if k!='kittyarcade-stickers':rec(name+' preserves '+k,p.evaluate('k=>localStorage.getItem(k)',k)==v)
     rec(name+' no script or asset failures',not errors,errors);c.close()

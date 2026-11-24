@@ -72,7 +72,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f6a8
 }
 @media (orientation:landscape) and (min-aspect-ratio:5/4) and (max-height:520px){
   .app{row-gap:4px;column-gap:10px;grid-template-columns:minmax(300px,46%) minmax(0,1fr)}
-  #edittools,#showtools{gap:4px}
+  #edittools,#showtools{gap:4px;align-self:start}
+  .app{grid-template-rows:auto auto auto minmax(0,1fr)}
   h1{font-size:20px}
   .iconbtn{min-height:48px}
   .iconbtn .glyph{font-size:20px}

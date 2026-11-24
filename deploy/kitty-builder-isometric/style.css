@@ -49,3 +49,31 @@ body{overflow:hidden;min-height:0}
   .app{max-width:1800px}
   .app>.workspace{grid-template-columns:minmax(0,1fr) 330px}
 }
+/* Phone portrait: drop the big title (the header already names the arcade) and tighten the tools. */
+@media(max-width:760px) and (orientation:portrait){
+  .app>.heading{display:none}
+  .app .tools{max-height:27svh}
+  .app .tool-heading{margin-bottom:4px}
+  .app .tool-heading h2{font-size:16px}
+  .app .tool-note{min-height:0;margin:4px 0 8px;font-size:11px;line-height:1.4}
+  .app>.version-nav{margin:4px 0 0;font-size:12px}
+}
+/* Short landscape phones: pieces move to a scrolling column on the left of the garden,
+   so the garden itself gets the height. */
+@media(max-height:520px) and (min-width:600px){
+  .app{padding-top:max(4px,env(safe-area-inset-top))}
+  .app>header{min-height:40px}
+  .app .garden{display:grid;grid-template-columns:auto minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto auto auto auto;
+    grid-template-areas:"palette floor" "palette stage" "palette hunt" "palette view" "palette place" "palette play"}
+  .app .garden>.palette{grid-area:palette;width:150px;min-height:0;display:flex;flex-direction:column;border-bottom:0;border-right:1px solid #e7dfee;padding:4px}
+  .app .garden>.palette .tray{display:grid;grid-template-columns:1fr 1fr;flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;align-content:start}
+  .app .garden>.palette .tray button{flex:none;flex-direction:column;min-height:52px;min-width:0}
+  .app .garden>.floor-controls{grid-area:floor;padding:3px 6px}
+  .app .garden>.stage{grid-area:stage;min-height:0}
+  .app .garden>.huntbar{grid-area:hunt}
+  .app .garden>.view-controls{grid-area:view;padding:2px}
+  .app .garden>.placement{grid-area:place;padding:3px 4px}
+  .app .garden>.playbar{grid-area:play;min-height:48px;padding:4px 10px}
+  .app .garden>.playbar p{font-size:11px;line-height:1.3}
+}

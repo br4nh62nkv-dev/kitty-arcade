@@ -157,8 +157,8 @@ def run(browser,engine):
     page.go_back(wait_until='networkidle')
     rec(f'{engine} Back refreshes newly earned stickers',page.locator('#stickerBook .sticker-slot.got').count()==2)
     page.locator('#grid .game[data-id=memory]>a').click();page.wait_for_url('**/kitty-memory/index.html')
-    page.locator('a.ka-home').click();page.wait_for_url('**/index.html#puzzles')
-    rec(f'{engine} game Home links remain compatible',ids(page)==page.evaluate("KITTY_GAMES.filter(g=>g.category==='puzzles').map(g=>g.id)"))
+    page.locator('a.ka-home').click();page.wait_for_url('**/index.html')
+    rec(f'{engine} game Home returns to All',page.evaluate('location.hash')=='' and sorted(ids(page))==sorted(page.evaluate("KITTY_GAMES.map(g=>g.id)")))
     rec(f'{engine} all interaction assets and console clean',not errors and not bad,(errors,bad));ctx.close()
 
     # Random picks cover the correct pool including first/last indexes.
@@ -196,7 +196,7 @@ def run(browser,engine):
         page.locator('#grid .game[data-id=tower]>a').click();page.wait_for_url('**/kitty-tower/index.html')
         page.locator('#primary').click();page.locator('#drop').click()
         page.wait_for_function("document.getElementById('floor').textContent==='1'",timeout=4000)
-        page.locator('a.ka-home').click();page.wait_for_url('**/index.html#action')
+        page.locator('a.ka-home').click();page.wait_for_url('**/index.html')
         rec(f'{engine} combined preview Tower play and Home',page.locator('#grid .game[data-id=tower]').count()==1)
         rec(f'{engine} combined preview preserves Tower progress',page.evaluate("localStorage.getItem('kittyarcade-kitty-tower-best-little')==='1' && KittyStickers.has('tower-first')"))
         rec(f'{engine} combined preview assets and console clean',not errors and not bad,(errors,bad));ctx.close()

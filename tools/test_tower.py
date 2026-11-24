@@ -137,7 +137,7 @@ def run(browser, engine):
     # Shared sound setting toggles in place and survives navigation.
     page.locator('[data-sfx-toggle]').click()
     rec(f'{engine} sound saved through shared preference',page.evaluate("localStorage.getItem('kittyArcadeMuted')")=='1')
-    page.locator('a.ka-home').click();page.wait_for_url('**/index.html#action')
+    page.locator('a.ka-home').click();page.wait_for_url('**/index.html')
     rec(f'{engine} Home opens Action with Tower registered',page.locator('.game[data-id=tower]').count()==1)
     page.locator('.game[data-id=tower] .heart').click()
     rec(f'{engine} Tower favorites work alongside old IDs',page.evaluate("JSON.parse(localStorage.getItem('kittyarcade-favorites')).includes('tower')"))

@@ -126,7 +126,7 @@ def run(b,engine):
     rec(engine+' version 1 backup keeps the exact original saved bytes',p.evaluate('k=>localStorage.getItem(k)',BACKUP)==LEGACY)
     p.reload();rec(engine+' save survives reload',len(snap(p)['objects'])==6)
     rec(engine+' existing creations and progress untouched',all(p.evaluate('k=>localStorage.getItem(k)',k)==v for k,v in keep.items()))
-    rec(engine+' contextual Home link preserved',p.locator('.home-link').get_attribute('href')=='../index.html#create')
+    rec(engine+' Home link returns to All',p.locator('.home-link').get_attribute('href')=='../index.html')
     p.locator('#new').click();p.locator('#example').click();p.locator('#play').click()
     p.wait_for_function('KittyIsometric.snapshot().simulation.metrics.maxHeight===3',timeout=25000)
     rec(engine+' natural play climbs to the third story',snap(p)['simulation']['metrics']['maxHeight']==3)

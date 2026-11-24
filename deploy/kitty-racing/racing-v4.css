@@ -63,3 +63,13 @@ header .icon-btn#help,
   .below-game{margin:6px 0 0!important}
   footer{display:none}
 }
+/* Phone portrait: the small footer moves out of the way so the page does not scroll. */
+@media(orientation:portrait) and (max-width:700px){
+  footer{display:none}
+  .below-game{margin-top:6px!important;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .intro .pill{display:none}
+  .intro p{display:none}
+  .viewport{height:clamp(440px,calc(100svh - 384px),540px)}
+  body.racing .below-game{display:none}
+  body.racing .viewport{height:calc(100svh - 286px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:330px}
+}

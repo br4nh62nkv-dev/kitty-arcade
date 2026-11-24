@@ -34,7 +34,7 @@ with sync_playwright() as pw:
                 check(prefix+' original Builder is playable alongside',page.locator('[data-piece=ball]').is_visible())
                 page.locator('#help').click();page.locator('#gardenBuilder').click();page.wait_for_url(re.compile('/kitty-builder-isometric(?:/|$)'))
                 check(prefix+' version round trip retains separate saves and favorites',page.evaluate('(a)=>localStorage.getItem(a[0])===a[1]&&localStorage.getItem(a[2])===a[3]&&JSON.parse(localStorage.getItem("kittyarcade-favorites")).includes("future-game")',[KEY2,old,KEY3,garden]))
-                page.locator('header a.home-link').click();page.wait_for_function('location.hash==="#create"');page.wait_for_selector('#grid .game[data-id=builder]')
+                page.locator('header a.home-link').click();page.wait_for_function('location.pathname.endsWith("/index.html")&&location.hash===""');page.wait_for_selector('#grid .game[data-id=builder]')
                 check(prefix+' Home returns to Create',page.locator('#grid .game[data-id=builder]').count()==1)
                 check(prefix+' scripts and site assets load cleanly',not errors and not bad)
                 context.close()

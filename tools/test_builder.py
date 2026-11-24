@@ -265,7 +265,7 @@ def run(browser, engine):
     rec(f'{engine} returning to Build preserves saved layout after simulation', design(page)==saved)
     rec(f'{engine} other game progress and unknown favorite IDs preserved',
         page.evaluate("(before)=>Object.entries(before).every(([k,v])=>localStorage.getItem(k)===v)",originals))
-    page.locator('a.ka-home').click();page.wait_for_url('**/index.html#create')
+    page.locator('a.ka-home').click();page.wait_for_url('**/index.html')
     rec(f'{engine} Home returns to Create and shows Builder', page.locator('#grid .game[data-id=builder]').count()==1)
     page.locator('#grid .game[data-id=builder]>a').click()
     rec(f'{engine} homepage opens latest isometric Builder', '/kitty-builder-isometric' in page.url)
