@@ -13,6 +13,8 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - `tools/`: browser checks and page/art helper scripts.
 - [AGENTS.md](AGENTS.md): contribution and approval rules.
 - [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
+- [Kitty Bakery review guide](docs/kitty-bakery.md): baking, individual decorations, recent creations, PNG export, screenshots, and checks.
+- [Balloon Pop production release](docs/balloon-pop-production-release-2026-11-24.md): approved live release and verification.
 - [Kitty Balloon Pop review guide](docs/kitty-balloon-pop.md): free play, pictured challenges, touch controls, safe records, screenshots, and checks.
 - [Car Wash production release](docs/car-wash-production-release-2026-11-23.md): approved live release and production verification.
 - [Kitty Car Wash review guide](docs/kitty-car-wash.md): tactile wash masks, three vehicles, customization, saves, screenshots, and checks.
@@ -70,12 +72,14 @@ node tools/test_car_wash_model.cjs
 python tools/run_tests.py balloon_pop
 python tools/run_tests.py balloon_motion
 node tools/test_balloon_model.cjs
+python tools/run_tests.py bakery
+node tools/test_bakery_model.cjs
 python tools/run_tests.py builder builder_iso
 node tools/test_builder_model.cjs
 node tools/test_builder_iso_model.cjs
 ```
 
-The optional Node commands check Balloon Pop, Car Wash, Tower, and both Builder models, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Tower, original Builder, Car Wash, Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
+The optional Node commands check Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Tower, original Builder, Bakery, Car Wash, Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
@@ -90,6 +94,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |
 | `over` | Older five-game game-over checks; can take several minutes |
 | `homepage` | Homepage groups, search, category links, favorites, stickers, storage failures, and mobile/desktop Chromium/WebKit checks |
+| `bakery` | Three complete recipes, real ingredient/mixing/decor gestures, pictured orders, recent designs, exact saves/PNG, pause, storage failures, and responsive Chromium/WebKit |
 | `balloon_motion` | Visible rise, weave/tilt, moving-target alignment, held-touch assistance, Calm/Floating, reduced motion, and long idle recycling in Chromium/WebKit |
 | `balloon_pop` | Immediate free popping, pictured color/shape/count challenges, input/cancellation, records, pause/replay, reduced motion, and responsive Chromium/WebKit |
 | `car_wash` | Pointer-driven wet/scrub/rinse/polish masks, customization, persistence, pause, replay, storage failures, and mobile/desktop Chromium/WebKit |

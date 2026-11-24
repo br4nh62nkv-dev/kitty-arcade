@@ -1,6 +1,6 @@
 # Kitty Balloon Pop — review guide
 
-Implemented independently on `codex/kitty-balloon-pop` from main `6e35e01a81cf6eae5f0dc0f968b223fee153d8ff`, after the approved Car Wash production release. **Balloon Pop is PR-only and has not been merged or deployed.** Bakery and Rescue are future projects, awaiting review before work begins.
+Implemented independently on `codex/kitty-balloon-pop` from main `6e35e01a81cf6eae5f0dc0f968b223fee153d8ff`, after the approved Car Wash production release. **Balloon Pop was approved and released publicly on 2026-11-24.** See the [production release record](balloon-pop-production-release-2026-11-24.md). Bakery proceeds independently on its own feature branch; Rescue awaits its own review.
 
 ## Play
 
@@ -72,7 +72,7 @@ Initial-release gameplay captures:
 - [Tablet Free Pop](kitty-balloon-pop-screenshots/tablet-free.webp)
 - [16-second actual gameplay recording](kitty-balloon-pop-screenshots/balloon-demo.mp4)
 
-These show real input-driven gameplay, not mock-ups. No hosted preview is published.
+These show real input-driven gameplay, not mock-ups. The approved public version is playable at https://playkittyarcade.com/kitty-balloon-pop/.
 
 ```sh
 python3 -m http.server 8770 --bind 127.0.0.1 --directory deploy

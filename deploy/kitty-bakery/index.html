@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8050d9"><meta name="description" content="Mix, bake, and decorate a little treat in Pip’s pretend bakery. Cupcakes, cookies, cakes, and happy kitty customers.">
+<title>Kitty Bakery | Kitty Arcade</title>
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/kitty-ui.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+<nav class="ka-nav" aria-label="Game controls"><a class="ka-home" href="../index.html#create">Kitty Arcade</a><div class="ka-nav-actions"><button type="button" data-sfx-toggle></button><button type="button" id="pause">Pause</button><button type="button" id="help" class="icon-button" aria-label="How to bake">?</button></div></nav>
+<header class="heading"><div><p class="eyebrow">LITTLE PAWS. SWEET CREATIONS.</p><h1>Kitty Bakery</h1></div><div class="modes" role="group" aria-label="Bakery mode"><button type="button" id="free" aria-pressed="true"><span data-icon="mix"></span><b>Free bake</b></button><button type="button" id="orders" aria-pressed="false"><span data-icon="order"></span><b>Picture orders</b></button></div></header>
+<section class="workspace" aria-label="Pip’s little bakery">
+<div class="scene">
+<ol class="steps" aria-label="Baking steps"><li><button type="button" data-step="0"><span data-icon="bowl"></span><b>Prepare</b></button></li><li><button type="button" data-step="1"><span data-icon="mix"></span><b>Mix</b></button></li><li><button type="button" data-step="2"><span data-icon="oven"></span><b>Bake</b></button></li><li><button type="button" data-step="3"><span data-icon="decorate"></span><b>Decorate</b></button></li><li><button type="button" data-step="4"><span data-icon="serve"></span><b>Serve</b></button></li></ol>
+<div class="viewport"><canvas id="bakery" width="600" height="400" tabindex="0" aria-label="Bakery worktop. Tap or drag ingredients, stir the bowl, and tap your treat to place toppings." aria-describedby="hint"></canvas><button id="orderCard" type="button" hidden aria-label="See the pictured order"><canvas id="orderPreview" width="180" height="130" aria-hidden="true"></canvas></button><div id="pauseScreen" hidden><strong>A little baking break</strong><button type="button" id="resume" class="primary">Resume</button></div><div id="serveBanner" hidden><strong>Made with love!</strong></div></div>
+<div class="scene-status"><span id="hint" role="status" aria-live="polite">Tap the ingredients into the big bowl.</span><div id="meter" role="progressbar" aria-label="This baking step" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div></div>
+</div>
+<aside class="controls" aria-label="Recipes and decorating tools">
+<div id="recipes" class="recipes" role="group" aria-label="Choose a treat"><button type="button" data-recipe="cupcake"><span></span><b>Cupcake</b></button><button type="button" data-recipe="cookie"><span></span><b>Cookie</b></button><button type="button" data-recipe="cake"><span></span><b>Little cake</b></button></div>
+<div id="ingredients" class="ingredients" role="group" aria-label="Add ingredients"><button type="button" data-ingredient="flour"><span></span><b>Flour</b></button><button type="button" data-ingredient="egg"><span></span><b>Egg</b></button><button type="button" data-ingredient="milk"><span></span><b>Milk</b></button></div>
+<button type="button" id="mixAction" class="big-tool" hidden><span data-icon="mix"></span><strong>Mix</strong><small>Big swirls · or tap here</small></button>
+<div id="bakeTool" class="big-tool bake-tool" hidden><span data-icon="oven"></span><strong>A little oven magic</strong><small id="bakeHint">Our pretend oven is ready.</small></div>
+<div id="decorTools" class="decor-tools" hidden><fieldset><legend>Frosting</legend><div id="frostings" class="choices colors"></div></fieldset><fieldset><legend>Toppings</legend><div id="toppings" class="choices toppings"></div></fieldset><div class="edit-tools"><button type="button" id="undo" aria-label="Undo the last topping"><span data-icon="undo"></span></button><button type="button" id="clear" aria-label="Clear toppings"><span data-icon="clear"></span></button><button type="button" id="stamp"><span id="stampIcon"></span><b>Add</b></button><button type="button" id="picture" aria-label="Save a picture of this treat"><span data-icon="picture"></span></button><button type="button" id="gallerySmall" aria-label="My saved treats"><span data-icon="book"></span></button></div></div>
+<div class="actions"><button type="button" id="next" class="primary"><span id="nextIcon"></span><strong id="nextLabel">Mix</strong></button></div>
+<div id="resultActions" class="result-actions" hidden><button type="button" id="another" class="primary"><span data-icon="bowl"></span>Make another</button><div><button type="button" id="more">Decorate more</button><button type="button" id="resultPicture" aria-label="Save a picture of your creation"><span data-icon="picture"></span></button></div></div>
+<footer class="controls-footer"><button type="button" id="gallery"><span data-icon="book"></span><b>My treats</b></button><span id="saveNote" role="status">A little pretend bakery.</span></footer>
+</aside>
+</section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><form method="dialog"><h2 id="dialogTitle">Pip’s little bakery</h2><div id="dialogBody"></div><div id="dialogActions"></div></form></dialog>
+<script src="../games.js"></script><script src="../assets/sfx.js" data-autotap="off"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/stickers.js"></script><script src="../assets/celebrate.js"></script><script src="model.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body>
+</html>
