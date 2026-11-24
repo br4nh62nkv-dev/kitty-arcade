@@ -95,3 +95,8 @@ body{overflow:hidden;min-height:0}
   .app .garden>.view-controls,.app .garden>.placement,.app .garden>.playbar{min-width:0}
   .app .garden>.view-controls{flex-wrap:wrap;justify-content:center;gap:2px}
 }
+
+/* Keep the garden picture inside its frame so camera buttons stay clickable. */
+.app .garden>.stage{overflow:hidden;position:relative;min-height:0}
+.app .garden>.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.app .garden>.view-controls,.app .garden>.placement,.app .garden>.playbar,.app .garden>.huntbar{position:relative;z-index:3}
