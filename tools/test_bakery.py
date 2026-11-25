@@ -19,14 +19,14 @@ def drag(p,selector,x=300,y=240,cancel=False):
  p.mouse.up()
 def prepare(p,recipe=None,skip=False):
  if recipe and snap(p)['design']['recipe']!=recipe:p.locator('[data-recipe='+recipe+']').click()
- p.locator('[data-ingredient=flour]').tap();drag(p,'[data-ingredient=egg]');p.locator('[data-ingredient=milk]').tap();next_step(p);ready(p)
+ p.locator('[data-ingredient=flour]').tap();drag(p,'[data-ingredient=egg]');tap(p,300,240);p.locator('[data-ingredient=milk]').tap();next_step(p);ready(p)
  a=point(p,190,240);z=point(p,420,250);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(z['x'],z['y'],steps=15);p.mouse.up();p.locator('#mixAction').click();next_step(p);next_step(p)
  if skip:ready(p);p.locator('#next').click()
  p.wait_for_function('KittyBakery.snapshot().stage===3');ready(p)
 def place_design(p,n=14):
  for i in range(n):
   kind=['berry','star','flower','fish','chip','sprinkles'][i%6];p.locator('[data-topping='+kind+']').tap();a=i*2.4;r=0 if not i else min(.7,.22+math.sqrt(i)*.12)
-  s=snap(p);geom={'cupcake':(300,205,160,78),'cookie':(300,230,148,100),'cake':(300,205,164,76)}[s['design']['recipe']];tap(p,geom[0]+math.cos(a)*r*geom[2],geom[1]+math.sin(a)*r*geom[3])
+  s=snap(p);geom=p.evaluate('KittyBakeryModel.RECIPES[KittyBakery.snapshot().design.recipe]');tap(p,geom['cx']+math.cos(a)*r*geom['rx'],geom['cy']+math.sin(a)*r*geom['ry'])
 def serve(p):next_step(p);p.wait_for_function('KittyBakery.snapshot().view==="served"')
 def fit(p):return p.evaluate('document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1')
 def targets(p):return p.eval_on_selector_all('button,a.ka-home','es=>es.filter(e=>e.getClientRects().length).every(e=>{const r=e.getBoundingClientRect();return r.width>=43.5&&r.height>=43.5&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1})')
@@ -44,11 +44,14 @@ with sync_playwright() as pw:
     c,p,errors=open_page(browser,w,h);name=engine+' '+label
     rec(name+' free bake starts immediately with three pictured recipes',snap(p)['mode']=='free' and snap(p)['stage']==0 and p.locator('[data-recipe] svg').count()==3)
     rec(name+' prepare fits with 44px controls',fit(p) and targets(p));rec(name+' muted load creates no eager audio',p.evaluate('KittySFX.isMuted()&&KittySFX._state().ctx==="none"'))
-    p.locator('[data-ingredient=flour]').tap();drag(p,'[data-ingredient=egg]');rec(name+' a tap and a real drag add distinct ingredients',snap(p)['ingredients']==['flour','egg'])
+    p.wait_for_function('KittyBakery.snapshot().artReady');rec(name+' realistic local kitchen, tools and pastry atlases load',snap(p)['artReady'])
+    p.locator('[data-ingredient=flour]').tap();drag(p,'[data-ingredient=egg]');rec(name+' dragging the egg cracks it halfway',snap(p)['ingredients']==['flour'] and snap(p)['prep']['egg']==.5);tap(p,300,240);rec(name+' a second egg contact opens it into the bowl',snap(p)['ingredients']==['flour','egg'] and snap(p)['prep']['egg']==1)
     p.locator('[data-ingredient=milk]').tap();next_step(p);ready(p);q=point(p,190,238);z=point(p,410,245);p.mouse.move(q['x'],q['y']);p.mouse.down();p.mouse.move(z['x'],z['y'],steps=14);p.mouse.up();mixed=snap(p)['mix']
     rec(name+' stirring the actual bowl changes the mixture',mixed>0)
     p.locator('#mixAction').click();rec(name+' tap alternative also mixes',snap(p)['mix']>=mixed)
     rec(name+' mixing fits without scrolling',fit(p) and targets(p));next_step(p);ready(p);rec(name+' oven waits for deliberate Bake',not snap(p)['baking'] and snap(p)['stage']==2)
+    for x in (205,300,395):tap(p,x,264)
+    rec(name+' three actual cup taps prepare individual tray portions',snap(p)['shape']['slots']==[1,1,1] and snap(p)['shaped'])
     p.locator('#next').click();p.wait_for_function('KittyBakery.snapshot().stage===3');ready(p)
     rec(name+' baking reaches decoration automatically',snap(p)['stage']==3 and p.locator('#decorTools').is_visible())
     rec(name+' decorating has six colors, six toppings and 44px tools',p.locator('[data-frosting]').count()==6 and p.locator('[data-topping]').count()==6 and fit(p) and targets(p))

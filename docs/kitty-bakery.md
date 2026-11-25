@@ -2,6 +2,8 @@
 
 Implemented independently on `codex/kitty-bakery` from latest main `f656dc1393ec3abd8a751ea8afcbdd0e25bc4fd8`, after the approved Balloon Pop release. **Bakery was approved and released publicly on 2026-11-24.** See the [production release record](bakery-production-release-2026-11-24.md). Rescue proceeds independently on its own feature branch.
 
+The separate [cozy bakehouse refresh](kitty-bakery-refresh.md) adds realistic materials and hands-on recipe preparation. That refresh is awaiting review and is not deployed; this page documents the original release.
+
 ## Play
 
 Open `/kitty-bakery/` locally, or choose Kitty Bakery in the homepage's Create collection. Free Bake begins immediately with a large bowl and three pictured recipes: cupcake, cookie, and little cake. Tap ingredients or drag them into the bowl. Flour puffs, the egg becomes a yolk, and milk splashes into the mixture. Each ingredient adds only once. Stir with broad swirls/swipes, or use the large Mix button. The mixture loses its separate patches as it combines.
