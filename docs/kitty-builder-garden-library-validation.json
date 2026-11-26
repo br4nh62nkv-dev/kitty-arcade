@@ -81,5 +81,5 @@
   "limitations": [
     "Physical iPhone/iPad Safari, actual sound playback and child playtesting have not been performed."
   ],
-  "release_status": "Feature branch only; no merge or hosting deployment is included."
+  "release_status": "User approved production publication on 2026-11-26. Reviewed game hashes are unchanged; release preparation separately updates the version marker. Cloudflare deployment metadata identifies the exact merged source."
 }
