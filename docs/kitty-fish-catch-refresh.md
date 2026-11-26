@@ -22,7 +22,7 @@ Future schemas remain byte-exact and permit temporary play without writing them.
 
 A new original illustrated background is optimized to a **204KB WebP**. All four existing fish, original junk images, homepage cover, and kitty atlas remain intact. The net, woven basket, shadows, ripples, splashes, dragonfly and journal illustrations are drawn locally. There are no new runtime packages, external art requests or fonts.
 
-The setting is a static CSS background. Fish simulation uses bounded fixed 120Hz steps, with equivalent results at 60/120Hz display rates. Painting is capped at 30fps, the bitmap is bounded to approximately two million pixels, live fish are capped at seven, and effect/event lists are bounded. Reduced motion suppresses decorative rings, splashes, jumping catches, fin rotation and the moving dragonfly; fish still swim for gameplay. Pausing stops animation scheduling. Resize and cancellation clear active contacts and held keys.
+The setting is a static CSS background. Fish simulation uses bounded fixed 120Hz steps, with equivalent results at 60/120Hz display rates. Painting is capped at 30fps, the bitmap is bounded to approximately two million pixels, live fish are capped at seven, and effect/event lists are bounded. Reduced motion suppresses decorative rings, splashes, jumping catches, decorative fish rotation and the moving dragonfly; fish still swim for gameplay. Pausing stops animation scheduling. Resize and cancellation clear active contacts and held keys.
 
 The responsive layout uses a quiet desktop sidebar and compact phone controls, including short landscape. Controls are at least 44 CSS pixels with visible keyboard focus. The book uses a native modal dialog with a sticky close/header region.
 
@@ -41,4 +41,18 @@ python tools/run_tests.py pond phase1 phase2 kid_safe homepage
 
 The model suite covers swept contact, generous taps, empty-water behavior, pause, deterministic timing, bounded long play, discovery thresholds, validated compact records, future data, nonfinite input, fresh sessions and portrait hit geometry. Browser checks use actual touch taps, fast pointer sweeps, keyboard alternatives, journal interactions, repeated encounters, reloads, preserved unrelated records, future/corrupt/denied/quota data and both original challenges. The original challenge checks have moved to their retained route; their assertions remain intact.
 
-Validation results and the screenshot gallery are recorded below after the final review. Physical iPhone/iPad Safari, audio and child playtesting remain additional checks. This feature branch is for review; no Fish Catch changes have been deployed.
+![The illustrated pond on desktop](kitty-fish-catch-screenshots/chromium-desktop-pond.webp)
+
+<img src="kitty-fish-catch-screenshots/chromium-phone-pond.webp" width="250" alt="Pond play with large phone controls"> <img src="kitty-fish-catch-screenshots/chromium-phone-book.webp" width="250" alt="Pictured fish journal on a phone">
+
+![Phone landscape layout](kitty-fish-catch-screenshots/chromium-landscape-pond.webp)
+
+| Check | Passed |
+| --- | --- |
+| Pond model | 13/13 |
+| Pond browser checks | 190/190 |
+| Site safety guards | 110/110 |
+| Original Phase 1 / Phase 2 regressions | 303/303 and 242/242 |
+| Homepage | 382/382 |
+
+Chromium and WebKit cover all eight phone/tablet/desktop sizes listed in the [validation record](kitty-fish-catch-validation.json). Pond and site-safety checks were rerun after the final localized save, keyboard-observation and viewport-guard fixes. Original challenge assertions remain intact. Physical iPhone/iPad Safari, audio and child playtesting remain additional checks. This feature branch is for review; no Fish Catch changes have been deployed.

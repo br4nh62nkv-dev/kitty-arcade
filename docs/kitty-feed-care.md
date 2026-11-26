@@ -39,7 +39,7 @@ Quick game is at `kitty-feed/quick.html`; its original inline game JavaScript is
 python3 -m http.server 8770 --bind 127.0.0.1 --directory deploy
 ```
 
-Open `http://127.0.0.1:8770/kitty-feed/`. Quick game returns to the new activity through Cozy care. This branch starts independently from main `f704996`; it does not contain the separate controls/progress branch. Both touch README, saved-data documentation and test registration, so retain both additions during an approved integration. No merge or hosting publication is included.
+Open `http://127.0.0.1:8770/kitty-feed/`. Quick game returns to the new activity through Cozy care. This refresh started independently from main `f704996` and was integrated with controls/progress during the approved release. It is now live; see the [production source and verification record](controls-feed-production-release-2026-11-26.md).
 
 ## Checks
 
@@ -61,4 +61,4 @@ The model suite covers genuine path intersections, bounded tools, single complet
 
 The retained quick game also fits 320px phones. Its original game JavaScript remains byte-identical; only navigation and the smallest-screen food tray styling change.
 
-Physical iPhone/iPad Safari gestures, audio and child playtesting remain additional checks before release.
+Physical iPhone/iPad Safari gestures, audio and child playtesting remain additional device checks.
