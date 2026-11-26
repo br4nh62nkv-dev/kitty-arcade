@@ -4,7 +4,7 @@ New builders now begin with the small playground: short steps, a slide and a tra
 
 ## Play and keep creations
 
-**My gardens** opens three named picture spaces: Sunshine, Blossom and Starlight. The picture at the top shows the garden currently being built. Save here keeps an independent copy in a chosen space. Opening a picture brings that creation into the editor as an undoable change; it preserves the everyday saved garden. The existing Save garden button still keeps the everyday garden.
+**My gardens** opens three named picture spaces: Sunshine, Blossom and Starlight. The picture at the top shows the garden currently being built. Save here or the large empty picture keeps an independent copy in a chosen space. Tapping a saved picture or choosing Open garden brings that creation into the editor as an undoable change; it preserves the everyday saved garden. The existing Save garden button still keeps the everyday garden.
 
 Replacing an occupied picture asks first and retains its exact prior layout as **Open earlier copy**. Saving the same layout again keeps that earlier copy. The other picture spaces are preserved. Opening an earlier copy also works as an undoable edit, without replacing any album picture. Creations contain only ordinary existing pieces; there are no image blobs or simulated positions in storage.
 

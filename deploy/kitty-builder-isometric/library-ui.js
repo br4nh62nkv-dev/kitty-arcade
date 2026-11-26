@@ -18,7 +18,7 @@
         const button = e.target.closest('button[data-slot]');
         if (!button) return;
         const index = Number(button.dataset.slot), entry = this.data.value.slots[index];
-        if (button.dataset.action === 'keep') this.prepare(index);
+        if (button.dataset.action === 'keep' || (button.dataset.action === 'picture' && !entry)) this.prepare(index);
         else {
           const raw = button.dataset.action === 'previous' ? entry?.previous : entry?.garden;
           const garden = L.layout(raw);
@@ -59,19 +59,25 @@
         article.className = 'garden-card garden-card-' + index;
         const heading = document.createElement('h3'); heading.textContent = L.NAMES[index];
         const picture = document.createElement('canvas'); picture.className = 'garden-picture';
-        picture.setAttribute('aria-label', entry ? 'Picture of ' + L.NAMES[index] : 'An empty garden space');
+        picture.setAttribute('aria-hidden', 'true');
+        const pictureButton = document.createElement('button'); pictureButton.type = 'button';
+        pictureButton.className = 'garden-picture-button'; pictureButton.disabled = protectedData;
+        pictureButton.dataset.slot = index; pictureButton.dataset.action = 'picture';
+        pictureButton.setAttribute('aria-label', (entry ? 'Open ' : 'Save current garden in ') + L.NAMES[index]);
+        pictureButton.append(picture);
         const note = document.createElement('p');
         note.textContent = protectedData ? 'Kept safe' : entry ? 'A little world you made' : 'Ready for your ideas';
         const actions = document.createElement('div'); actions.className = 'garden-card-actions';
         const button = (label, action, disabled) => {
           const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
           b.dataset.slot = index; b.dataset.action = action; b.disabled = disabled;
+          b.setAttribute('aria-label', (action === 'keep' ? 'Save current garden in ' : action === 'previous' ? 'Open earlier copy of ' : 'Open ') + L.NAMES[index]);
           actions.append(b); return b;
         };
         button('Open garden', 'open', !entry).className = 'primary';
         button('Save here', 'keep', protectedData);
         if (entry?.previous) button('Open earlier copy', 'previous', false).className = 'earlier-copy';
-        article.append(heading, picture, note, actions); this.cards.append(article);
+        article.append(heading, pictureButton, note, actions); this.cards.append(article);
       });
       this.message(message || (protectedData ? 'Your saved garden album is kept safe. You can still build and use Save garden.' : 'Save here keeps an extra copy. Opening a copy is undoable.'));
       requestAnimationFrame(() => {

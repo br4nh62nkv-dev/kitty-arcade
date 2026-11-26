@@ -154,3 +154,7 @@ body.playing .app .garden{display:flex}
  #gardenCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.garden-card{display:block;padding:10px}.garden-picture{height:110px}.garden-card h3{font-size:14px}.garden-card>p{font-size:11px;margin:7px 0}.garden-card-actions{grid-template-columns:1fr}
  #starterCards{grid-template-columns:repeat(3,minmax(0,1fr))}.starter-card canvas{height:110px}
 }
+.garden-picture-button{display:block;width:100%;height:150px;min-width:0;margin:0;padding:0;border:0;border-radius:13px;overflow:hidden;box-shadow:none}
+.garden-picture-button:disabled{opacity:1}.garden-picture-button .garden-picture{height:100%}
+@media(max-width:680px){.garden-picture-button{grid-column:1;grid-row:2/4;height:108px}}
+@media(orientation:landscape) and (max-height:520px){.garden-picture-button{height:110px}}
