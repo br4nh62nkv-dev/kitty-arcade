@@ -16,7 +16,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Kitty Rescue review guide](docs/kitty-rescue.md): twelve draw-a-path scenes, directional kittens, bridges, safe retries, progress, media, and checks.
 - [Bakery production release](docs/bakery-production-release-2026-11-24.md): approved live release and verification.
 - [Kitty Bakery review guide](docs/kitty-bakery.md): baking, individual decorations, recent creations, PNG export, screenshots, and checks.
-- [Bakery cozy bakehouse refresh](docs/kitty-bakery-refresh.md): realistic artwork, hands-on pouring/cracking/shaping, preserved creations, and review media (PR only).
+- [Bakery cozy bakehouse refresh](docs/kitty-bakery-refresh.md): realistic artwork, hands-on pouring/cracking/shaping, preserved creations, and review media (approved for release).
 - [Balloon Pop production release](docs/balloon-pop-production-release-2026-11-24.md): approved live release and verification.
 - [Kitty Balloon Pop review guide](docs/kitty-balloon-pop.md): free play, pictured challenges, touch controls, safe records, screenshots, and checks.
 - [Car Wash production release](docs/car-wash-production-release-2026-11-23.md): approved live release and production verification.

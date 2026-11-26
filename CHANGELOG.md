@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-26 — Bakery refresh release preparation
+
+- With owner approval, merged PR #20 with reviewed head `585680a658ea1e31c8d8638bfb5be79a373d085b` pinned. The realistic bakehouse, hands-on recipes, and seated ingredient artwork retain all previous game routes, artwork files, and saved creations.
+- Prepared the required `2026-11-26-bakery-refresh` version marker on a separate release branch so open homepages can offer the existing refresh button. The reviewed gameplay files and cache rules are unchanged. Deployment IDs and live verification are recorded separately after publication.
+
 ## 2026-11-26 — Bakery ingredients seated inside the bowl (PR follow-up; not deployed)
 
 - Removed the flat preparation layer across the bowl opening. Eight realistic ingredient combinations now rest on the steel bottom, with contact shadows and front-rim occlusion; partial quantities blend in a bounded cache. Pouring streams land in the basin and the whisk sits deeper in the mixture.

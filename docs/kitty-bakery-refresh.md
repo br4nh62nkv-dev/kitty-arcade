@@ -1,6 +1,6 @@
 # Kitty Bakery — cozy bakehouse refresh
 
-Review-only work on `codex/kitty-bakery-refresh`, based on main `111c0acfbfd299d311b4207e3d139e481a7b324b`. The owner requested much more realistic artwork and a fun, hands-on baking adventure. This refresh has not been merged or deployed. The existing public Bakery remains on its approved release.
+Developed on `codex/kitty-bakery-refresh` from main `111c0acfbfd299d311b4207e3d139e481a7b324b`. The owner approved production publication on November 26 after reviewing the realistic artwork, hands-on baking, and corrected ingredient depth. PR #20 was merged with reviewed head `585680a658ea1e31c8d8638bfb5be79a373d085b` pinned. This guide records implementation and pre-release verification; production deployment and live checks are recorded separately.
 
 ## What to play
 
