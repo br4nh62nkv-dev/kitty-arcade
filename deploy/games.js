@@ -5,7 +5,7 @@ var GAMES=[
   {id:'rescue',name:'Kitty Rescue',url:'kitty-rescue/index.html',cover:'assets/covers/rescue.webp',category:'puzzles',tag:'Puzzles',alt:'Kitty Rescue',description:'Draw a little path. Bring a kitten home'},
   {id:'bakery',name:'Kitty Bakery',url:'kitty-bakery/index.html',cover:'assets/covers/bakery-refresh.webp',category:'create',tag:'Create',alt:'Kitty Bakery',description:'Mix, bake, and make a sweet little treat'},
   {id:'balloons',name:'Kitty Balloon Pop',url:'kitty-balloon-pop/index.html',cover:'assets/covers/balloons.webp',category:'action',tag:'Action',alt:'Kitty Balloon Pop',description:'A little pop of happy'},
-  {id:'carwash',name:'Kitty Car Wash',url:'kitty-car-wash/index.html',cover:'assets/covers/carwash.webp',category:'create',tag:'Create',alt:'Kitty Car Wash',description:'Wash, sparkle, and make it yours'},
+  {id:'carwash',name:'Kitty Car Wash',url:'kitty-car-wash/index.html',cover:'assets/covers/carwash-refresh.webp',category:'create',tag:'Create',alt:'Kitty Car Wash',description:'Wash, sparkle, and make it yours'},
   {id:'color',name:'Color Kitty',url:'color-kitty/index.html',cover:'assets/covers/color.webp',category:'create',tag:'Create',alt:'Color Kitty'},
   {id:'builder',name:'Kitty Builder',url:'kitty-builder-isometric/index.html',cover:'assets/covers/builder.webp',category:'create',tag:'Create',alt:'Kitty Builder',description:'Build a playground for your kitty crew'},
   {id:'racing',name:'Kitty Racing',url:'kitty-racing/index.html',cover:'assets/covers/racing.webp',category:'action',tag:'Action',alt:'Kitty Racing'},

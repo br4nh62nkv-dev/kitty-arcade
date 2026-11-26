@@ -20,6 +20,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Balloon Pop production release](docs/balloon-pop-production-release-2026-11-24.md): approved live release and verification.
 - [Kitty Balloon Pop review guide](docs/kitty-balloon-pop.md): free play, pictured challenges, touch controls, safe records, screenshots, and checks.
 - [Car Wash production release](docs/car-wash-production-release-2026-11-23.md): approved live release and production verification.
+- [Car Wash sunlit studio refresh](docs/kitty-car-wash-refresh.md): realistic vehicles/tools, hands-on foam and spray paint, movable decals, PNG pictures, preserved saves, and review media.
 - [Kitty Car Wash review guide](docs/kitty-car-wash.md): tactile wash masks, three vehicles, customization, saves, screenshots, and checks.
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 - [Builder production release](docs/builder-production-release-2026-11-23.md): latest garden, original version, preservation, and release verification.
@@ -70,7 +71,7 @@ python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
 node tools/test_tower_model.cjs
-python tools/run_tests.py car_wash
+python tools/run_tests.py car_wash car_wash_studio car_wash_outline
 node tools/test_car_wash_model.cjs
 python tools/run_tests.py balloon_pop
 python tools/run_tests.py balloon_motion
@@ -85,7 +86,7 @@ node tools/test_builder_model.cjs
 node tools/test_builder_iso_model.cjs
 ```
 
-The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash, Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
+The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso, fifteen for rescue, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
@@ -105,6 +106,8 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `bakery_studio` | Gradual pouring and partial saves, two-contact egg cracking, cupcake filling, cookie rolling/cutting, cake pouring, taste reactions, legacy creations, and responsive Chromium/WebKit |
 | `balloon_motion` | Visible rise, weave/tilt, moving-target alignment, held-touch assistance, Calm/Floating, reduced motion, and long idle recycling in Chromium/WebKit |
 | `balloon_pop` | Immediate free popping, pictured color/shape/count challenges, input/cancellation, records, pause/replay, reduced motion, and responsive Chromium/WebKit |
+| `car_wash_outline` | Pixel comparisons for all eighteen vehicle/color sprites, exact coating outlines, restored-edge washing and saved progress |
+| `car_wash_studio` | Held hose/foam/paint, independent contact masks, legacy saves, movable decals, PNG downloads, reactions, and eight-size Chromium/WebKit review |
 | `car_wash` | Pointer-driven wet/scrub/rinse/polish masks, customization, persistence, pause, replay, storage failures, and mobile/desktop Chromium/WebKit |
 | `builder_iso` | Optional independent isometric Builder trial: surface traversal, editing, isolated saves, pause, touch/keyboard, phone/tablet/desktop Chromium/WebKit |
 
