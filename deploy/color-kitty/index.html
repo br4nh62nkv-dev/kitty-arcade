@@ -89,6 +89,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f6a8
   .toolbar{max-width:520px}
   .hint{font-size:13px}
 }
+/* Comfortable touch targets without taking another row away from the picture. */
+.app button,.app .back{min-height:44px;min-width:44px}
+.app .palette{flex-wrap:nowrap;justify-content:flex-start;max-width:100%;min-height:56px;padding:5px}
+.app .color-strip{min-width:0;flex:1;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:4px;overscroll-behavior-x:contain;scrollbar-width:thin}
+.app .palette>.swatch,.app .palette>.wheelbtn,.app .recent .swatch{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px}
+.app .recent{flex:0 0 auto;min-height:44px}
+.app #showtools .pill{min-height:44px}
+.app input[type=range]{min-height:44px}
 </style>
 </head><body>
 <div class="app">
@@ -313,17 +321,18 @@ function setColor(hex){color=hex;selectedUi();pushRecent(hex)}
 function selectedUi(){
  document.querySelectorAll('[data-tool]').forEach(function(el){el.classList.toggle('active',el.dataset.tool===tool)});
  document.querySelectorAll('[data-cat]').forEach(function(el){el.classList.toggle('active',el.dataset.cat===template)});
- document.querySelectorAll('#palette > .swatch').forEach(function(el){el.classList.toggle('active',el.dataset.color===color)});
+ document.querySelectorAll('#colorStrip > .swatch').forEach(function(el){el.classList.toggle('active',el.dataset.color===color)});
 }
 
 // palette + wheel button + recent
+var colorStrip=document.createElement('div');colorStrip.className='color-strip';colorStrip.id='colorStrip';$('palette').appendChild(colorStrip);
 palette.forEach(function(hex){
  var b=document.createElement('button');b.type='button';b.className='swatch';b.style.backgroundColor=hex;b.dataset.color=hex;
- b.setAttribute('aria-label','Choose color '+hex);b.onclick=function(){setColor(hex)};$('palette').appendChild(b);
+ b.setAttribute('aria-label','Choose color '+hex);b.onclick=function(){setColor(hex)};colorStrip.appendChild(b);
 });
 var wb=document.createElement('button');wb.type='button';wb.className='wheelbtn';wb.id='openWheel';wb.setAttribute('aria-label','Open color wheel');
 wb.onclick=function(){toggleWheel(true)};$('palette').appendChild(wb);
-var rec=document.createElement('div');rec.className='recent';rec.id='recent';rec.setAttribute('aria-label','Recent colors');$('palette').appendChild(rec);
+var rec=document.createElement('div');rec.className='recent';rec.id='recent';rec.setAttribute('aria-label','Recent colors');colorStrip.appendChild(rec);
 
 document.querySelectorAll('[data-tool]').forEach(function(b){b.onclick=function(){tool=b.dataset.tool;selectedUi()}});
 document.querySelectorAll('[data-cat]').forEach(function(b){b.onclick=function(){
