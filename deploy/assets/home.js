@@ -12,7 +12,7 @@ const GROUPS=[
 ];
 // Display hints only: names, IDs, addresses, covers, and categories come from games.js.
 const HINTS={color:'Make a colorful masterpiece',dressup:'Dress your kitty, your way',feed:'Treat your hungry friend',wheres:'Find the hidden kitties',
-  maze:'Follow a path to the fish',memory:'Find the matching pairs',racing:'Ready, set, meow!',catch:'Catch a little fishy fun',claw:'Pick up a cuddly prize',tower:'Stack up to the stars',
+  maze:'Follow a path to the fish',memory:'Find the matching pairs',racing:'Ready, set, meow!',catch:'Meet the fish in Pip’s pond',claw:'Pick up a cuddly prize',tower:'Stack up to the stars',
   yarn:'Bounce, break & collect',pong:'Keep the rally going',blocks:'A little stacking strategy',invaders:'Guard the kitty kitchen',mazecat:'Explore, munch & escape',parade:'Grow your kitten parade'};
 let filter='all',query='',persistence=true,searchOpen=false;
 function parseFavorites(raw){try{const data=JSON.parse(raw);return Array.isArray(data)?[...new Set(data.filter(id=>typeof id==='string'))]:[];}catch(e){return [];}}

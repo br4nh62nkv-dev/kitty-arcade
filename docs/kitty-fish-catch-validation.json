@@ -1,0 +1,76 @@
+{
+  "implementation_commit": "58c82c6167c398341486287bb261954e9221980e",
+  "base_main": "985149af1cef3f5e8c4a92670839ab66beae956e",
+  "date": "2026-11-26",
+  "checks": {
+    "node tools/test_pond_model.cjs": "13/13",
+    "python tools/run_tests.py pond": "190/190",
+    "python tools/run_tests.py kid_safe": "110/110",
+    "python tools/run_tests.py phase1": "303/303",
+    "python tools/run_tests.py phase2": "242/242",
+    "python tools/run_tests.py homepage": "382/382"
+  },
+  "final_followup": "Pond and kid_safe were rerun after localized save protection, keyboard-observation and viewport-guard changes. The earlier legacy gameplay and homepage regressions passed. No assertion was removed or weakened.",
+  "browsers": [
+    "Chromium",
+    "WebKit"
+  ],
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      375,
+      667
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      667,
+      375
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      1000
+    ]
+  ],
+  "interactions": [
+    "real touchscreen taps",
+    "fast pointer sweeps with endpoints outside a fish",
+    "keyboard net movement and assisted catch",
+    "pause and visibility",
+    "pond book and discoveries",
+    "reload and legacy records",
+    "future, oversized, unreadable, denied and quota storage"
+  ],
+  "legacy_game_closure_sha256": "5bb33d4fe3faa32af68c629b4fe496ca7bb86d083e913f97268cf558a49a4ed5",
+  "new_art_bytes": 203868,
+  "runtime_sha256": {
+    "deploy/kitty-catch/index.html": "b176ebfd8cb50dd5d232a6b410e54d2aafada50bc0b1486925609bc1e4f6aea3",
+    "deploy/kitty-catch/quick.html": "014ce9f17e3d538e7da0963c7030d221a45bf13e2dc3bd534c6eab842dd2167c",
+    "deploy/kitty-catch/model.js": "33c46dbd12de5d6444eb29afbde56c226e57893947c68e86f36711a8eb2f5a17",
+    "deploy/kitty-catch/game.js": "794141bb28cddf0b8fbc9a7754489ba96460d9da22b68465be6707f39bf746da",
+    "deploy/kitty-catch/style.css": "071d52ceb12b49b5f04b7c9b8734dddcfccb8336179c22d92e7365f1108256e3",
+    "deploy/kitty-catch/assets/pond-garden.webp": "081cabc7620df657a0fcf24360d5ff601b0005b01a3190f74e5b02ac8ff8de71",
+    "deploy/assets/home.js": "65ff92b2968902cd7e9bc4096833667b0c4ac8d6e00721e17c2aeb18fbf59a9e"
+  },
+  "deployment": "User approved production publication on 2026-11-26. Reviewed game hashes remain unchanged; the release separately updates deploy/version.json. Exact merged source will be identified in Cloudflare Pages deployment metadata.",
+  "limitations": [
+    "Physical iPhone/iPad Safari, actual audio playback and child playtesting were not performed."
+  ]
+}

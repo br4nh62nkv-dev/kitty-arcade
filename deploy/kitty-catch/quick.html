@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<title>Kitty Fish Catch • Original challenges</title>
+<style>
+:root{--ink:#273149;--purple:#8172de}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;max-height:100svh}
+body{margin:0;min-height:100svh;max-height:100svh;overflow:hidden;background:radial-gradient(circle at 20% 10%,#d4f1ff 0,transparent 40%),radial-gradient(circle at 80% 80%,#ffe8c8 0,transparent 40%),#e8f7ff;font-family:ui-rounded,system-ui,sans-serif;display:flex;justify-content:center;padding:10px 12px calc(12px + env(safe-area-inset-bottom));color:var(--ink)}
+.app{width:min(100%,480px);display:flex;flex-direction:column;gap:10px;height:100%;max-height:100%;min-height:0;overflow:hidden}
+nav{position:relative;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-shrink:0}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.pausebtn{border:0;background:#5a49c9;color:#fff;border-radius:11px;font:inherit;font-weight:900;padding:8px 14px;cursor:pointer;min-width:72px;min-height:44px;box-shadow:0 3px 0 #3d3394}
+.pausebtn[hidden]{display:none}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:15px;background:#fff;color:#162b48;font-weight:800;text-decoration:none;box-shadow:0 3px 12px #10243c22;border:2px solid #e4eaf5}
+h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#2d6aa0;flex-shrink:0}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex-shrink:0}
+.stat{background:#fff;padding:8px 6px;border-radius:16px;font-weight:800;box-shadow:0 4px 12px #0001;text-align:center;border:3px solid transparent;transition:border-color .2s}
+.stat small{display:block;font-size:12px;color:#6b7591;letter-spacing:.4px;text-transform:uppercase}
+.stat strong{font-size:24px;line-height:1.1}
+.stat.fish strong{color:#00a383}.stat.mess strong{color:#e0573a}.stat.time strong{color:#5a49c9}
+.stat.flash{border-color:#ff7b5c}
+.wrap{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+canvas#game{display:block;width:100%;height:min(60svh,118vw);flex:1 1 auto;min-height:0;background:linear-gradient(#7ecbff,#b3e5ff 60%,#4fb3e8 60%,#2f8fd0);border-radius:20px;touch-action:none;box-shadow:0 8px 0 #5aa8d8}
+.panel{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;background:#ffffffe8;border-radius:20px;text-align:center}
+.panel.show{display:flex}
+.panel h2{margin:0;font-size:24px;color:#2d6aa0}
+.panel p{margin:0;font-weight:700;color:#59627d;font-size:14px}
+.mode{width:100%;max-width:340px;min-height:64px;border:0;border-radius:18px;padding:12px 16px;font:inherit;text-align:left;cursor:pointer;color:#fff;box-shadow:0 5px 0 #0002}
+.mode b{display:block;font-size:20px}
+.mode span{display:block;font-size:13px;font-weight:700;opacity:.95;margin-top:2px}
+.mode.a{background:#00b894;box-shadow:0 5px 0 #009874}
+.mode.b{background:#6c5ce7;box-shadow:0 5px 0 #4b3cc0}
+.mode:active{transform:translateY(3px)}
+.junkrow{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.junkrow img{width:34px;height:34px;object-fit:contain}
+.btn{background:#00b894;color:#fff;border:0;border-radius:14px;padding:14px 22px;min-height:50px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #009874;cursor:pointer;font-family:inherit}
+.btn.alt{background:#fff;color:#2d6aa0;box-shadow:0 4px 0 #b8d4ea;border:2px solid #cfe3f3}
+.btn:active{transform:translateY(3px)}
+.overlay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.overlay.show{display:flex}
+.cele{background:#fff;border-radius:24px;padding:16px;text-align:center;width:min(92%,380px)}
+.cele canvas{width:100%;height:200px;background:#1553a6;border-radius:16px}
+.cele h2{margin:10px 0 4px;color:#2d6aa0}
+.cele p{margin:4px 0;font-weight:700;color:#59627d}
+.endbtns{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+
+@media(orientation:landscape) and (max-height:500px){
+  body{padding:6px 8px}
+  .app{gap:4px;width:min(100%,920px)}
+  h1{font-size:18px}
+  .hud{gap:4px}
+  .stat{padding:4px 6px}
+  .stat strong{font-size:18px}
+  canvas#game{height:100%;max-height:100%}
+}
+
+</style>
+<link rel="stylesheet" href="../assets/kitty-ui.css">
+<style>
+/* Screen-size pass (Nov 2026) */
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:521px){
+  .app{width:min(100%,max(480px,calc((100svh - 170px) * .9)))}
+  .stat strong{font-size:30px}.stat small{font-size:14px}
+  .mode{max-width:460px}.mode b{font-size:24px}.mode span{font-size:15px}
+  .panel h2{font-size:30px}.panel p{font-size:16px}
+  .junkrow img{width:48px;height:48px}
+}
+/* Short phone landscape: score on the left, pond on the right */
+@media (orientation:landscape) and (min-aspect-ratio:5/4) and (max-height:520px){
+  body{padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+  .app{width:100%;max-width:1100px;display:grid;grid-template-columns:clamp(180px,26vw,260px) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);
+    grid-template-areas:"nav wrap" "title wrap" "hud wrap";column-gap:12px;row-gap:6px}
+  nav{grid-area:nav;flex-direction:column;align-items:stretch}
+  nav>a{justify-content:center}
+  .nav-actions{justify-content:space-between}
+  .nav-actions>*{flex:1}
+  h1{grid-area:title;font-size:18px}
+  .hud{grid-area:hud;grid-template-columns:1fr;align-content:start;gap:5px}
+  .stat{display:flex;justify-content:space-between;align-items:center;padding:4px 10px}
+  .stat strong{font-size:20px}
+  .wrap{grid-area:wrap;min-height:0}
+  canvas#game{height:100%;max-height:100%}
+  .panel{gap:6px;padding:8px}
+  .panel h2{font-size:18px}.panel p{font-size:12px}
+  .mode{min-height:0;padding:7px 12px}.mode b{font-size:16px}.mode span{font-size:11px}
+  .junkrow img{width:26px;height:26px}
+}
+</style>
+<style>.pond-return{display:block;min-height:44px;color:inherit;text-decoration:none}.pond-return small{display:block;font-size:11px;font-weight:800;letter-spacing:0;margin:2px 0 0}canvas#game{background:#6ec6db url("assets/pond-garden.webp") center/cover no-repeat}</style>
+</head>
+<body>
+<div class="app">
+<nav class="ka-nav"><a class="ka-home" href="../index.html">&larr; Kitty Arcade</a><div class="nav-actions"><button type="button" class="pausebtn" id="pauseBtn" hidden>Pause</button><button type="button" data-sfx-toggle></button></div></nav>
+<h1><a class="pond-return" href="index.html">Kitty Fish Catch<small>Back to Pip’s pond</small></a></h1>
+<div class="hud" aria-live="polite">
+<div class="stat fish"><small>Fish</small><strong id="score">0</strong></div>
+<div class="stat mess" id="messBox"><small>Mess-ups</small><strong id="mess">0</strong></div>
+<div class="stat time"><small id="timeLabel">Time</small><strong id="time">0:00</strong></div>
+</div>
+<div class="wrap" data-nosfx>
+<canvas id="game"></canvas>
+<div class="panel show" id="picker">
+<h2>Pick a game mode</h2>
+<button class="mode a" id="modeA"><b>Catch 20 Fish</b><span>Catch 20 fish to win. Up to 5 mess-ups are OK. The 6th mess-up ends the game.</span></button>
+<button class="mode b" id="modeB"><b>60-Second Challenge</b><span>Catch as many fish as you can in 60 seconds. Each mess-up takes 1 fish away.</span></button>
+<p>Tap the fish. Do not catch the junk!</p>
+<div class="junkrow" aria-hidden="true"><img src="assets/boot.webp" alt=""><img src="assets/can.webp" alt=""><img src="assets/seaweed.webp" alt=""><img src="assets/duck.webp" alt=""><img src="assets/sock.webp" alt=""><img src="assets/bottle.webp" alt=""><img src="assets/tire.webp" alt=""><img src="assets/kettle.webp" alt=""></div>
+</div>
+</div>
+</div>
+<div class="overlay" id="win">
+<div class="cele">
+<canvas id="cele" width="300" height="220"></canvas>
+<h2 id="endTitle">Purr-fect Catch!</h2>
+<p id="winText">You caught so many fish!</p>
+<p id="winText2"></p>
+<div class="endbtns"><button class="btn" id="again">Play Again</button><button class="btn alt" id="change">Change Mode</button></div>
+</div>
+</div>
+<script src="../games.js"></script>
+<script src="../assets/sfx.js"></script>
+<script src="../assets/kitty-ui.js"></script>
+<script src="../assets/stickers.js"></script>
+<script src="../assets/celebrate.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const SFX=n=>{if(window.KittySFX)KittySFX.play(n);};
+let lastTick=-1,dancer=null;
+const c=$('game'),ctx=c.getContext('2d');
+const GOAL=20,MAX_MESS=5,CHALLENGE_SECS=60;
+const CATCH_BEST={goal:'kittyCatch_best_goal',timed:'kittyCatch_best_timed'};
+const FISH=['fish-gold','fish-tropical','fish-pink','fish-puffer'];
+const JUNK=['boot','can','seaweed','duck','sock','bottle','tire','kettle'];
+const img={};
+[...FISH,...JUNK].forEach(n=>{const i=new Image();i.src='assets/'+n+'.webp';img[n]=i;});
+const atlas=new Image();atlas.src='../assets/kitty-celebrations-v4.png';
+let W=400,H=500,mode=null,running=false,paused=false,items=[],pops=[],last=0,spawn=0,elapsed=0;
+let fish=0,mess=0,raf=0,happyT=0,oopsT=0,catIndex=Math.floor(Math.random()*4);
+
+function loadCatchBest(m){try{const v=localStorage.getItem(CATCH_BEST[m]);return v==null?null:+v;}catch(e){return null;}}
+function saveCatchBest(m,val,better){
+  const cur=loadCatchBest(m);
+  if(cur==null||better(val,cur)){try{localStorage.setItem(CATCH_BEST[m],String(val));}catch(e){}return true;}
+  return false;
+}
+function resize(){
+  const r=c.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+  W=r.width;H=r.height;c.width=Math.round(W*d);c.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
+  if(!running)draw();
+}
+window.addEventListener('resize',resize);
+if(window.ResizeObserver)new ResizeObserver(()=>resize()).observe(c);
+function size(){return Math.max(52,Math.min(76*Math.max(1,H/560),W*0.17));}
+function spawnItem(){
+  const junkChance=mode==='timed'?0.38:0.35;
+  const isFish=Math.random()>junkChance;
+  const name=isFish?FISH[Math.floor(Math.random()*FISH.length)]:JUNK[Math.floor(Math.random()*JUNK.length)];
+  const s=size();
+  const speedUp=1+Math.min(elapsed/60,1)*0.6;
+  items.push({x:s/2+Math.random()*(W-s),y:-s/2,s,vy:(55+Math.random()*45)*speedUp*(H/500),wob:Math.random()*6.28,isFish,name,done:false});
+}
+function fmt(t){t=Math.max(0,Math.ceil(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+function hud(){
+  $('score').textContent=mode==='goal'?fish+' / '+GOAL:fish;
+  $('mess').textContent=mode==='goal'?mess+' / '+MAX_MESS:mess;
+  if(mode==='timed'){$('timeLabel').textContent='Time left';$('time').textContent=fmt(CHALLENGE_SECS-elapsed);}
+  else{$('timeLabel').textContent='Time';$('time').textContent=fmt(elapsed);}
+}
+function drawKitty(){
+  if(!atlas.complete||!atlas.naturalWidth)return;
+  const sw=atlas.naturalWidth/4,sh=atlas.naturalHeight/4,s=Math.min(W*0.36,150*Math.max(1,H/560));
+  const row=happyT>0?(Math.floor(happyT*8)%2?1:3):0;
+  ctx.save();ctx.translate(W/2,H+4-(happyT>0?Math.sin(happyT*12)*4:0));
+  if(oopsT>0)ctx.rotate(Math.sin(oopsT*40)*0.06);
+  ctx.globalAlpha=0.95;ctx.drawImage(atlas,catIndex*sw,row*sh,sw,sh,-s/2,-s,s,s);ctx.restore();
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // gentle waves
+  ctx.fillStyle='#ffffff55';
+  for(let i=0;i<3;i++){ctx.beginPath();const y=H*0.6+i*14;ctx.moveTo(0,y);for(let x=0;x<=W;x+=20)ctx.lineTo(x,y+Math.sin(x/30+performance.now()/600+i)*3);ctx.lineTo(W,y+4);ctx.lineTo(0,y+4);ctx.fill();}
+  drawKitty();
+  items.forEach(it=>{
+    const im=img[it.name];if(!im.complete)return;
+    const r=im.naturalWidth/im.naturalHeight,w=r>=1?it.s:it.s*r,h=r>=1?it.s/r:it.s;
+    ctx.save();ctx.translate(it.x,it.y);ctx.rotate(Math.sin(it.wob)*0.15);ctx.drawImage(im,-w/2,-h/2,w,h);ctx.restore();
+  });
+  pops.forEach(p=>{ctx.globalAlpha=Math.max(0,1-p.t);ctx.font='900 26px ui-rounded,system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.strokeText(p.text,p.x,p.y-p.t*40);ctx.fillStyle=p.color;ctx.fillText(p.text,p.x,p.y-p.t*40);ctx.globalAlpha=1;});
+}
+function updatePauseBtn(){
+  const b=$('pauseBtn');if(!b)return;
+  b.hidden=!running;
+  b.textContent=paused?'Resume':'Pause';
+  b.setAttribute('aria-pressed',paused?'true':'false');
+}
+function pauseGame(){
+  if(!running||paused)return;
+  paused=true;cancelAnimationFrame(raf);draw();updatePauseBtn();
+}
+function resumeGame(){
+  if(!running||!paused)return;
+  paused=false;last=performance.now();updatePauseBtn();raf=requestAnimationFrame(loop);
+}
+function togglePause(){if(!running)return;if(paused)resumeGame();else pauseGame();}
+function loop(t){
+  if(!running)return;
+  if(paused){last=t;draw();return;}
+  const dt=Math.min(0.05,(t-last)/1000||0.016);last=t;
+  elapsed+=dt;spawn+=dt;happyT=Math.max(0,happyT-dt);oopsT=Math.max(0,oopsT-dt);
+  const every=Math.max(0.5,0.85-elapsed*0.005);
+  if(spawn>every){spawn=0;spawnItem();}
+  items.forEach(it=>{it.y+=it.vy*dt;it.wob+=dt*3;if(it.y-it.s/2>H)it.done=true;});
+  items=items.filter(it=>!it.done);
+  pops.forEach(p=>p.t+=dt*1.4);pops=pops.filter(p=>p.t<1);
+  if(mode==='timed'){const left=Math.ceil(CHALLENGE_SECS-elapsed);if(left<=10&&left>0&&left!==lastTick){lastTick=left;SFX(left<=3?'tickFinal':'tick');}}
+  if(mode==='timed'&&elapsed>=CHALLENGE_SECS){elapsed=CHALLENGE_SECS;hud();return end('time');}
+  hud();draw();
+  raf=requestAnimationFrame(loop);
+}
+c.addEventListener('pointerdown',e=>{
+  if(!running||paused)return;
+  e.preventDefault();
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);
+  let best=null,bd=1e9;
+  for(const it of items){const d=Math.hypot(it.x-x,it.y-y);if(d<it.s*0.62&&d<bd){bd=d;best=it;}}
+  if(!best)return;
+  best.done=true;items=items.filter(i=>i!==best);
+  if(best.isFish){fish++;SFX('good');happyT=0.6;pops.push({x:best.x,y:best.y,t:0,text:'+1',color:'#00a383'});}
+  else{
+    mess++;oopsT=0.4;SFX('oops');
+    if(mode==='timed'){fish=Math.max(0,fish-1);pops.push({x:best.x,y:best.y,t:0,text:'Oops! -1',color:'#e0573a'});}
+    else pops.push({x:best.x,y:best.y,t:0,text:'Oops!',color:'#e0573a'});
+    const b=$('messBox');b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),350);
+    if(navigator.vibrate)navigator.vibrate(60);
+  }
+  hud();
+  if(mode==='goal'){if(fish>=GOAL)return end('win');if(mess>MAX_MESS)return end('lose');}
+});
+function start(m){
+  lastTick=-1;if(window.KittyCelebrate)KittyCelebrate.stop();
+  mode=m;fish=0;mess=0;items=[];pops=[];elapsed=0;spawn=0.6;happyT=0;oopsT=0;
+  catIndex=Math.floor(Math.random()*4);
+  $('picker').classList.remove('show');$('win').classList.remove('show');
+  if(dancer)dancer.stop();
+  paused=false;resize();hud();running=true;last=performance.now();updatePauseBtn();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+}
+function end(why){
+  running=false;paused=false;cancelAnimationFrame(raf);updatePauseBtn();draw();
+  const t=$('endTitle'),a=$('winText'),b=$('winText2');
+  let nb=false,bestNote='';
+  if(why==='win'){
+    nb=saveCatchBest('goal',elapsed,function(v,c){return v<c;});
+    const best=loadCatchBest('goal');
+    bestNote='Best time: '+fmt(best)+(nb?' (new best!)':'');
+    if(window.KittyStickers){KittyStickers.award('catch-goal');}
+    t.textContent='Purr-fect Catch!';a.textContent='You caught all '+GOAL+' fish!';b.textContent='Mess-ups: '+mess+' of '+MAX_MESS+' | Time: '+fmt(elapsed)+' | '+bestNote;
+  }
+  else if(why==='lose'){t.textContent='Oh no, too much junk!';a.textContent='That was mess-up number '+mess+'.';b.textContent='You caught '+fish+' of '+GOAL+' fish. Try again!';}
+  else{
+    nb=saveCatchBest('timed',fish,function(v,c){return v>c;});
+    const best=loadCatchBest('timed');
+    bestNote='Best: '+(best==null?fish:best)+' fish'+(nb?' (new best!)':'');
+    if(window.KittyStickers)KittyStickers.award('catch-timed');
+    t.textContent="Time's up!";a.textContent='Your total: '+fish+' fish';b.textContent='Mess-ups: '+mess+(mess?' (each one took 1 fish away)':'')+' | '+bestNote;
+  }
+  setTimeout(()=>{$('win').classList.add('show');startCele(why!=='lose');},why==='lose'?400:150);
+}
+$('modeA').onclick=()=>start('goal');
+$('modeB').onclick=()=>start('timed');
+$('again').onclick=()=>start(mode);
+$('change').onclick=()=>{running=false;paused=false;cancelAnimationFrame(raf);updatePauseBtn();$('win').classList.remove('show');if(dancer)dancer.stop();if(window.KittyCelebrate)KittyCelebrate.stop();items=[];pops=[];mode=null;fish=0;mess=0;elapsed=0;$('score').textContent=0;$('mess').textContent=0;$('time').textContent='0:00';$('timeLabel').textContent='Time';draw();$('picker').classList.add('show');};
+function startCele(happy){
+  if(dancer)dancer.stop();
+  const cv=$('cele'),r=cv.getBoundingClientRect(),KC=window.KittyCelebrate;
+  if(!KC)return;
+  const o={atlas,col:catIndex,width:r.width||300,height:r.height||200};
+  if(happy){const res=KC.celebrate(Object.assign({canvas:cv,around:cv},o));dancer=res.dancer;}
+  else{SFX('oops');dancer=KC.dancer(cv,Object.assign({dance:'sway',label:false},o));}
+}
+atlas.onload=()=>{if(!running)draw();};
+resize();hud();
+// test hook for automated checks (harmless for players)
+$('pauseBtn').onclick=togglePause;
+document.addEventListener('keydown',e=>{
+  if(e.key==='p'||e.key==='P'){if(e.repeat)return;e.preventDefault();togglePause();}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame();});
+window.addEventListener('blur',()=>pauseGame());
+window.__kittyCatch={state:()=>({mode,fish,mess,elapsed,running,paused,items:items.map(i=>({x:i.x,y:i.y,isFish:i.isFish,name:i.name}))}),setElapsed:t=>{elapsed=t;},pause:pauseGame,resume:resumeGame,togglePause,loadBest:loadCatchBest};
+})();
+</script>
+<script>const initialMode=new URLSearchParams(location.search).get("mode");if(initialMode==="goal"||initialMode==="timed")document.getElementById(initialMode==="goal"?"modeA":"modeB").click();</script>
+</body>
+</html>
