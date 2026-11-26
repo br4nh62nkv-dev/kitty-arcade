@@ -2,7 +2,7 @@
 
 Implemented independently on `codex/kitty-bakery` from latest main `f656dc1393ec3abd8a751ea8afcbdd0e25bc4fd8`, after the approved Balloon Pop release. **Bakery was approved and released publicly on 2026-11-24.** See the [production release record](bakery-production-release-2026-11-24.md). Rescue proceeds independently on its own feature branch.
 
-The separate [cozy bakehouse refresh](kitty-bakery-refresh.md) adds realistic materials and hands-on recipe preparation. That refresh is awaiting review and is not deployed; this page documents the original release.
+The separate [cozy bakehouse refresh](kitty-bakery-refresh.md) adds realistic materials and hands-on recipe preparation. The owner approved the refresh on November 26 and PR #20 was merged; this page documents the original release.
 
 ## Play
 
