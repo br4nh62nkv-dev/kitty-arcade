@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-26 — Car Wash refresh release preparation
+
+- With owner approval, merged PR #22 with reviewed head `99c47c8ffcfc3f9b33e07bd99e47ba85e2da0550` pinned, producing `c68ccc9024dbe1b9352c326ca46d641194a732d1`. The realistic studio and corrected coating outlines retain old artwork and saved designs.
+- Prepared the required `2026-11-26-car-wash-refresh` version marker on a separate release branch. All reviewed gameplay and cache rules remain unchanged. Deployment identity and live verification are recorded separately after publication.
+
 ## 2026-11-26 — Car Wash coating outlines (PR #22 follow-up; not merged or deployed)
 
 - Dirt, wet mud, foam and water film now use the exact displayed car sprite alpha in every vehicle/color combination. Removed obsolete body/wheel clipping so coatings reach the real mirrors, bumpers, lower panels and tire edges without extending into the background.
