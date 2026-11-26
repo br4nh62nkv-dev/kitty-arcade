@@ -10,7 +10,7 @@ const SFX=window.KittySFX,KC=window.KittyCelebrate;
 let sound=SFX?!SFX.isMuted():saved.sound===true,skill=Number.isFinite(saved.skill)?saved.skill:.45,races=Number(saved.races)||0;
 const garage=loadGarage(saved);races=garage.completed;
 const race=new Race({skill}),renderer=new Renderer($('scene'));
-let previousState='',lastCountdown='',announcedMagic=false,audio=null,installPrompt=null,loadingTimer=null,toastTimer=null,lastFact=-1,offerFocus=false;
+let previousState='',lastCountdown='',announcedMagic=false,audio=null,installPrompt=null,loadingTimer=null,toastTimer=null,lastFact=-1,offerFocus=false,hasStarted=false;
 const effectIcons={boost:'🚀',bubble:'🫧🚀',banana:'🍌',slow:'🥜🧈',shield:'🫧',blanket:'🛌💨',poop:'💩'};
 let outfit=garage.outfit,emote='dance',lastReaction=0,celebrationTime=0,lastPickup=0,rewardStage='idle',rewardTime=0;race.outfit=outfit;
 const keys=new Set(),pressed=new Set();
@@ -35,6 +35,8 @@ function startRace(){
  clearTimeout(loadingTimer);stopInputs();race.start(selectedCat,selectedWorld,garageCar(garage));race.outfit=outfit;lastReaction=0;lastPickup=0;race.state='loading';announcedMagic=false;lastCountdown='';offerFocus=false;renderer.cameraX=0;renderer.needsResize=true;
  $('track-name').textContent=race.world.name;document.querySelector('.track-dot').style.background=race.world.accent;
  document.body.classList.add('racing');
+ const quickStart=hasStarted||garage.completed>0;hasStarted=true;
+ if(quickStart){race.countdown=1;race.state='countdown';audioReady();sync();return;}
  let factIndex;do{factIndex=Math.floor(Math.random()*FACTS.length);}while(factIndex===lastFact);lastFact=factIndex;
  $('cat-fact').textContent=FACTS[factIndex];$('loading').querySelector('.loading-bar i').style.animation='none';requestAnimationFrame(()=>{$('loading').querySelector('.loading-bar i').style.animation='';});
  audioReady();speak(FACTS[factIndex]);sync();
@@ -125,12 +127,12 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 $('native-install').addEventListener('click',async()=>{if(!installPrompt)return;await installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('native-install').hidden=true;});
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('install').hidden=true;
 async function checkCache(){try{for(const key of(await caches.keys()).filter(k=>k.startsWith('kitty-racing-'))){const cache=await caches.open(key);if(await cache.match(new URL('./index.html',location.href).href)){$('offline-status').textContent='Game files are cached for offline play on this device. Home Screen installation is ready!';return;}}}catch{}}
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(reg=>{reg.update().catch(()=>{});return navigator.serviceWorker.ready;}).then(checkCache).catch(()=>{$('offline-status').textContent='Offline setup was unavailable. Keep an internet connection to reopen the game.';});});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='offline-ready')checkCache();if(e.data==='check-client-version')e.source?.postMessage({type:'client-version',version:6});});}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(reg=>{reg.update().catch(()=>{});return navigator.serviceWorker.ready;}).then(checkCache).catch(()=>{$('offline-status').textContent='Offline setup was unavailable. Keep an internet connection to reopen the game.';});});navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='offline-ready')checkCache();if(e.data==='check-client-version')e.source?.postMessage({type:'client-version',version:7});});}
 if(typeof Image!=='undefined'){const atlas=new Image();atlas.onload=()=>{setCatAtlas(atlas);initPickers();};atlas.src='./assets/kitty-atlas-v2.png';const bodies=new Image();bodies.onload=()=>setBodyAtlas(bodies);bodies.src='./assets/kitty-celebrations-v4.png';}
 window.addEventListener('resize',()=>{renderer.needsResize=true;});
 initPickers();sync();let previous=performance.now();
 // test hook for automated checks (harmless for players)
 window.__kittyRacing={forceFinish(place=1){race.start(selectedCat,selectedWorld,garageCar(garage));race.outfit=outfit;race.place=place;race.time=75;race.state='finished';}};
 let uiElapsed=0;
-function frame(now){const dt=clamp((now-previous)/1000,0,.08);previous=now;const left=pressed.has('left')||keys.has('left'),right=pressed.has('right')||keys.has('right');const steer=(right?1:0)-(left?1:0);if(!$('guide').open&&!$('closet').open&&!$('reward-dialog').open)race.tick(dt,{steer});uiElapsed+=dt;if(uiElapsed>=.1||race.state!==previousState){sync();uiElapsed=0;}renderer.render(race,dt,steer);if($('reward-dialog').open&&rewardStage==='shaking'&&!document.hidden){rewardTime+=dt;if(rewardTime>=1.4)revealReward();}if(race.state==='finished'){celebrationTime+=dt;const c=canvasContext($('celebration'),300,220);drawCelebration(c,300,220,race.cat,celebrationTime,emote,outfit,race.place);}requestAnimationFrame(frame);}
+function frame(now){const dt=clamp((now-previous)/1000,0,.25);previous=now;const left=pressed.has('left')||keys.has('left'),right=pressed.has('right')||keys.has('right');const steer=(right?1:0)-(left?1:0);if(!$('guide').open&&!$('closet').open&&!$('reward-dialog').open){let remaining=dt;while(remaining>1e-8){const step=Math.min(.1,remaining);race.tick(step,{steer});remaining-=step;}}uiElapsed+=dt;if(uiElapsed>=.1||race.state!==previousState){sync();uiElapsed=0;}renderer.render(race,dt,steer);if($('reward-dialog').open&&rewardStage==='shaking'&&!document.hidden){rewardTime+=dt;if(rewardTime>=1.4)revealReward();}if(race.state==='finished'){celebrationTime+=dt;const c=canvasContext($('celebration'),300,220);drawCelebration(c,300,220,race.cat,celebrationTime,emote,outfit,race.place);}requestAnimationFrame(frame);}
 requestAnimationFrame(frame);

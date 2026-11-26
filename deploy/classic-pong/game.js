@@ -24,7 +24,7 @@ function update(dt){
 function hit(p,side){var py=p.y-side*8;
   if((side===1&&ball.vy>0&&ball.y+ball.r>=py&&ball.y<p.y+10)||(side===-1&&ball.vy<0&&ball.y-ball.r<=py&&ball.y>p.y-10)){
     if(Math.abs(ball.x-p.x)<p.w/2+ball.r){var off=(ball.x-p.x)/(p.w/2),sp=Math.min(Math.hypot(ball.vx,ball.vy)*1.05,diff==='hard'?620:480);
-      var a=off*1.0;ball.vx=Math.sin(a)*sp;ball.vy=-side*Math.cos(a)*sp;ball.y=py-side*ball.r;rally++;if(rally>bestRally)bestRally=rally;A.sfx('step');}}}
+      var a=off*1.0;ball.vx=Math.sin(a)*sp;ball.vy=-side*Math.cos(a)*sp;ball.y=py-side*ball.r;rally++;saveRally();A.sfx('step');}}}
 function paw(c,p,col,face){KRR(c,p.x-p.w/2,p.y-8,p.w,16,8);c.fillStyle=col;c.fill();c.strokeStyle='#00000033';c.lineWidth=2;c.stroke();
   c.fillStyle='#ffb3c8';for(var t=-1.5;t<=1.5;t++){c.beginPath();c.arc(p.x+t*12,p.y,3.4,0,7);c.fill();}}
 function draw(c){c.fillStyle='#2f8f6a';c.fillRect(0,0,W,H);c.fillStyle='#35a079';for(var i=0;i<8;i++)c.fillRect(0,i*60,W,30);

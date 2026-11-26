@@ -9,8 +9,8 @@ import sys
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = ('feed_care', 'kid_safe', 'phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage', 'builder', 'builder_iso', 'builder_release', 'car_wash', 'car_wash_studio', 'car_wash_outline', 'balloon_pop', 'balloon_motion', 'bakery', 'bakery_studio', 'rescue')
-DEFAULT_SUITES = ('feed_care', 'kid_safe', 'phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage', 'builder', 'car_wash', 'car_wash_studio', 'car_wash_outline', 'balloon_pop', 'balloon_motion', 'bakery', 'bakery_studio', 'rescue')
+SUITES = ('feed_care', 'arcade_progress', 'racing_offline', 'kid_safe', 'phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage', 'builder', 'builder_iso', 'builder_release', 'car_wash', 'car_wash_studio', 'car_wash_outline', 'balloon_pop', 'balloon_motion', 'bakery', 'bakery_studio', 'rescue')
+DEFAULT_SUITES = ('feed_care', 'arcade_progress', 'racing_offline', 'kid_safe', 'phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage', 'builder', 'car_wash', 'car_wash_studio', 'car_wash_outline', 'balloon_pop', 'balloon_motion', 'bakery', 'bakery_studio', 'rescue')
 
 
 class QuietHandler(SimpleHTTPRequestHandler):

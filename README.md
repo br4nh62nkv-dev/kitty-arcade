@@ -14,6 +14,8 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [AGENTS.md](AGENTS.md): contribution and approval rules.
 - [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
 - [Feed the Kitty cozy-care refresh](docs/kitty-feed-care.md): hands-on meals, kitten care, preserved quick game, artwork, and checks.
+- [Graphics and gameplay roadmap](docs/arcade-refresh-roadmap.md): approved collection-wide projects and current review branches.
+- [Controls and progress review](docs/arcade-controls-and-progress.md): the first audit-fix batch and validation.
 - [Kitty Rescue review guide](docs/kitty-rescue.md): twelve draw-a-path scenes, directional kittens, bridges, safe retries, progress, media, and checks.
 - [Bakery production release](docs/bakery-production-release-2026-11-24.md): approved live release and verification.
 - [Kitty Bakery review guide](docs/kitty-bakery.md): baking, individual decorations, recent creations, PNG export, screenshots, and checks.
@@ -73,6 +75,9 @@ python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
 python tools/run_tests.py feed_care
 node tools/test_feed_care_model.cjs
+python tools/run_tests.py arcade_progress
+node tools/test_pong_rally.cjs
+python tools/test_racing_offline.py
 node tools/test_tower_model.cjs
 python tools/run_tests.py car_wash car_wash_studio car_wash_outline
 node tools/test_car_wash_model.cjs
@@ -97,6 +102,8 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | --- | --- |
 | `phase1` | Earlier gameplay fixes, phone/landscape fit, touch target sizes, pause, and Memory restart regression |
 | `feed_care` | Cozy Feed: six meals, genuine held scoop/jug and brush gestures, tap/keyboard alternatives, pause, partial saves, legacy quick-game records, stickers, storage failures, and eight-size Chromium/WebKit review |
+| `arcade_progress` | Larger puzzle controls, bounded Builder bitmap, Play layout and exact recovery/reload, Maze efficiency versus legacy records, and faster Racing replay in Chromium/WebKit |
+| `racing_offline` | Previous-client update, versioned cache replacement, exact saved progress and unrelated-cache preservation, and genuine offline racing |
 | `phase2` | Shared features, homepage, saved data, stickers, and broader game checks |
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
