@@ -22,9 +22,9 @@ Decorating retains six frostings, six toppings, individually positioned decorati
 
 ## Graphics
 
-A sunlit kitchen with warm wood, cream tiles, sage cabinets, copper pans, glass jars, and garden flowers replaces the flat kitchen presentation. Detailed food sprites include all eighteen recipe/frosting combinations, realistic strawberries, chocolate chips, sugar stars and rosettes, reflective steel tools, ingredient containers, four mixing-bowl states, raw dough, and cake tins. The familiar detailed kitty characters and all existing shared art are reused unchanged.
+A sunlit kitchen with warm wood, cream tiles, sage cabinets, copper pans, glass jars, and garden flowers replaces the flat kitchen presentation. Detailed food sprites include all eighteen recipe/frosting combinations, realistic strawberries, chocolate chips, sugar stars and rosettes, reflective steel tools, ingredient containers, four mixing-bowl states, eight grounded preparation states, raw dough, and cake tins. The familiar detailed kitty characters and all existing shared art are reused unchanged.
 
-Five local optimized WebP images supply the new materials and object atlases. They add approximately 1.7 MB in total, without runtime libraries, external image requests, fonts, or downloaded sound files. Frame rectangles are fixed and bounded; the render uses the existing one-body/six-topping cache structure. The original illustration source is retained unchanged in `art.js` as a loading/failure fallback, and no existing artwork files are replaced. A new matching homepage cover is registered separately; the original cover file remains intact. `studio.js` supplies the new rendering and photo-led recipe/ingredient controls.
+Six local optimized WebP images supply the new materials and object atlases. They add approximately 1.91 MB in total, without runtime libraries, external image requests, fonts, or downloaded sound files. Frame rectangles are fixed and bounded; the render uses the existing one-body/six-topping cache structure. The original illustration source is retained unchanged in `art.js` as a loading/failure fallback, and no existing artwork files are replaced. A new matching homepage cover is registered separately; the original cover file remains intact. `studio.js` supplies the new rendering and photo-led recipe/ingredient controls.
 
 Cream, sage, copper, and familiar purple controls tie the game together. Portrait, short landscape, tablets, desktop, safe areas, high pixel density, visible focus, large touch targets, reduced motion, and deliberate pause/resume remain supported. Sticker notices sit over the scene and leave controls clear.
 
@@ -43,7 +43,7 @@ node tools/test_bakery_model.cjs
 python tools/run_tests.py bakery_studio bakery homepage kid_safe
 ```
 
-Final validation passed:
+Initial refresh validation passed (before the bowl-depth follow-up):
 
 | Checks | Passing |
 | --- | ---: |
@@ -56,16 +56,22 @@ Final validation passed:
 
 That is 1,671 browser checks, plus 34 model checks. Node syntax, Python compilation, and Git whitespace checks pass. The kid-safe test runner now uses the repository's existing Chromium launch helper instead of assuming `/usr/bin/google-chrome`; its assertions are unchanged. The studio fixtures load legacy records from the homepage to avoid replacing an active game's pending save, and wait for measured pouring progress rather than a fixed wall-clock delay on slower automated WebKit runs.
 
-The preservation audit retains all 186 previous runtime paths, with 181 byte-identical files. Only four Bakery implementation files and Bakery's cover registration change. Seven new runtime files bring the package to 193; all original artwork and shared helpers remain.
+The preservation audit retains all 186 previous runtime paths, with 181 byte-identical files. Only four Bakery implementation files and Bakery's cover registration change. Eight new runtime files bring the package to 194; all original artwork and shared helpers remain.
 
  The model checks cover old records, all decoration mechanics, new partial preparation, unique tray portions, rolling/cutting, cake pouring, safe bounds, pause, taste reactions, invalid activity clocks, and distance-based stirring. The new studio browser suite uses real mouse actions, touchscreen taps, and Chromium touch dragging; it verifies partial pouring and reload, two egg contacts, pause, gradual stirring, all three preparation activities, taste/replay, old creations, sticker notice placement, layout, and errors. The existing Bakery suite continues to verify all recipes, optional orders, exact design/PNG round trips, gallery/Undo/Clear, keyboard, cancellation, rotation, sound, stickers, storage failures, and unrelated records.
 
 Both suites cover Chromium and WebKit at 375×667, 390×844, 430×932, 844×390, 667×375, 768×1024, 1024×768, and 1440×1000. Screenshots and the recording below show actual input-driven play. Physical iPhone/iPad Safari, older-device performance, real-device audio/downloads, and unassisted child playtesting remain recommended before release.
 
+## November 26 bowl-depth follow-up
+
+Preparation no longer draws a flat cream-colored plane across the bowl opening. A separate 225,520-byte local atlas shows all eight flour/egg/milk combinations resting on the concave steel bottom, with natural contact shadows and the front wall/lip covering the lower contents. Partial pours blend these seated states in a fixed 760×440 cache; quantities and saved records are unchanged. Streams now end in the basin, and the whisk reaches down into the mixture. Mixing begins from the same grounded all-ingredients view.
+
+The original artwork, preparation/mixing rules, saved data, and shared files are unchanged. Updated actual screenshots and the phone recording show this follow-up. Follow-up validation passed all 276/276 studio browser checks in Chromium and WebKit across the eight documented sizes. Reviewed preparation screenshots and the updated input-driven phone recording confirm the depth and layering. Node syntax and Git whitespace checks also pass. The broader initial regression results above remain recorded separately.
+
 ## Review media
 
 - [Actual phone baking adventure](kitty-bakery-refresh-media/baking-adventure.mp4).
-- Preparation: [kitchen](kitty-bakery-refresh-media/phone-kitchen.webp), [pouring](kitty-bakery-refresh-media/phone-pour.webp), [cracking](kitty-bakery-refresh-media/phone-egg.webp), [stirring](kitty-bakery-refresh-media/phone-stir.webp).
+- Preparation: [kitchen](kitty-bakery-refresh-media/phone-kitchen.webp), [pouring](kitty-bakery-refresh-media/phone-pour.webp), [cracking](kitty-bakery-refresh-media/phone-egg.webp), [ingredients in the bowl](kitty-bakery-refresh-media/phone-in-bowl.webp), [stirring](kitty-bakery-refresh-media/phone-stir.webp).
 - Baking and decorating: [cupcake tray](kitty-bakery-refresh-media/phone-cupcakes.webp), [oven](kitty-bakery-refresh-media/phone-oven.webp), [decorated cupcake](kitty-bakery-refresh-media/phone-decorate.webp), [kitty tasting](kitty-bakery-refresh-media/phone-taste.webp).
 - Larger views: [desktop cake](kitty-bakery-refresh-media/desktop-decorated.webp), [tablet rolling dough](kitty-bakery-refresh-media/tablet-shape.webp), [landscape decorating](kitty-bakery-refresh-media/landscape-decorated.webp).
 

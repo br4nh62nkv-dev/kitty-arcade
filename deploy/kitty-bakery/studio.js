@@ -1,6 +1,7 @@
 /* Detailed local artwork layered over the preserved illustration fallback. */
 (function(){
 "use strict";
+const PREPARATION=[[15, 13, 484, 363], [526, 13, 484, 363], [15, 397, 484, 362], [526, 397, 484, 362], [15, 781, 484, 362], [526, 781, 484, 362], [15, 1165, 484, 361], [526, 1165, 484, 361]];
 const SHAPING=[[64, 72, 637, 393], [777, 75, 729, 391], [38, 543, 686, 457], [799, 543, 689, 459]];
 const BOWLS=[[54, 11, 657, 486], [823, 11, 657, 486], [54, 523, 657, 487], [823, 523, 657, 487]];
 const FRAMES={"pastries": [[45, 1, 253, 255], [350, 36, 306, 220], [706, 5, 266, 250], [45, 261, 253, 251], [350, 292, 306, 220], [707, 262, 266, 248], [45, 518, 253, 249], [349, 550, 308, 218], [706, 516, 267, 250], [45, 773, 254, 251], [350, 800, 307, 224], [707, 772, 266, 250], [45, 1027, 253, 249], [350, 1057, 307, 222], [706, 1028, 267, 248], [45, 1281, 253, 253], [350, 1312, 307, 223], [705, 1282, 271, 252]], "tools": [[32, 8, 311, 354], [456, 14, 174, 348], [779, 63, 241, 299], [1097, 66, 320, 271], [4, 409, 358, 289], [384, 384, 316, 330], [731, 391, 339, 324], [1086, 454, 359, 194], [55, 730, 286, 326], [414, 791, 255, 231], [755, 764, 282, 270], [1086, 741, 336, 305]]};
@@ -14,10 +15,10 @@ function ell(c,x,y,rx,ry,fill){A.ellipse(c,x,y,Math.max(.1,rx),Math.max(.1,ry),f
 function box(c,x,y,w,h,r,fill,stroke){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=1.5;c.strokeStyle=stroke;c.stroke();}}
 function label(c,text,x,y){c.save();c.font='700 12px ui-rounded,system-ui';c.textAlign='center';c.lineWidth=5;c.strokeStyle='#fff9ed';c.strokeText(text,x,y);c.fillStyle='#69513b';c.fillText(text,x,y);c.restore();}
 class Studio extends Base{
- constructor(canvas){super(canvas);this.photos={};this.ready=false;this.loaded=0;
-  for(const name of ['kitchen','pastries','tools','bowls','shaping']){const im=new Image();this.photos[name]=im;im.onload=()=>{this.loaded++;this.ready=this.loaded===5;this.bodyKey='';this.tops.clear();this.onready?.();};im.src='assets/'+name+'.webp';}
+ constructor(canvas){super(canvas);this.photos={};this.ready=false;this.loaded=0;this.preparation=document.createElement('canvas');this.preparation.width=760;this.preparation.height=440;this.preparationKey='';
+  for(const name of ['kitchen','pastries','tools','bowls','shaping','preparation']){const im=new Image();this.photos[name]=im;im.onload=()=>{this.loaded++;this.ready=this.loaded===6;this.bodyKey='';this.tops.clear();this.onready?.();};im.src='assets/'+name+'.webp';}
  }
- photo(c,sheet,index,x,y,w,h){const im=this.photos[sheet];if(!im?.naturalWidth)return false;const f=(sheet==='bowls'?BOWLS:sheet==='shaping'?SHAPING:FRAMES[sheet])[index];c.drawImage(im,...f,x,y,w,h);return true;}
+ photo(c,sheet,index,x,y,w,h){const im=this.photos[sheet];if(!im?.naturalWidth)return false;const f=(sheet==='preparation'?PREPARATION:sheet==='bowls'?BOWLS:sheet==='shaping'?SHAPING:FRAMES[sheet])[index];c.drawImage(im,...f,x,y,w,h);return true;}
  bodyFor(d){if(!this.ready)return super.bodyFor(d);const key=d.recipe+':'+d.frosting;if(key===this.bodyKey)return this.body;this.bodyKey=key;
   const c=this.body.getContext('2d');c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,600,400);
   ell(c,300,355,190,22,'#4a281a30');ell(c,300,349,192,25,grad(c,0,325,0,375,['#fcf9ef','#c8bda4','#f7f0dc']));
@@ -29,21 +30,27 @@ class Studio extends Base{
   if(!this.tops.has(kind)){const cv=document.createElement('canvas');cv.width=cv.height=112;const c=cv.getContext('2d');c.shadowColor='#3b241a60';c.shadowBlur=4;c.shadowOffsetY=4;this.photo(c,'tools',TOOL[kind],16,12,80,85);this.tops.set(kind,cv);}return this.tops.get(kind);
  }
  backgroundPhoto(c){const im=this.photos.kitchen;if(!im?.naturalWidth)return;const ratio=Math.max(this.w/im.width,this.h/im.height);c.drawImage(im,(this.w-im.width*ratio)/2,(this.h-im.height*ratio)/2,im.width*ratio,im.height*ratio);}
- bowlScene(c,g,reduced){
-  ell(c,300,357,173,18,'#44231335');const full=g.ingredients.length===3;const phase=full?(g.mix<.5?1:2):0;this.photo(c,'bowls',phase,110,144,380,220);if(full){c.save();c.globalAlpha=g.mix<.5?g.mix*2:(g.mix-.5)*2;this.photo(c,'bowls',phase+1,110,144,380,220);c.restore();}
-  if(!full&&(g.ingredients.length||Object.values(g.prep).some(n=>n>0))){
-   ell(c,300,216,165,49,grad(c,220,170,370,266,['#fff0cd',M.RECIPES[g.design.recipe].batter,'#ce9b60']));
-   c.save();c.beginPath();c.ellipse(300,216,163,47,0,0,Math.PI*2);c.clip();c.globalAlpha=1-g.mix;
-   if(g.ingredients.includes('flour')||g.prep.flour)for(let i=0;i<19;i++)ell(c,197+i*29%201,206+i*17%35,11+i%9,5+i%6,grad(c,0,200,0,245,['#fffdf2','#e9d9b9']));
-   if(g.ingredients.includes('milk')||g.prep.milk){ell(c,270,223,67,18,'#fffaf0dc');ell(c,252,217,35,8,'#fffef8');}
-   if(g.ingredients.includes('egg')){ell(c,333,211,48,24,'#fffbe4b9');ell(c,331,209,26,20,grad(c,310,195,350,230,['#fff184','#ffc01e','#de8612']));ell(c,322,200,6,3,'#fffbd0');}
-   c.restore();
-   if(g.stage===1){c.save();c.beginPath();c.ellipse(300,216,163,47,0,0,Math.PI*2);c.clip();for(let i=0;i<7;i++){c.strokeStyle=i%2?'#fff5d470':'#ae6f3438';c.lineWidth=2+i%3;c.beginPath();c.ellipse(300,217,30+i*18,6+i*5,g.mix*5,0,Math.PI*1.65);c.stroke();}c.restore();}
+ // Every preparation state is photographed inside the same concave bowl.
+ // Additive premultiplied blending keeps the bowl opaque at fractional amounts.
+ preparationFor(g){
+  const levels=['flour','egg','milk'].map(id=>id==='egg'?(g.ingredients.includes(id)?1:0):Math.round(g.prep[id]*32)/32);
+  const key=levels.join(':');if(key===this.preparationKey)return this.preparation;this.preparationKey=key;
+  const c=this.preparation.getContext('2d');c.clearRect(0,0,760,440);c.save();c.globalCompositeOperation='lighter';
+  for(let mask=0;mask<8;mask++){
+   const weight=levels.reduce((w,n,i)=>w*((mask&(1<<i))?n:1-n),1);if(weight<=0)continue;
+   c.globalAlpha=weight;this.photo(c,'preparation',mask,0,0,760,440);
   }
-  if(g.stage===1){const a=this.pointer?Math.atan2(this.pointer.y-220,this.pointer.x-300):g.mix*8;c.save();c.translate(300+Math.cos(a)*42,218+Math.sin(a)*14);c.rotate(-.6+Math.cos(a)*.22);this.photo(c,'tools',5,-18,-112,95,134);c.restore();}
+  c.restore();return this.preparation;
+ }
+ bowlScene(c,g,reduced){
+  ell(c,300,357,173,18,'#44231335');
+  if(g.stage===0)c.drawImage(this.preparationFor(g),110,144,380,220);
+  else if(g.mix<.5){this.photo(c,'preparation',7,110,144,380,220);c.save();c.globalAlpha=g.mix*2;this.photo(c,'bowls',2,110,144,380,220);c.restore();}
+  else{this.photo(c,'bowls',2,110,144,380,220);c.save();c.globalAlpha=(g.mix-.5)*2;this.photo(c,'bowls',3,110,144,380,220);c.restore();}
+  if(g.stage===1){const a=this.pointer?Math.atan2(this.pointer.y-250,this.pointer.x-300):g.mix*8;c.save();c.translate(300+Math.cos(a)*42,260+Math.sin(a)*14);c.rotate(-.6+Math.cos(a)*.22);this.photo(c,'tools',5,-18,-112,95,134);c.restore();}
   else{
    const id=this.drag?.kind||g.activeIngredient,completed=g.ingredients.includes(id);if(!completed){const p=this.drag||{x:465,y:165};c.save();c.translate(p.x+(g.pouring?45:0),p.y-(g.pouring?50:0));c.rotate(g.pouring?-.85:0);this.photo(c,'tools',id==='egg'&&g.prep.egg>0?3:TOOL[id],-38,-68,id==='egg'?76:85,94);c.restore();}
-   if(g.pouring){c.save();const color=id==='milk'?'#fffbed':id==='egg'?'#ffd040':'#fff5db';c.strokeStyle=color;c.lineWidth=id==='flour'?11:7;c.lineCap='round';c.beginPath();const q=this.drag||this.pointer||{x:300,y:225};c.moveTo(q.x+25,q.y-65);c.quadraticCurveTo(q.x+7,q.y-25,q.x,q.y);c.stroke();for(let i=0;i<12;i++){const t=((g.time*2+i/12)%1);ell(c,300+Math.sin(i*7)*23,184+t*40,1+i%2,2,color);}c.restore();}
+   if(g.pouring){c.save();const color=id==='milk'?'#fffbed':id==='egg'?'#ffd040':'#fff5db';c.strokeStyle=color;c.lineWidth=id==='flour'?11:7;c.lineCap='round';c.beginPath();const q=this.drag||this.pointer||{x:300,y:225};const landing={x:300+M.clamp(q.x-300,-90,90)*.45,y:291};c.moveTo(q.x+25,q.y-65);c.quadraticCurveTo(q.x+7,q.y-25,landing.x,landing.y);c.stroke();for(let i=0;i<12;i++){const t=((g.time*2+i/12)%1);ell(c,(q.x+25)*(1-t)+landing.x*t+Math.sin(i*7)*3,(q.y-65)*(1-t)+landing.y*t,1+i%2,2,color);}c.restore();}
    const text=g.ingredients.length===3?'All in. Time to stir!':id==='egg'?(g.prep.egg?'One more tap to open it':'Tap the egg to crack it'):'Pour into the bowl';label(c,text,300,105);
   }
  }
