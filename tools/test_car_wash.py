@@ -21,15 +21,15 @@ def open_page(b,w=390,h=844,raw=None,extra='',motion='reduce'):
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True,device_scale_factor=2,reduced_motion=motion)
     seed='if(!sessionStorage.seed){localStorage.setItem("kittyArcadeMuted","1");'+''.join('localStorage.setItem('+json.dumps(k)+','+json.dumps(v)+');' for k,v in KEEP.items())+(('localStorage.setItem('+json.dumps(KEY)+','+json.dumps(raw)+');') if raw is not None else '')+'sessionStorage.seed="1";}'
     c.add_init_script(seed+extra);p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('response',lambda r:errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
-    p.goto(BASE+'/kitty-car-wash/',wait_until='networkidle');p.wait_for_function('KittyCarWash.snapshot().arrival===0');return c,p,errors
+    p.goto(BASE+'/kitty-car-wash/',wait_until='networkidle');p.wait_for_function('KittyCarWash.snapshot().arrival===0&&KittyCarWash.snapshot().artReady');return c,p,errors
 def capture_demo(browser):
     context=browser.new_context(viewport={'width':1100,'height':850},has_touch=True,device_scale_factor=1,record_video_dir=str(SHOT/'video'),record_video_size={'width':1100,'height':850},reduced_motion='no-preference')
     context.add_init_script('localStorage.setItem("kittyArcadeMuted","1")')
     p=context.new_page();p.goto(BASE+'/kitty-car-wash/',wait_until='networkidle');p.wait_for_function('KittyCarWash.snapshot().arrival===0');video=p.video
     p.screenshot(path=str(SHOT/'desktop-dirty.png'));line(p,(240,300),(550,345));p.wait_for_timeout(300);stage(p,1);line(p,(270,315),(510,345));p.mouse.move(10,10);p.screenshot(path=str(SHOT/'desktop-scrub.png'));p.wait_for_timeout(800)
     stage(p,2);line(p,(220,320),(500,335));p.screenshot(path=str(SHOT/'desktop-rinse.png'));p.wait_for_timeout(500);stage(p,3);line(p,(250,320),(570,340));p.wait_for_timeout(400);stage(p,4)
-    p.locator('[data-paint=teal]').click();p.locator('#cycleWheels').click();p.locator('[data-decal=star]').click();p.screenshot(path=str(SHOT/'desktop-custom.png'));p.wait_for_timeout(700);p.locator('#next').click();p.wait_for_function('KittyCarWash.snapshot().phase==="result"');p.screenshot(path=str(SHOT/'desktop-result.png'));p.wait_for_timeout(1200);context.close();video.save_as(str(SHOT/'wash-demo.webm'))
-    c,p,errors=open_page(browser);p.locator('[data-vehicle=truck]').click();stage(p,4);p.locator('[data-paint=blue]').click();p.locator('[data-decal=fish]').click();p.screenshot(path=str(SHOT/'phone-truck.png'));p.locator('#next').click();p.wait_for_function('KittyCarWash.snapshot().phase==="result"');p.screenshot(path=str(SHOT/'phone-result.png'));p.locator('#another').click();stage(p,1);line(p,(220,310),(520,345));p.screenshot(path=str(SHOT/'phone-van-scrub.png'));p.set_viewport_size({'width':844,'height':390});p.screenshot(path=str(SHOT/'landscape-scrub.png'));assert not errors,errors;c.close()
+    p.locator('[data-paint=teal]').click();p.locator('[data-finish-tool=decal]').click();p.locator('#cycleWheels').click();p.locator('[data-decal=star]').click();p.screenshot(path=str(SHOT/'desktop-custom.png'));p.wait_for_timeout(700);p.locator('#next').click();p.wait_for_function('KittyCarWash.snapshot().phase==="result"');p.screenshot(path=str(SHOT/'desktop-result.png'));p.wait_for_timeout(1200);context.close();video.save_as(str(SHOT/'wash-demo.webm'))
+    c,p,errors=open_page(browser);p.locator('[data-vehicle=truck]').click();stage(p,4);p.locator('[data-paint=blue]').click();p.locator('[data-finish-tool=decal]').click();p.locator('[data-decal=fish]').click();p.screenshot(path=str(SHOT/'phone-truck.png'));p.locator('#next').click();p.wait_for_function('KittyCarWash.snapshot().phase==="result"');p.screenshot(path=str(SHOT/'phone-result.png'));p.locator('#another').click();stage(p,1);line(p,(220,310),(520,345));p.screenshot(path=str(SHOT/'phone-van-scrub.png'));p.set_viewport_size({'width':844,'height':390});p.screenshot(path=str(SHOT/'landscape-scrub.png'));assert not errors,errors;c.close()
 
 for_engine=[('chromium',lambda p:launch_chromium(p)),('webkit',lambda p:p.webkit.launch())]
 with sync_playwright() as pw:
@@ -46,7 +46,7 @@ with sync_playwright() as pw:
             rec(prefix+' painted mask clears under touch',p.evaluate('KittyCarWash.layerPixel(360,330)[3]')==0)
             rec(prefix+' distant mud overlay remains',p.evaluate('KittyCarWash.layerPixel(645,330)[3]')>0)
             p.locator('[data-step="3"]').click();rec(prefix+' wrong stage gently keeps the current tool',snap(p)['stage']==0 and 'shower' in p.locator('#hint').inner_text())
-            stage(p,1);before=p.evaluate('KittyCarWash.layerPixel(360,330)[3]');line(p,(250,330),(470,330))
+            stage(p,1);p.locator('[data-soap-tool=scrub]').click();p.wait_for_function('KittyCarWash.snapshot().transition===0');before=p.evaluate('KittyCarWash.layerPixel(360,330)[3]');line(p,(250,330),(470,330))
             rec(prefix+' continuous scrub reveals every point along a fast stroke',before>100 and all(p.evaluate('x=>KittyCarWash.layerPixel(x,330)[3]',x)==0 for x in [260,310,360,410,460]))
             rec(prefix+' untouched distant dirt stays visible',p.evaluate('KittyCarWash.layerPixel(645,330)[3]')>100)
             progress=snap(p)['progress'];marks=snap(p)['marks'];p.wait_for_timeout(250);p.reload(wait_until='networkidle')
@@ -61,8 +61,8 @@ with sync_playwright() as pw:
             rec(prefix+' rinsing removes foam exactly at contact',p.evaluate('KittyCarWash.layerPixel(360,330)[3]')==0)
             stage(p,3);rec(prefix+' polish starts with water droplets and film',p.evaluate('KittyCarWash.layerPixel(360,330)[3]')>0);tap(p,360,330)
             rec(prefix+' towel clears the water film',p.evaluate('KittyCarWash.layerPixel(360,330)[3]')==0)
-            stage(p,4);p.locator('[data-paint=purple]').click();p.locator('#cycleWheels').click();p.locator('[data-decal=star]').click()
-            rec(prefix+' paint wheels and decal choices visibly select',snap(p)['paint']=='purple' and snap(p)['wheels']=='sunny' and snap(p)['decal']=='star' and p.locator('[data-paint=purple]').get_attribute('aria-pressed')=='true')
+            stage(p,4);p.locator('[data-paint=purple]').click();p.locator('[data-finish-tool=decal]').click();p.locator('#cycleWheels').click();p.locator('[data-decal=star]').click()
+            rec(prefix+' paint wheels and decal choices visibly select',snap(p)['paint']=='purple' and snap(p)['wheels']=='sunny' and snap(p)['decal']=='star' and p.locator('[data-paint=purple]').get_attribute('aria-pressed')=='true' and p.locator('[data-finish-tool=decal]').get_attribute('aria-pressed')=='true')
             box=p.locator('#next').bounding_box();rec(prefix+' Show off stays in the viewport',box and 0<=box['y'] and box['y']+box['height']<=h+1,box)
             rec(prefix+' customization has no page overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1 && document.documentElement.scrollHeight<=innerHeight+1'))
             if label in ['phone','desktop','landscape','tablet']:p.screenshot(path=str(SHOT/f'{engine}-{label}-custom.png'))
@@ -80,7 +80,7 @@ with sync_playwright() as pw:
                 if k!='kittyarcade-stickers':rec(prefix+' preserves '+k,p.evaluate('k=>localStorage.getItem(k)',k)==v)
             rec(prefix+' clean scripts and assets',not errors,errors);c.close()
         # Lifecycle and cancellation use real pointer input and an actual driving animation.
-        c,p,errors=open_page(b,motion='no-preference');stage(p,1);a=point(p,320,330);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(a['x']+25,a['y']+6);p.locator('#wash').dispatch_event('pointercancel',{'pointerId':1,'isPrimary':True});p.mouse.up();saved=snap(p)['marks'];p.mouse.move(a['x']+100,a['y']+10)
+        c,p,errors=open_page(b,motion='no-preference');stage(p,1);p.locator('[data-soap-tool=scrub]').click();p.wait_for_function('KittyCarWash.snapshot().transition===0');a=point(p,320,330);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(a['x']+25,a['y']+6);p.locator('#wash').dispatch_event('pointercancel',{'pointerId':1,'isPrimary':True});p.mouse.up();saved=snap(p)['marks'];p.mouse.move(a['x']+100,a['y']+10)
         rec(engine+' pointer cancellation ends the stroke without rollback or stray painting',not snap(p)['gesture'] and snap(p)['marks']==saved)
         p.locator('#wash').focus();p.keyboard.press('ArrowRight');p.keyboard.press('Space');rec(engine+' keyboard tool paints without dragging',snap(p)['progress']>0)
         for _ in range(8):

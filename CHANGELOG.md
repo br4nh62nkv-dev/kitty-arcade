@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-26 — Car Wash sunlit studio refresh (PR only; not merged or deployed)
+
+- Added a realistic glass-roof wash bay, eighteen glossy vehicle/color sprites, detailed tools and material textures, a subtle floor reflection, pictured controls, and a matching cover. Five local WebP assets add 1.68 MB; all earlier art and the original loading/failure renderer remain.
+- Added held spraying, independent foam coating and sponge scrubbing, gradual spray paint, movable side decals, a repeatable kitty reaction and real PNG postcards. Wide-strip/keyboard alternatives, helping shortcuts, responsive controls, shared settings and stickers remain.
+- Preserved exact legacy partial marks, styles, garage designs, stable IDs/routes and unrelated data. Optional validated coverage/tool/decal fields extend version 1 within its existing size cap. Added mechanics/browser coverage and actual phone/desktop/tablet/landscape review media; see `docs/kitty-car-wash-refresh.md`. Validation passes 34 model checks and 1,769 browser checks across Car Wash, its new studio, homepage, Phase 2 and kid-safe suites.
+
 ## 2026-11-26 — Bakery refresh release preparation
 
 - With owner approval, merged PR #20 with reviewed head `585680a658ea1e31c8d8638bfb5be79a373d085b` pinned. The realistic bakehouse, hands-on recipes, and seated ingredient artwork retain all previous game routes, artwork files, and saved creations.
