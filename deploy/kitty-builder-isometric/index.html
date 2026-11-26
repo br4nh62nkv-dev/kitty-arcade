@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#7854ce">
 <meta name="robots" content="noindex">
-<title>Kitty Builder · Isometric Garden | Kitty Arcade</title>
+<title>Kitty Builder · Pip’s Garden | Kitty Arcade</title>
 <link rel="icon" href="../favicon.ico">
 <link rel="stylesheet" href="../assets/kitty-ui.css">
 <link rel="stylesheet" href="style.css?v=garden-1">
@@ -41,13 +41,22 @@
 <button id="remove" type="button">Put away</button>
 <div class="pair"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button></div>
 <button id="hunt" type="button" class="hunt-start">Find the yarn</button>
-<button id="randomHunt" type="button" class="hunt-secondary" hidden>Surprise hunt</button><div class="save-row"><button id="save" type="button">Save garden</button><button id="new" type="button">New garden</button></div>
+<button id="randomHunt" type="button" class="hunt-secondary" hidden>Surprise hunt</button><div class="save-row"><button id="save" type="button">Save garden</button><button id="new" type="button">New garden</button><button id="gardens" type="button" aria-haspopup="dialog">My gardens</button></div>
 <p id="saveState" class="save-note">Edits are backed up in this browser. Save garden keeps your finished creation.</p>
 </section>
 </div>
 <p class="footer-note">A garden full of little possibilities. Build something lovely.</p>
 <p class="version-nav"><a id="originalBuilder" class="version-link" href="../kitty-builder/index.html">Play original Builder</a></p>
 </main>
-<dialog id="dialog"><form method="dialog"><h2 id="dialogTitle">Let’s build!</h2><p id="dialogText"></p><div id="newChoices" hidden><button id="savedGarden" type="button" hidden>My saved garden</button><button id="empty" type="button">Empty garden</button><button id="playground" type="button">Playground starter</button><button id="starter" type="button">Stairs starter</button><button id="example" type="button">Three-story example</button><button id="restore" type="button" hidden>Restore first garden</button><button id="restorePlayground" type="button" hidden>Restore earlier playground</button><button id="restoreStairs" type="button" hidden>Restore earlier stairs garden</button><button id="restoreExpansion" type="button" hidden>Restore earlier expanded garden</button></div><button id="confirm" type="button" hidden>Replace saved garden</button><button id="close" value="close" class="primary">Keep building</button></form></dialog>
-<script src="../assets/sfx.js"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/celebrate.js"></script><script src="model.js?v=garden-1"></script><script src="art.js?v=garden-1"></script><script src="game.js?v=garden-1"></script>
+<dialog id="dialog"><form method="dialog"><h2 id="dialogTitle">Let’s build!</h2><p id="dialogText"></p><div id="newChoices" hidden><button id="savedGarden" type="button" hidden>My saved garden</button><button id="empty" type="button">Empty garden</button><div id="starterCards">
+<button id="playground" class="starter-card" type="button" data-starter="playground"><canvas aria-hidden="true"></canvas><strong>Playground starter</strong><span>A slide, a bounce, and little steps</span></button>
+<button id="flowerStarter" class="starter-card" type="button" data-starter="flowers"><canvas aria-hidden="true"></canvas><strong>Flower trail</strong><span>A gentle yarn hunt among the flowers</span></button>
+<button id="bridgeStarter" class="starter-card" type="button" data-starter="bridge"><canvas aria-hidden="true"></canvas><strong>Little bridge</strong><span>Climb up and cross to the other side</span></button>
+<button id="starter" class="starter-card" type="button" data-starter="stairs"><canvas aria-hidden="true"></canvas><strong>Stairs starter</strong><span>A climb all the way to story three</span></button>
+<button id="example" class="starter-card" type="button" data-starter="example"><canvas aria-hidden="true"></canvas><strong>Three-story example</strong><span>A big garden full of building ideas</span></button>
+</div><button id="restore" type="button" hidden>Restore first garden</button><button id="restorePlayground" type="button" hidden>Restore earlier playground</button><button id="restoreStairs" type="button" hidden>Restore earlier stairs garden</button><button id="restoreExpansion" type="button" hidden>Restore earlier expanded garden</button></div><button id="confirm" type="button" hidden>Replace saved garden</button><button id="close" value="close" class="primary">Keep building</button></form></dialog>
+<dialog id="gardenAlbum" aria-labelledby="albumTitle"><div class="album-header"><div><p class="eyebrow">LITTLE WORLDS YOU MADE</p><h2 id="albumTitle">My gardens</h2></div><button id="closeAlbum" type="button" aria-label="Close My gardens">&times;</button></div>
+<div class="working-garden"><canvas id="workingPicture" aria-label="The garden you are building"></canvas><div><h3>Your garden right now</h3><p>Save here keeps an extra copy. Open a garden to build on it.</p><small>Save garden keeps your everyday garden. My gardens keeps extra copies.</small></div></div>
+<p id="albumNotice" role="status" aria-live="polite"></p><section id="keepQuestion" hidden aria-label="Replace a garden picture"><h3 id="keepName"></h3><p>The garden here will stay available as an earlier copy.</p><button id="confirmKeep" type="button" class="primary">Keep this garden here</button><button id="cancelKeep" type="button">Keep the old picture</button></section><div id="gardenCards"></div></dialog>
+<script src="../assets/sfx.js"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/celebrate.js"></script><script src="model.js?v=garden-1"></script><script src="art.js?v=garden-1"></script><script src="library.js"></script><script src="library-ui.js"></script><script src="game.js?v=garden-1"></script>
 </body></html>

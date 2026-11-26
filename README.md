@@ -29,6 +29,8 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Kitty Car Wash review guide](docs/kitty-car-wash.md): tactile wash masks, three vehicles, customization, saves, screenshots, and checks.
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 - [Builder production release](docs/builder-production-release-2026-11-23.md): latest garden, original version, preservation, and release verification.
+- [Kitty Builder garden album](docs/kitty-builder-garden-library.md): pictured starters, extra saved gardens, earlier copies, preserved recovery and checks.
+- [Fish Catch production release](docs/fish-catch-production-release-2026-11-26.md): approved live source and verification.
 - [Kitty Builder prototype guide](docs/kitty-builder.md): controls, saving, physics limits, and review evidence.
 
 - [Kitty Builder isometric experiment](docs/kitty-builder-isometric.md): separate trial route, controls, demo, preservation, and scope.
@@ -93,6 +95,8 @@ python tools/run_tests.py bakery_studio
 node tools/test_bakery_model.cjs
 python tools/run_tests.py rescue
 node tools/test_rescue_model.cjs
+python tools/run_tests.py builder_gardens
+node tools/test_builder_gardens_model.cjs
 python tools/run_tests.py builder builder_iso
 node tools/test_builder_model.cjs
 node tools/test_builder_iso_model.cjs
@@ -113,6 +117,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
 | `tower` | Kitty Tower: both modes, stacking, persistence, mobile/tablet/desktop fit, pause, input, reduced motion, Chromium and WebKit |
+| `builder_gardens` | Pictured starters, extra garden copies, earlier-copy opening/Undo, exact legacy saves, recovery, other-tab conflicts, protected/denied/quota data and responsive Chromium/WebKit checks |
 | `builder` | Kitty Builder: construction, support rules, kitty/toy interactions, saving, touch/keyboard, pause, responsive Chromium/WebKit checks |
 | `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |
 | `over` | Older five-game game-over checks; can take several minutes |

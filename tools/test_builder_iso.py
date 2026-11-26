@@ -233,7 +233,7 @@ def run_expansion(b,engine):
 
 def run_stories(b,engine):
     for label,w,h in [('small',375,667),('phone',390,844),('large-phone',430,932),('landscape',844,390),('small-landscape',667,375),('tablet',768,1024),('tablet-landscape',1024,768),('desktop',1440,1000)]:
-        c,p,errors=open_page(b,w,h,legacy=False,modern=True);original=snap(p)['objects']
+        c,p,errors=open_page(b,w,h,legacy=False,modern=True);p.locator('#new').click();p.locator('#example').click();original=snap(p)['objects']
         rec(f'{engine} stories {label} complete supported example',len(original)==36 and {o['z'] for o in original}=={0,1,2})
         rec(f'{engine} stories {label} no automatic save',p.evaluate('k=>localStorage.getItem(k)',KEY) is None)
         rec(f'{engine} stories {label} no horizontal overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
@@ -361,7 +361,7 @@ def run_stairs_hunt(b,engine):
     init='localStorage.setItem('+json.dumps(KEY)+','+json.dumps(fixture)+');'
     c,p,errors=open_page(b,legacy=False,modern=True,init=init);before=snap(p)['objects'];p.locator('#hunt').click();p.locator('#helpPip').click();p.locator('#play').click()
     rec(engine+' earlier version 3 layout and saved bytes remain unchanged',before==json.loads(fixture)['objects'] and snap(p)['objects']==before and p.evaluate('k=>localStorage.getItem(k)',KEY)==fixture);c.close()
-    c,p,errors=open_page(b,legacy=False,modern=True);p.locator('#hunt').click();p.locator('#garden').focus();p.keyboard.press('ArrowRight')
+    c,p,errors=open_page(b,legacy=False,modern=True);p.locator('#new').click();p.locator('#bridgeStarter').click();p.locator('#hunt').click();p.locator('#garden').focus();p.keyboard.press('ArrowRight')
     rec(engine+' keyboard walks to an adjacent connected diamond',snap(p)['simulation']['goal']=='p:i1:0')
     p.wait_for_function("KittyIsometric.snapshot().simulation.cat.state==='idle'",timeout=5000)
     rec(engine+' keyboard follows the adjacent ramp at its real height',snap(p)['simulation']['cat']['x']==1.5 and snap(p)['simulation']['cat']['y']==4.5 and snap(p)['simulation']['cat']['z']==.5)

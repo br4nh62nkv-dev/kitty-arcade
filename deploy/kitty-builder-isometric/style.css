@@ -116,3 +116,41 @@ body.playing .app .garden{display:flex}
   .app .garden>.stage{min-height:180px}
   .app .tray button{min-height:44px}
 }
+
+/* Pictured starter gardens and an independent album of extra creations. */
+.save-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dialog.starter-picker{width:min(860px,calc(100vw - 24px));padding:22px}
+#starterCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+#starterCards .starter-card{margin:0;padding:0 0 12px;overflow:hidden;text-align:left;display:flex;flex-direction:column;min-width:0;border-radius:18px;background:#fffdf5}
+.starter-card canvas{width:100%;height:145px;display:block;pointer-events:none;background:#edf3e4}
+.starter-card strong,.starter-card>span{padding:0 12px}.starter-card strong{font-size:14px;margin:9px 0 3px}.starter-card>span{font-size:11px;line-height:1.4;color:#70667a;font-weight:500}
+#dialog.starter-picker #close{position:sticky;bottom:-17px;z-index:3;display:block;width:100%;margin:8px 0 0;box-shadow:0 -5px 15px #fffcf8}
+#gardenAlbum{width:min(960px,calc(100vw - 24px));padding:0 22px 22px;max-height:calc(100svh - 24px);background:#fffdf6}
+.album-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 14px;background:#fffdf6;position:sticky;top:0;z-index:4;border-bottom:1px solid #e8e0cf}
+.album-header h2{font-size:30px;margin:0;letter-spacing:-.6px}.album-header button{min-width:46px;font-size:26px;padding:0;margin:0;flex:none}.album-header .eyebrow{display:block!important;font-size:9px}
+.working-garden{display:flex;align-items:center;gap:18px;margin:18px 0;padding:12px;background:#f3f4e7;border:1px solid #e1e4cd;border-radius:18px}
+.working-garden canvas{display:block;width:180px;height:115px;flex:none;border-radius:13px;pointer-events:none}.working-garden h3{margin:0 0 7px;font-size:17px}.working-garden p{white-space:normal;font-size:13px;margin:0;line-height:1.5}.working-garden small{display:block;margin-top:7px;max-width:410px;font-size:11px;color:#736881;line-height:1.5}
+#albumNotice{font-size:13px;line-height:1.5;margin:12px 0;color:#675372;min-height:20px}
+#gardenCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.garden-card{border:1px solid #e4dbc7;border-radius:20px;padding:12px;background:linear-gradient(#fff8de,#fffdf5)}
+.garden-card-1{background:linear-gradient(#f9e8ef,#fffdf5)}.garden-card-2{background:linear-gradient(#eee7fb,#fffdf5)}
+.garden-card h3{font-size:16px;margin:3px 0 10px}.garden-picture{display:block;width:100%;height:150px;border-radius:13px;pointer-events:none;background:#f0f2e4}
+.garden-card>p{font-size:12px;color:#72617a;margin:10px 0;line-height:1.4;white-space:normal}
+.garden-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.garden-card-actions button{min-width:0;margin:0;font-size:12px;padding:9px 5px}.garden-card-actions .earlier-copy{grid-column:1/-1;background:transparent;font-size:11px}
+#keepQuestion{border:2px solid #c5acd9;border-radius:17px;padding:14px;background:#f4edf9;margin:12px 0}#keepQuestion h3{font-size:17px;margin:0}#keepQuestion p{white-space:normal;font-size:13px;margin:6px 0}#keepQuestion button{margin-bottom:0}
+.floor-controls [data-level][aria-pressed=true]{border-color:#8b69b7;background:#eee2fa;box-shadow:inset 0 -3px 0 #9a7dbd}
+@media(max-width:680px){
+ #dialog.starter-picker{padding:16px}#starterCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.starter-card canvas{height:115px}
+ .starter-card strong{font-size:12px}.starter-card>span{font-size:10px}.starter-card strong,.starter-card>span{padding:0 9px}
+ #gardenAlbum{padding:0 14px 14px}.album-header{padding:14px 0 12px}.album-header h2{font-size:27px}
+ .working-garden{gap:12px;padding:9px;margin:12px 0}.working-garden canvas{width:110px;height:92px}.working-garden h3{font-size:14px}.working-garden p{font-size:11px}.working-garden small{font-size:10px}
+ #gardenCards{grid-template-columns:1fr;gap:12px}.garden-card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:12px;padding:12px}
+ .garden-card h3{grid-column:1/-1;margin:0 0 10px;font-size:15px}.garden-picture{grid-column:1;grid-row:2/4;height:108px}.garden-card>p{grid-column:2;margin:0 0 8px;font-size:11px}.garden-card-actions{grid-column:2;grid-template-columns:1fr;gap:5px}.garden-card-actions button{min-height:44px;font-size:11px;padding:6px}
+ #albumNotice{font-size:12px}#keepQuestion button{width:100%;margin:7px 0 0}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #gardenAlbum{width:calc(100vw - 24px)}.album-header{padding:10px 0}.album-header h2{font-size:23px}
+ .working-garden{margin:9px 0;padding:6px}.working-garden canvas{width:130px;height:80px}.working-garden small{margin-top:3px}
+ #gardenCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.garden-card{display:block;padding:10px}.garden-picture{height:110px}.garden-card h3{font-size:14px}.garden-card>p{font-size:11px;margin:7px 0}.garden-card-actions{grid-template-columns:1fr}
+ #starterCards{grid-template-columns:repeat(3,minmax(0,1fr))}.starter-card canvas{height:110px}
+}

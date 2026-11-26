@@ -5,7 +5,9 @@ Approved for development on 26 November 2026 after the collection-wide review. T
 ## Released and current review
 
 - Controls/progress [PR #24](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/24) and cozy Feed [PR #25](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/25) are merged and live following express user approval. See the [production release record](controls-feed-production-release-2026-11-26.md).
-- `codex/kitty-fish-catch-refresh` starts from released main `985149a`. It adds a detailed pond, relaxed net catching, fish collections and discoveries, with the original challenges and records preserved. See the [review guide](kitty-fish-catch-refresh.md). PR #26 has been reviewed and approved by the user for production publication on 26 November 2026.
+- `codex/kitty-fish-catch-refresh` starts from released main `985149a`. It adds a detailed pond, relaxed net catching, fish collections and discoveries, with the original challenges and records preserved. See the [review guide](kitty-fish-catch-refresh.md). PR #26 is merged and live following user approval. See the [production record](fish-catch-production-release-2026-11-26.md).
+
+- `codex/kitty-builder-garden-library` starts from released main `98cf956`: pictured starters, independent garden copies with earlier versions, and material/story visibility polish. See the [garden album review guide](kitty-builder-garden-library.md). A second kitty and cooperative toys remain a later Builder phase.
 
 No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are replaced. Older stacked Builder PRs #10–#14 remain open, but their reviewed runtime is already present on current main. Do not retarget, close, reset or merge those PRs as part of this work.
 

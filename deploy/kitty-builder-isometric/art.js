@@ -43,6 +43,18 @@
       this.setView({...this.camera,zoom,panX:0,panY:0});const p=this.project(x,y,z);
       this.setView({...this.camera,panX:this.width/2-p.x,panY:this.height*.6-p.y});
     }
+    frameGarden(objects){
+      const points=[[M.GATE.x,M.GATE.y,0],[M.GATE.x+1,M.GATE.y+1,1.3]];
+      for(const p of objects)for(const cell of M.cells(p)){
+        const z=M.base(p),high=z+(p.type==='tree'?1.8:p.type==='flowers'?.6:1.2);
+        for(const [x,y] of [[cell.x,cell.y],[cell.x+1,cell.y],[cell.x+1,cell.y+1],[cell.x,cell.y+1]])points.push([x,y,z],[x,y,high]);
+      }
+      const bounds=()=>{const p=points.map(v=>this.project(...v));return {left:Math.min(...p.map(q=>q.x)),right:Math.max(...p.map(q=>q.x)),top:Math.min(...p.map(q=>q.y)),bottom:Math.max(...p.map(q=>q.y))};};
+      this.setView({...this.camera,zoom:1,panX:0,panY:0});
+      const box=bounds(),zoom=Math.max(1,Math.min(4,(this.width-32)/Math.max(1,box.right-box.left),(this.height-36)/Math.max(1,box.bottom-box.top)));
+      this.setView({...this.camera,zoom});const framed=bounds();
+      this.setView({...this.camera,panX:this.width/2-(framed.left+framed.right)/2,panY:this.height*.53-(framed.top+framed.bottom)/2});
+    }
     viewProject(x,y,z=0){return {x:this.ox+(x-y)*40*this.scale,y:this.oy+((x+y)*20-z*52)*this.scale};}
     project(x,y,z=0){const v=M.toView(x,y,this.camera.turn);return this.viewProject(v.x,v.y,z);}
     cell(clientX,clientY,z=0){
@@ -177,6 +189,20 @@
       faces.push(this.face(c,[b,d,foot(d),foot(b)],gradient(c,0,this.project(...b).y,0,this.project(...foot(b)).y,[shades[1],shades[2]]),'#55406a35',1));
       faces.push(this.face(c,corners,gradient(c,this.project(...corners[0]).x,this.project(...corners[0]).y,this.project(...d).x,this.project(...d).y,[shades[0],shades[1]]),'#ffffff90',1.5));
       const E=this.project(...e),D=this.project(...d),B=this.project(...b);c.strokeStyle='#fff6df9c';c.lineWidth=2*s;c.lineJoin='round';c.beginPath();c.moveTo(E.x,E.y);c.lineTo(D.x,D.y);c.lineTo(B.x,B.y);c.stroke();
+      // Painted wooden edges and a small story-dot band keep stacked floors distinct.
+      // These details never change the hit faces or the physical surfaces.
+      if(p.type==='block'){
+        this.face(c,[[x+.06,y+.06,z+1.014],[x+.94,y+.06,z+1.014],[x+.94,y+.94,z+1.014],[x+.06,y+.94,z+1.014]],null,'#fff9e898',1.4);
+        const edgeA=this.viewProject(vx,vy+1,z+.045),edgeB=this.viewProject(vx+1,vy+1,z+.045);
+        c.strokeStyle='#5b456449';c.lineWidth=2*s;c.beginPath();c.moveTo(edgeA.x,edgeA.y);c.lineTo(edgeB.x,edgeB.y);c.stroke();
+        for(let i=0;i<=z;i++){const dot=this.viewProject(vx+.5+(i-z/2)*.11,vy+1.003,z+.19);ellipse(c,dot.x,dot.y,1.7*s,1.9*s,'#fff5dcdd');}
+        for(const [a,b] of [[.12,.14],[.87,.85]]){const q=this.project(x+a,y+b,z+1.02);ellipse(c,q.x,q.y,1.6*s,.75*s,'#66516d38');ellipse(c,q.x-.6*s,q.y-.5*s,.65*s,.4*s,'#fff8de');}
+      }
+      if(p.type==='ramp'){
+        const [dx,dy]=M.DIRS[p.rot],px=-dy,py=dx;
+        c.save();polygon(c,corners.map(v=>this.project(...v)));c.clip();c.strokeStyle='#9e6b3030';c.lineWidth=.8*s;
+        for(const side of [-.29,-.12,.16,.32]){c.beginPath();for(let i=0;i<=8;i++){const u=i/8-.5,cx=x+.5+dx*u+px*(side+Math.sin(i*1.8+side)*.01),cy=y+.5+dy*u+py*(side+Math.sin(i*1.8+side)*.01),q=this.project(cx,cy,M.height(node,cx,cy)+.02);if(i)c.lineTo(q.x,q.y);else c.moveTo(q.x,q.y);}c.stroke();}c.restore();
+      }
       if(p.type==='ramp'||(p.type==='slide'&&node.part===0)){
         const [dx,dy]=M.DIRS[p.rot],px=-dy,py=dx;
         c.strokeStyle='#fff0b5';c.lineWidth=3*s;
