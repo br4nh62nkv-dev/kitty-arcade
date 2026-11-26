@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-26 — Bakery ingredients seated inside the bowl (PR follow-up; not deployed)
+
+- Removed the flat preparation layer across the bowl opening. Eight realistic ingredient combinations now rest on the steel bottom, with contact shadows and front-rim occlusion; partial quantities blend in a bounded cache. Pouring streams land in the basin and the whisk sits deeper in the mixture.
+- Retained the existing bowl/art assets, preparation rules, saves, and shared helpers. Added one optimized 225,520-byte local atlas and updated actual review media in `docs/kitty-bakery-refresh.md`. The follow-up passes all 276 studio Chromium/WebKit browser checks; model/save logic is unchanged.
+
+## 2026-11-25 — Cozy Kitty Bakery refresh (PR only; not merged or deployed)
+
+- Added a realistic sunlit bakehouse, detailed pastries in all six frosting colors, reflective tools, ingredient/food textures, four bowl states, raw dough and cake tins. Five local WebP images total 1.68 MB; all existing artwork remains and the original renderer serves as a loading/failure fallback.
+- Added gradual held pouring, two-contact egg cracking, distance-based mixing, individual cupcake filling, cookie rolling/cutting, cake-tin pouring, a golden rising bake, and repeatable kitty taste reactions. Tap/keyboard alternatives and clearly labeled helping shortcuts keep play welcoming.
+- Preserved exact creations, gallery, all decoration controls, optional orders, PNG export, sound/sticker IDs, and unrelated records. Optional bounded activity fields extend version 1 without replacing or migrating existing designs. Added mechanics/browser coverage and actual review media; see `docs/kitty-bakery-refresh.md`. Validation passes 34 model checks and 1,671 browser checks across the new studio, existing Bakery, homepage, Phase 2, and kid-safe suites.
+
 ## 2026-11-24 — Kid-safe touch, Home to All, update banner, and screen-size pass (preview only; not merged or deployed to production)
 
 - Home from any game now returns to the All view; homepage filter chips still work. Updated the tests that expected the old category links.

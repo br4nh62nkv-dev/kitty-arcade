@@ -6,6 +6,7 @@ Usage: python tools/test_kid_safe.py BASE OUTDIR
 import json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from test_support import launch_chromium
 
 BASE = sys.argv[1].rstrip('/') if len(sys.argv) > 1 else 'http://127.0.0.1:8792'
 OUT = Path(sys.argv[2] if len(sys.argv) > 2 else 'review-screens/kid_safe'); OUT.mkdir(parents=True, exist_ok=True)
@@ -40,7 +41,7 @@ GUARDS = r'''() => {
 }'''
 
 def run(engine, pw):
-    browser = getattr(pw, engine).launch(**({'executable_path': '/usr/bin/google-chrome'} if engine == 'chromium' else {}))
+    browser = launch_chromium(pw) if engine == 'chromium' else pw.webkit.launch()
     ctx = browser.new_context(viewport={'width': 1280, 'height': 800}, has_touch=True)
     errors = []
     page = ctx.new_page(); page.on('pageerror', lambda e: errors.append(str(e)))

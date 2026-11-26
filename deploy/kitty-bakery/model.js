@@ -3,9 +3,9 @@
   'use strict';
   const W=600,H=400,MAX_DECS=60,MAX_RECENT=3;
   const RECIPES={
-    cupcake:{name:'Cupcake',frosting:'pink',cx:300,cy:205,rx:160,ry:78,batter:'#f6dfa2'},
-    cookie:{name:'Cookie',frosting:'vanilla',cx:300,cy:230,rx:148,ry:100,batter:'#dba56b'},
-    cake:{name:'Little cake',frosting:'purple',cx:300,cy:205,rx:164,ry:76,batter:'#f0c5a0'}
+    cupcake:{name:'Cupcake',frosting:'pink',cx:300,cy:198,rx:120,ry:65,batter:'#f6dfa2'},
+    cookie:{name:'Cookie',frosting:'vanilla',cx:300,cy:242,rx:148,ry:80,batter:'#dba56b'},
+    cake:{name:'Little cake',frosting:'purple',cx:300,cy:190,rx:135,ry:55,batter:'#f0c5a0'}
   };
   const FROSTINGS={pink:'#fa6daf',vanilla:'#fff0bc',blue:'#62c8f5',purple:'#b181ed',mint:'#62d8ad',chocolate:'#a96340'};
   const TOPPINGS=['sprinkles','berry','star','chip','flower','fish'];
@@ -19,6 +19,10 @@
     {name:'Decorate',hint:'Pick a topping. Tap your treat to decorate!',icon:'decorate'},
     {name:'Serve',hint:'A little treat, made with love.',icon:'serve'}];
   const round=n=>Math.round(n*10000)/10000,clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  const emptyShape=()=>({rolled:0,slots:[0,0,0],fill:0});
+  const fraction=n=>Number.isFinite(n)?round(clamp(n,0,1)):0;
+  const shapeData=v=>({rolled:fraction(v?.rolled),slots:[0,1,2].map(i=>fraction(v?.slots?.[i])),fill:fraction(v?.fill)});
+  const TRAY=[{x:205,y:264},{x:300,y:264},{x:395,y:264}];
   const clone=d=>({...d,decs:d.decs.map(v=>({...v}))});
   function decoration(v){
     if(!v||!TOPPINGS.includes(v.kind)||![v.u,v.v,v.angle,v.scale].every(Number.isFinite)||
@@ -44,7 +48,9 @@
       !Array.isArray(v.recent)||v.recent.length>MAX_RECENT||v.recent.some(d=>!design(d))||
       new Set(v.recent.map(d=>d.id)).size!==v.recent.length)return {status:'invalid'};
     return {status:'loaded',value:{serial:v.serial,mode:v.mode,order:v.order,stage:v.stage,view:v.view,
-      mix:v.mix,ingredients:v.ingredients.slice(),design:design(v.design),recent:v.recent.map(design)}};
+      mix:v.mix,ingredients:v.ingredients.slice(),design:design(v.design),recent:v.recent.map(design),
+      prep:Object.fromEntries(INGREDIENTS.map(id=>[id,v.ingredients.includes(id)?1:fraction(v.prep?.[id])])),
+      shape:v.shape?shapeData(v.shape):v.stage>=2?{rolled:1,slots:[1,1,1],fill:1}:emptyShape()}};
   }
   function bowlPoint(p){return !!p&&[p.x,p.y].every(Number.isFinite)&&((p.x-300)/180)**2+((p.y-250)/105)**2<=1;}
   function crossesBowl(a,b){
@@ -66,6 +72,9 @@
       if(data){Object.assign(this,{...data,design:clone(data.design),recent:data.recent.map(clone),ingredients:data.ingredients.slice()});
         if(this.stage===4&&this.view!=='served')this.stage=3;}
       this.paused=false;this.time=0;this.transition=0;this.baking=false;this.bakeTime=0;this.serving=false;this.serveTime=0;this.events=[];
+      this.prep=data?.prep?{...data.prep}:Object.fromEntries(INGREDIENTS.map(id=>[id,this.ingredients.includes(id)?1:0]));
+      this.shape=data?.shape?shapeData(data.shape):emptyShape();this.activeIngredient=INGREDIENTS.find(id=>!this.ingredients.includes(id))||'flour';
+      this.pouring=false;this.tasteTime=0;
     }
     make(recipe){return {id:'b'+this.serial,recipe,frosting:RECIPES[recipe].frosting,
       customer:CUSTOMERS[(this.serial-1)%CUSTOMERS.length],completed:false,decs:[]};}
@@ -79,24 +88,52 @@
       do{this.serial=this.serial%999999999+1;}while(ids.has('b'+this.serial));
       this.design=this.make(recipe);if(nextOrder)this.order=(this.order+1)%ORDERS.length;
       this.stage=0;this.view='work';this.ingredients=[];this.mix=0;this.baking=false;this.serving=false;this.transition=0;this.bakeTime=0;this.serveTime=0;
+      this.prep={flour:0,egg:0,milk:0};this.shape=emptyShape();this.activeIngredient='flour';this.pouring=false;this.tasteTime=0;
       this.events=['save'];return true;
     }
     chooseMode(mode){if(this.paused||!['free','orders'].includes(mode)||mode===this.mode)return false;this.mode=mode;this.events.push('save');return true;}
     addIngredient(id){
       if(this.paused||this.stage!==0||!INGREDIENTS.includes(id)||this.ingredients.includes(id))return false;
-      this.ingredients.push(id);this.events.push('save');return true;
+      this.ingredients.push(id);if(this.prep)this.prep[id]=1;this.activeIngredient=INGREDIENTS.find(i=>!this.ingredients.includes(i))||id;this.events.push('save');return true;
     }
+    selectIngredient(id){if(this.paused||this.stage!==0||!INGREDIENTS.includes(id)||this.ingredients.includes(id))return false;this.activeIngredient=id;return true;}
+    prepare(id,amount){
+      if(this.paused||this.stage!==0||!INGREDIENTS.includes(id)||this.ingredients.includes(id)||!Number.isFinite(amount)||amount<=0)return false;
+      this.prep[id]=round(Math.min(1,this.prep[id]+Math.min(.5,amount)));
+      if(this.prep[id]>=.9999){this.prep[id]=1;this.addIngredient(id);this.events.push('ingredient');}
+      this.events.push('save');return true;
+    }
+    get shaped(){return this.design.recipe==='cake'?this.shape.fill>=1:this.shape.slots.every(n=>n>=1)&&(this.design.recipe!=='cookie'||this.shape.rolled>=1);}
+    shapeTap(p){
+      if(this.paused||this.stage!==2||this.baking||this.transition>0||p&&(!bowlPoint(p)))return false;
+      if(this.design.recipe==='cookie'&&this.shape.rolled<1)this.shape.rolled=round(Math.min(1,this.shape.rolled+.25));
+      else if(this.design.recipe==='cake')this.shape.fill=round(Math.min(1,this.shape.fill+.25));
+      else{
+        const i=p?TRAY.findIndex(q=>Math.hypot(q.x-p.x,(q.y-p.y)*1.3)<65):this.shape.slots.findIndex(n=>n<1);
+        if(i<0||this.shape.slots[i]>=1)return false;this.shape.slots[i]=1;
+      }
+      this.events.push('save','shape');return true;
+    }
+    shapeStroke(a,b,seconds=0){
+      if(this.paused||this.stage!==2||this.baking||this.transition>0||!Number.isFinite(seconds)||seconds<0||!crossesBowl(a,b)||!bowlPoint(b))return false;
+      if(this.design.recipe==='cookie'&&this.shape.rolled<1){this.shape.rolled=round(Math.min(1,this.shape.rolled+Math.min(.16,Math.hypot(b.x-a.x,b.y-a.y)/550)));}
+      else if(this.design.recipe==='cookie')return false;
+      else if(this.design.recipe==='cake')this.shape.fill=round(Math.min(1,this.shape.fill+clamp(seconds,0,.05)*.85));
+      else{const i=TRAY.findIndex(q=>Math.hypot(q.x-b.x,(q.y-b.y)*1.3)<65);if(i<0)return false;this.shape.slots[i]=round(Math.min(1,this.shape.slots[i]+clamp(seconds,0,.05)*1.2));}
+      this.events.push('save');return true;
+    }
+    taste(){if(this.paused||this.view!=='served'||this.tasteTime>0)return false;this.tasteTime=1.8;this.events.push('taste');return true;}
     stir(a,b){
       if(this.paused||this.stage!==1||this.transition>0||!crossesBowl(a,b))return false;
-      const distance=Math.hypot(b.x-a.x,b.y-a.y);if(distance<.5)return false;this.mix=round(clamp(this.mix+Math.min(.16,Math.max(.035,distance/500)),0,1));this.events.push('save');return true;
+      const distance=Math.hypot(b.x-a.x,b.y-a.y);if(distance<.5)return false;this.mix=round(clamp(this.mix+Math.min(.16,distance/2200),0,1));this.events.push('save');return true;
     }
     mixTap(){if(this.paused||this.stage!==1||this.transition>0)return false;this.mix=round(Math.min(1,this.mix+.2));this.events.push('save');return true;}
     next(){
       if(this.paused||this.transition>0||this.serving||this.view==='served')return false;
-      if(this.stage===0){this.ingredients=INGREDIENTS.slice();this.stage=1;}
+      if(this.stage===0){this.ingredients=INGREDIENTS.slice();this.prep={flour:1,egg:1,milk:1};this.stage=1;}
       else if(this.stage===1){this.mix=1;this.stage=2;}
       else if(this.stage===2){
-        if(!this.baking){this.baking=true;this.bakeTime=0;}
+        if(!this.baking){this.shape={rolled:1,slots:[1,1,1],fill:1};this.baking=true;this.bakeTime=0;}
         else{this.baking=false;this.stage=3;}
       }else if(this.stage===3){this.stage=4;this.serving=true;this.serveTime=0;}
       else return false;
@@ -127,13 +164,14 @@
     advance(seconds,reduced=false){
       if(this.paused||!Number.isFinite(seconds)||seconds<=0)return;
       const dt=Math.min(.05,seconds);this.time+=dt;this.transition=Math.max(0,this.transition-dt);
-      if(this.baking){this.bakeTime+=dt;if(this.bakeTime>=(reduced?.3:2.4)-1e-8){this.baking=false;this.stage=3;this.transition=0;this.events.push('save','baked');}}
+      this.tasteTime=Math.max(0,this.tasteTime-dt);
+      if(this.baking){this.bakeTime+=dt;if(this.bakeTime>=(reduced?.3:5)-1e-8){this.baking=false;this.stage=3;this.transition=0;this.events.push('save','baked');}}
       if(this.serving){this.serveTime+=dt;if(this.serveTime>=(reduced?.2:.9)-1e-8){this.serving=false;this.view='served';if(!this.design.completed)this.events.push('first');this.design.completed=true;this.archive();this.events.push('served','save');}}
     }
     save(){return {version:1,serial:this.serial,mode:this.mode,order:this.order,stage:this.stage,view:this.view,
-      ingredients:this.ingredients.slice(),mix:this.mix,design:clone(this.design),recent:this.recent.map(clone)};}
+      ingredients:this.ingredients.slice(),mix:this.mix,design:clone(this.design),recent:this.recent.map(clone),prep:{...this.prep},shape:shapeData(this.shape)};}
   }
   const api={W,H,MAX_DECS,MAX_RECENT,RECIPES,FROSTINGS,TOPPINGS,INGREDIENTS,CUSTOMERS,ORDERS,STAGES,
-    clamp,clone,decoration,design,read,bowlPoint,crossesBowl,point,onTreat,Game};
+    clamp,clone,decoration,design,read,bowlPoint,crossesBowl,point,onTreat,TRAY,Game};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.KittyBakeryModel=api;
 })(typeof window!=='undefined'?window:globalThis);
