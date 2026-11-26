@@ -55,4 +55,4 @@ The model suite covers swept contact, generous taps, empty-water behavior, pause
 | Original Phase 1 / Phase 2 regressions | 303/303 and 242/242 |
 | Homepage | 382/382 |
 
-Chromium and WebKit cover all eight phone/tablet/desktop sizes listed in the [validation record](kitty-fish-catch-validation.json). Pond and site-safety checks were rerun after the final localized save, keyboard-observation and viewport-guard fixes. Original challenge assertions remain intact. Physical iPhone/iPad Safari, audio and child playtesting remain additional checks. This feature branch is for review; no Fish Catch changes have been deployed.
+Chromium and WebKit cover all eight phone/tablet/desktop sizes listed in the [validation record](kitty-fish-catch-validation.json). Pond and site-safety checks were rerun after the final localized save, keyboard-observation and viewport-guard fixes. Original challenge assertions remain intact. Physical iPhone/iPad Safari, audio and child playtesting remain additional checks. The user approved production publication on 26 November 2026. This guide records the reviewed implementation and its checks; production verification is recorded separately.

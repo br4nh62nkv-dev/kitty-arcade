@@ -69,7 +69,7 @@
     "deploy/kitty-catch/assets/pond-garden.webp": "081cabc7620df657a0fcf24360d5ff601b0005b01a3190f74e5b02ac8ff8de71",
     "deploy/assets/home.js": "65ff92b2968902cd7e9bc4096833667b0c4ac8d6e00721e17c2aeb18fbf59a9e"
   },
-  "deployment": "Fish Catch feature has not been merged or deployed. Approved controls/Feed production source remains 985149af1cef3f5e8c4a92670839ab66beae956e.",
+  "deployment": "User approved production publication on 2026-11-26. Reviewed game hashes remain unchanged; the release separately updates deploy/version.json. Exact merged source will be identified in Cloudflare Pages deployment metadata.",
   "limitations": [
     "Physical iPhone/iPad Safari, actual audio playback and child playtesting were not performed."
   ]
