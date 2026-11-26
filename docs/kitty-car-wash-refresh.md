@@ -26,7 +26,7 @@ The existing `carwash` catalog ID, `/kitty-car-wash/` route, Create category, Ho
 
 `kittyarcade-kitty-car-wash-v1` remains **version 1**, with its original stage numbers, marks, styles, completion flags and up to three garage designs. Optional fields add `soapTool`, `foamMarks`, `finishTool`, `paintBase`, `paintMarks`, and a bounded `spot: {x,y}` for the current/garage decal. Each coverage mask is a 1,250-character hex bitset, not a picture or gesture history. The largest tested three-design record with all masks remains below the existing **6,000-character** reader cap.
 
-Original saves without additions retain their exact partial scrub marks, paint, wheels, decal and garage. They default to the existing sponge/decorating behavior with a finished paint coat. Invalid optional additions normalize independently of otherwise valid old data. Coverage is restricted to the original vehicle surfaces. Fields and garage copies are validated and bounded; rejected points cannot affect decals. Saves debounce and flush on contact end, cancellation, pause, hide and departure. Newer schemas stay protected; denied/full storage keeps the game playable. No unrelated key or cache is cleared or migrated.
+Original saves without additions retain their exact partial scrub marks, paint, wheels, decal and garage. They default to the existing sponge/decorating behavior with a finished paint coat. Invalid optional additions normalize independently of otherwise valid old data. Wash progress follows compact cells sampled from the actual sprites. Every painted cell from the original vehicle surfaces is also retained verbatim when loading old records. Fields and garage copies are validated and bounded; rejected points cannot affect decals. Saves debounce and flush on contact end, cancellation, pause, hide and departure. Newer schemas stay protected; denied/full storage keeps the game playable. No unrelated key or cache is cleared or migrated.
 
 The preservation audit retains **all 194 previous runtime paths**: 189 remain byte-identical; only four Car Wash implementation files and its cover registration change. Seven new runtime files bring the package to 201. Shared helpers, existing artwork, cache rules and the release marker are unchanged.
 
@@ -34,25 +34,36 @@ The preservation audit retains **all 194 previous runtime paths**: 189 remain by
 
 ```sh
 node tools/test_car_wash_model.cjs
-python tools/run_tests.py car_wash car_wash_studio homepage phase2 kid_safe
+python tools/run_tests.py car_wash car_wash_studio car_wash_outline homepage phase2 kid_safe
 ```
 
 All selected checks pass:
 
 | Checks | Passing |
 | --- | ---: |
-| Car Wash model | 34/34 |
+| Car Wash model | 36/36 |
 | Existing Car Wash browser regression | 556/556 |
 | New studio browser suite | 482/482 |
+| Exact sprite-outline browser suite | 388/388 |
 | Homepage | 382/382 |
 | Phase 2 shared navigation and stickers | 239/239 |
 | Kid-safe touch, Home and update behavior | 110/110 |
 
-That is **1,769 passing browser checks**, plus 34 model checks. Node syntax, Python compilation and Git whitespace checks also pass. The existing browser assertions remain, with explicit sponge/tab selection for the new flow. The new WebKit drag assertion measures accuracy in CSS pixels because that engine quantizes mouse coordinates; saved positions and subsequent reloads still compare exactly. Missing-image fallback is exercised in both engines. No baseline failures remain.
+The latest focused pass covers **1,426 Car Wash browser checks**, plus **36 model checks**. The 731 shared-suite checks above passed before this outline follow-up; their runtime files are unchanged. Node syntax, Python compilation and Git whitespace checks also pass. The existing browser assertions remain, with explicit sponge/tab selection for the new flow. The new WebKit drag assertion measures accuracy in CSS pixels because that engine quantizes mouse coordinates; saved positions and subsequent reloads still compare exactly. Missing-image fallback is exercised in both engines. No baseline failures remain.
 
-Both Car Wash suites cover Chromium and WebKit at 375×667, 390×844, 430×932, 844×390, 667×375, 768×1024, 1024×768, and 1440×1000. They use real mouse strokes, touchscreen taps, and a Chromium touch hold, and inspect rendered contact-mask pixels as well as saved coverage. Coverage includes independent foam/dirt, gradual held tools, exact partial reloads, old records, paint locality, decal dragging, PNG downloads, reaction repeatability, pause/rotation/cancellation, layout and targets, notices, garage replay, sound/stickers/Home, storage failures, future-record preservation, missing assets and script errors.
+The original Car Wash and studio suites cover Chromium and WebKit at 375×667, 390×844, 430×932, 844×390, 667×375, 768×1024, 1024×768, and 1440×1000. They use real mouse strokes, touchscreen taps, and a Chromium touch hold, and inspect rendered contact-mask pixels as well as saved coverage. Coverage includes independent foam/dirt, gradual held tools, exact partial reloads, old records, paint locality, decal dragging, PNG downloads, reaction repeatability, pause/rotation/cancellation, layout and targets, notices, garage replay, sound/stickers/Home, storage failures, future-record preservation, missing assets and script errors.
 
 Physical iPhone/iPad Safari, older-device performance, real-device sound/download behavior, and unassisted child playtesting remain to be reviewed before release. Browser emulation does not establish hardware compatibility.
+
+## November 26 outline correction
+
+Dirt, wet mud, foam and water film now take their exact full-resolution alpha mask from the **displayed vehicle sprite in its current paint color**, using the same crop, scale and position as the car. Removed the additional clipping against the older illustrated body polygon and wheel circles. This restores the actual mirrors, bumpers, sills, wheel arches and tire edges without spreading coatings into the background. The mask cache includes paint color so revisiting a saved recolored vehicle also matches correctly.
+
+The existing 100×50 coverage grid now samples the union of the six real sprite footprints per vehicle. This makes the newly covered lower panels and tire edges washable, foamable and persistable. Existing painted cells remain bit-for-bit intact, including legacy cells outside the new visible footprint; only cells in the sampled sprite footprint contribute to the meter. The storage key, version, bitset dimensions and size cap are unchanged. `python tools/update_car_wash_surfaces.py` regenerates these small static cell masks from the production sprite positioning; runtime play gains no dependencies or asset requests.
+
+The new `car_wash_outline` suite compares every mask pixel against all eighteen rendered vehicle/color variants in Chromium and WebKit, verifies no coating outside the car or missing opaque body pixels across all six wash layers, and reloads scrub/foam/polish at newly restored edges. Actual phone and desktop touch/reload checks cover all three cars. All **388/388 outline checks** and **36/36 model checks** pass. The existing Car Wash suite also passes **556/556**, and the studio suite **482/482**, for **1,426 passing Car Wash browser checks** in this follow-up. Earlier shared-suite results above remain unchanged; this follow-up changes no shared runtime code.
+
+Updated gameplay captures below show the corrected outlines. Additional actual views: [muddy truck](kitty-car-wash-refresh-media/outline-truck-dirt.webp), [foamy truck](kitty-car-wash-refresh-media/outline-truck-foam.webp), [muddy van](kitty-car-wash-refresh-media/outline-van-dirt.webp), [van foam on a phone](kitty-car-wash-refresh-media/outline-phone-van-foam.webp).
 
 ## Actual review media
 

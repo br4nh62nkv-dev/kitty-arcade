@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-26 — Car Wash coating outlines (PR #22 follow-up; not merged or deployed)
+
+- Dirt, wet mud, foam and water film now use the exact displayed car sprite alpha in every vehicle/color combination. Removed obsolete body/wheel clipping so coatings reach the real mirrors, bumpers, lower panels and tire edges without extending into the background.
+- Updated compact coverage cells from the actual artwork so restored edges wash, foam and save correctly. Every old painted cell remains intact; no schema, key, dimensions or size-cap changes. Added pixel and edge-reload regression checks for all eighteen sprites in Chromium/WebKit and updated actual review media. The follow-up passes 36 model checks and 1,426 Car Wash browser checks (556 existing, 482 studio, 388 exact-outline).
+
 ## 2026-11-26 — Car Wash sunlit studio refresh (PR only; not merged or deployed)
 
 - Added a realistic glass-roof wash bay, eighteen glossy vehicle/color sprites, detailed tools and material textures, a subtle floor reflection, pictured controls, and a matching cover. Five local WebP assets add 1.68 MB; all earlier art and the original loading/failure renderer remain.

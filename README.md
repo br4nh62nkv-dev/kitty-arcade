@@ -71,7 +71,7 @@ python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
 node tools/test_tower_model.cjs
-python tools/run_tests.py car_wash car_wash_studio
+python tools/run_tests.py car_wash car_wash_studio car_wash_outline
 node tools/test_car_wash_model.cjs
 python tools/run_tests.py balloon_pop
 python tools/run_tests.py balloon_motion
@@ -106,6 +106,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `bakery_studio` | Gradual pouring and partial saves, two-contact egg cracking, cupcake filling, cookie rolling/cutting, cake pouring, taste reactions, legacy creations, and responsive Chromium/WebKit |
 | `balloon_motion` | Visible rise, weave/tilt, moving-target alignment, held-touch assistance, Calm/Floating, reduced motion, and long idle recycling in Chromium/WebKit |
 | `balloon_pop` | Immediate free popping, pictured color/shape/count challenges, input/cancellation, records, pause/replay, reduced motion, and responsive Chromium/WebKit |
+| `car_wash_outline` | Pixel comparisons for all eighteen vehicle/color sprites, exact coating outlines, restored-edge washing and saved progress |
 | `car_wash_studio` | Held hose/foam/paint, independent contact masks, legacy saves, movable decals, PNG downloads, reactions, and eight-size Chromium/WebKit review |
 | `car_wash` | Pointer-driven wet/scrub/rinse/polish masks, customization, persistence, pause, replay, storage failures, and mobile/desktop Chromium/WebKit |
 | `builder_iso` | Optional independent isometric Builder trial: surface traversal, editing, isolated saves, pause, touch/keyboard, phone/tablet/desktop Chromium/WebKit |
