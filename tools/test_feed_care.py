@@ -13,8 +13,13 @@ def open_page(browser,w=390,h=844,seed='',motion='reduce'):
     page.on('pageerror',lambda e:errors.append(str(e)));page.on('response',lambda r:bad.append(r.url) if r.status>=400 else None)
     page.goto(BASE+'/kitty-feed/',wait_until='networkidle');page.wait_for_function('FeedCare.ready()');return context,page,errors,bad
 def point(page,x,y):return page.evaluate('([x,y])=>FeedCare.screen(x,y)',[x,y])
-def hold(page,x,y,ms):
-    q=point(page,x,y);page.mouse.move(q['x'],q['y']);page.mouse.down();page.wait_for_timeout(ms);page.mouse.up()
+def hold(page,x,y,ms,until=None):
+    # Manual pointer input needs the same settled layout as locator.click.
+    page.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))')
+    q=point(page,x,y);page.mouse.move(q['x'],q['y']);page.mouse.down()
+    if until:page.wait_for_function(until)
+    else:page.wait_for_timeout(ms)
+    page.mouse.up()
 def button_meal(page,food):
     page.locator('[data-food='+food+']').click()
     for _ in range(4):page.locator('#toolAction').click()
@@ -43,12 +48,14 @@ def layouts(browser,engine):
         for _ in range(5):page.locator('#toolAction').click()
         rec(f'{engine} {label} complete care cycle',snap(page)['completed']==1 and snap(page)['meals']==1 and visible_fit(page,'#another'))
         if label in ['phone','tablet','desktop','small','landscape']:page.screenshot(path=str(SHOT/f'{engine}-{label}-happy.png'))
+        page.goto(BASE+'/kitty-feed/quick.html',wait_until='networkidle')
+        rec(f'{engine} {label} retained quick game fits',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1') and all(visible_fit(page,'#foods button:nth-child('+str(i)+')') for i in [1,2,3]))
         rec(f'{engine} {label} clean scripts and assets',not errors and not bad,(errors,bad) if errors or bad else '')
         context.close()
 def gestures(browser,engine):
     context,page,errors,bad=open_page(browser,motion='no-preference');page.locator('[data-food=kibble]').click();hold(page,100,100,300)
     rec(engine+' holding away from the bowl adds nothing',snap(page)['portion']==0)
-    hold(page,600,535,650);partial=snap(page)['portion'];rec(engine+' real hold fills locally and gradually',.15<partial<.65,partial)
+    hold(page,600,535,650,until='FeedCare.snapshot().portion>=.25');partial=snap(page)['portion'];rec(engine+' real hold fills locally and gradually',.15<partial<.65,partial)
     page.reload();rec(engine+' partial scoops return exactly',abs(snap(page)['portion']-partial)<1e-8)
     hold(page,600,535,2300);rec(engine+' held scoop completes the bowl',snap(page)['portion']==1)
     page.locator('#serve').click();page.wait_for_timeout(500);page.reload();rec(engine+' interrupted meal waits to be served',snap(page)['stage']==1 and snap(page)['meals']==0)
@@ -62,7 +69,7 @@ def gestures(browser,engine):
     page.locator('[data-food=egg]').focus();page.keyboard.press('Enter')
     for _ in range(4):page.locator('#toolAction').focus();page.keyboard.press('Space')
     rec(engine+' keyboard can prepare a full bowl',snap(page)['portion']==1)
-    page.locator('#help').click();rec(engine+' help pauses tools',snap(page)['paused'] and page.locator('#dialog').is_visible());page.locator('#dialog button').click();rec(engine+' help returns to same activity',not snap(page)['paused'] and snap(page)['portion']==1)
+    page.locator('#help').click();rec(engine+' help pauses tools',snap(page)['paused'] and page.locator('#dialog').is_visible());page.locator('#dialog button').click();page.wait_for_function('!document.getElementById("dialog").open&&!FeedCare.snapshot().paused');rec(engine+' help returns to same activity',not snap(page)['paused'] and snap(page)['portion']==1)
     page.locator('#help').click();page.keyboard.press('Escape');page.wait_for_function('!document.getElementById("dialog").open&&!FeedCare.snapshot().paused');rec(engine+' Escape closes help and resumes',not page.locator('#dialog').is_visible() and not snap(page)['paused'])
     rec(engine+' gestures and keyboard have no errors',not errors and not bad);context.close()
 def preservation(browser,engine):

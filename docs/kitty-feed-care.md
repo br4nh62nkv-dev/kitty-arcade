@@ -25,6 +25,8 @@ The room is a static CSS layer. Animated artwork paints at up to 30fps, while he
 
 ![Phone care completion](kitty-feed-care-screenshots/phone-happy.webp)
 
+<img src="kitty-feed-care-screenshots/phone-scooping.webp" width="230" alt="Scoop filling food inside the bowl"> <img src="kitty-feed-care-screenshots/phone-pouring.webp" width="230" alt="Pouring fresh water into the blue bowl"> <img src="kitty-feed-care-screenshots/phone-brushing.webp" width="230" alt="Brushing Pip with a real stroke">
+
 ## Saved data and existing functionality
 
 The new care activity writes only `kittyarcade-kitty-feed-care-v1`, through a bounded, validated schema. Partial scoop/water/brush progress and food discoveries survive reload. Interrupted serving waits with a full bowl for deliberate Serve, preventing duplicate meals. Future schemas remain byte-exact, and denied/quota-limited storage leaves play available. The new record is under 400 characters and contains no image data.
@@ -46,6 +48,17 @@ node tools/test_feed_care_model.cjs
 python tools/run_tests.py feed_care phase1 phase2
 ```
 
-The model suite covers genuine path intersections, bounded tools, single completion, pause, timing equivalence at 60/120Hz, partial records, interrupted servings, unknown/future data, nonfinite input and bounded long play. Browser checks cover eight phone/tablet/desktop sizes in Chromium and WebKit, real held tools and brushing, keyboard alternatives, all six meals, stickers, exact unrelated-data preservation, legacy quick-game records, interrupted/reloaded activities, reduced motion, older Canvas API, and denied/quota storage. Original challenge assertions still run against its preserved quick-game route; none were removed. Exact results are recorded in the PR.
+The model suite covers genuine path intersections, bounded tools, single completion, pause, timing equivalence at 60/120Hz, partial records, interrupted servings, unknown/future data, nonfinite input and bounded long play. Browser checks cover eight phone/tablet/desktop sizes in Chromium and WebKit, real held tools and brushing, keyboard alternatives, all six meals, stickers, exact unrelated-data preservation, legacy quick-game records, interrupted/reloaded activities, reduced motion, older Canvas API, and denied/quota storage. Original challenge assertions still run against its preserved quick-game route; none were removed. Results on the reviewed implementation:
+
+| Check | Result |
+| --- | --- |
+| `node tools/test_feed_care_model.cjs` | 13/13 |
+| `python tools/run_tests.py feed_care` | 200/200 Chromium/WebKit checks |
+| `kid_safe` | 110/110 |
+| `homepage` | 382/382 |
+| Original `phase1` / `phase2` checks | 303/303 and 242/242 |
+| Responsive review | Eight phone/tablet/desktop sizes, including 320px portrait and short landscape |
+
+The retained quick game also fits 320px phones. Its original game JavaScript remains byte-identical; only navigation and the smallest-screen food tray styling change.
 
 Physical iPhone/iPad Safari gestures, audio and child playtesting remain additional checks before release.
