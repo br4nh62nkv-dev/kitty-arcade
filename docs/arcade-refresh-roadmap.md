@@ -4,8 +4,8 @@ Approved for development on 26 November 2026 after the collection-wide review. T
 
 ## Work in progress
 
-- `codex/arcade-controls-and-progress`: Pong rally persistence; comfortable Color Kitty, Where’s Kitty and Maze controls; Builder Play layout and recovery copies; fair Maze route records; faster Racing replays. This is the first review batch, not the completion of the entire roadmap.
-- `codex/kitty-feed-refresh`: a separate Feed the Kitty care activity, realistic setting and kitten poses, gradual scooping and pouring, actual brushing, and the original quick challenge retained.
+- `codex/arcade-controls-and-progress`: [PR #24](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/24) covers Pong rally persistence; comfortable Color Kitty, Where’s Kitty and Maze controls; Builder Play layout and recovery copies; fair Maze route records; faster Racing replays. This is the first review batch, not the completion of the entire roadmap.
+- `codex/kitty-feed-refresh`: [PR #25](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/25) is ready for review: realistic setting and kitten poses, gradual scooping/pouring, actual brushing, preserved quick challenge, 200 care checks and 13 model checks passed.
 
 Both start independently from main `f704996`. Do not merge one branch into another just to combine their README/test-runner edits. Resolve those small overlaps during an approved integration. No game artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are replaced; the first batch touches their current main toolbar sizing only. Older stacked Builder PRs #10–#14 remain open, but their reviewed runtime is already present on current main. Do not retarget, close, reset or merge those PRs as part of this work.
 
@@ -286,4 +286,3 @@ Graphics: Keep its existing artwork and straightforward side view. Limit changes
 Gameplay: Retain the route and saved gardens as a simpler option. Direct major new construction features toward the isometric Builder, with a clearly named link if both versions are offered to children.
 
 Preserve: Original route, independent storage key, existing playgrounds, and original kitten/toy behavior.
-

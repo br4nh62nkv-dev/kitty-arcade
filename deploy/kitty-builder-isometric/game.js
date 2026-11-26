@@ -71,7 +71,13 @@
     for(const selector of ['.tools','.palette','.floor-controls'])document.querySelector(selector).hidden=!!sim;
     const active=ghost||editor.objects.find(p=>p.id===selected),type=tool||active?.type;
     $('toolNote').textContent=type==='yarn'?'Place up to three yarn balls on grass or a flat roof. Play my hunt follows your trail. Surprise hunt keeps the random game.':type==='stairs'?'Choose stairs height 1, 2, or 3. Preview, then Place. Each ramp and block can be edited later.':type==='slide'?'Climb the ladder, then slide down! The arrow shows the ride. Leave both landings clear.':type==='trampoline'?'A trampoline for Pip! Leave room above for a bounce.':M.isBridge({type})?'The dots mark the bridge ends. Put a block or platform just beyond each end.':type==='ramp'?'Paw = low end. Flag = high end. Pip climbs along the arrow. Turn piece changes the slope.':type==='platform'?'A big raised deck! Ramps reach the top. Kitties can walk underneath.':type==='tree'?'Plant a shady tree. Pip walks around its marked patch.':type==='flowers'?'A colorful flower bed. Pip can walk through it.':type==='block'?'Blocks look the same from every side. Use the arrows to aim, then Place.':'Tap a piece to preview a move. Arrows help you aim. Done confirms it.';
-    controls();recompute();paint();
+    controls();recompute();
+    const rect=$('garden').getBoundingClientRect();
+    if(Math.abs(rect.width-art.width)>.5||Math.abs(rect.height-art.height)>.5){
+      art.resize();
+      if(ghost&&!looking)focusPiece(ghost,art.camera.zoom);
+    }
+    paint();
   }
   function changed(error,message,before){
     if(error){say(error);sound('tap');refresh();return false;}
@@ -274,7 +280,7 @@
     const dirs={ArrowRight:[1,0],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowUp:[0,-1]},d=dirs[e.key];
     if(d&&(ghost||selected)&&!looking){e.preventDefault();nudge(...d);}
   });
-  function resize(){cancelGesture();art.resize();if(sim&&following)art.focus(sim.cat.x,sim.cat.y,sim.cat.z,art.camera.zoom);controls();paint();}
+  function resize(){cancelGesture();art.resize();if(sim&&following)art.focus(sim.cat.x,sim.cat.y,sim.cat.z,art.camera.zoom);else if(!sim&&!looking){const active=ghost||editor.objects.find(p=>p.id===selected);if(active)focusPiece(active,art.camera.zoom);}controls();paint();}
   new ResizeObserver(resize).observe($('garden'));
   window.addEventListener('blur',cancelGesture);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelGesture();keepRecovery();}});window.addEventListener('pagehide',keepRecovery);
   function frame(now){
