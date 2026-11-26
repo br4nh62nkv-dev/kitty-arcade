@@ -530,16 +530,17 @@ def run_garden(b,engine):
     rec(engine+' fading eases out and back without changing simulation',.18<smooth['b']<smooth['a']<1 and smooth['c']>smooth['b'] and smooth['modelUnchanged'],smooth)
     rec(engine+' garden renderer introduces no script or asset errors',not errors,errors);c.close()
 
+selected_engine=os.environ.get('KITTY_ISO_ENGINE','both')
+phases={'base':run,'expansion':run_expansion,'stories':run_stories,'stairs_hunt':run_stairs_hunt,'playground':run_playground,'garden':run_garden}
+selected_phases=os.environ.get('KITTY_ISO_PHASES',','.join(phases)).split(',')
+if selected_engine not in ('both','chromium','webkit') or any(name not in phases for name in selected_phases):
+    raise ValueError('Choose KITTY_ISO_ENGINE=both/chromium/webkit and KITTY_ISO_PHASES from '+','.join(phases))
 with sync_playwright() as p:
     for name,launch in [('chromium',lambda:launch_chromium(p)),('webkit',p.webkit.launch)]:
+        if selected_engine not in ('both',name):continue
         b=launch()
         try:
-            run(b,name)
-            run_expansion(b,name)
-            run_stories(b,name)
-            run_stairs_hunt(b,name)
-            run_playground(b,name)
-            run_garden(b,name)
+            for phase in selected_phases:phases[phase](b,name)
             if name=='chromium' and os.environ.get('KITTY_ISO_CAPTURE_DEMO')=='1':capture_demo(b)
         finally:b.close()
 print(f'{sum(results)}/{len(results)} checks passed',flush=True)

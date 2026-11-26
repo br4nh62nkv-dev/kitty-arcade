@@ -19,19 +19,27 @@ with sync_playwright() as p:
       pg.locator('#overlay button',has_text='Start').click()
       cv=pg.locator('#game');box=cv.bounding_box()
       for i in range(25):
+        if pg.locator('#overlay').is_visible():break
         if vp=='phone':
           x=box['x']+box['width']*(0.2+0.6*((i%5)/4));y=box['y']+box['height']*(0.5 if g!='classic-maze' else 0.6)
           if g in('classic-blocks','classic-maze'):
             pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move(x+(40 if i%2 else -40),y+(0 if i%3 else 40),steps=4);pg.mouse.up()
-            if i%4==0: cv.tap(position={'x':box['width']/2,'y':box['height']/2})
+            if i%4==0: pg.touchscreen.tap(box['x']+box['width']/2,box['y']+box['height']/2)
           else:
-            cv.tap(position={'x':box['width']*((i%5)/4*0.8+0.1),'y':box['height']*0.8})
+            pg.touchscreen.tap(box['x']+box['width']*((i%5)/4*0.8+0.1),box['y']+box['height']*0.8)
             pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move(x+60,y,steps=5);pg.mouse.up()
         else:
           k=keys[i%len(keys)];pg.keyboard.down(k);pg.wait_for_timeout(120);pg.keyboard.up(k)
         pg.wait_for_timeout(80)
       st=pg.evaluate("document.getElementById('score').textContent")
       pg.screenshot(path=f'{OUT}/{g}-{vp}-play.png')
+      if pg.locator('#overlay').is_visible():
+        # A real round may finish during these inputs. Restart it before the
+        # independent pause check instead of tapping through a game-over dialog.
+        replay=pg.get_by_role('button',name='Play Again',exact=True)
+        if replay.is_visible():replay.click()
+        else:pg.get_by_role('button',name='Resume',exact=True).click()
+        if pg.locator('#overlay').is_visible():fail.append(g+' round restart')
       pg.locator('#pause').click();pg.wait_for_timeout(150)
       paused='Paused' in pg.locator('#overlay').inner_text()
       pg.screenshot(path=f'{OUT}/{g}-{vp}-paused.png')

@@ -24,7 +24,10 @@
   class Renderer{
     constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d');this.scale=1;this.ox=0;this.oy=0;this.hits=[];this.camera={turn:0,zoom:1,panX:0,panY:0};this.sprites=new Map();this.spriteBytes=0;this.spriteView='';this.simRef=null;this.fades=new Map();this.fadeTargets=new Set();this.fadeAt=0;this.sceneMode='';}
     resize(){
-      const r=this.canvas.getBoundingClientRect();this.width=r.width;this.height=r.height;this.dpr=Math.min(devicePixelRatio||1,2);
+      const r=this.canvas.getBoundingClientRect();this.width=r.width;this.height=r.height;
+      // A full-width Retina desktop must not allocate huge copies for every frame.
+      // Keep phone detail, with a bounded two-million-pixel bitmap on larger screens.
+      this.dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(2000000/Math.max(1,r.width*r.height)));
       this.canvas.width=Math.round(r.width*this.dpr);this.canvas.height=Math.round(r.height*this.dpr);
       if(!this.background)this.background=document.createElement('canvas');this.background.width=this.canvas.width;this.background.height=this.canvas.height;
       this.setView(this.camera);

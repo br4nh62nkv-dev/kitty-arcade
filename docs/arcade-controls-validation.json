@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-26",
+  "full_builder_source": "a4434c3510d7d60d9e8199948d11ef5150ae24bf",
+  "complete_builder": {
+    "chromium": {
+      "passed": 981,
+      "total": 981
+    },
+    "webkit": {
+      "passed": 981,
+      "total": 981
+    }
+  },
+  "final_recovery_followup": {
+    "passed": 184,
+    "total": 184,
+    "files": {
+      "deploy/kitty-builder-isometric/game.js": "3b286c3df338389404ceb5c28416f7e351065a182eebd4f739121d4ca3d77a2c",
+      "deploy/kitty-builder-isometric/index.html": "a1f895530043e7514b2bc5ac3aab065ad163acd76cb2dbba3596c707bc786033",
+      "tools/test_arcade_progress.py": "3f83e5bfe573cde2c7746597f58cdf9e4ad60777d35d87bf87506fbf8b09fdb1"
+    }
+  },
+  "other_checks": {
+    "builder_model": 79,
+    "pong_rally_scenarios": 6,
+    "racing_offline": 10,
+    "phase1": 303,
+    "phase2": 239,
+    "classic_smoke": "passed desktop and phone"
+  },
+  "merged": false,
+  "deployed": false,
+  "real_devices_tested": false
+}
