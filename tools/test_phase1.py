@@ -93,7 +93,7 @@ def test_maze(page, label, start=True):
 
 
 def test_feed(page):
-    page.goto(BASE + '/kitty-feed/index.html', wait_until='domcontentloaded')
+    page.goto(BASE + '/kitty-feed/quick.html', wait_until='domcontentloaded')
     page.wait_for_timeout(250)
     info = page.evaluate(
         """() => {
@@ -328,7 +328,7 @@ def main():
         test_maze(page, 'phone390')
         page.screenshot(path=str(SHOT / 'after-maze-phone.png'))
         test_feed(page)
-        page.goto(BASE + '/kitty-feed/index.html', wait_until='domcontentloaded')
+        page.goto(BASE + '/kitty-feed/quick.html', wait_until='domcontentloaded')
         page.wait_for_timeout(300)
         page.screenshot(path=str(SHOT / 'after-feed-phone.png'))
         test_memory(page)
@@ -374,7 +374,7 @@ def main():
         # ---- Desktop regression for every touched game ----
         ctx, page, errs = new_page(browser, 1280, 800, mobile=False)
         regression(page, '/kitty-maze/index.html', 'desk maze', ['nav a', '#newGame'])
-        regression(page, '/kitty-feed/index.html', 'desk feed', ['#foods', 'nav a'])
+        regression(page, '/kitty-feed/quick.html', 'desk feed', ['#foods', 'nav a'])
         regression(page, '/kitty-memory/index.html', 'desk memory', ['#pick', '.lvl', 'nav a'])
         regression(page, '/kitty-catch/index.html', 'desk catch', ['#modeA', '#modeB', 'nav a'])
         regression(page, '/kitty-dressup/index.html', 'desk dressup', ['#surprise', '#clear', '#done', 'nav a'])
