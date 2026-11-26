@@ -1,224 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<title>Feed the Kitty</title>
-<link rel="stylesheet" href="../assets/kitty-ui.css">
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100svh;background:radial-gradient(circle at 20% 10%,#d4f8e8 0,transparent 40%),radial-gradient(circle at 80% 80%,#fff0d0 0,transparent 40%),#f0fff8;font-family:var(--ka-font,ui-rounded,system-ui,sans-serif);display:flex;justify-content:center;padding:12px;color:#0b3d32}
-.app{width:min(100%,480px);display:flex;flex-direction:column;gap:12px;align-items:center}
-nav{align-self:stretch}
-h1{color:#00b894;font-size:clamp(28px,6vw,36px)}
-.kitty-area{width:200px;height:200px;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 0 #55efc4;position:relative}
-.kitty-area img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-.kitty-area.bump img{animation:bump .35s}
-.kitty-area.purr img{animation:purr .55s ease-in-out}
-.kitty-area.hop img{animation:hop .4s ease-out}
-.kitty-area.shake img{animation:shake .35s ease-in-out}
-@keyframes bump{50%{transform:scale(1.06)}}
-@keyframes purr{0%,100%{transform:scale(1)}40%{transform:scale(1.05) rotate(-2deg)}70%{transform:scale(1.03) rotate(2deg)}}
-@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
-@keyframes shake{20%,60%{transform:translateX(-2px)}40%,80%{transform:translateX(2px)}}
-.mood.minus{color:#b8873a}
-.mood{position:absolute;bottom:-10px;font-size:22px;font-weight:900;background:#fff;padding:4px 12px;border-radius:20px;white-space:nowrap}
-.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
-.food{background:#fff;border:3px solid #b8f2e6;border-radius:18px;padding:12px 8px 10px;text-align:center;cursor:pointer;box-shadow:0 4px 0 #55efc4;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;min-height:132px}
-.food .pic{height:80px;display:flex;align-items:center;justify-content:center}
-.food .pic svg{width:80px;height:80px;display:block}
-.food .fname{font-size:14px;font-weight:800;color:#0b6b54;line-height:1.2}
-.food:disabled{opacity:.55;cursor:default;transform:none}
-.food:active:not(:disabled){transform:translateY(3px)}
-.hud{font-weight:800;background:#fff;padding:10px 18px;border-radius:16px;text-align:center;width:100%}
-.hud .best{display:block;font-size:13px;color:#0b6b54;margin-top:4px;font-weight:800}
-.overlay{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:20;flex-direction:column}
-.overlay.show{display:flex}
-.cele{background:#fff;border-radius:24px;padding:16px;text-align:center;width:min(90%,360px)}
-.cele canvas{width:100%;height:220px;background:#1553a6;border-radius:16px}
-.cele p{font-weight:700;color:#0b3d32}
-.btn{background:#55efc4;color:#2d3436;border:0;border-radius:14px;padding:14px 24px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #00b894;cursor:pointer;margin-top:10px;font-family:inherit;min-height:44px}
-</style>
-<style>
-/* Screen-size pass (Nov 2026): kitty on the left, food on the right when the screen is wide. */
-@media (orientation:landscape) and (min-aspect-ratio:5/4){
-  html,body{height:100%;overflow:hidden}
-  body{height:100svh;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-  .app{width:min(100%,1500px);height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
-    grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"nav nav" "title foods" "kitty foods" "hud foods";column-gap:28px;row-gap:10px;align-items:center;justify-items:center}
-  nav{grid-area:nav;justify-self:stretch}
-  h1{grid-area:title;margin:0}
-  .kitty-area{grid-area:kitty;width:clamp(130px,calc(100svh - 250px),440px);height:clamp(130px,calc(100svh - 250px),440px)}
-  .hud{grid-area:hud;max-width:440px}
-  .foods{grid-area:foods;align-self:center}
-}
-@media (orientation:landscape) and (min-aspect-ratio:5/4) and (max-height:520px){
-  .app{row-gap:6px;column-gap:16px}
-  h1{font-size:22px}
-  .hud{padding:6px 12px}
-  .foods{gap:8px}
-  .food{min-height:112px;padding:8px 6px}
-  .food .pic{height:62px}.food .pic svg{width:62px;height:62px}
-}
-@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:760px){
-  h1{font-size:46px}
-  .mood{font-size:30px;padding:6px 18px}
-  .hud{font-size:22px;padding:14px 22px}.hud .best{font-size:17px}
-  .foods{gap:20px}
-  .food{min-height:200px;border-radius:24px}
-  .food .pic{height:120px}.food .pic svg{width:120px;height:120px}
-  .food .fname{font-size:20px}
-}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#789c80"><meta name="description" content="Make a little meal for Pip. Scoop, serve, pour fresh water, and brush your kitten in a cozy pretend feeding nook.">
+<title>Feed the Kitty | Kitty Arcade</title>
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../assets/kitty-ui.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-<nav class="ka-nav"><a class="ka-home" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
-<h1>Feed the Kitty</h1>
-<div class="kitty-area">
-<img id="kittyFace" src="assets/kitty-hungry.webp" alt="Hungry kitty" width="200" height="200">
-<div class="mood" id="mood">Hungry!</div>
+<main class="app">
+<nav class="ka-nav" aria-label="Game controls"><a class="ka-home" href="../index.html">Kitty Arcade</a><div class="nav-actions"><button type="button" data-sfx-toggle></button><button type="button" id="pause">Pause</button><button type="button" id="help" aria-label="How to care for Pip">?</button></div></nav>
+<header class="heading"><div><p class="eyebrow">LITTLE MEALS. BIG PURRS.</p><h1>Feed the Kitty</h1></div><span class="badge">Pip’s cozy corner</span></header>
+<div class="modebar"><div class="modes" role="group" aria-label="Feeding mode"><button type="button" id="requests" aria-pressed="true">Picture meals</button><button type="button" id="free" aria-pressed="false">Free play</button></div><a class="quick-link" href="quick.html">Quick game</a></div>
+<section class="workspace" aria-label="Pip’s feeding nook">
+<div class="scene">
+<ol class="steps" aria-label="Kitten care steps"><li data-step="0"><span data-icon="choose"></span><b>Choose</b></li><li data-step="1"><span data-icon="scoop"></span><b>Scoop</b></li><li data-step="2"><span data-icon="serve"></span><b>Serve</b></li><li data-step="3"><span data-icon="water"></span><b>Water</b></li><li data-step="4"><span data-icon="brush"></span><b>Brush</b></li></ol>
+<div class="viewport"><canvas id="nook" width="960" height="700" tabindex="0" aria-label="Pip’s feeding nook. Hold over the food bowl to scoop, hold over the water bowl to pour, and stroke Pip to brush. The big tool button also works." aria-describedby="hint"></canvas><div class="request-card" id="requestCard"><canvas id="requestPicture" width="90" height="70" aria-hidden="true"></canvas><span><small>Pip would love</small><strong id="requestName">Cat food</strong></span></div><div id="pauseScreen" hidden><strong>A little cozy break</strong><button type="button" id="resume" class="primary">Resume</button></div><div id="happyBanner" hidden><span data-icon="heart"></span><strong>One happy little kitty!</strong></div></div>
+<div class="scene-status"><span id="hint" role="status" aria-live="polite">Choose something tasty for Pip.</span><div id="meter" role="progressbar" aria-label="This care step" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill"></i></div></div>
 </div>
-<div class="hud">Happy points: <strong id="points">0</strong> / 5
-<span class="best" id="bestLine">Best: none yet</span>
-</div>
-<div class="foods" id="foods" data-nosfx></div>
-</div>
-<div class="overlay" id="win">
-<div class="cele">
-<canvas id="cele" width="300" height="220"></canvas>
-<h2>Full & Happy!</h2>
-<p id="winText">Your kitty is purring with joy!</p>
-<button class="btn" id="again">Feed Again</button>
-</div>
-</div>
-<script src="../assets/sfx.js"></script>
-<script src="../assets/celebrate.js"></script>
-<script src="../games.js"></script>
-<script src="../assets/kitty-ui.js"></script>
-<script src="../assets/stickers.js"></script>
-<script>
-(()=>{
-
-const FOOD={
-fish:`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="70" rx="22" ry="5" fill="#000" opacity=".08"/><path d="M14 42c2-14 16-24 32-18 10 4 16 14 14 24-2 12-16 20-30 14-10-4-16-12-16-20z" fill="#6eb4d4" stroke="#2d5f78" stroke-width="1.8"/><path d="M22 36c6-8 18-10 28-4" fill="none" stroke="#d7f3ff" stroke-width="2.2" stroke-linecap="round"/><path d="M58 36l16-10v22L58 46z" fill="#4f92b0" stroke="#2d5f78" stroke-width="1.6" stroke-linejoin="round"/><circle cx="28" cy="38" r="3.2" fill="#1d3340"/><circle cx="27.2" cy="37.2" r="1" fill="#fff"/><path d="M24 48c4 3 10 4 16 2" fill="none" stroke="#2d5f78" stroke-width="1.4" stroke-linecap="round"/></svg>`,
-chicken:`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="72" rx="22" ry="5" fill="#000" opacity=".08"/><path d="M36 14c4-2 10-2 12 4 2 4 0 8-4 10l-6 2c-2-6 0-12-2-16z" fill="#f3e4c8" stroke="#8a6a3c" stroke-width="1.6" stroke-linejoin="round"/><circle cx="48" cy="18" r="5.2" fill="#f3e4c8" stroke="#8a6a3c" stroke-width="1.6"/><circle cx="40" cy="16" r="4.4" fill="#f7ead4" stroke="#8a6a3c" stroke-width="1.5"/><path d="M34 28c-10 4-18 16-14 28 4 12 22 18 30 8 8-8 8-22-2-30-4-4-8-6-14-6z" fill="#e8a04a" stroke="#8a4e18" stroke-width="1.8"/><path d="M30 36c8-8 18-6 22 4" fill="none" stroke="#ffe2b0" stroke-width="2.2" stroke-linecap="round"/><path d="M28 50c6 4 16 6 24 0" fill="none" stroke="#c47a28" stroke-width="1.3" stroke-linecap="round"/></svg>`,
-egg:`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="71" rx="22" ry="5" fill="#000" opacity=".08"/><ellipse cx="40" cy="46" rx="26" ry="20" fill="#f6efe3" stroke="#b08950" stroke-width="1.8"/><ellipse cx="40" cy="46" rx="20" ry="14" fill="#fff"/><circle cx="40" cy="46" r="10" fill="#f0c43a" stroke="#c99014" stroke-width="1.2"/><ellipse cx="37" cy="42" rx="3.2" ry="2.2" fill="#fff3c2"/></svg>`,
-kibble:`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="72" rx="24" ry="5" fill="#000" opacity=".08"/><ellipse cx="40" cy="58" rx="28" ry="12" fill="#d9c4a0" stroke="#6a5340" stroke-width="1.8"/><path d="M12 58c0-16 12-28 28-28s28 12 28 28" fill="#f4efe6" stroke="#6a5340" stroke-width="1.8"/><ellipse cx="40" cy="38" rx="22" ry="8" fill="#efe6d8" stroke="#6a5340" stroke-width="1.5"/><ellipse cx="40" cy="40" rx="17" ry="6" fill="#8a5a32"/><g fill="#6b3f18" stroke="#4a2a10" stroke-width=".8"><ellipse cx="30" cy="44" rx="4.2" ry="3"/><ellipse cx="40" cy="46" rx="4.6" ry="3.1"/><ellipse cx="50" cy="44" rx="4" ry="2.9"/><ellipse cx="35" cy="50" rx="3.6" ry="2.6"/><ellipse cx="46" cy="50" rx="3.8" ry="2.7"/><path d="M33 41c2-3 6-3 8 0l-4 5z" fill="#5a3314"/></g><path d="M18 54c8 4 36 4 44 0" fill="none" stroke="#cbb79a" stroke-width="2" opacity=".7"/></svg>`,
-turkey:`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="72" rx="22" ry="5" fill="#000" opacity=".08"/><path d="M20 50c2-16 14-28 30-24 10 3 16 14 14 24-4 16-22 24-34 16-8-5-12-12-10-16z" fill="#c46a3a" stroke="#7a3a1c" stroke-width="1.8"/><path d="M28 42c8-10 22-10 28 2" fill="none" stroke="#f0c19a" stroke-width="2.2" stroke-linecap="round"/><path d="M48 30c8-8 18-6 18 6 0 6-4 8-8 8" fill="#d9844a" stroke="#7a3a1c" stroke-width="1.5"/><path d="M20 52c10 8 26 10 38 4" fill="none" stroke="#8a4522" stroke-width="1.4"/><path d="M34 58l6 14 8-14" fill="#e8b48a" stroke="#7a3a1c" stroke-width="1.4" stroke-linejoin="round"/><path d="M18 54c-6 2-10 8-8 12 6 0 12-4 14-8z" fill="#e8b48a" stroke="#7a3a1c" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
-shrimp:`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="71" rx="22" ry="5" fill="#000" opacity=".08"/><path d="M20 50c0-16 14-28 30-24 10 3 18 14 14 24-6 14-26 16-34 6-4-5-8-6-10-6z" fill="#f08a6c" stroke="#a14430" stroke-width="1.8"/><path d="M28 44c8-8 20-8 26 2" fill="none" stroke="#ffd0c0" stroke-width="2" stroke-linecap="round"/><path d="M54 30c6-8 16-6 16 4" fill="none" stroke="#a14430" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="40" r="2.4" fill="#3d1c16"/><circle cx="29.4" cy="39.4" r=".8" fill="#fff"/><path d="M22 52c6 2 8 6 8 10M28 54c6 2 8 6 7 10M34 55c6 2 8 5 6 9" fill="none" stroke="#a14430" stroke-width="1.5" stroke-linecap="round"/><path d="M44 36c4 0 8 4 8 8" fill="none" stroke="#c45a40" stroke-width="1.3"/></svg>`,
-onion:`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="73" rx="22" ry="4.5" fill="#000" opacity=".08"/><g stroke="#b89558" stroke-width="1.35" fill="none" stroke-linecap="round"><path d="M31 64c-2 5-5 8-8 10"/><path d="M35 65c-1 5-3 8-4 11"/><path d="M40 66c0 5 0 8 0 11"/><path d="M45 65c1 5 3 8 4 11"/><path d="M49 64c2 5 5 8 8 10"/><path d="M37 65c0 4-1 7-1 9"/><path d="M43 65c0 4 1 7 1 9"/></g><path d="M40 14c-3 3-6 9-7 16-10 3-17 14-17 28 0 12 9 20 24 20s24-8 24-20c0-14-7-25-17-28-1-7-4-13-7-16z" fill="#e2a24c" stroke="#8a4e14" stroke-width="1.8"/><path d="M40 14c-3 3-6 9-7 16-10 3-17 14-17 28 0 12 9 20 24 20s24-8 24-20c0-14-7-25-17-28-1-7-4-13-7-16z" fill="#f3c56a" opacity=".35"/><path d="M23 50c5 16 29 16 34 0" fill="none" stroke="#c47a2c" stroke-width="1.5" opacity=".85"/><path d="M22 42c6 20 30 20 36 0" fill="none" stroke="#c47a2c" stroke-width="1.35" opacity=".7"/><path d="M25 34c4 8 6 22 4 30" fill="none" stroke="#be7428" stroke-width="1.2" opacity=".55"/><path d="M55 34c-4 8-6 22-4 30" fill="none" stroke="#be7428" stroke-width="1.2" opacity=".55"/><path d="M40 22c-1.5 12-2 26-1 40" fill="none" stroke="#a85e18" stroke-width="1.15" opacity=".45"/><ellipse cx="30" cy="42" rx="6" ry="11" fill="#ffe9b4" opacity=".45"/><path d="M33 26c-8 1-11 7-9 10 3-1 10-3 13-7z" fill="#f0c878" stroke="#8a4e14" stroke-width="1.2" stroke-linejoin="round"/><path d="M36 16c-3-9-10-13-11-12 1 3 5 9 8 14z" fill="#5aa03c" stroke="#2f6a1e" stroke-width="1.3" stroke-linejoin="round"/><path d="M40 14c1-11 6-16 10-16 0 3-2 10-4 16z" fill="#6bb24a" stroke="#2f6a1e" stroke-width="1.3" stroke-linejoin="round"/><path d="M43 17c4-8 12-10 13-8-2 3-6 9-9 13z" fill="#4e9434" stroke="#2f6a1e" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
-chocolate:`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="71" rx="22" ry="5" fill="#000" opacity=".08"/><g transform="rotate(-8 40 42)"><rect x="16" y="22" width="48" height="36" rx="5" fill="#5a2e1a" stroke="#2a140c" stroke-width="1.8"/><path d="M16 34h48M16 46h48M32 22v36M48 22v36" stroke="#2a140c" stroke-width="1.5"/><rect x="19" y="25" width="10" height="6" rx="1" fill="#8a5233" opacity=".45"/><rect x="35" y="37" width="10" height="6" rx="1" fill="#8a5233" opacity=".35"/></g></svg>`,
-grapes:`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="71" rx="22" ry="5" fill="#000" opacity=".08"/><path d="M44 12c2 8 0 14-6 18" fill="none" stroke="#3d7a3a" stroke-width="2.2" stroke-linecap="round"/><path d="M40 16c6-2 12 2 10 8" fill="#5ea34e" stroke="#3d7a3a" stroke-width="1.2"/><g stroke="#4a2068" stroke-width="1"><circle cx="32" cy="36" r="8" fill="#7b3ea0"/><circle cx="46" cy="36" r="8" fill="#8a4bb3"/><circle cx="39" cy="46" r="8" fill="#6c338f"/><circle cx="26" cy="48" r="7.5" fill="#7b3ea0"/><circle cx="52" cy="48" r="7.5" fill="#8a4bb3"/><circle cx="34" cy="58" r="7" fill="#6c338f"/><circle cx="46" cy="58" r="7" fill="#7b3ea0"/></g><circle cx="30" cy="33" r="1.6" fill="#e8c8ff" opacity=".8"/></svg>`
-};
-
-const FOODS=[
-  {id:'fish',name:'Fish',good:true},
-  {id:'chicken',name:'Chicken',good:true},
-  {id:'egg',name:'Cooked egg',good:true},
-  {id:'kibble',name:'Cat food',good:true},
-  {id:'turkey',name:'Turkey',good:true},
-  {id:'shrimp',name:'Shrimp',good:true},
-  {id:'onion',name:'Onion',good:false},
-  {id:'chocolate',name:'Chocolate',good:false},
-  {id:'grapes',name:'Grapes',good:false}
-];
-const BEST_W='kittyFeed_best_wrongs', BEST_T='kittyFeed_best_time';
-const YUM=['Yum!','So good!','Nom nom!','Purr!','More please!'];
-const YUM_ANIM=['bump','purr','hop'];
-const NOPE=['No thanks','Maybe later','Not for kitties'];
-let points=0,won=false,wrongs=0,startedAt=0,dancer=null,dealt=[];
-const SFX=n=>{if(window.KittySFX)KittySFX.play(n);};
-const atlas=new Image();atlas.src='../assets/kitty-celebrations-v4.png';
-const FACES={hungry:['assets/kitty-hungry.webp','Hungry kitty'],yum:['assets/kitty-yum.webp','Happy kitty licking its lips'],yuck:['assets/kitty-yuck.webp','Kitty making a gentle no-thanks face']};
-Object.values(FACES).forEach(f=>{const i=new Image();i.src=f[0];});
-let faceTimer=0;
-function setFace(k,anim){const el=document.getElementById('kittyFace');el.src=FACES[k][0];el.alt=FACES[k][1];const area=el.parentNode;area.classList.remove('bump','shake','purr','hop');if(anim){void area.offsetWidth;area.classList.add(anim);}}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function loadBest(){
-  try{return {wrongs:localStorage.getItem(BEST_W)==null?null:+localStorage.getItem(BEST_W), time:localStorage.getItem(BEST_T)==null?null:+localStorage.getItem(BEST_T)};}
-  catch(e){return {wrongs:null,time:null};}
-}
-function showBest(){
-  const b=loadBest();const el=document.getElementById('bestLine');
-  if(b.wrongs==null){el.textContent='Best: none yet';return;}
-  const t=b.time!=null?(' in '+Math.max(1,Math.round(b.time))+'s'):'';
-  el.textContent='Best: '+b.wrongs+' miss'+(b.wrongs===1?'':'es')+t;
-}
-function saveBest(){
-  const secs=(performance.now()-startedAt)/1000;
-  const b=loadBest();
-  const better=b.wrongs==null||wrongs<b.wrongs||(wrongs===b.wrongs&&(b.time==null||secs<b.time));
-  if(better){
-    try{localStorage.setItem(BEST_W,String(wrongs));localStorage.setItem(BEST_T,String(secs));}catch(e){}
-    if(window.KittyStickers)KittyStickers.award('feed-perfect'.replace('perfect', wrongs===0?'perfect':'first-win'));
-    if(b.wrongs!=null&&window.KittyStickers){/* new best beyond first */ ;}
-    showBest();
-    return true;
-  }
-  showBest();
-  return false;
-}
-function deal(){
-  const good=FOODS.filter(f=>f.good);
-  const must=good[Math.floor(Math.random()*good.length)];
-  const rest=shuffle(FOODS.filter(f=>f!==must));
-  dealt=shuffle([must,rest[0],rest[1]]);
-  const foods=document.getElementById('foods');
-  foods.innerHTML='';
-  dealt.forEach(f=>{
-    const b=document.createElement('button');
-    b.className='food';b.type='button';b.disabled=won;
-    b.setAttribute('aria-label',f.name);
-    b.innerHTML='<span class="pic">'+(FOOD[f.id]||'')+'</span><span class="fname">'+f.name+'</span>';
-    b.onclick=()=>feed(f);
-    foods.appendChild(b);
-  });
-}
-function feed(f){
-  if(won)return;
-  if(!startedAt)startedAt=performance.now();
-  if(f.good){
-    points=Math.min(5,points+1);document.getElementById('points').textContent=points;
-    SFX('good');
-    clearTimeout(faceTimer);setFace('yum',YUM_ANIM[Math.floor(Math.random()*YUM_ANIM.length)]);
-    document.getElementById('mood').classList.remove('minus');
-    document.getElementById('mood').textContent=YUM[Math.floor(Math.random()*YUM.length)];
-    if(points>=5){won=true;points=5;document.getElementById('points').textContent=5;document.querySelectorAll('.food').forEach(b=>b.disabled=true);const isNew=saveBest();if(window.KittyStickers){KittyStickers.award('feed-first-win');if(wrongs===0)KittyStickers.award('feed-perfect');}setTimeout(showWin,400);return;}
-    else setTimeout(()=>SFX('meow'),160);
-  }else{
-    wrongs++;
-    const lost=points>0;
-    points=Math.max(0,points-1);document.getElementById('points').textContent=points;
-    setFace('yuck','shake');SFX('oops');
-    const mood=document.getElementById('mood');
-    mood.textContent=NOPE[Math.floor(Math.random()*NOPE.length)]+(lost?', -1':'');mood.classList.add('minus');
-    clearTimeout(faceTimer);
-    faceTimer=setTimeout(()=>{setFace('hungry');mood.classList.remove('minus');mood.textContent='Hungry!';},800);
-  }
-  if(!won)deal();
-}
-function showWin(){
-  const b=loadBest();
-  const secs=Math.max(1,Math.round((performance.now()-startedAt)/1000));
-  document.getElementById('winText').textContent='Your kitty is purring with joy! '+wrongs+' miss'+(wrongs===1?'':'es')+' in '+secs+'s.';
-  document.getElementById('win').classList.add('show');
-  const cv=document.getElementById('cele'),r=cv.getBoundingClientRect();
-  if(dancer)dancer.stop();
-  if(window.KittyCelebrate)dancer=KittyCelebrate.celebrate({canvas:cv,around:cv,atlas,col:Math.floor(Math.random()*4),width:r.width||300,height:r.height||200}).dancer;
-}
-function start(){
-  points=0;won=false;wrongs=0;startedAt=0;document.getElementById('points').textContent=0;
-  document.getElementById('win').classList.remove('show');
-  if(dancer)dancer.stop();if(window.KittyCelebrate)KittyCelebrate.stop();
-  clearTimeout(faceTimer);setFace('hungry');
-  document.getElementById('mood').classList.remove('minus');document.getElementById('mood').textContent='Hungry!';
-  showBest();deal();
-}
-document.getElementById('again').onclick=start;
-start();
-window.__kittyFeed={getPoints:()=>points,isWon:()=>won,getWrongs:()=>wrongs,feed,FOODS,deal,getDealt:()=>dealt.slice(),start,loadBest,ART:FOOD};
-})();
-</script>
+<aside class="controls" aria-label="Food and care tools">
+<div class="food-heading"><div><p class="eyebrow">MADE WITH KINDNESS</p><h2 id="toolsTitle">A little meal for Pip</h2></div><span id="mealCount" aria-label="Meals shared">0 meals</span></div>
+<div id="foods" class="foods" role="group" aria-label="Choose a food"></div>
+<div id="toolPanel" hidden><div id="toolPicture" class="tool-picture" aria-hidden="true"></div><strong id="toolName">A little scoop</strong><p id="toolHint">Hold over the bowl, or tap below.</p><button type="button" id="toolAction" class="tool-action"><span id="toolActionIcon"></span><b id="toolActionLabel">Add a scoop</b></button></div>
+<button type="button" id="serve" class="primary" hidden><span data-icon="serve"></span>Serve Pip</button>
+<div id="eatingNotice" class="eating-notice" hidden><span data-icon="heart"></span><strong>Nom nom…</strong><span>Pip is enjoying your meal.</span></div>
+<div id="happyTools" class="happy-tools" hidden><span data-icon="heart"></span><strong>Thank you, kind friend!</strong><span id="happyCopy">A tasty meal, fresh water, and a lovely brush.</span><button type="button" id="another" class="primary">Care for Pip again</button></div>
+<footer><span id="saveNote" role="status">Your cozy moments are saved in this browser.</span><span class="collection" id="collection">A little kindness goes a long way.</span></footer>
+</aside>
+</section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><form method="dialog"><h2 id="dialogTitle">A little care for Pip</h2><div class="help-pictures"><span data-icon="scoop"></span><span data-icon="water"></span><span data-icon="brush"></span></div><p>Choose a food. Hold the scoop over the big bowl, then tap Serve Pip. Next, pour water into the blue bowl and stroke Pip with the brush.</p><p>The big tool button helps with every step. Picture meals show an idea; Pip happily enjoys any food in the tray. There is no timer or lost progress.</p><p>Keyboard: Tab to a tool, then Enter or Space. P or Escape pauses. Quick game keeps the original food-choice challenge and its records.</p><button class="primary" value="close">Let’s care for Pip</button></form></dialog>
+<script src="../games.js"></script><script src="../assets/sfx.js" data-autotap="off"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/stickers.js"></script><script src="../assets/celebrate.js"></script><script src="model.js"></script><script src="art.js"></script><script src="game.js"></script>
 </body>
 </html>

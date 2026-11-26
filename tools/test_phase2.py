@@ -62,7 +62,7 @@ def main():
 
         # ---- Feed: 9 foods, 3 choices, at least one good, no emoji, lock, best ----
         ctx, page, errs, bad = new_page(browser, 390, 844, True)
-        page.goto(BASE + '/kitty-feed/', wait_until='domcontentloaded')
+        page.goto(BASE + '/kitty-feed/quick.html', wait_until='domcontentloaded')
         page.wait_for_timeout(300)
         info = page.evaluate('''() => {
           const F=window.__kittyFeed;
@@ -95,7 +95,7 @@ def main():
 
         # ---- Stickers: award + persist + homepage ----
         ctx, page, errs, bad = new_page(browser, 390, 844, True)
-        page.goto(BASE + '/kitty-feed/', wait_until='domcontentloaded')
+        page.goto(BASE + '/kitty-feed/quick.html', wait_until='domcontentloaded')
         page.evaluate('''() => { const F=window.__kittyFeed; F.start(); const g=F.FOODS.filter(f=>f.good)[0]; for(let i=0;i<5;i++) F.feed(g); }''')
         page.wait_for_timeout(200)
         has = page.evaluate("() => !!(window.KittyStickers && KittyStickers.has('feed-first-win') && KittyStickers.has('feed-perfect'))")

@@ -13,6 +13,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - `tools/`: browser checks and page/art helper scripts.
 - [AGENTS.md](AGENTS.md): contribution and approval rules.
 - [docs/saved-data.md](docs/saved-data.md): existing device storage contracts.
+- [Feed the Kitty cozy-care refresh](docs/kitty-feed-care.md): hands-on meals, kitten care, preserved quick game, artwork, and checks.
 - [Kitty Rescue review guide](docs/kitty-rescue.md): twelve draw-a-path scenes, directional kittens, bridges, safe retries, progress, media, and checks.
 - [Bakery production release](docs/bakery-production-release-2026-11-24.md): approved live release and verification.
 - [Kitty Bakery review guide](docs/kitty-bakery.md): baking, individual decorations, recent creations, PNG export, screenshots, and checks.
@@ -70,6 +71,8 @@ Run selected suites, or include the older Classic checks:
 python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
+python tools/run_tests.py feed_care
+node tools/test_feed_care_model.cjs
 node tools/test_tower_model.cjs
 python tools/run_tests.py car_wash car_wash_studio car_wash_outline
 node tools/test_car_wash_model.cjs
@@ -93,6 +96,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | Suite | Coverage |
 | --- | --- |
 | `phase1` | Earlier gameplay fixes, phone/landscape fit, touch target sizes, pause, and Memory restart regression |
+| `feed_care` | Cozy Feed: six meals, genuine held scoop/jug and brush gestures, tap/keyboard alternatives, pause, partial saves, legacy quick-game records, stickers, storage failures, and eight-size Chromium/WebKit review |
 | `phase2` | Shared features, homepage, saved data, stickers, and broader game checks |
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
