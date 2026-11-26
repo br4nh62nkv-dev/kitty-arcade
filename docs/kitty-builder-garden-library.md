@@ -1,6 +1,6 @@
 # Kitty Builder: pictured starters and My gardens
 
-New builders now begin with the small playground: short steps, a slide and a trampoline. The camera frames that little creation so children can see what to try. Existing saved gardens and recovered edits load exactly as before. New garden shows actual rendered pictures of the playground, a flower trail, a little bridge, the existing stairs starter and the full three-story example.
+New builders now begin with the small playground: short steps, a slide and a trampoline. The camera frames that little creation so children can see what to try. The full 12-by-12 garden remains available; Fit brings the whole garden back. Existing saved gardens and recovered edits load exactly as before. New garden shows actual rendered pictures of the playground, a flower trail, a little bridge, the existing stairs starter and the full three-story example.
 
 ## Play and keep creations
 
@@ -51,6 +51,27 @@ KITTY_ISO_ENGINE=webkit python tools/run_tests.py builder_iso
 
 Model checks cover independent copies, exact legacy bytes, cancellation/conflict decisions, protected future data, bounded storage, valid starters and reachable yarn. Browser checks exercise eight phone/tablet/desktop sizes, all five pictured choices, native save/open/replace/cancel controls, earlier-copy Undo, recovery reload, exact primary/backup preservation, unknown game records, other tabs, and denied/quota/future storage. Existing advanced tests explicitly choose their three-story or bridge fixture from New garden now that fresh visits start with the playground; their assertions remain intact.
 
-Final screenshots and validation results are recorded after review. Physical iPhone/iPad Safari, sound playback and child playtesting remain additional checks. This feature is for review; merging or publishing requires separate approval.
+## Screenshots and checks
+
+![Three independently saved gardens](kitty-builder-garden-library-screenshots/desktop-album.webp)
+
+![The pictured starter chooser](kitty-builder-garden-library-screenshots/desktop-starters.webp)
+
+<img src="kitty-builder-garden-library-screenshots/phone-playground.webp" width="240" alt="The small playground framed on a phone"> <img src="kitty-builder-garden-library-screenshots/phone-album.webp" width="240" alt="Extra saved garden pictures on a phone"> <img src="kitty-builder-garden-library-screenshots/phone-flower-hunt.webp" width="240" alt="Pip exploring a flower trail with editing controls hidden">
+
+![Three stories with painted edges and story dots](kitty-builder-garden-library-screenshots/desktop-stories.webp)
+
+| Check | Passed |
+| --- | --- |
+| Garden album model | 17/17 |
+| Existing construction/physics model | 79/79 |
+| New starter/album browser checks | 262/262 |
+| Complete maintained Builder suite, Chromium | 981/981 |
+| Complete maintained Builder suite, WebKit | 981/981 |
+| Homepage and original-version navigation | 88/88 |
+| Controls and saved-garden recovery | 184/184 |
+| Site input guards | 110/110 |
+
+Both complete legacy runs include every maintained phase. New album checks cover eight sizes, including 320px portrait; legacy checks additionally cover tablet landscape. Final checks include actual touch on saved pictures, the large empty-picture save control, and rapid dialog transitions. The [validation record](kitty-builder-garden-library-validation.json) records runtime hashes and scope. The construction model and every runtime file outside the isometric Builder remain byte-identical to the base main. Physical iPhone/iPad Safari, sound playback and child playtesting remain additional checks. This feature is for review; merging or publishing requires separate approval.
 
 The later Builder phase can build on these reliable saves with a second kitty and cooperative toys.

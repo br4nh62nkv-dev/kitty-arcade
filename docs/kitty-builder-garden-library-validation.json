@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-26",
+  "implementation_commit": "81cb58167a58468055339cf64d0f62371ddf1be8",
+  "base_main": "98cf9561f1302be1b114c6bcd7642f5e5468e690",
+  "checks": {
+    "node tools/test_builder_gardens_model.cjs": "17/17",
+    "node tools/test_builder_iso_model.cjs": "79/79",
+    "python tools/run_tests.py builder_gardens": "262/262",
+    "KITTY_ISO_ENGINE=chromium python tools/run_tests.py builder_iso": "981/981 (all six phases)",
+    "KITTY_ISO_ENGINE=webkit python tools/run_tests.py builder_iso": "981/981 (all six phases)",
+    "python tools/run_tests.py builder_release": "88/88",
+    "python tools/run_tests.py arcade_progress": "184/184",
+    "python tools/run_tests.py kid_safe": "110/110"
+  },
+  "browsers": [
+    "Chromium",
+    "WebKit"
+  ],
+  "album_viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      375,
+      667
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      667,
+      375
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      1000
+    ]
+  ],
+  "legacy_additional_viewport": [
+    1024,
+    768
+  ],
+  "preservation": {
+    "physics_model_byte_identical_to_main": true,
+    "runtime_outside_isometric_builder_byte_identical_to_main": true,
+    "primary_layout_version": 5,
+    "backup_versions": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "extra_album_key": "kittyarcade-kitty-builder-gardens-v1",
+    "album_limit_characters": 120000,
+    "prior_layout_strings_retained_exactly": true
+  },
+  "scope": "Final album checks include directly tapping empty/saved pictures and rapid dialog transitions. The existing advanced tests explicitly choose their three-story/bridge fixtures; all assertions remain intact.",
+  "runtime_sha256": {
+    "deploy/kitty-builder-isometric/art.js": "8dda00ed570b9aa8a89027827af500f860bc7c36bf665240b4c18c49b03fcd79",
+    "deploy/kitty-builder-isometric/game.js": "29d9584abd479bf1b8b717f1dcbfd305488811dca87064fece20822c455b729a",
+    "deploy/kitty-builder-isometric/index.html": "1b203f78a05dab9510e5d5b69a15d0a03e70ee4a78da1352fd7e94269325f238",
+    "deploy/kitty-builder-isometric/library-ui.js": "60bceefd0d77d85a6e3f0f55845b69958eaeceba1d4d122eae7816604a5c6c9a",
+    "deploy/kitty-builder-isometric/library.js": "9b7d31b63ac15bba42f3c66b7c820c9fbd3fb70eb08d5ec108df33e71d213d6b",
+    "deploy/kitty-builder-isometric/model.js": "d8033a92a8c7e4aa96b4ac835b68c249aae13b3e33dd4e94c8b13d47467e0be6",
+    "deploy/kitty-builder-isometric/style.css": "7b1ee670075a2ecf715816d737a41ca1b29b9045b68974c1e4f7f57c98c3aec8"
+  },
+  "limitations": [
+    "Physical iPhone/iPad Safari, actual sound playback and child playtesting have not been performed."
+  ],
+  "release_status": "Feature branch only; no merge or hosting deployment is included."
+}
