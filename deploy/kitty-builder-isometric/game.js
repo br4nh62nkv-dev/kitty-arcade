@@ -5,15 +5,20 @@
   try{raw=localStorage.getItem(KEY);}catch(e){storageBlocked=true;}
   const RECOVERY='kittyarcade-kitty-builder-isometric-recovery-v1',loaded=M.read(raw);
   let recovered=null,recoveryProtected=false,recoveryTimer=0,lastPaint=0;
+  function readRecovery(text){
+    if(typeof text!=='string'||text.length>150000)return null;
+    try{
+      const draft=JSON.parse(text),garden=M.read(JSON.stringify(draft?.garden));
+      if(draft?.version!==1||(draft.base!==null&&typeof draft.base!=='string')||garden.status!=='loaded'||garden.version!==M.VERSION||!Array.isArray(draft.garden.objects)||garden.objects.length!==draft.garden.objects.length)return null;
+      return {base:draft.base,objects:garden.objects};
+    }catch(e){return null;}
+  }
+  function forgetRecovery(base){
+    try{const draft=readRecovery(localStorage.getItem(RECOVERY));if(draft&&draft.base===base)localStorage.removeItem(RECOVERY);}catch(e){}
+  }
   try{
-    const text=localStorage.getItem(RECOVERY);recoveryProtected=!!text;
-    if(text&&text.length<=150000){
-      const draft=JSON.parse(text);recoveryProtected=draft?.version!==1;
-      if(draft?.version===1&&draft.base===raw&&loaded.status!=='future'){
-        const garden=M.read(JSON.stringify(draft.garden));
-        if(garden.status==='loaded'&&garden.version===M.VERSION&&Array.isArray(draft.garden.objects)&&garden.objects.length===draft.garden.objects.length)recovered=garden.objects;
-      }
-    }
+    const text=localStorage.getItem(RECOVERY),draft=readRecovery(text);recoveryProtected=text!==null&&!draft;
+    if(draft&&draft.base===raw&&loaded.status!=='future')recovered=draft.objects;
   }catch(e){}
   const editor=new M.Editor(recovered||loaded.objects),art=new IsoArt.Renderer($('garden'));
   let selected='',tool='',rotation=0,stairsStories=3,level=0,allFloors=true,sim=null,ghost=null,gesture=null,looking=false,following=false,legacyBackup=null,expansionBackup=null,stairsBackup=null,playgroundBackup=null,dirty=!!recovered,future=loaded.status==='future',prior=0,graph,path;
@@ -148,7 +153,7 @@
   function keepRecovery(){
     clearTimeout(recoveryTimer);
     if(!dirty||future)return;
-    if(recoveryProtected){$('saveState').textContent='A newer recovery copy is protected. Use Save garden to keep this creation.';return;}
+    if(recoveryProtected){$('saveState').textContent='The recovery copy stays protected. Use Save garden to keep this creation.';return;}
     try{
       if(localStorage.getItem(KEY)!==raw){$('saveState').textContent='Another tab saved a garden. Your edits are still here; use Save garden when ready.';return;}
       const text=JSON.stringify({version:1,base:raw,garden:editor.save()});
@@ -164,18 +169,28 @@
       const backupKey=parsed.version===1?BACKUP:parsed.version===2?BACKUP2:parsed.version===3?BACKUP3:parsed.version===4?BACKUP4:null;
       if(parsed.status==='loaded'&&backupKey&&localStorage.getItem(backupKey)===null){localStorage.setItem(backupKey,previous);if(parsed.version===1)legacyBackup=parsed.objects;else if(parsed.version===2)expansionBackup=parsed.objects;else if(parsed.version===3)stairsBackup=parsed.objects;else playgroundBackup=parsed.objects;}
       const saved=JSON.stringify(editor.save());localStorage.setItem(KEY,saved);raw=saved;dirty=false;future=false;storageBlocked=false;clearTimeout(recoveryTimer);
-      try{const draft=JSON.parse(localStorage.getItem(RECOVERY));if(draft?.version===1&&draft.base===previous)localStorage.removeItem(RECOVERY);}catch(e){}
+      forgetRecovery(previous);
       $('saveState').textContent='Garden saved in this browser.';say('Your garden is saved.');sound('good');
     }
     catch(e){storageBlocked=true;$('saveState').textContent='This browser could not save. You can still build and play.';}
   }
   function openDialog(title,text,kind){
     if(sim)pause.pause();cancelGesture();$('dialogTitle').textContent=title;$('dialogText').textContent=text;
+    $('savedGarden').hidden=true;if(kind==='new')try{$('savedGarden').hidden=M.read(localStorage.getItem(KEY)).status!=='loaded';}catch(e){}
     $('newChoices').hidden=kind!=='new';$('restore').hidden=!legacyBackup;$('restoreExpansion').hidden=!expansionBackup;$('restoreStairs').hidden=!stairsBackup;$('restorePlayground').hidden=!playgroundBackup;$('confirm').hidden=kind!=='future';$('dialog').showModal();
   }
   $('save').onclick=()=>save();
   $('confirm').onclick=()=>{save(true);$('dialog').close();};
-  $('new').onclick=()=>openDialog('A fresh garden?','Choose an empty garden or a starter playground. Undo can restore your edits. Edits get a recovery copy; Save garden keeps your finished garden.','new');
+  $('new').onclick=()=>openDialog('A fresh garden?','Choose a garden. Undo can bring your edits back. Edits recover automatically; Save garden keeps your finished garden.','new');
+  $('savedGarden').onclick=()=>{
+    let previous,saved;
+    try{previous=localStorage.getItem(KEY);saved=M.read(previous);}catch(e){}
+    if(saved?.status!=='loaded'){say('That saved garden is unavailable. Your current garden is still here.');return;}
+    const error=editor.change(saved.objects);if(error){say(error);return;}
+    ghost=null;selected='';tool='';looking=false;level=0;allFloors=true;raw=previous;future=false;dirty=false;clearTimeout(recoveryTimer);forgetRecovery(previous);
+    $('saveState').textContent='Your saved garden is open. Undo can bring your latest edits back.';
+    say('Your saved garden is back. Undo can bring your edits back.');sound('good');$('dialog').close();refresh();$('fit').click();
+  };
   $('empty').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change([]),'An empty garden, ready for your ideas.');$('dialog').close();};
   $('example').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.example()),'A three-story playground for Pip!');$('dialog').close();};
   $('starter').onclick=()=>{ghost=null;selected='';tool='';level=0;allFloors=true;changed(editor.change(M.staircase({x:2,y:7,rot:0})),'A little staircase to start with. Let Pip explore, or try Find the yarn!');$('dialog').close();$('fit').click();};

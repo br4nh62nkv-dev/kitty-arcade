@@ -1,5 +1,6 @@
 """Audit fixes: real input, route records, recovery, controls and replay flow."""
 import json,sys,time
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 from test_support import test_options,launch_chromium
 BASE,SHOT=test_options('arcade_progress')
@@ -56,6 +57,9 @@ def recovery(browser,engine):
     rec(engine+' committed edit has exact recovery',draft['garden']['objects']==objects and draft['base']==original)
     rec(engine+' primary bytes stay untouched',page.evaluate('(k)=>localStorage.getItem(k)',KEY)==original)
     page.reload();rec(engine+' reload restores unsaved edit',snap(page)['objects']==objects and snap(page)['dirty'] and 'recovered' in page.locator('#saveState').inner_text())
+    page.locator('#new').click();page.screenshot(path=str(SHOT/f'{engine}-saved-garden-choice.png'));page.locator('#savedGarden').click()
+    rec(engine+' saved garden opens without changing its bytes',snap(page)['objects']==[] and page.evaluate('(k)=>localStorage.getItem(k)',KEY)==original and page.evaluate('(k)=>localStorage.getItem(k)',DRAFT) is None)
+    page.locator('#undo').click();rec(engine+' opening saved garden can be undone',snap(page)['objects']==objects and snap(page)['dirty'])
     page.locator('#save').click();saved=page.evaluate('(k)=>localStorage.getItem(k)',KEY)
     rec(engine+' Save commits and clears recovery',json.loads(saved)['objects']==objects and page.evaluate('(k)=>localStorage.getItem(k)',DRAFT) is None)
     page.locator('[data-piece=flowers]').click();page.locator('#place').click();edited=snap(page)['objects'];page.evaluate('window.dispatchEvent(new Event("pagehide"))');page.reload()
@@ -63,10 +67,21 @@ def recovery(browser,engine):
     page.evaluate('(k)=>localStorage.setItem(k,JSON.stringify({version:5,objects:[]}))',KEY);page.reload()
     rec(engine+' stale recovery cannot replace newer primary',snap(page)['objects']==[])
     rec(engine+' unrelated data retained',page.evaluate("localStorage.getItem('unrelated-record')")=="keep");context.close()
-    protected='{"version":9,"leave":"future recovery"}'
-    context,page,errors=open_page(browser,seed='if(!sessionStorage.seeded){localStorage.setItem('+json.dumps(DRAFT)+','+json.dumps(protected)+');sessionStorage.seeded="1";}');builder(page)
-    page.locator('[data-piece=flowers]').click();page.locator('#place').click();page.wait_for_timeout(600)
-    rec(engine+' newer recovery format stays byte-exact',page.evaluate('(k)=>localStorage.getItem(k)',DRAFT)==protected);context.close()
+    for label,protected in [('newer','{"version":9,"leave":"future recovery"}'),('newer garden','{"version":1,"base":null,"garden":{"version":9,"objects":[]}}'),('unreadable garden','{"version":1,"base":null,"garden":null}')]:
+        context,page,errors=open_page(browser,seed='if(!sessionStorage.seeded){localStorage.setItem('+json.dumps(DRAFT)+','+json.dumps(protected)+');sessionStorage.seeded="1";}');builder(page)
+        page.locator('[data-piece=flowers]').click();page.locator('#place').click();page.wait_for_timeout(600)
+        rec(engine+' '+label+' recovery stays byte-exact',page.evaluate('(k)=>localStorage.getItem(k)',DRAFT)==protected)
+        page.locator('#save').click();rec(engine+' Save also preserves '+label+' recovery',page.evaluate('(k)=>localStorage.getItem(k)',DRAFT)==protected);context.close()
+    for version in [1,4]:
+        fixture=(Path(__file__).parent/'fixtures'/('kitty-builder-isometric-v'+str(version)+'.json')).read_text().strip()
+        seed='if(!sessionStorage.seeded){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(fixture)+');sessionStorage.seeded="1";}'
+        context,page,errors=open_page(browser,seed=seed);builder(page);earlier=snap(page)['objects']
+        page.locator('[data-piece=flowers]').click();page.locator('#place').click();edited=snap(page)['objects'];page.wait_for_timeout(600);page.reload()
+        page.locator('#new').click();page.locator('#savedGarden').click()
+        rec(engine+' v'+str(version)+' saved garden opens without migration',snap(page)['objects']==earlier and page.evaluate('(k)=>localStorage.getItem(k)',KEY)==fixture)
+        page.locator('#undo').click();page.locator('#save').click()
+        backup='kittyarcade-kitty-builder-isometric-backup-v'+str(version)
+        rec(engine+' v'+str(version)+' undo and explicit upgrade preserve exact backup',snap(page)['objects']==edited and page.evaluate('(k)=>localStorage.getItem(k)',backup)==fixture and not errors);context.close()
     seed='if(!sessionStorage.seeded){localStorage.setItem('+json.dumps(KEY)+','+json.dumps(original)+');sessionStorage.seeded="1";}const set=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='+json.dumps(DRAFT)+')throw new DOMException("full","QuotaExceededError");return set.call(this,k,v);}'
     context,page,errors=open_page(browser,seed=seed);builder(page);page.locator('[data-piece=block]').click();page.locator('#place').click();page.wait_for_timeout(600)
     rec(engine+' failed recovery leaves the primary intact',page.evaluate('(k)=>localStorage.getItem(k)',KEY)==original and 'unavailable' in page.locator('#saveState').inner_text())
