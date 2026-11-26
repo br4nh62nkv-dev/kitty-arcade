@@ -16,6 +16,7 @@ These are existing localStorage keys, not a proposed replacement schema. Values 
 | `kittyarcade-color-kitty-selected` | Selected template ID. |
 | `kittyarcade-wheres-kitty-progress` | JSON array of three arrays of found kitty indexes, in scene order: forest, town, beach. |
 | `kitty-dressup-outfit` | JSON object mapping clothing slots to item IDs. |
+| `kittyarcade-kitty-pond-v1` | Independent relaxed pond book: JSON version 1 with four integer fish encounter counts (0–1,000,000 each); total is derived from those counts on read. Three pond discoveries unlock from total encounters. Current fish, timing, net, and effects are never saved. Input is capped at 1,000 characters; oversized and unreadable books are protected from writes. Future versions remain byte-exact and play is available without writing them. Denied/quota storage leaves the game playable. Original Catch goal/timed keys and other records remain untouched. |
 | `kittyCatch_best_goal` | Best completion time in seconds for the goal mode; lower is better. |
 | `kittyCatch_best_timed` | Best fish count for timed mode; higher is better. |
 | `kittyMemory_best_<pairs>` | Fewest moves for that pair count (4, 6, or 10). |

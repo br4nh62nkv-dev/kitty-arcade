@@ -2,16 +2,12 @@
 
 Approved for development on 26 November 2026 after the collection-wide review. This is a sequence of reviewable projects, with a feature branch for each. Development approval does not authorize merging or any hosting deployment. Existing artwork, routes, saved records, and earned stickers stay compatible.
 
-## Work in progress
+## Released and current review
 
-- `codex/arcade-controls-and-progress`: [PR #24](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/24) is approved for production release: Pong rally persistence; comfortable Color Kitty, Where’s Kitty and Maze controls; Builder Play layout and recovery copies; fair Maze route records; faster Racing replays. This is the first review batch, not the completion of the entire roadmap.
-- `codex/kitty-feed-refresh`: [PR #25](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/25) is approved for production release: realistic setting and kitten poses, gradual scooping/pouring, actual brushing, preserved quick challenge, 200 care checks and 13 model checks passed.
+- Controls/progress [PR #24](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/24) and cozy Feed [PR #25](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/25) are merged and live following express user approval. See the [production release record](controls-feed-production-release-2026-11-26.md).
+- `codex/kitty-fish-catch-refresh` starts from released main `985149a`. It adds a detailed pond, relaxed net catching, fish collections and discoveries, with the original challenges and records preserved. See the [review guide](kitty-fish-catch-refresh.md). This new project requires review and separate release approval.
 
-Both start independently from main `f704996`. Do not merge one branch into another just to combine their README/test-runner edits. Resolve those small overlaps during an approved integration. No game artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are replaced; the first batch touches their current main toolbar sizing only. Older stacked Builder PRs #10–#14 remain open, but their reviewed runtime is already present on current main. Do not retarget, close, reset or merge those PRs as part of this work.
-
-## Next project
-
-Kitty Fish Catch refresh follows the approved controls and Feed production release. It will have its own feature branch and review PR; this release does not deploy Fish Catch changes.
+No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are replaced. Older stacked Builder PRs #10–#14 remain open, but their reviewed runtime is already present on current main. Do not retarget, close, reset or merge those PRs as part of this work.
 
 ## Sequence after the first reviews
 

@@ -175,7 +175,7 @@ def test_memory(page):
 
 
 def test_catch(page, mode_sel, mode_name):
-    page.goto(BASE + '/kitty-catch/index.html', wait_until='domcontentloaded')
+    page.goto(BASE + '/kitty-catch/quick.html', wait_until='domcontentloaded')
     page.wait_for_timeout(250)
     page.locator(mode_sel).click()
     page.wait_for_timeout(600)
