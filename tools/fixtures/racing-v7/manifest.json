@@ -1,0 +1,30 @@
+{
+  "source": "c01d1c142894e110d6aa7e39a5897ffe955fcb99",
+  "sha256": {
+    "index.html": "27eda8512ed95d9041fdb62ee8a6a3b2cfe3943e3072779876ca3ae357efda82",
+    "style.css": "c3cf7b01d028d889d138583b9938120be5b2b478c24fb24df565d57316f95c70",
+    "racing-v2.css": "e2ef34a64f3724665fa0eaccbeab5f1573264b93f9605321aa8dfaf49448fed1",
+    "racing-v4.css": "21a93a050658220cf7f9baa225c028ac4c661f3d2410672be18783cdcd5f2dfb",
+    "app.js": "591b770579f63dbb3daf31f066cad57eecea2f053d8ba1eb9e4932ca772fd9bc",
+    "race.js": "d91a3cb02a8f425a3c0ef158b480978a1b062fa9ea2812ec0bf274f29669f665",
+    "render.js": "54fef2d9fbdf30bbca8a3ec946656ce60f054cf994d57c9622943f85321c50d5",
+    "garage.js": "f3b6192961905867ed9aac3db55dfcfaab480f9e9462c24f88cfa6f0e937588b",
+    "closet.js": "02b303f60f301d7c271605cb29794976100c61cd127ebe109587be9f986843f8",
+    "facts.js": "ff4e375283459366a560ae03dce6b53c2e302ea196049b43cce76cb1ae459a4a",
+    "sw.js": "c34038dfc327188351ca549cc2c2917e44ec8571ad9113a95a684b413fff10cf",
+    "manifest.webmanifest": "5eedc0ee4a7147dabd76c25d52eec3396bcae64aca4067e64c3cd67cdb60284e"
+  },
+  "unchangedAssets": {
+    "kitty-racing/assets/kitty-atlas-v2.png": "192c0f70f6d6a155eec8e886b3966b65863960ddd3266dbd592c0ba43ae48f41",
+    "kitty-racing/assets/kitty-celebrations-v4.png": "306d4690d780a482783f41d49105f0595e1913646cc43446f951ef4d87051eb3",
+    "kitty-racing/icons/icon-180.png": "be4c482ab41aebf1b281f30403f5a5832fcf97b007ce661fb7be09dffe652008",
+    "kitty-racing/icons/icon-192.png": "21035c75efd4f3e6ef10374175dae32ecd088ce8517a403ab7a3fc1007fb4921",
+    "kitty-racing/icons/icon-512.png": "3c3135e923d65a33d3340a42940d3f434c5bac63e0ead22cf78f7f331495b06c",
+    "assets/sfx.js": "c10463d0f531cb67dc971a46362479ee595846831a7eef4281c9568b0e05556a",
+    "assets/celebrate.js": "dcf3b92bf70c1be092221e3c1e6af67edaece7ff29fd1b72153a226737d8c80d",
+    "assets/kitty-ui.css": "dea72e71cdd35d1aecdb41023acdc6b2ab6bb63867f16a2442d014b36dd9ed7a",
+    "assets/kitty-ui.js": "34643af8a03dbbf543a4c27cfc416e762b7352a6637d47e0de82a87669ebc057",
+    "assets/stickers.js": "88683b8b67c0357fb26b6ee369d79b77ddd969561bee6a7da9a26046a6001298",
+    "games.js": "35a6742f349c3bbb7b364f973bb69f23cbf15e79098bea96e22ac5b0596dadf3"
+  }
+}

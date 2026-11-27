@@ -29,29 +29,40 @@ export const MAGIC_OUTCOMES=[
  {id:'poop',name:'Poopy tires!',answer:'POOPY TIRES',description:'A little tire cleanup. Back to zooming in two seconds!',duration:2,multiplier:.72,weight:0,positive:false}
 ];
 export const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-export function curveAt(z,world='beach'){const strength=world==='desert'?.85:world==='meadow'?1:.7;return strength*(220*Math.sin(z/2200)+75*Math.sin(z/4700));}
-export function headingAt(z,world='beach'){const strength=world==='desert'?.85:world==='meadow'?1:.7;return strength*(220/2200*Math.cos(z/2200)+75/4700*Math.cos(z/4700));}
+// Classic keeps the original road exactly. Scenic roads have their own rhythm;
+// the short first drive uses broad, gentle bends in every world.
+function turns(world,route){
+ if(route==='gentle')return [[95,2400],[32,950]];
+ if(route==='scenic')return world==='desert'?[[250,1000],[50,2800]]:world==='meadow'?[[180,1900],[120,3800],[30,700]]:[[200,1400],[90,3400]];
+ const strength=world==='desert'?.85:world==='meadow'?1:.7;return [[220*strength,2200],[75*strength,4700]];
+}
+export function curveAt(z,world='beach',route='classic'){return turns(world,route).reduce((sum,[amplitude,period])=>sum+amplitude*Math.sin(z/period),0);}
+export function headingAt(z,world='beach',route='classic'){return turns(world,route).reduce((sum,[amplitude,period])=>sum+amplitude/period*Math.cos(z/period),0);}
+export const RIDES=[{id:'little',name:'Little lap',description:'A short, gentle first drive',length:4200},{id:'adventure',name:'Adventure',description:'The full kitty race',length:12500}];
+export const ROUTES=[{id:'classic',name:'Classic loop',description:'Your original adventure'},{id:'scenic',name:'Scenic trail',description:'New bends • find three stars'}];
+export const FIXED_STEP=1/120;
 export const CAR_WIDTH=.5,CAR_LENGTH=52;
 const effect=id=>MAGIC_OUTCOMES.find(o=>o.id===id);
 const protectedCar=a=>['shield','bubble'].includes(a.effect);
-function clocks(a){Object.assign(a,{effect:null,effectTime:0,nextUnluckyTime:0,jumpTime:0,splashTime:0,stars:0,poops:0,bumpCooldown:0,featureHits:new Set(),poopPending:false});}
+function clocks(a){Object.assign(a,{effect:null,effectTime:0,nextUnluckyTime:0,jumpTime:0,splashTime:0,stars:0,totalStars:0,poops:0,bumpCooldown:0,featureHits:new Set(),poopPending:false});}
 export class Race {
  constructor({random=Math.random,skill=.45}={}){this.random=random;this.skill=clamp(skill,.15,.95);this.state='menu';}
- start(catId='night',worldId='beach',car=CARS[0]){
-  this.cat=CATS.find(c=>c.id===catId)??CATS[0];this.world=WORLDS.find(w=>w.id===worldId)??WORLDS[0];this.car={...car};
+ start(catId='night',worldId='beach',car=CARS[0],options={}){
+  this.ride=options.ride==='little'?'little':'adventure';this.route=this.ride==='little'?'gentle':options.route==='scenic'?'scenic':'classic';
+  this.cat=CATS.find(c=>c.id===catId)??CATS[0];this.world={...(WORLDS.find(w=>w.id===worldId)??WORLDS[0]),length:this.ride==='little'?4200:12500,route:this.route};this.car={...car};this.accumulator=0;
   Object.assign(this,{distance:0,speed:0,x:0,time:0,countdown:3,cooldown:8,magicTime:0,outcome:null,bumps:0,steerVelocity:0,collisions:0,ability:this.skill,onRoadTime:0,runningTime:0,state:'countdown',finishTime:null,previousPositions:[],reactionTime:0,reaction:null,reactionSerial:0,nextReaction:0,lastPlace:4,cheered:false,pickupSerial:0,pickupEvent:null});clocks(this);
   this.opponents=CATS.filter(c=>c.id!==this.cat.id).map((cat,i)=>{const o={cat,car:CARS[[2,4,1][i]],distance:[65,120,185][i],speed:0,x:[-.6,0,.6][i],lane:[-.6,0,.6][i],finishTime:null,phase:i*2.1,pace:.95+this.random()*.055,laneTimer:2+this.random()*3,magicCooldown:10+this.random()*10,steerVelocity:0,pursueStar:this.random()<.55,careful:this.random()<.5};clocks(o);return o;});
-  this.features=Array.from({length:6},(_,i)=>({id:i,distance:1600+i*1700,x:i%2?-.52:.52,kind:this.world.id==='beach'?(i%2?'arch':'puddle'):this.world.id==='desert'?(i%2?'arch':'ramp'):(i%2?'ramp':'puddle')}));
-  this.items=[];for(let z=650;z<this.world.length-400;z+=235+this.random()*100)this.items.push({id:this.items.length,distance:z,x:[-.67,0,.67][Math.floor(this.random()*3)],kind:this.random()<.7?'star':'poop',collectedBy:null});
+  this.features=Array.from({length:this.ride==='little'?3:6},(_,i)=>({id:i,distance:this.ride==='little'?1050+i*1000:1600+i*1700,x:i%2?-.52:.52,kind:this.route==='scenic'?['arch',this.world.id==='beach'?'puddle':'ramp',this.world.id==='meadow'?'puddle':'arch'][i%3]:this.world.id==='beach'?(i%2?'arch':'puddle'):this.world.id==='desert'?(i%2?'arch':'ramp'):(i%2?'ramp':'puddle')}));
+  this.items=[];for(let z=650;z<this.world.length-400;z+=235+this.random()*100){const lane=[-.67,0,.67][Math.floor(this.random()*3)],kind=this.random()<.7?'star':'poop';this.items.push({id:this.items.length,distance:z,x:this.ride==='little'?(this.items.length%3===0?0:lane*.65):lane,kind:this.ride==='little'?'star':kind,collectedBy:null});}
  }
  get position(){return 1+(this.opponents??[]).filter(o=>o.distance>this.distance+.1).length;}
  get progress(){return this.world?clamp(this.distance/this.world.length,0,1):0;}
  get ready(){return this.state==='running'&&this.cooldown<=0;}
  get onRoad(){return Math.abs(this.x)<=.94;}
- pause(){if(['running','countdown'].includes(this.state)){this.resumeState=this.state;this.state='paused';return true;}return false;}
- resume(){if(this.state==='paused'){this.state=this.resumeState??'running';return true;}return false;}
+ pause(){if(['running','countdown'].includes(this.state)){this.resumeState=this.state;this.state='paused';this.accumulator=0;return true;}return false;}
+ resume(){if(this.state==='paused'){this.state=this.resumeState??'running';this.accumulator=0;return true;}return false;}
  rollMagic(actor=this){
-  const options=MAGIC_OUTCOMES.filter(o=>o.weight>0&&(o.positive||(this.time>=actor.nextUnluckyTime&&!effect(actor.effect)?.positive)));let n=this.random()*options.reduce((s,o)=>s+o.weight,0);return options.find(o=>(n-=o.weight)<0)??options.at(-1);
+  const options=MAGIC_OUTCOMES.filter(o=>o.weight>0&&(o.positive||(this.ride!=='little'&&this.time>=actor.nextUnluckyTime&&!effect(actor.effect)?.positive)));let n=this.random()*options.reduce((s,o)=>s+o.weight,0);return options.find(o=>(n-=o.weight)<0)??options.at(-1);
  }
  throwBall(){if(!this.ready)return false;this.state='magic';this.magicTime=0;this.outcome=this.rollMagic();return true;}
  resolveMagic(){if(this.state!=='offer')return false;this.applyEffect(this,this.outcome.id);this.outcome=null;this.cooldown=16;this.state='running';return true;}
@@ -65,13 +76,23 @@ export class Race {
  }
  react(text,cat=this.cat){this.reaction={text,cat};this.reactionTime=2.6;this.reactionSerial++;}
  tick(dt,{steer=0}={}){
-  dt=clamp(dt,0,.1);if(this.state==='countdown'){this.countdown=Math.max(0,this.countdown-dt);if(this.countdown===0)this.state='running';return;}if(this.state==='magic'){this.magicTime+=dt;if(this.magicTime>=2.3)this.state='offer';return;}if(this.state!=='running')return;const steps=Math.ceil(dt/(1/60));for(let i=0;i<steps&&this.state==='running';i++)this.step(dt/steps,steer);
+  if(!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.1);
+  if(!['countdown','magic','running'].includes(this.state)){this.accumulator=0;return;}
+  this.accumulator+=dt;
+  // A bounded fixed clock gives 60Hz and 120Hz screens the same race physics.
+  for(let steps=0;this.accumulator+1e-10>=FIXED_STEP&&steps<12;steps++){
+   this.accumulator=Math.max(0,this.accumulator-FIXED_STEP);
+   if(this.state==='countdown'){this.countdown=Math.max(0,this.countdown-FIXED_STEP);if(this.countdown<1e-9){this.countdown=0;this.state='running';}}
+   else if(this.state==='magic'){this.magicTime+=FIXED_STEP;if(this.magicTime+1e-9>=2.3){this.magicTime=2.3;this.state='offer';}}
+   else if(this.state==='running')this.step(FIXED_STEP,Number.isFinite(steer)?clamp(steer,-1,1):0);
+   else{this.accumulator=0;break;}
+  }
  }
  updateClocks(a,dt){for(const key of ['jumpTime','splashTime','bumpCooldown','effectTime'])a[key]=Math.max(0,a[key]-dt);if(a.effectTime===0){a.effect=null;if(a.poopPending){a.poopPending=false;this.applyEffect(a,'poop');}}}
  interactions(a,before){
   for(const f of this.features){if(a.featureHits.has(f.id)||a.distance<f.distance)continue;a.featureHits.add(f.id);if(before<=f.distance&&(f.kind==='arch'||Math.abs(a.x-f.x)<.46)){if(f.kind==='puddle')a.splashTime=.75;if(f.kind==='ramp')a.jumpTime=.85;if(a===this)this.react(f.kind==='puddle'?'Splish, splash!':f.kind==='ramp'?'Wheee!':'Through the adventure arch!');}}
   for(const item of this.items){if(item.collectedBy!==null||item.distance<before||item.distance>a.distance||Math.abs(a.x-item.x)>.27)continue;item.collectedBy=a.cat.id;
-   if(item.kind==='star'){a.stars++;if(a.stars===3){a.stars=0;this.applyEffect(a,'boost');if(a===this)this.react('Three stars! Super zoom!');}}
+   if(item.kind==='star'){a.stars++;a.totalStars++;if(a.stars===3){a.stars=0;this.applyEffect(a,'boost');if(a===this)this.react('Three stars! Super zoom!');}}
    else {a.poops++;if(a.poops===3){a.poops=0;if(!this.applyEffect(a,'poop'))a.poopPending=true;if(a===this)this.react('Poopy tires! Quick cleanup!');}}
    if(a===this){this.pickupSerial++;this.pickupEvent=item.kind;}
   }
@@ -80,7 +101,7 @@ export class Race {
   this.time+=dt;this.runningTime+=dt;this.cooldown=Math.max(0,this.cooldown-dt);this.reactionTime=Math.max(0,this.reactionTime-dt);this.updateClocks(this,dt);
   const input=this.effect==='banana'&&this.effectTime>.95?0:clamp(steer,-1,1),ratio=Math.min(1,this.speed/this.car.top);
   this.steerVelocity+=(input*this.car.handling*(.7+.3*ratio)-this.steerVelocity)*Math.min(1,dt*10);this.x=clamp(this.x+this.steerVelocity*dt,-1.22,1.22);
-  const multiplier=(this.onRoad?1:this.car.grip)*(effect(this.effect)?.multiplier??1),target=this.car.top*multiplier;
+  const multiplier=(this.onRoad?1:this.ride==='little'?Math.max(.86,this.car.grip):this.car.grip)*(effect(this.effect)?.multiplier??1),target=this.car.top*multiplier;
   this.speed+=clamp(target-this.speed,-95*dt,(multiplier>1?110:this.car.accel)*dt);
   this.previousPositions=[{x:this.x,distance:this.distance},...this.opponents.map(o=>({x:o.x,distance:o.distance}))];
   this.distance+=this.speed*dt;if(this.onRoad)this.onRoadTime+=dt;this.ability+=((this.onRoad?1:.2)-this.ability)*dt/12;
@@ -122,6 +143,13 @@ export class Race {
     const rear=sign>0?a:b,front=sign>0?b:a,closing=Math.max(0,rear.speed-front.speed);rear.speed=Math.min(rear.speed,front.speed+2);front.speed+=Math.min(5,closing*.12);
    }
    if(impact){a.bumpCooldown=.65;b.bumpCooldown=.65;if(!protectedCar(a))a.speed*=.96;if(!protectedCar(b))b.speed*=.96;if(i===0||j===0){this.bumps++;this.collisions++;}}
+  }
+  // A close pile at the start boundary can leave a little overlap after the
+  // bounded relaxation above. Project remaining front cars forward once; no
+  // car goes below zero or passes through the kitty in front of it.
+  const ordered=cars.filter(a=>a.finishTime===null).sort((a,b)=>a.distance-b.distance);
+  for(let i=1;i<ordered.length;i++)for(let j=0;j<i;j++){
+   const rear=ordered[j],front=ordered[i];if(Math.abs(front.x-rear.x)<CAR_WIDTH&&front.distance-rear.distance<CAR_LENGTH)front.distance=rear.distance+CAR_LENGTH+.01;
   }
  }
 }

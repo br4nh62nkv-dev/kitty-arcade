@@ -1,0 +1,38 @@
+// Small local drawings; legacy reward metadata is never used as UI artwork.
+const paths={
+ star:'<path fill="#ffd34d" d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/>',
+ beach:'<path fill="#ffdb72" d="M2 20q10-8 20 0v2H2Z"/><path d="M12 19V5m-7 5q7-11 14 0ZM5 10h14"/><path stroke="#21c2dd" d="M2 16q3-3 6 0m10 0q3-3 4 0"/>',
+ desert:'<path fill="#f9b86b" d="m2 21 5-12 4 5 4-10 7 17Z"/><circle fill="#ffdc71" cx="5" cy="4" r="2"/>',
+ meadow:'<path fill="#9de097" d="M2 22v-8q6-7 12 0 4-3 8 1v7Z"/><path d="M12 20v-8m0 3-4-2"/><path fill="#fff2b5" d="M12 3q4-2 3 3 5 0 2 4-2 4-5 1-4 3-5-1-3-4 2-4-1-5 3-3Z"/>',
+ car:'<path fill="#b6a3ff" d="m5 9 2-5h10l2 5 3 3v7H2v-7Z"/><path d="M5 9h14M6 15h2m8 0h2M5 19v2m14-2v2"/>',
+ lock:'<rect fill="#ffdf85" x="5" y="10" width="14" height="12" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/>',
+ gift:'<path fill="#c4afff" d="M3 10h18v12H3Z"/><path d="M12 8v14M2 7h20v5H2Z"/><path fill="#ffdb75" d="M12 7C0 9 5-5 12 7Zm0 0c12 2 7-12 0 0Z"/>',
+ hat:'<path fill="#c0a4f6" d="M6 17 7 6h10l1 11Z"/><ellipse fill="#d8c3ff" cx="12" cy="18" rx="10" ry="3"/><path d="M7 13h10"/>',
+ party:'<path fill="#ff98c7" d="m3 22 9-18 9 18Z"/><path stroke="#fff6b6" d="m8 12 8 4m-10 0 12 4"/><circle fill="#ffe07a" cx="12" cy="3" r="2"/>',
+ crown:'<path fill="#ffe073" d="M3 20 2 6l6 5 4-8 4 8 6-5-1 14Z"/><path d="M4 16h16"/>',
+ paint:'<path fill="#b7dcff" d="m5 3 12 12-8 7-7-8Z"/><path d="m4 11 8-8m-5 14 5-5"/><path fill="#ff9bc6" d="M20 15s-4 4-4 6a4 4 0 0 0 8 0c0-2-4-6-4-6Z"/>',
+ ocean:'<circle fill="#00a9f5" cx="12" cy="12" r="10"/><path stroke="#fff" d="M6 11q0-5 5-5"/>',
+ pink:'<circle fill="#ff2b9b" cx="12" cy="12" r="10"/><path stroke="#fff" d="M6 11q0-5 5-5"/>',
+ wheels:'<circle fill="#94b4d6" cx="12" cy="12" r="10"/><circle fill="#eef8ff" cx="12" cy="12" r="5"/><path d="M12 7v10m-5-5h10"/>',
+ rainbow:'<path stroke="#ff83b2" stroke-width="4" d="M2 20V13a10 10 0 0 1 20 0v7"/><path stroke="#ffe477" stroke-width="3" d="M6 20v-7a6 6 0 0 1 12 0v7"/><path stroke="#89dfd4" stroke-width="3" d="M10 20v-7a2 2 0 0 1 4 0v7"/>',
+ trophy:'<path fill="#ffe079" d="M6 3h12v8a6 6 0 0 1-12 0Z"/><path d="M6 5H2v4q0 5 5 5m11-9h4v4q0 5-5 5m-5 3v5m-5 0h10"/>',
+ engine:'<path fill="#b8cbf2" d="M6 6h12v4h3v10H4v-5H1V9h5Z"/><path d="M9 2h6m-3 0v4m-1 5 4 3-4 3"/>',
+ weight:'<path fill="#b6f1de" d="M21 3C6 0 2 8 5 15q8 4 16-12Z"/><path d="M3 22 16 8m-9 8 1-6"/>',
+ spoiler:'<path fill="#c9b3ff" d="M2 4h20v5H2Z"/><path d="M7 9v5m10-5v5M4 15h16v6H4Z"/>',
+ boost:'<path fill="#8fd9ff" d="M8 16C3 8 13 1 22 2c1 9-6 19-14 14Z"/><circle fill="#dcefff" cx="16" cy="8" r="3"/><path fill="#ffe17e" d="m8 16-5 6-1-7 4-2Z"/>',
+ bubble:'<circle fill="#90dfff" cx="12" cy="12" r="10"/><path stroke="#fff" d="M5 11q0-5 5-6"/><circle fill="#f7ffff" cx="16" cy="16" r="2"/>',
+ shield:'<path fill="#99dfef" d="m12 2 9 4v7q-1 6-9 9-8-3-9-9V6Z"/><path stroke="#f5ffff" d="m7 12 3 3 7-7"/>',
+ banana:'<path fill="#ffe36e" d="M3 3q-2 22 17 15l1-5Q7 20 6 3Z"/>',
+ slow:'<rect fill="#edb679" x="4" y="4" width="16" height="18" rx="4"/><path d="M3 3h18m-13 9h8m-4-4v8"/>',
+ blanket:'<path fill="#c9afff" d="M2 4h20v16H2Z"/><path stroke="#9c79dd" d="M2 9h20M2 15h20M8 4v16m8-16v16"/>',
+ poop:'<path fill="#c49367" d="M4 21c-4-2-2-6 2-6-2-3 0-5 3-5-2-2 0-5 2-7 0 4 5 4 5 7 3 0 4 2 2 5 5 0 6 5 2 6Z"/>',
+ flag:'<path d="M4 22V3m0 1h17v12H4"/><path fill="#f9d575" d="M4 4h6v6H4Zm11 0h6v6h-6Zm-5 6h5v6h-5Z"/>',
+ route:'<path d="M4 21C-1 13 25 13 18 6S9 5 9 5"/><circle fill="#ffd370" cx="6" cy="5" r="3"/>',
+ paw:'<ellipse fill="#c5b2ff" cx="12" cy="16" rx="7" ry="5"/><ellipse fill="#c5b2ff" cx="4" cy="8" rx="3" ry="4"/><ellipse fill="#c5b2ff" cx="11" cy="5" rx="3" ry="4"/><ellipse fill="#c5b2ff" cx="19" cy="7" rx="3" ry="4"/>',
+ replay:'<path d="M4 9a9 9 0 1 1 0 9M4 3v7h7"/>',
+ external:'<path d="M9 4H4v16h16v-5M13 3h8v8m0-8L10 14"/>',
+ play:'<path fill="currentColor" stroke="none" d="m7 3 14 9L7 21Z"/>',
+ pause:'<path stroke-width="5" d="M8 4v16m8-16v16"/>'
+};
+export function icon(name){const mapped={tires:'wheels',stars:'star'}[name]??name;return `<svg class="race-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${paths[mapped]??paths.paw}</svg>`;}
+export function setIcon(element,name){if(element.dataset.icon===name&&element.querySelector('svg'))return;element.dataset.icon=name;element.innerHTML=icon(name);}

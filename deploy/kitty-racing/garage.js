@@ -8,6 +8,9 @@ export const PARTS=[
 ];
 const count=n=>Number.isFinite(Number(n))?Math.max(0,Math.floor(Number(n))):0;
 export function loadGarage(saved={}){
+ // A damaged optional field must not prevent a child from starting a race.
+ if(!saved||typeof saved!=='object'||Array.isArray(saved))saved={};
+ const raw=saved.garage;if(raw&&typeof raw==='object'&&!Array.isArray(raw))saved={...saved,garage:{...raw,owned:Array.isArray(raw.owned)?raw.owned:[],cosmetics:Array.isArray(raw.cosmetics)?raw.cosmetics:[],upgrades:raw.upgrades&&typeof raw.upgrades==='object'?raw.upgrades:{}}};else saved={...saved,garage:null};
  const old=saved.garage,g={version:4,completed:count(old?.completed??saved.races),owned:['starter'],selected:'starter',upgrades:{},cosmetics:[],outfit:{hat:'none',paint:'none',wheels:'none'},pending:[]};
  if(old){g.owned=CARS.filter(c=>c.id==='starter'||old.owned?.includes(c.id)).map(c=>c.id);g.selected=g.owned.includes(old.selected)?old.selected:'starter';g.cosmetics=REWARDS.filter(r=>old.cosmetics?.includes(r.id)).map(r=>r.id);g.pending=Array.isArray(old.pending)?old.pending.filter(p=>p&&g.owned.includes(p.carId)&&Number.isInteger(p.number)&&p.number>0&&p.number<=g.completed).map(p=>({carId:p.carId,number:p.number})):[];}
  else { // Keep v3 outfits already earned; begin the new three-race cycle on the next race.
