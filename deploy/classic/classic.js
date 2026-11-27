@@ -17,7 +17,8 @@ function Arcade(o){
     if(Number.isFinite(o.maxPixels)&&o.maxPixels>0)dpr=Math.min(dpr,Math.sqrt(o.maxPixels/(dw*dh)));
     cv.style.width=dw+'px';cv.style.height=dh+'px';
     k=Math.min(dw*dpr,4096)/o.w;
-    cv.width=o.maxPixels?Math.floor(o.w*k):Math.round(o.w*k);cv.height=o.maxPixels?Math.floor(o.h*k):Math.round(o.h*k);
+    var bw=o.maxPixels?Math.floor(o.w*k):Math.round(o.w*k),bh=o.maxPixels?Math.floor(o.h*k):Math.round(o.h*k);
+    if(!o.maxPixels||cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh;}
     ctx.setTransform(k,0,0,k,0,0);
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   }
