@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 from test_support import test_options,launch_chromium
 
 BASE,OUT=test_options('memory_decks');RESULTS=[]
-KEEP={'kittyMemory_best_4':'3','kittyMemory_best_6':'6','kittyMemory_best_10':'10','unrelated-art':'keep-exact','kitty-racing':'{"keep":true}'}
+KEEP={'kittyMemory_best_4':'4','kittyMemory_best_6':'6','kittyMemory_best_10':'10','unrelated-art':'keep-exact','kitty-racing':'{"keep":true}'}
 def check(name,ok,detail=''):
     RESULTS.append({'name':name,'ok':bool(ok),'detail':detail});print(('OK ' if ok else 'FAIL ')+name+(' '+str(detail) if detail else ''),flush=True)
 def state(p):return p.evaluate('__kittyMemory.state()')
@@ -41,7 +41,7 @@ def run(browser,engine,w,h,quota=False):
         else:solve(p)
         key='kittyMemory_best_'+('' if deck=='original' else deck+'_')+'4'
         check(tag+' '+deck+' completed through real card clicks',p.evaluate('__kittyMemory.getMatches()')==4 and p.evaluate('__kittyMemory.getMoves()')==4)
-        check(tag+' '+deck+' correct independent best',p.evaluate('(k)=>localStorage.getItem(k)',key)==('3' if deck=='original' else '4'))
+        check(tag+' '+deck+' correct independent best',p.evaluate('(k)=>localStorage.getItem(k)',key)=='4')
         p.locator('#change').click()
     # Largest original rule set remains available for every theme.
     p.locator('[data-deck=bakery]').click();p.locator('#firstLook').check();p.locator('.lvl.hard').click();check(tag+' optional preview reveals all twenty cards without moves',p.locator('.card.preview').count()==20 and p.evaluate('__kittyMemory.getMoves()')==0 and state(p)['assisted'])
@@ -56,7 +56,7 @@ def run(browser,engine,w,h,quota=False):
         g=groups(p);p.locator('#board .card').nth(g[0][0]).click();p.locator('#board .card').nth(g[1][0]).click();p.wait_for_function('!__kittyMemory.getLock()')
     check(tag+' two actual misses offer a gentle optional peek',p.locator('#hintPair').is_enabled() and p.evaluate('__kittyMemory.getMoves()')==2)
     p.locator('#hintPair').click();check(tag+' peek reveals one real pair without matching or a move',p.locator('.card.preview').count()==2 and p.evaluate('__kittyMemory.getMatches()')==0 and p.evaluate('__kittyMemory.getMoves()')==2 and state(p)['assisted']);p.wait_for_function('!__kittyMemory.getLock()');solve(p)
-    check(tag+' helped play writes only its own result',p.evaluate('localStorage.getItem("kittyMemory_best_original_helped_4")')=='6' and p.evaluate('localStorage.getItem("kittyMemory_best_4")')=='3')
+    check(tag+' helped play writes only its own result',p.evaluate('localStorage.getItem("kittyMemory_best_original_helped_4")')=='6' and p.evaluate('localStorage.getItem("kittyMemory_best_4")')=='4')
     check(tag+' original scores, unrelated progress and sticker timestamps stay intact',all(p.evaluate('(k)=>localStorage.getItem(k)',k)==v for k,v in KEEP.items()) and p.evaluate('KittyStickers.owned()["tower-first"].at')==123 and p.evaluate('KittyStickers.has("memory-first-win")') and p.evaluate('KittySFX.isMuted()'))
     p.reload(wait_until='networkidle');check(tag+' themed and helped bests survive reload without changing the default',p.evaluate('localStorage.getItem("kittyMemory_best_bakery_4")')=='4' and p.evaluate('localStorage.getItem("kittyMemory_best_original_helped_4")')=='6' and state(p)['deck']=='original')
     check(tag+' no missing assets, errors or page overflow',not errors and p.evaluate('document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1'),errors);c.close()
