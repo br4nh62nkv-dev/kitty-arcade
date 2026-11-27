@@ -10,6 +10,8 @@ Pause works through the button or P/Escape, with a focused modal and deliberate 
 
 ## Checks
 
+Run these commands from the combined `codex/arcade-garden-play-batch` branch, which registers the new suites.
+
 ```sh
 node tools/test_maze_garden_model.cjs
 python tools/run_tests.py maze_garden arcade_progress phase1 phase2
