@@ -20,6 +20,11 @@ def run(browser,engine,w,h,kind='regular'):
     p.goto(BASE+'/kitty-balloon-pop/',wait_until='networkidle');tag=f'{engine} {w}x{h} {kind}'
     check(tag+' original dynamic Free Pop remains default',p.evaluate('KittyBalloons.snapshot().mode')=='free' and not state(p)['active'])
     p.locator('#makeBalloon').click();p.wait_for_timeout(80)
+    if w==667 and kind=='regular':
+        inset=p.add_style_tag(content='.app{padding-left:44px!important;padding-right:44px!important}')
+        clear=p.evaluate('()=>{const es=[...document.querySelectorAll(".ka-nav a,.ka-nav button,.modes button")].filter(e=>e.getClientRects().length),rs=es.map(e=>e.getBoundingClientRect());return rs.every((r,i)=>rs.every((q,j)=>i===j||r.right<=q.left||q.right<=r.left||r.bottom<=q.top||q.bottom<=r.top));}')
+        check(tag+' simulated phone safe areas keep all mode and navigation targets separate',clear)
+        inset.evaluate('e=>e.remove()')
     if kind=='regular':
         for sel in ['nav a','[data-sfx-toggle]','#pause','#help','#free','#challenge','#makeBalloon','#pumpBalloon','#releaseBalloon','#makeAnother']:
             check(tag+' target fits '+sel,fit(p,sel,w,h))
