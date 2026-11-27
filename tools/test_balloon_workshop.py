@@ -37,7 +37,7 @@ def run(browser,engine,w,h,kind='regular'):
     check(tag+' held pumping adds gradual air and cancellation stops it',.03<partial<.5 and abs(state(p)['air']-partial)<.04 and not state(p)['held'])
     p.locator('#pumpBalloon').focus();key_before=state(p);p.keyboard.down('Space');p.wait_for_timeout(900);p.keyboard.up('Space');key_after=state(p);check(tag+' keyboard hold adds time-based air without a duplicate click',key_after['air']>partial and key_after['phase']=='making' and abs(key_after['air']-min(1,key_before['air']+.38*(key_after['time']-key_before['time'])))<.07)
     if w==390 and kind=='regular':
-        p.locator('#help').click();p.locator('#helpDialog button[type=submit]').click();check(tag+' closing maker help focuses its deliberate Resume',state(p)['paused'] and p.evaluate('document.activeElement.id')=='resumeMaker');p.locator('#resumeMaker').click()
+        p.locator('#help').click();p.locator('#helpDialog button[type=submit]').click();p.wait_for_function('!document.querySelector("#helpDialog").open&&document.activeElement.id==="resumeMaker"');check(tag+' closing maker help focuses its deliberate Resume',state(p)['paused'] and p.evaluate('document.activeElement.id')=='resumeMaker');p.locator('#resumeMaker').click()
     if kind=='regular':
         p.locator('#pause').click();before=state(p);p.wait_for_timeout(140);check(tag+' Pause freezes inflation and every model clock',state(p)['time']==before['time'] and state(p)['air']==before['air'] and p.locator('#makerPause').is_visible());p.locator('#resumeMaker').click()
     while state(p)['air']<.9:p.locator('#pumpBalloon').tap()
