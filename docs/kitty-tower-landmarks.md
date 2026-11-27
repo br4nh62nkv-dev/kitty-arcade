@@ -4,7 +4,7 @@ Development branch: `codex/kitty-tower-landmarks`, from released main `732fc614`
 
 Open `/kitty-tower/`. Practice is a separate, gentle option: overlapping blocks keep their full width and center on the existing tower. A complete miss retries without deleting the tower. Its best uses only `kittyarcade-kitty-tower-best-practice`. Little Builder remains the default; both original modes retain their exact released overlap rules, narrowing, perfect streaks, recovery, speeds, best keys and stickers.
 
-Practice offers three pictured ideas: Treehouse at five floors, Rainbow house at ten, and Sky castle at twenty. Reaching the chosen height pauses for a happy picture and a deliberate Keep building or New tower. Continuing keeps the entire tower and cannot award the same goal again. Goal choice and celebration state remain in memory.
+Practice offers three pictured ideas: Treehouse at five floors, Rainbow house at ten, and Sky castle at twenty. Reaching the chosen height pauses for a happy picture and a deliberate Keep building or Choose mode. Continuing keeps the entire tower and cannot award the same goal again. Choose mode is also available from Pause, so continuous Practice never needs a reload to change games. Goal choice and celebration state remain in memory.
 
 Landed blocks gain lit windows and panel seams. Every fifth sufficiently wide floor gains a tiny balcony, flag and cheering kitty, using the existing shared kitty atlas. Decoration never adds support or changes physics. A restrained landing squash finishes before the next block spawns; reduced motion makes it static. The original colorful blocks and four environments remain. The main bitmap is capped at two million pixels; at most two one-million-pixel scenery images are cached.
 
