@@ -47,6 +47,8 @@ def run(browser,engine,w,h,kind='regular'):
         rect=p.locator('#popMyBalloon').bounding_box();p.mouse.move(rect['x']+rect['width']/2,rect['y']+rect['height']/2);p.mouse.down();held=state(p);p.wait_for_timeout(300);check(tag+' released balloon waits beneath a held finger',abs(state(p)['x']-held['x'])<.01 and abs(state(p)['y']-held['y'])<.01);p.locator('#popMyBalloon').dispatch_event('pointercancel',{'pointerId':1});p.mouse.up();check(tag+' canceled pop leaves the balloon available',state(p)['phase']=='floating' and state(p)['popped']==0)
     elif kind=='regular':
         p.wait_for_timeout(120);check(tag+' reduced motion keeps the released balloon still',state(p)['flight']==0)
+        if w==375:
+            motion=p.locator('[data-balloon-motion]:visible').first;motion.click();p.wait_for_timeout(220);check(tag+' explicit Floating also works with device reduced motion',state(p)['flight']>0);motion.click();p.wait_for_timeout(80);frozen=state(p)['flight'];p.wait_for_timeout(120);check(tag+' Calm stops that chosen flight again',state(p)['flight']==frozen)
     p.locator('#popMyBalloon').focus();p.keyboard.press('Enter');check(tag+' native keyboard pops the made balloon exactly once',state(p)['phase']=='popped' and state(p)['popped']==1)
     p.locator('#makeAnother').click();check(tag+' another balloon retains the design and clears only its air',state(p)['phase']=='making' and state(p)['air']==0 and state(p)['color']==initial['color'] and state(p)['pattern']==initial['pattern'])
     if w==390 and kind=='regular':

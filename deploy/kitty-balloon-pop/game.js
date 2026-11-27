@@ -123,7 +123,7 @@
   controls();render();
   function frame(now) {
     let dt=previous?Math.min(.15,(now-previous)/1000):0;previous=now;
-    if(making&&!workshop.model.paused){while(dt>1e-8){const step=Math.min(1/120,dt);workshop.advance(step,effectsCalm());dt-=step;}if(workshop.model.held||workshop.model.phase==='floating'||workshop.model.burst>0)workshop.render();}else if(!making&&!game.paused){
+    if(making&&!workshop.model.paused){while(dt>1e-8){const step=Math.min(1/120,dt);workshop.advance(step,calm());dt-=step;}if(workshop.model.held||workshop.model.phase==='floating'||workshop.model.burst>0)workshop.render();}else if(!making&&!game.paused){
       const replacing=game.balloons.some(b=>!b.alive);
       // Bounded small steps keep flight speed consistent even when drawing is slower.
       while(dt>1e-8){const step=Math.min(1/120,dt);game.advance(step,calm());dt-=step;}
