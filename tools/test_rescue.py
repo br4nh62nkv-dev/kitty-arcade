@@ -81,7 +81,7 @@ with sync_playwright() as pw:
     p.locator('#drawMode').click();draw(p);complete_kitten(p);rec(name+' first reunion keeps the second kitten waiting for its own route',snap(p)['phase']=='ready' and snap(p)['rescued']==1 and p.locator('#next').is_hidden())
     tap_route(p);complete_kitten(p);rec(name+' second reunion completes the family',snap(p)['phase']=='complete' and snap(p)['rescued']==2 and len(snap(p)['trails'])==2)
     p.locator('#help').click();rec(name+' help pauses and illustrates the core loop',snap(p)['paused'] and p.locator('.help-pictures svg').count()==3);p.keyboard.press('Escape');rec(name+' closing help waits for deliberate Resume',snap(p)['paused']);p.locator('#resume').click()
-    p.locator('a.ka-home').click();p.wait_for_function('location.pathname.endsWith("/index.html")&&location.hash===""');rec(name+' shared Home returns to All and local cover',p.locator('#grid .game[data-id=rescue] img').evaluate('i=>i.complete&&i.naturalWidth>0'))
+    p.locator('a.ka-home').click();p.wait_for_function('location.pathname.endsWith("/index.html")&&location.hash===""');p.locator('#grid .game[data-id=rescue] img').scroll_into_view_if_needed();p.wait_for_function('(()=>{const i=document.querySelector("#grid .game[data-id=rescue] img");return i&&i.complete&&i.naturalWidth>0})()');rec(name+' shared Home returns to All and local cover',p.locator('#grid .game[data-id=rescue] img').evaluate('i=>i.complete&&i.naturalWidth>0'))
     for k,v in KEEP.items():
      if k!='kittyarcade-stickers':rec(name+' preserves '+k,p.evaluate('k=>localStorage.getItem(k)',k)==v)
     rec(name+' no script, network or asset failures',not errors,errors);c.close()
