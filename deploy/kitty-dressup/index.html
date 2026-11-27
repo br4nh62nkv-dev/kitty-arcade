@@ -87,12 +87,14 @@ h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#e84393;flex-
 .choice{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
 .choice img{min-width:0;min-height:0}
 </style>
+<link rel="stylesheet" href="wardrobe.css">
 </head>
 <body>
 <div class="app">
 <nav class="ka-nav"><a class="ka-home" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
 <h1>Kitty Dress-Up</h1>
 <div class="room"><div class="stage" id="stage"><img class="base" src="assets/base.webp" alt="Orange tabby kitty ready to dress up" draggable="false"></div></div>
+<div class="studio-tools"><button type="button" id="undoLook" disabled aria-label="Undo outfit change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 3 11l6 6M4 11h10a6 6 0 0 1 0 12"/></svg><span>Undo</span></button><button type="button" id="myOutfits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3Zm6 0v18m6-18v18M3 12h18"/></svg><span>My outfits</span></button><button type="button" id="idea" aria-label="Choose a pictured outfit idea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16h8M9 20h6M8 14c0-3-3-3-3-7a7 7 0 0 1 14 0c0 4-3 4-3 7"/></svg><span id="ideaLabel">Free style</span><span id="ideaItems" aria-hidden="true"></span></button></div>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="choices" id="choices"></div>
 <div class="actions"><button class="btn alt" id="surprise">Surprise Me</button><button class="btn alt" id="clear">Take All Off</button><button class="btn alt" id="savePic">Save Picture</button><button class="btn" id="done">Show Off!</button></div>
@@ -110,135 +112,9 @@ h1{font-size:clamp(26px,6vw,36px);margin:0;text-align:center;color:#e84393;flex-
 <script src="../assets/kitty-ui.js"></script>
 <script src="../assets/stickers.js"></script>
 <script src="../assets/celebrate.js"></script>
-<script>
-(()=>{
-const $=id=>document.getElementById(id);
-// Positions are % of the kitty picture: x/y = anchor point, w = width, ay = which part of the item sits on the anchor (0 top, .5 middle, 1 bottom), r = tilt.
-// Neckwear, outfits and shoes (wear-*.webp) were cut from pictures of this exact kitty wearing them, so they line up 1:1 with base.webp.
-const ITEMS=[
- {id:'tophat',name:'Top Hat',cat:'Hats',slot:'head',z:9,parts:[{src:'tophat',x:42,y:13.5,w:44,ay:.97,r:-5}]},
- {id:'crown',name:'Crown',cat:'Hats',slot:'head',z:9,parts:[{src:'crown',x:42,y:12.5,w:36,ay:.93,r:0}]},
- {id:'sunhat',name:'Sun Hat',cat:'Hats',slot:'head',z:9,parts:[{src:'sunhat',x:42,y:15.5,w:76,ay:.9,r:-3}]},
- {id:'wizard',name:'Wizard Hat',cat:'Hats',slot:'head',z:9,parts:[{src:'wizard',x:42,y:14,w:58,ay:.93,r:0}]},
- {id:'partyhat',name:'Party Hat',cat:'Hats',slot:'head',z:9,parts:[{src:'partyhat',x:44,y:11,w:25,ay:.96,r:8}]},
- {id:'cap',name:'Ball Cap',cat:'Hats',slot:'head',z:9,parts:[{src:'cap',x:41,y:15.5,w:62,ay:.92,r:0}]},
- {id:'bow',name:'Pink Bow',cat:'Hats',slot:'head',z:9,parts:[{src:'bow',x:63,y:10,w:27,ay:.5,r:16}]},
- {id:'glasses',name:'Heart Glasses',cat:'Glasses',slot:'eyes',z:8,parts:[{src:'glasses',x:42.3,y:25,w:54,ay:.5,r:0}]},
- {id:'starglasses',name:'Star Glasses',cat:'Glasses',slot:'eyes',z:8,parts:[{src:'starglasses',x:42.3,y:25,w:56,ay:.5,r:0}]},
- {id:'roundglasses',name:'Round Glasses',cat:'Glasses',slot:'eyes',z:8,parts:[{src:'roundglasses',x:42.3,y:24.8,w:50,ay:.5,r:0}]},
- {id:'bowtie',name:'Bow Tie',cat:'Neck',slot:'neck',z:7,thumb:'bowtie',parts:[{src:'wear-bowtie',x:42.29,y:38.21,w:40.0,ay:0,r:0}]},
- {id:'scarf',name:'Cozy Scarf',cat:'Neck',slot:'neck',z:7,thumb:'scarf',parts:[{src:'wear-scarf',x:42.4,y:35.64,w:58.54,ay:0,r:0}]},
- {id:'collar',name:'Bell Collar',cat:'Neck',slot:'neck',z:7,thumb:'collar',parts:[{src:'wear-collar',x:42.08,y:38.21,w:44.17,ay:0,r:0}]},
- {id:'vest',name:'Sailor Top',cat:'Outfits',slot:'body',z:4,thumb:'vest',parts:[{src:'wear-vest',x:41.98,y:38.21,w:54.79,ay:0,r:0}]},
- {id:'tutu',name:'Tutu',cat:'Outfits',slot:'skirt',z:6,thumb:'tutu',parts:[{src:'wear-tutu',x:45.94,y:58.46,w:91.88,ay:0,r:0}]},
- {id:'cape',name:'Super Cape',cat:'Outfits',slot:'cape',z:5,thumb:'cape',parts:[{src:'wear-cape',x:46.04,y:37.05,w:92.08,ay:0,r:0}]},
- {id:'pinkshoes',name:'Pink Sneakers',cat:'Shoes',slot:'feet',z:2,thumb:'pinkshoes-r',parts:[{src:'wear-pinkshoes',x:41.98,y:85.9,w:65.62,ay:0,r:0}]},
- {id:'redshoes',name:'Red High-Tops',cat:'Shoes',slot:'feet',z:2,thumb:'redshoes-r',parts:[{src:'wear-redshoes',x:40.62,y:83.72,w:68.33,ay:0,r:0}]},
- {id:'boots',name:'Rain Boots',cat:'Shoes',slot:'feet',z:2,thumb:'boots-r',parts:[{src:'wear-boots',x:42.81,y:82.56,w:63.96,ay:0,r:0}]}
-];
-const CATS=['Hats','Glasses','Neck','Outfits','Shoes'];
-const worn={}; // slot -> item id
-
-const OUTFIT_KEY='kitty-dressup-outfit';
-function persist(){try{localStorage.setItem(OUTFIT_KEY,JSON.stringify(worn));}catch(e){}}
-function restore(){
-  try{
-    const raw=JSON.parse(localStorage.getItem(OUTFIT_KEY)||'null');
-    if(raw&&typeof raw==='object'){Object.keys(worn).forEach(k=>delete worn[k]);Object.assign(worn,raw);}
-  }catch(e){}
-}
-function savePicture(){
-  try{
-    const stage=document.getElementById('stage');
-    const w=480,h=780,cv=document.createElement('canvas');cv.width=w;cv.height=h;
-    const g=cv.getContext('2d');
-    g.fillStyle='#fff5f8';g.fillRect(0,0,w,h);
-    const base=stage.querySelector('.base');
-    if(base&&base.naturalWidth)g.drawImage(base,0,0,w,h);
-    const layers=[...stage.querySelectorAll('.layer')].sort((a,b)=>(+getComputedStyle(a).zIndex||0)-(+getComputedStyle(b).zIndex||0));
-    layers.forEach(im=>{
-      if(!im.naturalWidth)return;
-      const x=parseFloat(im.style.getPropertyValue('--x'))/100*w;
-      const y=parseFloat(im.style.getPropertyValue('--y'))/100*h;
-      const lw=parseFloat(im.style.getPropertyValue('--w'))/100*w;
-      const ay=parseFloat(im.style.getPropertyValue('--ay'))||0;
-      const r=parseFloat(String(im.style.getPropertyValue('--r')).replace('deg',''))||0;
-      const lh=lw*(im.naturalHeight/im.naturalWidth);
-      g.save();g.translate(x,y);g.rotate(r*Math.PI/180);g.drawImage(im,-lw/2,-ay*lh,lw,lh);g.restore();
-    });
-    const a=document.createElement('a');a.download='my-dress-up-kitty.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
-    if(window.KittySFX)KittySFX.play('good');
-    if(window.KittyStickers)KittyStickers.award('dressup-save');
-  }catch(e){if(window.KittyUI)KittyUI.toast('<span>Picture could not be saved on this browser.</span>');}
-}
-
-let cat='Hats';
-ITEMS.forEach(it=>it.parts.forEach(p=>{const i=new Image();i.src='assets/'+p.src+'.webp';}));
-{const i=new Image();i.src='assets/base-nofeet.webp';}
-function render(stage){
-  stage.querySelectorAll('.layer').forEach(n=>n.remove());
-  // shoes replace the bare paws, so use the kitty picture without paws under them
-  const b=stage.querySelector('.base');if(b)b.src=worn.feet?'assets/base-nofeet.webp':'assets/base.webp';
-  Object.values(worn).forEach(id=>{
-    const it=ITEMS.find(i=>i.id===id);
-    it.parts.forEach(p=>{
-      const im=document.createElement('img');
-      im.className='layer';im.src='assets/'+p.src+'.webp';im.alt='';im.draggable=false;im.dataset.item=it.id;
-      im.style.cssText=`--x:${p.x}%;--y:${p.y}%;--w:${p.w}%;--ay:${p.ay};--r:${p.r}deg;z-index:${it.z}`;
-      stage.appendChild(im);
-    });
-  });
-}
-function toggle(it){
-  if(worn[it.slot]===it.id)delete worn[it.slot];else worn[it.slot]=it.id;
-  persist();render($('stage'));drawChoices();
-}
-function drawTabs(){
-  const t=$('tabs');t.innerHTML='';
-  CATS.forEach(c=>{const b=document.createElement('button');b.className='tab'+(c===cat?' active':'');b.textContent=c;b.setAttribute('role','tab');b.onclick=()=>{cat=c;drawTabs();drawChoices();};t.appendChild(b);});
-}
-function drawChoices(){
-  const box=$('choices');box.innerHTML='';
-  ITEMS.filter(i=>i.cat===cat).forEach(it=>{
-    const b=document.createElement('button');
-    const on=worn[it.slot]===it.id;
-    b.className='choice'+(on?' active':'');b.title=it.name;b.setAttribute('aria-label',it.name+(on?' (wearing)':''));b.setAttribute('aria-pressed',on);
-    b.innerHTML=`<img src="assets/${it.thumb||it.parts[0].src}.webp" alt="">`;
-    b.onclick=()=>toggle(it);
-    box.appendChild(b);
-  });
-}
-$('clear').onclick=()=>{Object.keys(worn).forEach(k=>delete worn[k]);persist();render($('stage'));drawChoices();};
-$('surprise').onclick=()=>{
-  Object.keys(worn).forEach(k=>delete worn[k]);
-  const pick=c=>{const l=ITEMS.filter(i=>i.cat===c);return l[Math.floor(Math.random()*l.length)];};
-  ['Hats','Glasses','Neck','Shoes'].forEach(c=>{if(Math.random()<0.85){const it=pick(c);worn[it.slot]=it.id;}});
-  const o=pick('Outfits');worn[o.slot]=o.id;
-  persist();render($('stage'));drawChoices();
-};
-$('savePic').onclick=savePicture;
-$('done').onclick=()=>{if(window.KittyStickers)KittyStickers.award('dressup-show');
-  const spot=$('spot');spot.innerHTML='';
-  for(let i=0;i<10;i++){const s=document.createElement('span');s.className='star';s.style.left=(5+Math.random()*90)+'%';s.style.top=(5+Math.random()*80)+'%';s.style.animationDelay=(Math.random()*1.6)+'s';spot.appendChild(s);}
-  const floor=document.createElement('div');floor.className='floor';spot.appendChild(floor);
-  const st=document.createElement('div');st.className='stage';st.id='showStage';
-  st.innerHTML='<img class="base" src="assets/base.webp" alt="Your dressed-up kitty" draggable="false">';
-  render(st);spot.appendChild(st);
-  const dn=document.createElement('div');dn.className='dname';dn.id='danceName';spot.appendChild(dn);
-  const names=Object.values(worn).map(id=>ITEMS.find(i=>i.id===id).name);
-  $('outfitText').textContent=names.length?'Wearing: '+names.join(', ')+'.':'Natural fluffy look. Pawsome!';
-  $('win').classList.add('show');
-  if(window.KittyCelebrate){const r=KittyCelebrate.celebrate({danceEl:st,around:spot});dn.textContent=KittyCelebrate.danceName(r.dance);}
-  else st.classList.add('dance');
-};
-$('newDance').onclick=()=>{const st=$('showStage');if(!st||!window.KittyCelebrate)return;
-  const r=KittyCelebrate.danceElement(st);$('danceName').textContent=KittyCelebrate.danceName(r.dance);
-  KittyCelebrate.effects({around:$('spot'),duration:2200});if(window.KittySFX){KittySFX.play('sparkle');setTimeout(()=>KittySFX.play('meow'),250);}};
-$('keep').onclick=()=>{$('win').classList.remove('show');if(window.KittyCelebrate)KittyCelebrate.stop();};
-$('again').onclick=()=>{$('win').classList.remove('show');if(window.KittyCelebrate)KittyCelebrate.stop();$('clear').click();};
-restore();drawTabs();drawChoices();render($('stage'));
-window.__kittyDress={wear:ids=>{ids.forEach(id=>{const it=ITEMS.find(i=>i.id===id);worn[it.slot]=it.id;});persist();render($('stage'));drawChoices();},getWorn:()=>Object.assign({},worn),savePicture,items:ITEMS.map(i=>i.id)};
-})();
-</script>
+<dialog id="wardrobe" aria-labelledby="wardrobeTitle"><header><h2 id="wardrobeTitle">My outfits</h2><button type="button" id="closeWardrobe" aria-label="Close my outfits">×</button></header><p>Save a look. Wear it again whenever you like.</p><div id="outfitSlots"></div><p id="wardrobeNote" role="status"></p></dialog>
+<p id="lookStatus" class="sr-only" role="status"></p>
+<script src="wardrobe.js"></script>
+<script src="game.js"></script>
 </body>
 </html>

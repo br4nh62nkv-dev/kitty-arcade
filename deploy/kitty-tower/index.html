@@ -33,9 +33,12 @@
 <h2 id="overlayTitle">How high can you go?</h2>
 <p id="overlayText">Line up the block. Tap to stack.<br>Take your kitty all the way to space!</p>
 <div id="modePicker" class="modes" role="group" aria-label="Choose a game mode">
+<button type="button" data-mode="practice" aria-pressed="false"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 8h24v6H4zm0 9h24v6H4zm0 9h24v4H4z"/></svg></span><span><strong>Practice</strong><small>Blocks stay wide.</small></span><span class="selection" aria-hidden="true"></span></button>
 <button type="button" data-mode="little" aria-pressed="true"><span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 24h22v5H5zm3-8h16v5H8zm3-8h10v5H11z"/></svg></span><span><strong>Little Builder</strong><small>Big blocks. Gentle timing.</small></span><span class="selection" aria-hidden="true"></span></button>
 <button type="button" data-mode="challenge" aria-pressed="false"><span class="mode-icon challenge" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m18 2-13 17h9l-1 11 14-18h-10z"/></svg></span><span><strong>Tower Challenge</strong><small>Quicker blocks. Closer timing.</small></span><span class="selection" aria-hidden="true"></span></button>
 </div>
+<div id="goalPicker" class="goals" role="group" aria-label="Pick a building idea" hidden></div>
+<div id="goalPicture" class="goal-picture" hidden></div>
 <div id="resultStats" class="result-stats" hidden></div>
 <button type="button" id="primary" class="primary">Let's build!</button>
 <button type="button" id="secondary" class="secondary" hidden>Choose mode</button>
@@ -55,6 +58,7 @@
 <script src="../assets/stickers.js"></script>
 <script src="../assets/celebrate.js"></script>
 <script src="model.js"></script>
+<script src="landmarks.js"></script>
 <script src="art.js"></script>
 <script src="game.js"></script>
 </body>

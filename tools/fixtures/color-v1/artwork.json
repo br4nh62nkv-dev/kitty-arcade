@@ -1,0 +1,44 @@
+{
+  "deploy/color-kitty/assets/curious-lines.png": {
+    "sha256": "08915a6e82a6e09e39310462c892ab2251fdf6de28dd922ea83150b3e4392e7f",
+    "size": [
+      751,
+      1000
+    ]
+  },
+  "deploy/color-kitty/assets/curious-mask.png": {
+    "sha256": "8328cca904df81c8cd804ea94b2b57ff05704b32168a274b211e18924d838188",
+    "size": [
+      751,
+      1000
+    ]
+  },
+  "deploy/color-kitty/assets/fluffy-lines.png": {
+    "sha256": "92c8f0f6b74c57d51735b0b3d26914411db33fd5c2073e802a03a2ee7a261bc0",
+    "size": [
+      728,
+      1000
+    ]
+  },
+  "deploy/color-kitty/assets/fluffy-mask.png": {
+    "sha256": "f86551afe61153ac0e69acd491f467b7deba5c48e79bf4a7c222b847b86b6b9a",
+    "size": [
+      728,
+      1000
+    ]
+  },
+  "deploy/color-kitty/assets/tabby-lines.png": {
+    "sha256": "27aceb03e09ee557a8f11258580ab1e8e5c30ae21be736b04d94148897a5e1c1",
+    "size": [
+      706,
+      1000
+    ]
+  },
+  "deploy/color-kitty/assets/tabby-mask.png": {
+    "sha256": "ed8740d5119be5f02175abbd81d834138053b74cd65b50dcd4b708efd81b5077",
+    "size": [
+      706,
+      1000
+    ]
+  }
+}

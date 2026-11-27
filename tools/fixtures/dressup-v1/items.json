@@ -1,0 +1,334 @@
+[
+  {
+    "id": "tophat",
+    "name": "Top Hat",
+    "cat": "Hats",
+    "slot": "head",
+    "z": 9,
+    "parts": [
+      {
+        "src": "tophat",
+        "x": 42,
+        "y": 13.5,
+        "w": 44,
+        "ay": 0.97,
+        "r": -5
+      }
+    ]
+  },
+  {
+    "id": "crown",
+    "name": "Crown",
+    "cat": "Hats",
+    "slot": "head",
+    "z": 9,
+    "parts": [
+      {
+        "src": "crown",
+        "x": 42,
+        "y": 12.5,
+        "w": 36,
+        "ay": 0.93,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "sunhat",
+    "name": "Sun Hat",
+    "cat": "Hats",
+    "slot": "head",
+    "z": 9,
+    "parts": [
+      {
+        "src": "sunhat",
+        "x": 42,
+        "y": 15.5,
+        "w": 76,
+        "ay": 0.9,
+        "r": -3
+      }
+    ]
+  },
+  {
+    "id": "wizard",
+    "name": "Wizard Hat",
+    "cat": "Hats",
+    "slot": "head",
+    "z": 9,
+    "parts": [
+      {
+        "src": "wizard",
+        "x": 42,
+        "y": 14,
+        "w": 58,
+        "ay": 0.93,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "partyhat",
+    "name": "Party Hat",
+    "cat": "Hats",
+    "slot": "head",
+    "z": 9,
+    "parts": [
+      {
+        "src": "partyhat",
+        "x": 44,
+        "y": 11,
+        "w": 25,
+        "ay": 0.96,
+        "r": 8
+      }
+    ]
+  },
+  {
+    "id": "cap",
+    "name": "Ball Cap",
+    "cat": "Hats",
+    "slot": "head",
+    "z": 9,
+    "parts": [
+      {
+        "src": "cap",
+        "x": 41,
+        "y": 15.5,
+        "w": 62,
+        "ay": 0.92,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "bow",
+    "name": "Pink Bow",
+    "cat": "Hats",
+    "slot": "head",
+    "z": 9,
+    "parts": [
+      {
+        "src": "bow",
+        "x": 63,
+        "y": 10,
+        "w": 27,
+        "ay": 0.5,
+        "r": 16
+      }
+    ]
+  },
+  {
+    "id": "glasses",
+    "name": "Heart Glasses",
+    "cat": "Glasses",
+    "slot": "eyes",
+    "z": 8,
+    "parts": [
+      {
+        "src": "glasses",
+        "x": 42.3,
+        "y": 25,
+        "w": 54,
+        "ay": 0.5,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "starglasses",
+    "name": "Star Glasses",
+    "cat": "Glasses",
+    "slot": "eyes",
+    "z": 8,
+    "parts": [
+      {
+        "src": "starglasses",
+        "x": 42.3,
+        "y": 25,
+        "w": 56,
+        "ay": 0.5,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "roundglasses",
+    "name": "Round Glasses",
+    "cat": "Glasses",
+    "slot": "eyes",
+    "z": 8,
+    "parts": [
+      {
+        "src": "roundglasses",
+        "x": 42.3,
+        "y": 24.8,
+        "w": 50,
+        "ay": 0.5,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "bowtie",
+    "name": "Bow Tie",
+    "cat": "Neck",
+    "slot": "neck",
+    "z": 7,
+    "thumb": "bowtie",
+    "parts": [
+      {
+        "src": "wear-bowtie",
+        "x": 42.29,
+        "y": 38.21,
+        "w": 40,
+        "ay": 0,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "scarf",
+    "name": "Cozy Scarf",
+    "cat": "Neck",
+    "slot": "neck",
+    "z": 7,
+    "thumb": "scarf",
+    "parts": [
+      {
+        "src": "wear-scarf",
+        "x": 42.4,
+        "y": 35.64,
+        "w": 58.54,
+        "ay": 0,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "collar",
+    "name": "Bell Collar",
+    "cat": "Neck",
+    "slot": "neck",
+    "z": 7,
+    "thumb": "collar",
+    "parts": [
+      {
+        "src": "wear-collar",
+        "x": 42.08,
+        "y": 38.21,
+        "w": 44.17,
+        "ay": 0,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "vest",
+    "name": "Sailor Top",
+    "cat": "Outfits",
+    "slot": "body",
+    "z": 4,
+    "thumb": "vest",
+    "parts": [
+      {
+        "src": "wear-vest",
+        "x": 41.98,
+        "y": 38.21,
+        "w": 54.79,
+        "ay": 0,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "tutu",
+    "name": "Tutu",
+    "cat": "Outfits",
+    "slot": "skirt",
+    "z": 6,
+    "thumb": "tutu",
+    "parts": [
+      {
+        "src": "wear-tutu",
+        "x": 45.94,
+        "y": 58.46,
+        "w": 91.88,
+        "ay": 0,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "cape",
+    "name": "Super Cape",
+    "cat": "Outfits",
+    "slot": "cape",
+    "z": 5,
+    "thumb": "cape",
+    "parts": [
+      {
+        "src": "wear-cape",
+        "x": 46.04,
+        "y": 37.05,
+        "w": 92.08,
+        "ay": 0,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "pinkshoes",
+    "name": "Pink Sneakers",
+    "cat": "Shoes",
+    "slot": "feet",
+    "z": 2,
+    "thumb": "pinkshoes-r",
+    "parts": [
+      {
+        "src": "wear-pinkshoes",
+        "x": 41.98,
+        "y": 85.9,
+        "w": 65.62,
+        "ay": 0,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "redshoes",
+    "name": "Red High-Tops",
+    "cat": "Shoes",
+    "slot": "feet",
+    "z": 2,
+    "thumb": "redshoes-r",
+    "parts": [
+      {
+        "src": "wear-redshoes",
+        "x": 40.62,
+        "y": 83.72,
+        "w": 68.33,
+        "ay": 0,
+        "r": 0
+      }
+    ]
+  },
+  {
+    "id": "boots",
+    "name": "Rain Boots",
+    "cat": "Shoes",
+    "slot": "feet",
+    "z": 2,
+    "thumb": "boots-r",
+    "parts": [
+      {
+        "src": "wear-boots",
+        "x": 42.81,
+        "y": 82.56,
+        "w": 63.96,
+        "ay": 0,
+        "r": 0
+      }
+    ]
+  }
+]

@@ -16,11 +16,11 @@ function leaves(c,x,y,s){
 }
 function flower(c,x,y,color,s){c.strokeStyle='#1c9a50';c.lineWidth=2*s;c.beginPath();c.moveTo(x,y+18*s);c.lineTo(x,y);c.stroke();for(let n=0;n<5;n++){const a=n*Math.PI*2/5;ellipse(c,x+Math.cos(a)*5*s,y+Math.sin(a)*5*s,4*s,4*s,color);}ellipse(c,x,y,2.8*s,2.8*s,'#ffe76b');}
 class Renderer {
-  constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d');this.cache=new Map();this.atlas=new Image();this.atlas.src='../assets/kitty-celebrations-v4.png';this.width=400;this.height=500;}
-  resize(){const rect=this.canvas.getBoundingClientRect();const d=Math.min(window.devicePixelRatio||1,2);this.canvas.width=Math.round(rect.width*d);this.canvas.height=Math.round(rect.height*d);this.height=400*rect.height/rect.width;this.scale=this.canvas.width/400;this.cache.clear();}
+  constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d');this.cache=new Map();this.decor={windows:0,balconies:0,flags:0,rooftopCats:0};this.atlas=new Image();this.atlas.src='../assets/kitty-celebrations-v4.png';this.width=400;this.height=500;}
+  resize(){const rect=this.canvas.getBoundingClientRect(),w=Math.max(1,rect.width),h=Math.max(1,rect.height);const d=Math.min(window.devicePixelRatio||1,2,Math.sqrt(2000000/(w*h)));this.canvas.width=Math.max(1,Math.floor(w*d));this.canvas.height=Math.max(1,Math.floor(h*d));this.height=400*h/w;this.scale=this.canvas.width/400;this.cache.clear();}
   scenery(index){
     const key=index+':'+this.height;if(this.cache.has(key))return this.cache.get(key);
-    const cv=document.createElement('canvas');cv.width=800;cv.height=Math.ceil(this.height*2);const c=cv.getContext('2d');c.scale(2,2);const h=this.height;
+    const cv=document.createElement('canvas'),density=Math.min(2,Math.sqrt(1000000/(400*this.height)));cv.width=Math.floor(400*density);cv.height=Math.floor(this.height*density);const c=cv.getContext('2d');c.scale(cv.width/400,cv.height/this.height);const h=this.height;
     const skies=[['#1699ed','#70ddff','#c7f7b4'],['#1587db','#82e4f4','#85eab4'],['#218de6','#6fd9fc','#dff9ff'],['#1b1153','#3a208d','#6544b6']];
     c.fillStyle=gradient(c,0,0,0,h,skies[index]);c.fillRect(0,0,400,h);
     if(index!==3){
@@ -58,7 +58,7 @@ class Renderer {
       c.strokeStyle='#d2fcff66';c.lineWidth=4;c.beginPath();c.arc(342,85,20,Math.PI,Math.PI*1.65);c.stroke();
       ellipse(c,340,h+72,135,110,'#9283db');ellipse(c,302,h-5,12,4,'#7567be');ellipse(c,381,h-12,17,6,'#7567be');
     }
-    this.cache.set(key,cv);return cv;
+    this.cache.set(key,cv);if(this.cache.size>2)this.cache.delete(this.cache.keys().next().value);return cv;
   }
   block(x,y,w,color,shadow=true){
     const c=this.c,p=COLORS[color%COLORS.length];if(w<=0)return;
@@ -69,7 +69,23 @@ class Renderer {
     if(w>50){c.fillStyle='#ffffff13';round(c,x-w/2+6,y+13,w*.45,5,2);c.fill();}
     c.strokeStyle='#402a651a';c.lineWidth=.7;round(c,x-w/2,y,w,23,5);c.stroke();
   }
+  details(block,y,game,view){
+    const c=this.c,w=block.w,x=block.x,row=block.row;if(row<1||w<48)return;
+    const count=Math.max(1,Math.min(7,Math.floor((w-20)/30))),gap=w/(count+1);
+    for(let i=1;i<=count;i++){
+      const wx=x-w/2+i*gap,ww=Math.min(12,gap*.52);c.fillStyle='#594273aa';round(c,wx-ww/2-1,y+9,ww+2,12,3);c.fill();c.fillStyle=row%3===0?'#c4f3fb':'#fff2bc';round(c,wx-ww/2,y+10,ww,9,2);c.fill();c.strokeStyle='#947b9e';c.lineWidth=.8;c.beginPath();c.moveTo(wx,y+10);c.lineTo(wx,y+19);c.moveTo(wx-ww/2,y+14.5);c.lineTo(wx+ww/2,y+14.5);c.stroke();c.fillStyle='#fff8e7';c.fillRect(wx-ww/2+1,y+10,2,3);this.decor.windows++;
+    }
+    // Fine seams make the landed toy blocks feel like little rooms.
+    c.strokeStyle='#fff5d833';c.lineWidth=.7;c.beginPath();c.moveTo(x-w/2+6,y+21);c.lineTo(x+w/2-6,y+21);c.stroke();
+    if(row<5||row%5!==0||w<80)return;
+    const right=400-(x+w/2)>42,side=right?1:-1,bx=x+side*(w/2+13),by=y+22;
+    c.fillStyle='#8d5d44';round(c,bx-18,by,36,5,2);c.fill();c.fillStyle='#dfac72';round(c,bx-18,by,36,2,1);c.fill();c.strokeStyle='#9d6f56';c.lineWidth=1.4;c.beginPath();c.moveTo(bx-side*8,by+5);c.lineTo(x+side*(w/2-1),by+15);c.stroke();
+    if(this.atlas.complete&&this.atlas.naturalWidth){KittyCelebrate.drawKitty(c,this.atlas,Math.floor(row/5)%4,bx,by,27,'sway',view.reduced?0:game.time*.45);this.decor.rooftopCats++;}
+    c.strokeStyle='#f2c78d';c.lineWidth=1.5;c.beginPath();c.moveTo(bx-17,by-8);c.lineTo(bx-17,by+1);c.moveTo(bx+17,by-8);c.lineTo(bx+17,by+1);c.moveTo(bx-17,by-5);c.lineTo(bx+17,by-5);c.stroke();this.decor.balconies++;
+    const flagX=x-side*(w/2-5);c.strokeStyle='#74567f';c.lineWidth=1.6;c.beginPath();c.moveTo(flagX,y+14);c.lineTo(flagX,y-10);c.stroke();c.fillStyle=row>=20?'#ffe398':'#ff93bb';c.beginPath();c.moveTo(flagX,y-10);c.lineTo(flagX-side*17,y-6);c.lineTo(flagX,y-1);c.closePath();c.fill();this.decor.flags++;
+  }
   draw(game,view){
+    this.decor={windows:0,balconies:0,flags:0,rooftopCats:0};
     const c=this.c,h=this.height;c.setTransform(this.scale,0,0,this.scale,0,0);c.clearRect(0,0,400,h);
     c.drawImage(this.scenery(view.from),0,0,400,h);
     if(view.mix<1){c.globalAlpha=view.mix;c.drawImage(this.scenery(view.scene),0,0,400,h);c.globalAlpha=1;}
@@ -80,7 +96,9 @@ class Renderer {
     const sy=height=>ground-(height-view.camera)*zoom;
     c.save();c.translate(200+sway,ground);c.scale(zoom,zoom);c.translate(-200,-ground);
     const project=height=>ground-height+view.camera;
-    for(const b of game.stack){const y=project(b.row*24);if(y>h/zoom+60||y< -70/zoom)continue;this.block(b.x,y,b.w,b.color);}
+    for(const b of game.stack){const y=project(b.row*24);if(y>h/zoom+60||y< -70/zoom)continue;
+      const age=view.time-view.landedAt,squash=!view.reduced&&b.row===view.landFloor&&age>=0&&age<.22?Math.sin(age/.22*Math.PI)*.08:0;
+      c.save();if(squash){c.translate(b.x,y+23);c.scale(1+squash*.12,1-squash);c.translate(-b.x,-y-23);}this.block(b.x,y,b.w,b.color);this.details(b,y,game,view);c.restore();}
     const a=game.active;
     if(['moving','dropping'].includes(game.phase)||game.phase==='ready'){
       // A soft landing guide shows the real support interval; it never changes collision math.
