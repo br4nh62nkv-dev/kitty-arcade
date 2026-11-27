@@ -7,6 +7,11 @@ def snap(p):return p.evaluate('__kittyTower.snapshot()')
 def tick(p,seconds=.8):p.evaluate('s=>__kittyTower.advance(s)',seconds)
 def fit(p,selector,w,h):
  b=p.locator(selector).bounding_box();return b and b['width']>=43.9 and b['height']>=43.9 and b['x']>=-.5 and b['y']>=-.5 and b['x']+b['width']<=w+.5 and b['y']+b['height']<=h+.5
+def mode_exit(browser,engine):
+ c=browser.new_context(viewport={'width':390,'height':844},has_touch=True,reduced_motion='reduce');c.add_init_script('localStorage.setItem("kittyArcadeMuted","1");localStorage.setItem("kittyarcade-kitty-tower-best-little","17");localStorage.setItem("kittyarcade-kitty-tower-best-challenge","14")');p=c.new_page();p.goto(BASE+'/kitty-tower/?test=1&clock=manual',wait_until='networkidle');p.locator('[data-mode=practice]').click();p.locator('#primary').click()
+ for i in range(5):p.evaluate('__kittyTower.align(35)');p.locator('#drop').click();tick(p)
+ p.locator('#secondary').click();rec(engine+' goal can return directly to all mode choices',p.locator('#modePicker').is_visible() and snap(p)['phase']=='ready' and p.locator('[data-mode]').count()==3)
+ p.locator('[data-mode=challenge]').click();rec(engine+' original Challenge remains selectable without a reload',p.locator('#goalPicker').is_hidden());p.locator('#primary').click();p.locator('#pause').click();p.locator('#secondary').click();rec(engine+' Pause provides an exit from an endless Practice or challenge run',p.locator('#modePicker').is_visible() and snap(p)['phase']=='ready');p.locator('[data-mode=practice]').click();rec(engine+' changing modes preserves every separate best',p.locator('#best').inner_text()=='5' and p.evaluate('localStorage.getItem("kittyarcade-kitty-tower-best-little")')=='17' and p.evaluate('localStorage.getItem("kittyarcade-kitty-tower-best-challenge")')=='14');c.close()
 with sync_playwright() as pw:
  for engine in ['chromium','webkit']:
   browser=launch_chromium(pw) if engine=='chromium' else pw.webkit.launch()
@@ -43,5 +48,5 @@ with sync_playwright() as pw:
    p.locator('[data-mode=practice]').click();p.locator('[data-goal="'+str(goal)+'"]').click();p.locator('#primary').click()
    for floor in range(goal):p.evaluate('__kittyTower.align(40)');p.locator('#drop').click();tick(p)
    rec(engine+' higher pictured goal '+str(goal),snap(p)['floor']==goal and snap(p)['paused'] and p.evaluate('__kittyTower.goal().complete'));p.screenshot(path=str(OUT/f'{engine}-goal-{goal}.png'));p.reload(wait_until='networkidle')
-  c.close();browser.close()
+  c.close();mode_exit(browser,engine);browser.close()
 (OUT/'results.json').write_text(json.dumps(results,indent=2)+'\n');print(f'{sum(r["ok"] for r in results)}/{len(results)} Tower landmark checks passed');sys.exit(0 if all(r['ok'] for r in results) else 1)
