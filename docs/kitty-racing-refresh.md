@@ -1,6 +1,6 @@
 # Kitty Racing scenic refresh
 
-Development branch: `codex/kitty-racing-refresh`, based on released main `c01d1c142894e110d6aa7e39a5897ffe955fcb99`. PR #28 is approved for production publication on 27 November 2026. Release preparation changes only the site marker and status documentation; the reviewed Racing runtime remains unchanged.
+Development branch: `codex/kitty-racing-refresh`, based on released main `c01d1c142894e110d6aa7e39a5897ffe955fcb99`. PR #28 is merged and live on 27 November 2026 as `2026-11-27-racing-scenic`. See the [production record](racing-production-release-2026-11-27.md). Release preparation changed only the site marker and status documentation; the reviewed Racing runtime remained unchanged.
 
 ## Playing
 

@@ -30,6 +30,8 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 - [Builder production release](docs/builder-production-release-2026-11-23.md): latest garden, original version, preservation, and release verification.
 - [Builder garden album production release](docs/builder-gardens-production-release-2026-11-26.md): published source, exact-file verification and live preservation checks.
+- [Claw, Rescue and Maze batch review](docs/arcade-garden-play-batch.md): plush collecting, editable trails, beginner hedge gardens, screenshots and validation.
+- [Racing production release](docs/racing-production-release-2026-11-27.md): approved live source and verification.
 - [Kitty Racing scenic refresh](docs/kitty-racing-refresh.md): short first drives, new courses, illustrated worlds, garage preservation and offline checks.
 - [Kitty Builder garden album](docs/kitty-builder-garden-library.md): pictured starters, extra saved gardens, earlier copies, preserved recovery and checks.
 - [Fish Catch production release](docs/fish-catch-production-release-2026-11-26.md): approved live source and verification.
@@ -97,6 +99,10 @@ node tools/test_balloon_model.cjs
 python tools/run_tests.py bakery
 python tools/run_tests.py bakery_studio
 node tools/test_bakery_model.cjs
+python tools/run_tests.py claw_plush rescue_trails maze_garden
+node tools/test_claw_plush_model.cjs
+node tools/test_rescue_trails_model.cjs
+node tools/test_maze_garden_model.cjs
 python tools/run_tests.py rescue
 node tools/test_rescue_model.cjs
 python tools/run_tests.py builder_gardens
@@ -106,7 +112,7 @@ node tools/test_builder_model.cjs
 node tools/test_builder_iso_model.cjs
 ```
 
-The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
+The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, plus Claw and Maze, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes the Claw/Rescue/Maze refresh suites, Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso, fifteen for rescue, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
@@ -127,6 +133,9 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |
 | `over` | Older five-game game-over checks; can take several minutes |
 | `homepage` | Homepage groups, search, category links, favorites, stickers, storage failures, and mobile/desktop Chromium/WebKit checks |
+| `claw_plush` | Dependable Practice grabs, natural three-prize finishes, pictured shelf, original challenge scores, pause, native keyboard choices, safe storage and six-size Chromium/WebKit review |
+| `rescue_trails` | Real multi-stroke planning, Undo, draggable tap dots, exact clearance preview/Go routes, reunions, original Quick send and progress preservation in Chromium/WebKit |
+| `maze_garden` | All four maze sizes solved through real keys, held input/release, beginner saves, old records, pause/focus, hints, fit and bounded bitmaps in Chromium/WebKit |
 | `rescue` | All twelve open-landscape puzzles, actual drawing/tap trails, bridges/collisions, two kittens, progress, pause/rotation, storage failures, and responsive Chromium/WebKit |
 | `bakery` | Three complete recipes, real ingredient/mixing/decor gestures, pictured orders, recent designs, exact saves/PNG, pause, storage failures, and responsive Chromium/WebKit |
 | `bakery_studio` | Gradual pouring and partial saves, two-contact egg cracking, cupcake filling, cookie rolling/cutting, cake pouring, taste reactions, legacy creations, and responsive Chromium/WebKit |
