@@ -647,7 +647,7 @@ function clearInput(){A.keys={};fixed=0;pointers.clear();document.querySelectorA
 var pointers=new Map();A.pause=function(){clearInput();oldPause();};A.resume=function(){clearInput();oldResume();};A.start=function(){clearInput();oldStart();};A.startScreen=function(){clearInput();oldMenu();};
 // Capture complete contacts locally without changing the other Classic games.
 document.querySelectorAll('.pad [data-k]').forEach(function(b){var key=b.dataset.k;
- b.addEventListener('pointerdown',function(e){e.stopImmediatePropagation();if(A.state!=='play'||e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);pointers.set(e.pointerId,key);A.keys[key]=true;b.classList.add('on');if(key===' ')beginDrop();else nudge(key);},{capture:true});
+ b.addEventListener('pointerdown',function(e){e.stopImmediatePropagation();if(A.state!=='play'||e.button!==0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(e){}pointers.set(e.pointerId,key);A.keys[key]=true;b.classList.add('on');if(key===' ')beginDrop();else nudge(key);},{capture:true});
  function up(e){e.stopImmediatePropagation();pointers.delete(e.pointerId);if(!Array.from(pointers.values()).includes(key)){A.keys[key]=false;b.classList.remove('on');}}
  ['pointerup','pointercancel','lostpointercapture'].forEach(function(type){b.addEventListener(type,up,{capture:true});});b.addEventListener('pointerleave',function(e){e.stopImmediatePropagation();},{capture:true});
 });
