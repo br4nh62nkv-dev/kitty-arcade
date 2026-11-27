@@ -8,7 +8,7 @@
 <title>Kitty Balloon Pop | Kitty Arcade</title>
 <link rel="icon" href="../favicon.ico">
 <link rel="stylesheet" href="../assets/kitty-ui.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="workshop.css">
 </head>
 <body>
 <main class="app">
@@ -20,15 +20,20 @@
   <div class="modes" role="group" aria-label="Play mode">
     <button type="button" id="free" aria-pressed="true"><span id="freeIcon" aria-hidden="true"></span>Free pop</button>
     <button type="button" id="challenge" aria-pressed="false"><span id="challengeIcon" aria-hidden="true"></span>Little challenges</button>
+    <button type="button" id="makeBalloon" aria-pressed="false">Make a balloon</button>
   </div>
   <section class="play" aria-label="Balloon garden">
     <div id="prompt" class="prompt" aria-live="polite"><span id="promptPicture" aria-hidden="true"></span><div><strong id="promptTitle">Tap a balloon!</strong><span id="promptHint">A tiny pop. A happy kitty.</span></div><div id="dots" aria-hidden="true"></div></div>
     <div id="scene"><canvas id="garden" aria-hidden="true"></canvas><div id="balloons" role="group" aria-label="Pop a balloon"></div><div id="pauseScreen" hidden><strong>A little catnap</strong><button type="button" id="resume" class="primary">Resume</button></div></div>
     <div class="play-footer"><span id="reaction" role="status" aria-live="polite">Pip is ready to play.</span><button type="button" id="restart" aria-label="Fresh balloons. Restart this little challenge."><span id="restartIcon" aria-hidden="true"></span>Fresh balloons</button><div id="roundResult" hidden><span aria-hidden="true"><svg viewBox="0 0 50 50" width="24" height="24"><path d="m25 3 7 13 15 2-11 11 3 15-14-8-14 8 3-15L3 18l15-2z" fill="#ffc631"/></svg></span><strong>You found them!</strong><button type="button" id="nextRound" class="primary">Another little challenge</button></div></div>
   </section>
+  <section id="workshop" hidden aria-label="Make your own balloon">
+    <div id="makerScene"><canvas id="makerCanvas" aria-hidden="true"></canvas><p id="makerStatus" role="status">Choose, then hold or tap the pump.</p><button id="popMyBalloon" hidden aria-label="Pop my balloon"></button><div id="makerPause" hidden><span>A little catnap</span><button id="resumeMaker" class="primary">Resume</button></div></div>
+    <div id="makerControls"><fieldset><legend>Color</legend><div id="makerColors" role="group" aria-label="Balloon color"></div></fieldset><fieldset><legend>Shape</legend><div id="makerShapes" role="group" aria-label="Balloon shape"></div></fieldset><fieldset><legend>Pattern</legend><div id="makerPatterns" role="group" aria-label="Balloon pattern"></div></fieldset><meter id="airMeter" min="0" max="1" value="0" aria-label="Balloon fullness"></meter><div id="pumpRow"><button id="pumpBalloon"><span id="pumpPicture" aria-hidden="true"></span><span>Hold or tap to pump</span></button><button id="releaseBalloon" class="primary" disabled>Let it fly!</button></div><button id="makeAnother">Make another</button></div>
+  </section>
   <footer class="footer"><button type="button" data-balloon-motion>Floating</button><button type="button" id="record" aria-expanded="false">My pops</button><span id="recordValue" hidden></span><span id="saveNote">Just tap and play.</span></footer>
 </main>
-<dialog id="helpDialog" aria-labelledby="helpTitle"><form method="dialog"><h2 id="helpTitle">A little pop of happy</h2><div id="helpPicture" aria-hidden="true"></div><p>Tap any big balloon. Watch Pip smile!</p><p>Little challenges show a picture to find. Every balloon is fun to pop. There is no hurry.</p><p>Balloons float and sway. They wait under your finger. For still balloons, choose Calm.</p><button type="button" data-balloon-motion>Floating</button><p>Keyboard: Tab to a balloon, then Space or Enter. P or Escape takes a catnap.</p><button type="submit" class="primary">Let’s pop!</button></form></dialog>
-<script src="../games.js"></script><script src="../assets/sfx.js" data-autotap="off"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/stickers.js"></script><script src="../assets/celebrate.js"></script><script src="model.js"></script><script src="art.js"></script><script src="game.js"></script>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><form method="dialog"><h2 id="helpTitle">A little pop of happy</h2><div id="helpPicture" aria-hidden="true"></div><p>Tap any big balloon. Watch Pip smile!</p><p>Little challenges show a picture to find. Every balloon is fun to pop. There is no hurry.</p><p>Balloons float and sway. They wait under your finger. For still balloons, choose Calm.</p><button type="button" data-balloon-motion>Floating</button><p>Make a balloon: choose its color, shape and pattern, hold or tap the pump, then let it fly. Tap your balloon for a happy pop. There is no hurry and it never bursts from pumping.</p><p>Keyboard: Tab to a balloon, then Space or Enter. P or Escape takes a catnap.</p><button type="submit" class="primary">Let’s pop!</button></form></dialog>
+<script src="../games.js"></script><script src="../assets/sfx.js" data-autotap="off"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/stickers.js"></script><script src="../assets/celebrate.js"></script><script src="model.js"></script><script src="art.js"></script><script src="workshop-model.js"></script><script src="workshop.js"></script><script src="game.js"></script>
 </body>
 </html>
