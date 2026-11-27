@@ -12,6 +12,8 @@ Tap or hold the arrows; left/right keyboard controls work as well. A short initi
 
 ## Checks
 
+Run these commands from the combined `codex/arcade-garden-play-batch` branch, which registers the new suites.
+
 ```sh
 node tools/test_claw_plush_model.cjs
 python tools/run_tests.py claw_plush new_games classic over
