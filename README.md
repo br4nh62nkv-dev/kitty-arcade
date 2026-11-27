@@ -85,7 +85,7 @@ Run selected suites, or include the older Classic checks:
 python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
-python tools/run_tests.py little_search memory_decks balloon_workshop
+python tools/run_tests.py little_search memory_decks balloon_workshop picture_review
 node tools/test_little_search_model.cjs
 node tools/test_memory_decks_model.cjs
 node tools/test_balloon_workshop_model.cjs
@@ -139,6 +139,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `phase2` | Shared features, homepage, saved data, stickers, and broader game checks |
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
+| `picture_review` | Additional tablet-landscape flows, 36 original balloon rendering comparisons and eight handmade star attachment pixel checks in Chromium/WebKit |
 | `little_search` | Focused original-art searches, pictured gradual hints, real taps/keys, canceled contacts, independent protected progress and responsive Chromium/WebKit |
 | `memory_decks` | Actual wins in every theme, original levels/records, optional previews and missed-pair peeks, hidden timing, save/reload and responsive Chromium/WebKit |
 | `balloon_workshop` | Genuine held/tap/keyboard pumping, design choices, floating and freeze-under-finger, canceled pops, pause/rotation, old/future/full records and responsive Chromium/WebKit |

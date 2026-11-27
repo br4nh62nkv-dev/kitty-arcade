@@ -1,0 +1,1 @@
+Exact original balloon renderer from released main `01588ea46441b626d209fc0308ed864eb0a1266b`. The picture review compares every original color/shape pixel-for-pixel against this independent fixture. It is test-only and is not deployed.
