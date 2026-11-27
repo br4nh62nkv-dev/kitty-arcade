@@ -100,7 +100,7 @@
   $('resume').onclick=$('resumeMaker').onclick=()=>pause.resume();
   $('makeBalloon').onclick=()=>{cancel();making=true;game.paused=true;workshop.active=true;workshop.setPaused(false);controls();workshop.resize();pause.refresh();};
   for(const [id,mode] of [['free','free'],['challenge','challenge']])$(id).onclick=()=>{
-    cancel();if(making){making=false;workshop.active=false;workshop.cancel();game.paused=false;controls();render();pause.refresh();}if(game.setMode(mode)){KittyCelebrate.stop();$('prompt').removeAttribute('aria-label');controls();render();KittySFX.play('tap');}
+    cancel();if(making){making=false;workshop.active=false;workshop.cancel();game.paused=false;controls();art.resize();game.configureMotion(art.motion());render();pause.refresh();}if(game.setMode(mode)){KittyCelebrate.stop();$('prompt').removeAttribute('aria-label');controls();render();KittySFX.play('tap');}
   };
   $('nextRound').onclick=()=>{cancel();if(game.nextRound()){KittyCelebrate.stop();controls();render();KittySFX.play('tap');}};
   $('restart').onclick=()=>{cancel();if(game.restart()){KittyCelebrate.stop();$('reaction').textContent='Fresh balloons for little paws.';controls();render();KittySFX.play('tap');}};
