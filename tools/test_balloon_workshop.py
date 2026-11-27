@@ -46,7 +46,7 @@ def run(browser,engine,w,h,kind='regular'):
         # Five actual handmade pops use the existing balloon sticker, never old totals.
         for _ in range(4):
             for _ in range(3):p.locator('#pumpBalloon').tap()
-            p.locator('#releaseBalloon').click();p.locator('#popMyBalloon').tap();p.locator('#makeAnother').click()
+            p.locator('#releaseBalloon').click();r=p.locator('#popMyBalloon').bounding_box();p.touchscreen.tap(r['x']+r['width']/2,r['y']+r['height']/2);p.locator('#makeAnother').click()
         check(tag+' five real creations award the existing sticker',state(p)['popped']==5 and p.evaluate('KittyStickers.has("balloons-five")'))
         for _ in range(3):p.locator('#pumpBalloon').tap()
         before=state(p);p.set_viewport_size({'width':844,'height':390});p.wait_for_timeout(100);check(tag+' rotating retains design and partial inflation',state(p)['air']==before['air'] and state(p)['shape']==before['shape']);p.set_viewport_size({'width':w,'height':h})
