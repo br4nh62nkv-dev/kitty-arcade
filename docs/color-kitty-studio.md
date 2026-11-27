@@ -16,7 +16,7 @@ Run new suites from the combined `codex/arcade-creative-play-batch` branch:
 
 ```sh
 node tools/test_color_studio_model.cjs
-python tools/run_tests.py color_studio phase1 phase2 arcade_progress kid_safe
+python tools/run_tests.py color_studio color_brushes phase1 phase2 arcade_progress kid_safe
 ```
 
 The suite uses actual fill/stamp/erase gestures, keyboard actions, Undo/Redo, gallery selection, zoom, rotation, PNG download, dance/visibility behavior, reload, unreadable/full storage and six-size Chromium/WebKit review. Original PNG paint fixtures include pre-existing marks outside the silhouette; they must remain byte-exact while playing with new pages. The [original artwork manifest](../tools/fixtures/color-v1/README.md) verifies all original image hashes.
