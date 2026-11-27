@@ -59,7 +59,7 @@ class Game {
       this.phase='miss';this.elapsed=0;
       this.emit('miss',{small:result.w>0});return;
     }
-    if(!result.perfect){
+    if(!result.perfect&&!result.assisted){
       const left=a.x-a.w/2,right=a.x+a.w/2;
       const keptLeft=result.x-result.w/2,keptRight=result.x+result.w/2;
       this.fragment((left+keptLeft)/2,keptLeft-left,a.y,a.color,-1);
