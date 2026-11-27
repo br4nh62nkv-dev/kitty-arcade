@@ -13,6 +13,8 @@
   const ICONS={
     pencil:'<path d="m13 42 28-31 12 11-29 30-14 4z" fill="#a478df" stroke="#7750ab" stroke-width="3"/><path d="m13 42 11 10-14 4z" fill="#ffdf9e"/><path d="m37 15 12 11" stroke="#e2c8fa" stroke-width="5"/>',
     dots:'<path d="M12 45c8-37 33 7 40-28" fill="none" stroke="#b394d4" stroke-width="4" stroke-dasharray="4 6"/><g fill="#9c6dd6" stroke="#fff" stroke-width="2"><circle cx="12" cy="45" r="8"/><circle cx="32" cy="32" r="7"/><circle cx="52" cy="17" r="8"/></g>',
+    undo:'<path d="M25 14 8 29l17 15V33h15c16 0 16 18 4 22 23-2 24-32-3-32H25z" fill="currentColor"/>',
+    plan:'<rect x="12" y="8" width="40" height="49" rx="8" fill="#f9e4ae" stroke="#a57acb" stroke-width="3"/><path d="m21 32 9 9 15-19" stroke="#8b5bc2" stroke-width="5" fill="none"/>',
     retry:'<path d="M17 21a22 22 0 1 1-4 26M17 8v16H3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
     hint:'<path d="M19 34C0 12 27-1 40 8c13 8 8 20 3 26l-4 9H24z" fill="#ffe49a" stroke="#d8b34c" stroke-width="3"/><path d="m25 29 6 6 7-9m-7 9v8M23 47h17m-15 6h13" fill="none" stroke="#b58c36" stroke-width="3" stroke-linecap="round"/>',
     go:'<path d="m23 11 30 21-30 21z" fill="currentColor"/>',
@@ -33,15 +35,16 @@
     {base:'#f5b15d',dark:'#ce7d32',light:'#ffe5b1',eye:'#85c77e'},
     {base:'#f5e9cf',dark:'#de934d',light:'#fff6df',eye:'#9cc87e'}];
   class Art{
-    constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d');this.background=document.createElement('canvas');this.background.width=1200;this.background.height=800;this.backgroundID=-1;this.cats=new Map();this.frames=FRAMES;this.ready=false;this.atlas=new Image();this.atlas.onload=()=>{this.ready=this.atlas.naturalWidth===1024&&this.atlas.naturalHeight===1536;if(this.ready)this.cats.clear();this.onready?.();};this.atlas.src='../assets/rescue-kittens.webp';this.cursor=null;this.beacon=0;this.resize();}
-    resize(){const b=this.canvas.getBoundingClientRect();this.w=b.width;this.h=b.height;this.dpr=Math.min(devicePixelRatio||1,2);this.canvas.width=Math.round(b.width*this.dpr);this.canvas.height=Math.round(b.height*this.dpr);this.portrait=innerHeight>innerWidth;this.angle=this.portrait?Math.PI/2:0;this.scale=Math.min(b.width/(this.portrait?M.H:M.W),b.height/(this.portrait?M.W:M.H));this.x=(b.width-(this.portrait?M.H:M.W)*this.scale)/2;this.y=(b.height-(this.portrait?M.W:M.H)*this.scale)/2;}
+    constructor(canvas){this.canvas=canvas;this.c=canvas.getContext('2d');this.background=document.createElement('canvas');this.background.width=1200;this.background.height=800;this.backgroundID=-1;this.ground=new Image();this.ground.onload=()=>{this.backgroundID=-1;this.onready?.();};this.ground.src='assets/storybook-grass.webp';this.cats=new Map();this.frames=FRAMES;this.ready=false;this.atlas=new Image();this.atlas.onload=()=>{this.ready=this.atlas.naturalWidth===1024&&this.atlas.naturalHeight===1536;if(this.ready)this.cats.clear();this.onready?.();};this.atlas.src='../assets/rescue-kittens.webp';this.cursor=null;this.beacon=0;this.resize();}
+    resize(){const b=this.canvas.getBoundingClientRect();this.w=b.width;this.h=b.height;this.dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(2000000/Math.max(1,b.width*b.height)));this.canvas.width=Math.max(1,Math.floor(b.width*this.dpr));this.canvas.height=Math.max(1,Math.floor(b.height*this.dpr));this.portrait=innerHeight>innerWidth;this.angle=this.portrait?Math.PI/2:0;this.scale=Math.min(b.width/(this.portrait?M.H:M.W),b.height/(this.portrait?M.W:M.H));this.x=(b.width-(this.portrait?M.H:M.W)*this.scale)/2;this.y=(b.height-(this.portrait?M.W:M.H)*this.scale)/2;}
     screen(x,y){const r=this.canvas.getBoundingClientRect();return {x:r.left+this.x+(this.portrait?M.H-y:x)*this.scale,y:r.top+this.y+(this.portrait?x:y)*this.scale};}
     point(x,y){const r=this.canvas.getBoundingClientRect(),u=(x-r.left-this.x)/this.scale,v=(y-r.top-this.y)/this.scale;return this.portrait?{x:v,y:M.H-u}:{x:u,y:v};}
     transform(c){c.translate(this.x,this.y);c.scale(this.scale,this.scale);if(this.portrait){c.translate(M.H,0);c.rotate(Math.PI/2);}}
     flower(c,x,y,size,color){for(let i=0;i<5;i++){const a=i*Math.PI*2/5;ellipse(c,x+Math.cos(a)*size*.5,y+Math.sin(a)*size*.5,size*.4,size*.35,color);}ellipse(c,x,y,size*.3,size*.3,'#ffd867');}
     scene(c,level){
       const t=THEMES[level.environment];c.fillStyle=gradient(c,0,0,600,400,[t.grass,t.deep,t.grass]);c.fillRect(0,0,600,400);
-      c.strokeStyle='#e4f3ba44';c.lineWidth=18;for(let i=0;i<7;i++){c.beginPath();c.moveTo(-30,40+i*57);c.bezierCurveTo(170,-20+i*60,380,100+i*50,650,25+i*63);c.stroke();}
+      if(this.ground.complete&&this.ground.naturalWidth){c.save();c.globalAlpha=.7;c.drawImage(this.ground,0,0,600,400);c.restore();}
+      c.strokeStyle='#e4f3ba1c';c.lineWidth=12;for(let i=0;i<7;i++){c.beginPath();c.moveTo(-30,40+i*57);c.bezierCurveTo(170,-20+i*60,380,100+i*50,650,25+i*63);c.stroke();}
       for(let i=0;i<120;i++){const x=18+(i*97+level.id*11)%566,y=15+(i*61+level.id*7)%365;c.strokeStyle=i%2?'#538e6840':'#ecf5be70';c.lineWidth=1.3;c.beginPath();c.moveTo(x-2,y);c.lineTo(x-4,y-4);c.moveTo(x,y);c.lineTo(x+2,y-5);c.stroke();if(i%7===0)this.flower(c,x,y,3.2,i%3?'#fff7d8':'#f6b5cf');}
       c.strokeStyle=level.environment==='backyard'?'#fdf5d9':'#e1ebc477';c.lineWidth=6;c.beginPath();c.roundRect(9,9,582,382,20);c.stroke();
       if(level.environment==='backyard'){for(let y=35;y<385;y+=25)for(const x of [10,590])round(c,x-4,y-7,8,14,3,'#fff8df','#e1d4a7');}
@@ -128,7 +131,9 @@
       c.drawImage(this.background,0,0,600,400);
       for(const ps of g.trails){c.globalAlpha=.5;line(c,ps,'#efffd6',5,[3,10]);c.globalAlpha=1;}
       if(g.hintTime>0){const route=M.build(l.hints[g.rescued],l.home,l.obstacles),ps=this.prefix(route,route.total*.64);c.globalAlpha=reduced?.8:.55+Math.sin(g.time*3)*.13;line(c,ps,'#fff8b9',12);line(c,ps,'#6d8bba',4,[6,9]);c.globalAlpha=1;const tip=ps.at(-1);ellipse(c,tip.x,tip.y,8,8,'#fff5d3');}
+      if(g.phase==='drawing'&&g.raw.length>1){const preview=g.preview();line(c,preview.route.points,preview.hit?'#ffe6bd75':'#f8fff078',M.CLEARANCE*2);line(c,preview.route.points,'#fff7dcaa',M.CLEARANCE*2,[3,9]);if(preview.hit){ellipse(c,preview.hit.point.x,preview.hit.point.y,15,15,'#ffdf9bcc');paw(c,preview.hit.point.x,preview.hit.point.y,12,'#aa824e');}}
       const ps=g.phase==='drawing'?g.raw:g.route.points;if(ps.length>1){line(c,ps,'#ffffffd9',13);line(c,ps,g.phase==='returning'?'#b4a1d5':'#9561d5',7);if(['walking','blocked','short','returning','reunion'].includes(g.phase))line(c,this.prefix(g.route,g.travelled),'#69c5b1',6);}
+      if(g.phase==='drawing'&&this.editable){for(let i=1;i<g.raw.length;i++){const q=g.raw[i];ellipse(c,q.x,q.y,8,8,'#fff9e7');ellipse(c,q.x,q.y,4.5,4.5,'#a279d6');}}
       if(g.hit&&['blocked','returning'].includes(g.phase)){const s=l.obstacles[g.hit.obstacle];c.strokeStyle='#ffe3a5';c.lineWidth=5;c.globalAlpha=reduced?.8:.65+Math.sin(g.time*4)*.13;c.beginPath();if(s.type==='circle')c.arc(s.x,s.y,s.r+7,0,Math.PI*2);else if(s.type==='water')c.arc(g.hit.point.x,g.hit.point.y,30,0,Math.PI*2);else c.roundRect(s.x-5,s.y-5,s.w+10,s.h+10,18);c.stroke();c.globalAlpha=1;}
       c.strokeStyle='#fff0d7';c.lineWidth=3;c.setLineDash([5,7]);c.beginPath();c.arc(l.home.x,l.home.y,46,0,Math.PI*2);c.stroke();c.setLineDash([]);
       const active=Math.min(g.rescued,l.starts.length-1),start=l.starts[active],idle=['ready','drawing'].includes(g.phase);

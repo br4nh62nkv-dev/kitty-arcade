@@ -88,23 +88,28 @@
     get start(){return this.level.starts[this.rescued];}
     reset(all=false){
       if(this.paused)return false;if(all){this.rescued=0;this.trails=[];}
-      this.phase='ready';this.raw=[];this.rawLength=0;this.spacing=6;this.route=measure([]);this.travelled=0;this.hit=null;this.hintTime=0;this.reunionTime=0;this.breathTime=0;this.position={...this.start,angle:Math.atan2(this.level.home.y-this.start.y,this.level.home.x-this.start.x)};return true;
+      this.revision=(this.revision||0)+1;this.phase='ready';this.edits=[];this.raw=[];this.rawLength=0;this.spacing=6;this.route=measure([]);this.travelled=0;this.hit=null;this.hintTime=0;this.reunionTime=0;this.breathTime=0;this.position={...this.start,angle:Math.atan2(this.level.home.y-this.start.y,this.level.home.x-this.start.x)};return true;
     }
     select(id){if(this.paused||!Number.isInteger(id)||id<0||id>this.unlocked)return false;this.selected=id;this.reset(true);this.events.push('save');return true;}
     replay(){if(this.paused)return false;return this.reset(this.phase==='complete');}
     next(){return this.phase==='complete'&&this.selected<levels.length-1&&this.select(this.selected+1);}
     begin(q){
       if(this.paused||!valid(q)||!['ready','blocked','short'].includes(this.phase)||distance(q,this.start)>START_RADIUS)return false;
-      this.reset();this.phase='drawing';this.raw=[{...this.start}];this.add(q,true);return true;
+      this.reset();this.phase='drawing';this.raw=[{...this.start}];this.edits=[[]];this.add(q,true);return true;
     }
     add(q,force=false){
       if(this.paused||this.phase!=='drawing'||!valid(q)||this.rawLength>=MAX_LENGTH)return false;
       q=bounded(q);const last=this.raw.at(-1),d=distance(last,q);if(d<.1||!force&&d<this.spacing)return false;
       if(d+this.rawLength>MAX_LENGTH){const t=(MAX_LENGTH-this.rawLength)/d;q={x:last.x+(q.x-last.x)*t,y:last.y+(q.y-last.y)*t};}
       if(this.raw.length>=MAX_RAW){this.raw=this.raw.filter((v,i)=>i===0||i%2===0||i===MAX_RAW-1);this.spacing*=1.4;}
-      this.rawLength+=distance(last,q);this.raw.push(q);return true;
+      this.rawLength+=distance(last,q);this.raw.push(q);this.revision++;return true;
     }
     cancel(){if(this.phase!=='drawing')return false;const paused=this.paused;this.paused=false;this.reset();this.paused=paused;return true;}
+    checkpoint(){if(this.paused||this.phase!=='drawing')return false;this.edits.push(copy(this.raw));if(this.edits.length>24)this.edits.shift();return true;}
+    restoreDraft(points){if(!['ready','drawing'].includes(this.phase)||!Array.isArray(points)||points.length>MAX_RAW||points.some(q=>!valid(q)))return false;this.revision++;this.raw=copy(points);this.rawLength=measure(this.raw).total;this.phase=points.length?'drawing':'ready';this.route=measure([]);this.hit=null;return true;}
+    undo(){if(this.paused||this.phase!=='drawing')return false;return this.restoreDraft(this.edits.length?this.edits.pop():[]);}
+    edit(index,q){if(this.paused||this.phase!=='drawing'||!Number.isInteger(index)||index<1||index>=this.raw.length||!valid(q))return false;const points=copy(this.raw);points[index]=bounded(q);if(measure(points).total>MAX_LENGTH)return false;this.revision++;this.raw=points;this.rawLength=measure(points).total;return true;}
+    preview(){if(this.phase!=='drawing')return {route:measure([]),hit:null};if(this.previewVersion===this.revision)return this.previewValue;const route=build(this.raw,this.level.home,this.level.obstacles);this.previewVersion=this.revision;return this.previewValue={route,hit:trace(route.points,this.level.obstacles)};}
     finish(){
       if(this.paused||this.phase!=='drawing')return false;
       if(this.raw.length<2){this.reset();return false;}
