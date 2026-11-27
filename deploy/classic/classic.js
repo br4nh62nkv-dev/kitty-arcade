@@ -14,9 +14,10 @@ function Arcade(o){
     var scale=Math.min((sw||o.w)/o.w,(sh||o.h)/o.h,4);
     if(!isFinite(scale)||scale<=0)scale=1;
     var dw=Math.max(1,Math.floor(o.w*scale)), dh=Math.max(1,Math.floor(o.h*scale));
+    if(Number.isFinite(o.maxPixels)&&o.maxPixels>0)dpr=Math.min(dpr,Math.sqrt(o.maxPixels/(dw*dh)));
     cv.style.width=dw+'px';cv.style.height=dh+'px';
     k=Math.min(dw*dpr,4096)/o.w;
-    cv.width=Math.round(o.w*k);cv.height=Math.round(o.h*k);
+    cv.width=o.maxPixels?Math.floor(o.w*k):Math.round(o.w*k);cv.height=o.maxPixels?Math.floor(o.h*k):Math.round(o.h*k);
     ctx.setTransform(k,0,0,k,0,0);
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
   }

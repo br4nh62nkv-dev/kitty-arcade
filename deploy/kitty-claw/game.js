@@ -1,5 +1,6 @@
 (function(){
-var W=360,H=480,A,diff='easy';
+var W=360,H=480,A,diff='practice',M=ClawPlush,reduced=matchMedia('(prefers-reduced-motion: reduce)'),fixed=0;
+var raw=null,storageBlocked=false;try{raw=localStorage.getItem(M.KEY);}catch(e){storageBlocked=true;}var album=M.read(raw),book=album.value;
 var BOX={x:26,y:58,w:308,h:292};
 var RAIL_Y=68,CLAW_IDLE=86;
 var CHUTE={x:48,y:0,w:52,h:34}; // y set in reset from floor
@@ -102,6 +103,7 @@ function settle(dt){
 }
 
 function addFx(kind,x,y,n){
+  if(reduced.matches)return;
   n=n||10;
   var i,ang,sp;
   for(i=0;i<n;i++){
@@ -141,7 +143,7 @@ function drawFx(c){
 }
 
 function reset(d){
-  diff=d||'easy';
+  diff=d||'practice';fixed=0;
   rng=0xC1A0^((Date.now()&0xffff)<<8);
   tries=5;won=[];held=null;msg='';msgT=0;banner=0;door=0;shelfPop=1;
   CHUTE.y=BOX.y+BOX.h-CHUTE.h-10;
@@ -151,29 +153,15 @@ function reset(d){
   spawnPile();
 }
 
-function moveSpeed(){return diff==='easy'?150:180;}
+function moveSpeed(){return diff==='normal'?180:150;}
 
 function targetUnder(){
-  var clawY=paw.y+26,best=null,bestD=1e9,i,p,dx,dy,d,reach;
-  reach=diff==='easy'?30:22;
-  for(i=0;i<prizes.length;i++){
-    p=prizes[i];
-    dx=p.x-paw.x;dy=p.y-clawY;
-    d=Math.sqrt(dx*dx+dy*dy);
-    if(d<reach+p.r && d<bestD){best=p;bestD=d;}
-  }
-  return best;
+  return M.target(prizes,paw.x,paw.y+26,diff==='normal'?22:30);
 }
 
 function rollGrab(p){
   if(forceGrab){var g=forceGrab;forceGrab=null;return g;}
-  if(!p)return {ok:false,slip:false};
-  var clawY=paw.y+26,dx=Math.abs(p.x-paw.x),dy=Math.abs(p.y-clawY);
-  var close=1-clamp((dx+dy*0.5)/(diff==='easy'?48:36),0,1);
-  var chance=(diff==='easy'?0.72:0.48)+close*0.28;
-  var ok=rand()<chance;
-  var slip=ok&&rand()<(diff==='easy'?0.08:0.22);
-  return {ok:ok,slip:slip};
+  return M.roll(p,diff,paw.x,paw.y+26,rand);
 }
 
 function awardFor(p){
@@ -186,7 +174,7 @@ function awardFor(p){
 function collectHeld(){
   if(!held)return;
   var prize={type:held.type,color:held.color,rare:held.rare,pts:held.pts,pop:0};
-  won.push(prize);
+  won.push(prize);recordPrize(prize);
   A.add(held.pts);
   awardFor(held);
   prizes=prizes.filter(function(p){return p!==held;});
@@ -204,7 +192,7 @@ function collectHeld(){
 
 function finishTry(){
   phase='idle';phaseT=0;paw.y=CLAW_IDLE;paw.open=1;held=null;
-  tries--;
+  if(diff==='practice'){tries=5;if(won.length>=3){A.over('Three happy prizes!');return;}}else tries--;
   if(A&&A.hud)A.hud();
   if(tries<=0){
     var text=won.length?'You won '+won.length+(won.length===1?' prize!':' prizes!'):'The toys slipped away this time.';
@@ -212,11 +200,14 @@ function finishTry(){
   }
 }
 
+function nudge(k){if(A?.state!=='play'||phase!=='idle')return;if(['ArrowLeft','a','A','ArrowRight','d','D'].includes(k))paw.x=clamp(paw.x+(['ArrowLeft','a','A'].includes(k)?-12:12),BOX.x+30,BOX.x+BOX.w-30);}
+
 function beginDrop(){
   if(!A||A.state!=='play'||phase!=='idle'||tries<=0)return;
   phase='down';phaseT=0;paw.open=1;A.sfx('whoosh');
 }
 
+function tick(dt){if(!Number.isFinite(dt)||dt<=0)return;fixed+=Math.min(dt,.1);for(var i=0;fixed+1e-9>=1/120&&i<12;i++){fixed=Math.max(0,fixed-1/120);update(1/120);if(A.state!=='play'){fixed=0;break;}}}
 function update(dt){
   if(msgT>0)msgT-=dt;
   if(banner>0)banner-=dt;
@@ -244,7 +235,7 @@ function update(dt){
 
   if(phase==='down'){
     paw.open=1;
-    paw.y+=((diff==='easy')?250:300)*dt;
+    paw.y+=(diff==='normal'?300:250)*dt;
     var near=targetUnder();
     var stopY=BOX.y+BOX.h-42;
     if(near)stopY=Math.min(stopY,near.y-near.r+4);
@@ -402,20 +393,22 @@ function fishToy(c,x,y,r,col,gold,rot){
   c.restore();
 }
 
-function drawPrize(c,p,s){
+function drawPrizeVector(c,p,s){
   s=s||1;
   var gold=p.rare||(p.type&&p.type.indexOf('gold')===0);
   if((p.type||'').indexOf('yarn')>=0)yarn(c,p.x,p.y,p.r*s,p.color,gold,p.rot);
   else if((p.type||'').indexOf('mouse')>=0)mouseToy(c,p.x,p.y,p.r*s,p.color,gold,p.rot);
   else fishToy(c,p.x,p.y,p.r*s,p.color,gold,p.rot);
-  if(gold){
-    var tw=0.5+0.5*Math.sin((A.t||0)*8+p.x);
-    c.save();c.globalAlpha=0.35+tw*0.45;c.fillStyle='#fff8c8';
-    c.beginPath();c.arc(p.x-p.r*0.3,p.y-p.r*0.45,1.6+tw,0,7);c.fill();
-    c.restore();
-  }
+  plushDetail(c,p,s);
 }
 
+var toySprites=new Map();
+function drawPrize(c,p,s){
+ var key=p.type+':'+p.color,sprite=toySprites.get(key);if(!sprite){sprite=document.createElement('canvas');sprite.width=200;sprite.height=200;drawPrizeVector(sprite.getContext('2d'),{x:100,y:100,r:40,type:p.type,color:p.color,rare:p.rare,rot:0},1);toySprites.set(key,sprite);if(toySprites.size>48)toySprites.delete(toySprites.keys().next().value);}
+ c.save();c.translate(p.x,p.y);c.rotate(p.rot||0);var scale=p.r*(s||1)/40;c.scale(scale,scale);c.drawImage(sprite,-100,-100);c.restore();
+ // Keep the original golden shimmer live while the detailed toy stays cached.
+ if(p.rare||(p.type||'').indexOf('gold')===0){var tw=0.5+0.5*Math.sin((reduced.matches?0:A.t||0)*8+p.x);c.save();c.globalAlpha=0.35+tw*0.45;c.fillStyle='#fff8c8';c.beginPath();c.arc(p.x-p.r*0.3,p.y-p.r*0.45,1.6+tw,0,7);c.fill();c.restore();}
+}
 function drawClaw(c,x,y,open){
   c.save();c.translate(x,y);c.rotate(sway||0);
   var rail=RAIL_Y-y;
@@ -587,7 +580,7 @@ function drawBanner(c){
   if(banner<=0)return;
   var a=clamp(banner*2,0,1);
   c.save();c.globalAlpha=a;
-  var y=BOX.y+70,s=0.9+0.1*Math.sin((1.2-banner)*12);
+  var y=BOX.y+70,s=reduced.matches?1:0.9+0.1*Math.sin((1.2-banner)*12);
   c.translate(W/2,y);c.scale(s,s);
   fillRR(c,-86,-22,172,44,14,'#ffe27d','#c48a14',2);
   c.fillStyle='#4a3a10';c.font='900 22px ui-rounded,system-ui,sans-serif';
@@ -596,13 +589,16 @@ function drawBanner(c){
   c.restore();
 }
 
+var paintTime=0,paintKey='';
 function draw(c){
-  var t=A&&A.t||0;
+  var now=performance.now(),key=A.state+':'+A.opt+':'+A.canvas.width+':'+A.canvas.height;if(key===paintKey&&A.state!=='play')return;paintTime=now;paintKey=key;
+  var t=reduced.matches?0:A&&A.t||0;
   drawCabinetBack(c);
   drawMarquee(c,t);
   drawInterior(c);
   var list=prizes.slice().sort(function(a,b){return a.y-b.y;});
   list.forEach(function(p){if(p!==held)drawPrize(c,p);});
+  if(phase==='idle')drawAim(c);
   drawClaw(c,paw.x,paw.y,paw.open);
   if(held)drawPrize(c,held);
   drawGlassFrame(c);
@@ -619,18 +615,48 @@ function draw(c){
   }
 }
 
+function recordPrize(prize){
+ if(!M.collect(book,prize))return;try{var current=M.read(localStorage.getItem(M.KEY));if(!album.writable||!current.writable){storageBlocked=true;return;}M.collect(current.value,prize);for(var t of book.toys){var earlier=current.value.toys.find(function(p){return p.type===t.type;});if(earlier)earlier.count=Math.max(earlier.count,t.count);else current.value.toys.push({...t});}book=current.value;localStorage.setItem(M.KEY,JSON.stringify(book));storageBlocked=false;}catch(e){storageBlocked=true;}
+}
+function aimInfo(){var p=M.aim(prizes,paw.x,diff==='normal'?22:30);return p?{x:p.x,y:p.y,r:p.r,type:p.type}:null;}
+function drawAim(c){
+ var p=aimInfo(),y=p?p.y:BOX.y+BOX.h-20,col=diff==='practice'&&p?'#9df5c6':'#fff2b8';
+ c.save();c.strokeStyle=col;c.lineWidth=1.2;c.setLineDash([3,5]);c.beginPath();c.moveTo(paw.x,paw.y+30);c.lineTo(paw.x,y);c.stroke();c.setLineDash([]);c.fillStyle='#123b4740';c.beginPath();c.ellipse(paw.x,y+8,p?p.r+8:18,7,0,0,7);c.fill();c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.ellipse(paw.x,y+8,p?p.r+8:18,7,0,0,7);c.stroke();c.restore();
+}
+function plushDetail(c,p,s){
+ var kind=p.type.replace('gold-',''),r=p.r*s;c.save();c.translate(p.x,p.y);c.rotate(p.rot||0);c.beginPath();if(kind==='yarn')c.arc(0,0,r*.93,0,7);else c.ellipse(0,r*.08,r*(kind==='fish'?1.04:.76),r*.56,0,0,7);c.clip();c.strokeStyle='#fff7e966';c.lineWidth=Math.max(.45,r*.035);
+ for(var i=0;i<27;i++){var x=Math.sin(i*23.3)*r,y=Math.cos(i*17.7)*r;c.beginPath();c.moveTo(x,y);c.lineTo(x+r*.055,y-r*.075);c.stroke();}c.setLineDash([r*.09,r*.09]);c.strokeStyle='#4b305a55';c.lineWidth=Math.max(.6,r*.045);c.beginPath();c.ellipse(0,r*.2,r*.7,r*.25,0,.1,3);c.stroke();c.restore();
+}
+
 A=new Arcade({
-  id:'claw',title:'Kitty Claw',w:W,h:H,legacyOpt:'normal',
-  options:[{label:'Easy',value:'easy'},{label:'Normal',value:'normal'}],
-  help:'Move the claw over a toy, then press Drop. Sometimes a toy slips, just like a real claw machine. Easy is more forgiving. You get 5 tries each round, and the prizes you keep line up on the shelf. Golden toys are rare and worth more.',
-  reset:reset,update:update,draw:draw,
-  info:function(){return (diff==='easy'?'Easy':'Normal')+' · Tries <b>'+tries+'</b>';},
-  key:function(k){if(k===' '||k==='ArrowDown')beginDrop();}
+  id:'claw',title:'Kitty Claw',w:W,h:H,maxPixels:800000,legacyOpt:'normal',
+  options:[{label:'Practice',value:'practice'},{label:'Easy',value:'easy'},{label:'Normal',value:'normal'}],
+  help:'Line up the aiming ring, then Drop! Practice keeps a lined-up toy safely and gives you as many tries as you need. Collect three prizes for a happy finish. Easy and Normal keep the original five-try challenge. Open My toys to see your discoveries.',
+  reset:reset,update:tick,draw:draw,
+  info:function(){return diff==='practice'?'Practice · Prizes <b>'+won.length+'/3</b>':(diff==='easy'?'Easy':'Normal')+' · Tries <b>'+tries+'</b>';},
+  key:function(k){if(k===' '||k==='ArrowDown')beginDrop();else nudge(k);}
 });
 
+var oldPause=A.pause,oldResume=A.resume,oldStart=A.start,oldMenu=A.startScreen;
+function clearInput(){A.keys={};fixed=0;pointers.clear();document.querySelectorAll('.pad .on').forEach(function(b){b.classList.remove('on');});}
+var pointers=new Map();A.pause=function(){clearInput();oldPause();};A.resume=function(){clearInput();oldResume();};A.start=function(){clearInput();oldStart();};A.startScreen=function(){clearInput();oldMenu();};
+// Capture complete contacts locally without changing the other Classic games.
+document.querySelectorAll('.pad [data-k]').forEach(function(b){var key=b.dataset.k;
+ b.addEventListener('pointerdown',function(e){e.stopImmediatePropagation();if(A.state!=='play'||e.button!==0)return;e.preventDefault();b.setPointerCapture(e.pointerId);pointers.set(e.pointerId,key);A.keys[key]=true;b.classList.add('on');if(key===' ')beginDrop();else nudge(key);},{capture:true});
+ function up(e){e.stopImmediatePropagation();pointers.delete(e.pointerId);if(!Array.from(pointers.values()).includes(key)){A.keys[key]=false;b.classList.remove('on');}}
+ ['pointerup','pointercancel','lostpointercapture'].forEach(function(type){b.addEventListener(type,up,{capture:true});});b.addEventListener('pointerleave',function(e){e.stopImmediatePropagation();},{capture:true});
+});
+var shelf=document.getElementById('toyShelf'),resumeShelf=false;
+document.getElementById('shelf').onclick=function(){resumeShelf=A.state==='play';A.pause();clearInput();var grid=document.getElementById('toyGrid');grid.replaceChildren();
+ M.TYPES.forEach(function(type,i){var item=book.toys.find(function(p){return p.type===type;}),tile=document.createElement('div'),cv=document.createElement('canvas'),name=document.createElement('strong'),count=document.createElement('small');cv.width=200;cv.height=160;cv.setAttribute('aria-hidden','true');var c=cv.getContext('2d');if(item)drawPrize(c,{x:100,y:82,r:44,type:type,color:item.color,rare:type.startsWith('gold-'),rot:0});else{c.fillStyle='#e8e0ef';c.beginPath();c.arc(100,82,34,0,7);c.fill();c.fillStyle='#8c7ba3';c.font='bold 36px sans-serif';c.textAlign='center';c.fillText('?',100,94);}name.textContent=item?M.NAMES[i]:'A little surprise';count.textContent=item?(item.count===1?'Your new friend':item.count+' collected'):'Waiting to be found';tile.append(cv,name,count);grid.append(tile);});
+ document.getElementById('shelfNote').textContent=!album.writable?'Your saved toys are safe. Play for this visit.':storageBlocked?'Keep playing. These toys are here for this visit.':'Your discoveries stay on this device.';shelf.showModal();};
+document.getElementById('closeShelf').onclick=function(){shelf.close();};shelf.addEventListener('close',function(){clearInput();if(resumeShelf)A.resume();document.getElementById('shelf').focus();});
+window.addEventListener('keydown',function(e){if(shelf.open||['Enter',' '].includes(e.key)&&e.target.closest?.('button,a'))e.stopImmediatePropagation();},{capture:true});
+document.querySelectorAll('.pad [data-k]').forEach(function(b){b.addEventListener('click',function(e){if(e.detail!==0||A.state!=='play')return;if(b.dataset.k===' ')beginDrop();else paw.x=clamp(paw.x+(b.dataset.k==='ArrowLeft'?-12:12),BOX.x+30,BOX.x+BOX.w-30);});});
+
 window.__kittyClaw={
-  start:function(opt){A.opt=opt||'easy';A.start();},
-  state:function(){return {state:A.state,tries:tries,score:A.score,won:won.length,phase:phase,pawX:paw.x,pawY:paw.y,prizes:prizes.length,held:!!held,diff:diff,open:paw.open};},
+  start:function(opt){A.opt=opt||'practice';A.start();},
+  state:function(){return {state:A.state,tries:tries,score:A.score,won:won.length,phase:phase,pawX:paw.x,pawY:paw.y,prizes:prizes.length,held:!!held,diff:diff,open:paw.open,aim:aimInfo(),book:JSON.parse(JSON.stringify(book)),bitmap:{width:A.canvas.width,height:A.canvas.height},clock:A.t,keys:Object.keys(A.keys).filter(function(k){return A.keys[k];}),shelfProtected:!album.writable,storageBlocked:storageBlocked,positions:prizes.map(function(p){return {x:p.x,y:p.y,r:p.r,type:p.type};})};},
   moveTo:function(x){paw.x=clamp(x,BOX.x+30,BOX.x+BOX.w-30);},
   drop:beginDrop,
   forceGrab:function(ok,slip){forceGrab={ok:!!ok,slip:!!slip};},
