@@ -67,7 +67,7 @@ function start(){
 function drop(){if(game.drop()){sound('tap');updateHud();schedule();}}
 function pause(){
   $('feedback').classList.remove('show');feedbackUntil=0;
-  game.paused=true;KittyCelebrate.stop();panel('pause','A little catnap','Your tower will wait for you.','Resume','Restart tower');
+  game.paused=true;KittyCelebrate.stop();panel('pause','A little catnap','Your tower will wait for you.','Resume','Choose mode');
   updateHud();renderer.draw(game,view);focusPrimary();
 }
 function resume(){game.paused=false;hidePanel();updateHud();last=0;pauseControl.refresh();$('game').focus({preventScroll:true});schedule();}
@@ -100,7 +100,7 @@ function handleEvents(){
         if(!view.reduced)KittyCelebrate.effects({effects:['sparkles'],duration:900,around:$('stage')});sound('fanfare');
       }
       if(selected==='practice'&&!goalComplete&&event.floor===selectedGoal){
-        goalComplete=true;game.paused=true;KittyCelebrate.stop();panel('goal','You built a '+TowerLandmarks.goal(selectedGoal).name.toLowerCase()+'!','A lovely place for little paws. Keep building, or make another tower.','Keep building','New tower');pauseControl.refresh();focusPrimary();sound('fanfare');
+        goalComplete=true;game.paused=true;KittyCelebrate.stop();panel('goal','You built a '+TowerLandmarks.goal(selectedGoal).name.toLowerCase()+'!','A lovely place for little paws. Keep building, or make another tower.','Keep building','Choose mode');pauseControl.refresh();focusPrimary();sound('fanfare');
       }
     }else if(event.type==='retry'){announce('Your tower is safe. Try again!',1);sound('meow');
     }else if(event.type==='miss'){announce(event.small?'So close!':'Whoops-a-daisy!',.6);sound('oops');}
@@ -136,7 +136,7 @@ new ResizeObserver(resize).observe($('stage'));
 motion.addEventListener('change',()=>{view.reduced=motion.matches;KittyCelebrate.stop();renderer.draw(game,view);});
 renderer.atlas.addEventListener('load',()=>renderer.draw(game,view));
 $('primary').addEventListener('click',()=>{if(overlayType==='pause'||overlayType==='goal')resume();else start();});
-$('secondary').addEventListener('click',()=>{if(overlayType==='goal')start();else if(overlayType==='pause')askRestart();else if(overlayType==='restart'){if(game.phase==='over'){game.paused=false;finish();}else resume();}else {showStart();focusPrimary();}});
+$('secondary').addEventListener('click',()=>{if(overlayType==='pause'||overlayType==='goal'){showStart();focusPrimary();}else if(overlayType==='restart'){if(game.phase==='over'){game.paused=false;finish();}else resume();}else {showStart();focusPrimary();}});
 $('restart').addEventListener('click',askRestart);
 $('drop').addEventListener('click',drop);
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{choose(b.dataset.mode);sound('click');}));
