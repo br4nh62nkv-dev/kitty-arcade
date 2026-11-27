@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     p.locator('#drop').click()
     if natural:p.wait_for_function('(n)=>__kittyTower.snapshot().floor===n',arg=floor,timeout=6000)
     else:tick(p)
-   rec(tag+' five real drops retain full width',snap(p)['floor']==5 and snap(p)['top']['w']==258)
+   rec(tag+' five real drops retain full width',snap(p)['floor']==5 and snap(p)['top']['w']==258);rec(tag+' Practice has no misleading cut-off scraps',snap(p)['debris']==[])
    rec(tag+' pictured goal pauses without ending the tower',snap(p)['paused'] and p.locator('#primary').inner_text()=='Keep building' and p.evaluate('__kittyTower.goal().complete'))
    art=p.evaluate('__kittyTower.art()');rec(tag+' visible building transforms include actual windows and rooftop kitties',art['windows']>0 and art['balconies']>0 and art['flags']>0 and art['rooftopCats']>0,art)
    rec(tag+' goal and continue controls fit',fit(p,'#primary',w,h) and fit(p,'#secondary',w,h));p.screenshot(path=str(OUT/f'{engine}-{w}x{h}-treehouse.png'));p.locator('#primary').click()
