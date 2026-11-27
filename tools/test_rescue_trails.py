@@ -21,6 +21,9 @@ def run(browser,engine,w,h):
  p.locator('#undo').click();rec(tag+' Undo restores the exact pre-edit trail',snap(p)['raw']==bad)
  old=xy(p,bad[1]);new=xy(p,{'x':180,'y':70});p.mouse.move(old['x'],old['y']);p.mouse.down();p.mouse.move(new['x'],new['y'],steps=6);p.mouse.up();draft=snap(p)['raw'];preview=snap(p)['preview']['points']
  rec(tag+' all editing leaves saved progress byte-exact',p.evaluate('(k)=>localStorage.getItem(k)',KEY)==SEED and all(p.evaluate('(k)=>localStorage.getItem(k)',k)==v for k,v in KEEP.items()))
+ if w==390:
+  p.set_viewport_size({'width':844,'height':390});p.wait_for_timeout(100);rec(tag+' rotating a planned trail preserves every dot and preview',snap(p)['raw']==draft and snap(p)['preview']['points']==preview)
+  p.set_viewport_size({'width':w,'height':h});p.wait_for_timeout(100);rec(tag+' returning to portrait keeps the same unsent plan',snap(p)['raw']==draft and snap(p)['phase']=='drawing' and p.evaluate('(k)=>localStorage.getItem(k)',KEY)==SEED)
  p.locator('#pause').click();frozen=snap(p);p.wait_for_timeout(180);rec(tag+' pause preserves the complete draft and clocks',snap(p)==frozen);p.locator('#resume').click();rec(tag+' Resume keeps the edited draft',snap(p)['raw']==draft)
  for sel in ['#go','#undo','#retry','#hintButton','#sendMode','#drawMode','#tapMode','nav a','#pause']:
   r=p.locator(sel).bounding_box();rec(tag+' target fits '+sel,r and r['width']>=43.9 and r['height']>=43.9 and r['x']>=-.5 and r['y']>=-.5 and r['x']+r['width']<=w+.5 and r['y']+r['height']<=h+.5)
