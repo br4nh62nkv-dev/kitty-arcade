@@ -53,6 +53,7 @@
     }
     resize() {
       const box=this.canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+      if(!box.width||!box.height)return;
       if(this.w===box.width&&this.h===box.height&&this.dpr===d&&this.backdrop.width)return;
       this.w=box.width;this.h=box.height;this.dpr=d;this.sprites.clear();
       this.canvas.width=Math.round(this.w*this.dpr);this.canvas.height=Math.round(this.h*this.dpr);
