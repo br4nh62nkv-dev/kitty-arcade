@@ -4,7 +4,7 @@ var raw=null,storageBlocked=false;try{raw=localStorage.getItem(M.KEY);}catch(e){
 var BOX={x:26,y:58,w:308,h:292};
 var RAIL_Y=68,CLAW_IDLE=86;
 var CHUTE={x:48,y:0,w:52,h:34}; // y set in reset from floor
-var paw,phase,phaseT,tries,won,prizes,held,msg,msgT,rng,forceGrab,forceType;
+var paw,phase,phaseT,tries,won,prizes,held,msg,msgT,rng,forceGrab,forceType,practiceAim;
 var fx,sway,swayV,door,banner,shelfPop;
 
 function rand(){rng=rng*1664525+1013904223&0xffffffff;return ((rng>>>0)/0xffffffff);}
@@ -149,7 +149,7 @@ function reset(d){
   CHUTE.y=BOX.y+BOX.h-CHUTE.h-10;
   paw={x:W/2,y:CLAW_IDLE,open:1};
   sway=0;swayV=0;fx=[];
-  phase='idle';phaseT=0;forceGrab=null;forceType=null;
+  phase='idle';phaseT=0;forceGrab=null;forceType=null;practiceAim=null;
   spawnPile();
 }
 
@@ -191,7 +191,7 @@ function collectHeld(){
 }
 
 function finishTry(){
-  phase='idle';phaseT=0;paw.y=CLAW_IDLE;paw.open=1;held=null;
+  phase='idle';phaseT=0;paw.y=CLAW_IDLE;paw.open=1;held=null;practiceAim=null;
   if(diff==='practice'){tries=5;if(won.length>=3){A.over('Three happy prizes!');return;}}else tries--;
   if(A&&A.hud)A.hud();
   if(tries<=0){
@@ -204,6 +204,7 @@ function nudge(k){if(A?.state!=='play'||phase!=='idle')return;if(['ArrowLeft','a
 
 function beginDrop(){
   if(!A||A.state!=='play'||phase!=='idle'||tries<=0)return;
+  practiceAim=diff==='practice'?M.aim(prizes,paw.x,30):null;
   phase='down';phaseT=0;paw.open=1;A.sfx('whoosh');
 }
 
@@ -235,14 +236,18 @@ function update(dt){
 
   if(phase==='down'){
     paw.open=1;
+    // In Practice, gently center on the toy that was inside the aiming ring.
+    // A settling pile must not turn a promised grab into a random edge miss.
+    if(practiceAim)paw.x+=clamp(practiceAim.x-paw.x,-120*dt,120*dt);
     paw.y+=(diff==='normal'?300:250)*dt;
     var near=targetUnder();
     var stopY=BOX.y+BOX.h-42;
     if(near)stopY=Math.min(stopY,near.y-near.r+4);
-    if(paw.y>=stopY){paw.y=stopY;phase='grab';phaseT=0;A.sfx('tick');}
+    if(paw.y>=stopY){paw.y=stopY;if(practiceAim&&near)practiceAim=near;phase='grab';phaseT=0;A.sfx('tick');}
     return;
   }
   if(phase==='grab'){
+    if(practiceAim){paw.x+=clamp(practiceAim.x-paw.x,-120*dt,120*dt);paw.y=practiceAim.y-practiceAim.r+4;}
     phaseT+=dt;
     paw.open=1-clamp(phaseT/0.28,0,1);
     if(phaseT>=0.32){
@@ -589,9 +594,9 @@ function drawBanner(c){
   c.restore();
 }
 
-var paintTime=0,paintKey='';
+var paintKey='';
 function draw(c){
-  var now=performance.now(),key=A.state+':'+A.opt+':'+A.canvas.width+':'+A.canvas.height;if(key===paintKey&&A.state!=='play')return;paintTime=now;paintKey=key;
+  var key=A.state+':'+A.opt+':'+A.canvas.width+':'+A.canvas.height;if(key===paintKey&&A.state!=='play')return;paintKey=key;
   var t=reduced.matches?0:A&&A.t||0;
   drawCabinetBack(c);
   drawMarquee(c,t);
