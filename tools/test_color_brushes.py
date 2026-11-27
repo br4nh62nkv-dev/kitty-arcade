@@ -1,0 +1,16 @@
+import json,sys
+from playwright.sync_api import sync_playwright
+from test_support import test_options,launch_chromium
+BASE,OUT=test_options('color_brushes');results=[]
+def rec(n,ok):results.append(bool(ok));print(('OK ' if ok else 'FAIL ')+n,flush=True)
+def sample(p,x,y):return p.evaluate('q=>__kittyColor.sample(q.x,q.y)',{'x':x,'y':y})
+def point(p,x,y):return p.locator('#art').evaluate('(c,q)=>{const r=c.getBoundingClientRect(),s=__kittyColor.state(),k=Math.min(r.width/c.width,r.height/c.height);return {x:r.left+(r.width-c.width*k)/2+(q.x*s.zoom+s.dx)*k,y:r.top+(r.height-c.height*k)/2+(q.y*s.zoom+s.dy)*k}}',{'x':x,'y':y})
+def drag(p,a,b):
+ a=point(p,*a);b=point(p,*b);p.mouse.move(a['x'],a['y']);p.mouse.down();p.mouse.move(b['x'],b['y'],steps=6);p.mouse.up()
+def undo(p):p.locator('#undo').click();p.wait_for_function('!__kittyColor.state().restoring')
+with sync_playwright() as pw:
+ for engine in ['chromium','webkit']:
+  browser=launch_chromium(pw) if engine=='chromium' else pw.webkit.launch();c=browser.new_context(viewport={'width':390,'height':844},has_touch=True,reduced_motion='reduce');c.add_init_script('localStorage.setItem("kittyArcadeMuted","1");localStorage.setItem("unrelated-art","keep")');p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('dialog',lambda d:d.accept());p.goto(BASE+'/color-kitty/',wait_until='networkidle');p.wait_for_function('__kittyColor.state().ready');p.locator('#pages').click();p.locator('[data-page=garden-kitty]').click();p.wait_for_function('__kittyColor.state().ready&&!__kittyColor.state().loading&&__kittyColor.state().template==="garden-kitty"');p.locator('[data-color="#e41d5e"]').click();p.locator('[data-tool=pencil]').click();q=point(p,350,640);p.touchscreen.tap(q['x'],q['y']);pointer=p.evaluate('__kittyColor.paint()');rec(engine+' real Pencil tap paints an opaque dot',sample(p,350,640)==[228,29,94,255]);p.locator('#reset').click();rec(engine+' existing Clear confirmation clears only the current paint',sample(p,350,640)[3]==0);undo(p);rec(engine+' Clear remains undoable',sample(p,350,640)==[228,29,94,255]);p.locator('#reset').click();p.locator('#art').focus();p.keyboard.press('Enter');rec(engine+' keyboard Pencil uses the exact same brush size as a touch tap',p.evaluate('__kittyColor.paint()')==pointer)
+  p.locator('#reset').click();p.locator('[data-tool=marker]').click();drag(p,(320,740),(380,740));alpha=sample(p,350,740)[3];rec(engine+' actual Marker stays translucent',0<alpha<255);undo(p);rec(engine+' Marker stroke can be undone',sample(p,350,740)[3]==0);p.locator('#redo').click();p.wait_for_function('!__kittyColor.state().restoring');rec(engine+' Marker transparency survives Redo',sample(p,350,740)[3]==alpha)
+  p.locator('[data-tool=pencil]').click();drag(p,(30,80),(70,80));rec(engine+' new brush marks cannot escape the picture mask',sample(p,50,80)[3]==0);p.locator('#zoomIn').click();drag(p,(330,760),(370,760));rec(engine+' genuine zoomed drawing hits the same world point',sample(p,350,760)==[228,29,94,255]);rec(engine+' unrelated saved artwork and runtime remain safe',p.evaluate('localStorage.getItem("unrelated-art")')=='keep' and not errors);p.screenshot(path=str(OUT/f'{engine}-brushes.png'));c.close();browser.close()
+print(f'{sum(results)}/{len(results)} brush follow-up checks passed');sys.exit(0 if all(results) else 1)

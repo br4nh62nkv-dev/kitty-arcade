@@ -100,6 +100,7 @@ function inkLayer(a){if(ink.width!==a.w||ink.height!==a.h){ink.width=a.w;ink.hei
 function applyInk(a,g,erase){g.globalCompositeOperation='destination-in';g.drawImage(a.clip,0,0);var pc=a.paint.getContext('2d');pc.save();pc.globalCompositeOperation=erase?'destination-out':'source-over';pc.drawImage(ink,0,0);pc.restore();a.dirty=true;revision++}
 function paintStamp(x,y){var a=current();if(!a)return false;var ix=Math.floor(x),iy=Math.floor(y);if(ix<0||iy<0||ix>=a.w||iy>=a.h||a.maskData[(iy*a.w+ix)*4]<128)return false;var g=inkLayer(a),ps=Studio.points(stampShape,Math.max(32,brush*2.8));g.fillStyle=color;g.beginPath();ps.forEach(function(p,i){if(i)g.lineTo(x+p.x,y+p.y);else g.moveTo(x+p.x,y+p.y)});g.closePath();g.fill();applyInk(a,g,false);return true;
 }
+function strokeSize(){return tool==='pencil'?Math.max(2,brush*.38):tool==='marker'?brush*1.4:brush*1.7}
 function drawStroke(x0,y0,x1,y1,isEraser,size,col){
  var a=current();if(!a)return;var g=inkLayer(a);
  g.save();
@@ -260,7 +261,7 @@ canvas.addEventListener('pointerdown',function(e){
   down={p:p,dx:dx,dy:dy,moved:false};
   if(tool!=='fill'&&tool!=='stamp'){
    var w=toWorld(p);
-   snapshot();var sz=tool==='pencil'?Math.max(2,brush*.38):tool==='marker'?brush*1.4:brush*1.7;
+   snapshot();var sz=strokeSize();
    lastPt=w;dragging=true;
    drawStroke(w.x,w.y,w.x,w.y,tool==='eraser',sz,color);
   }
@@ -283,7 +284,7 @@ canvas.addEventListener('pointermove',function(e){
  if(pinchSession) return; // leftover finger after pinch must not paint
  if(dragging&&lastPt){
   var w=toWorld(p);
-  var sz=tool==='pencil'?Math.max(2,brush*.38):tool==='marker'?brush*1.4:brush*1.7;
+  var sz=strokeSize();
   drawStroke(lastPt.x,lastPt.y,w.x,w.y,tool==='eraser',sz,color);lastPt=w;
  }else if(down){
   var m=Math.hypot(p.x-down.p.x,p.y-down.p.y);
@@ -347,7 +348,7 @@ async function selectPage(name,initial){if(!CATS.includes(name))return;if(!initi
  try{var a=await loadPage(name);if(ticket!==loadTicket)return;setCanvasSize(a.w,a.h);loading=false;revision++;canvas.setAttribute('aria-busy','false');buttons();if(!initial)sfx('flip');if(a.protected)$('hint').textContent='Your saved picture is safe. You can still color for this visit.';}catch(e){if(ticket===loadTicket){loading=false;canvas.setAttribute('aria-busy','false');$('hint').textContent='This picture could not open. Choose another page.';}}schedule();}
 Studio.PAGES.forEach(function(page){var b=document.createElement('button');b.type='button';b.className='page-choice';b.dataset.page=page.id;var im=new Image();im.loading='lazy';im.src='assets/'+page.id+'-lines.'+page.ext;im.alt='';var name=document.createElement('strong');name.textContent=page.name;var tag=document.createElement('small');tag.textContent=page.beginner?'Big shapes':'Original kitty';b.append(im,name,tag);b.onclick=function(){$('pageGallery').close();selectPage(page.id)};$('pageGrid').append(b)});
 $('pages').onclick=function(){selectedUi();$('pageGallery').showModal()};$('closePages').onclick=function(){$('pageGallery').close()};$('pageGallery').addEventListener('close',function(){$('pages').focus({preventScroll:true})});
-canvas.addEventListener('keydown',function(e){if(mode!=='edit'||!current()||loading||restoring)return;var directions={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]},d=directions[e.key];if(!d&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();keyboardPoint=keyboardPoint||{x:W/2,y:H*.64};if(d){keyboardPoint.x=Math.max(0,Math.min(W-1,keyboardPoint.x+d[0]));keyboardPoint.y=Math.max(0,Math.min(H-1,keyboardPoint.y+d[1]));revision++;return}if(e.repeat)return;var oldRedo=redo.slice();snapshot();var ok=tool==='stamp'?paintStamp(keyboardPoint.x,keyboardPoint.y):tool==='fill'?floodFill(keyboardPoint.x|0,keyboardPoint.y|0,color):(drawStroke(keyboardPoint.x,keyboardPoint.y,keyboardPoint.x,keyboardPoint.y,tool==='eraser',brush*1.4,color),true);if(ok){revision++;store();sfx('pop')}else{undo.pop();redo=oldRedo;buttons()}});
+canvas.addEventListener('keydown',function(e){if(mode!=='edit'||!current()||loading||restoring)return;var directions={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]},d=directions[e.key];if(!d&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();keyboardPoint=keyboardPoint||{x:W/2,y:H*.64};if(d){keyboardPoint.x=Math.max(0,Math.min(W-1,keyboardPoint.x+d[0]));keyboardPoint.y=Math.max(0,Math.min(H-1,keyboardPoint.y+d[1]));revision++;return}if(e.repeat)return;var oldRedo=redo.slice();snapshot();var ok=tool==='stamp'?paintStamp(keyboardPoint.x,keyboardPoint.y):tool==='fill'?floodFill(keyboardPoint.x|0,keyboardPoint.y|0,color):(drawStroke(keyboardPoint.x,keyboardPoint.y,keyboardPoint.x,keyboardPoint.y,tool==='eraser',strokeSize(),color),true);if(ok){revision++;store();sfx('pop')}else{undo.pop();redo=oldRedo;buttons()}});
 canvas.addEventListener('blur',function(){keyboardPoint=null;revision++});document.addEventListener('visibilitychange',function(){if(document.hidden){dragging=false;lastPt=null;pointers.clear();down=null;pinchSession=false;if(frameId)cancelAnimationFrame(frameId);frameId=0;lastTs=0;store()}else{lastTs=0;schedule()}});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',function(e){reduced=e.matches;revision++;schedule()});
 window.__kittyColor={state:function(){return {template,mode,tool,stampShape,scene,dance,visualTime:tick,reduced,loading,restoring,undo:undo.length,redo:redo.length,zoom,dx,dy,width:W,height:H,ready:!!current(),protected:!!current()?.protected,loaded:Object.keys(assets).filter(function(k){return assets[k].ready}),points:pointers.size,bitmap:canvas.width*canvas.height}},paint:function(){return current()?.paint.toDataURL('image/png')||null},sample:function(x,y){return Array.from(current().paint.getContext('2d').getImageData(x,y,1,1).data)},mask:function(x,y){var a=current();return a.maskData[(Math.floor(y)*a.w+Math.floor(x))*4]}};
 selectedUi();refreshSelector('scene');refreshSelector('dance');buttons();drawWheel();selectPage(template,true);schedule();
