@@ -53,111 +53,25 @@ nav a,nav .navbtn{display:inline-flex;align-items:center;justify-content:center;
 }
 .app button{min-height:44px;min-width:44px}
 </style>
-</head>
+<link rel="stylesheet" href="garden.css"></head>
 <body>
 <main class="app">
-<nav class="ka-nav"><a class="ka-home" href="../index.html">&larr; Kitty Arcade</a><button type="button" class="navbtn" id="openSetup">New Maze</button><button type="button" data-sfx-toggle></button></nav>
+<nav class="ka-nav"><a class="ka-home" href="../index.html">&larr; Kitty Arcade</a><button type="button" class="navbtn" id="openSetup">New Maze</button><button type="button" class="navbtn" id="pauseMaze" aria-label="Pause maze" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg></button><button type="button" data-sfx-toggle></button></nav>
 <header class="top"><h1>Kitty Maze Adventure</h1><p>Help your kitty find the fish!</p></header>
 <section class="panel setup" aria-label="Game settings">
-<div><div class="section-title">1. Pick your maze</div><div class="choices" id="sizeChoices"><button class="choice active" data-size="small">Small<small>9 × 9</small></button><button class="choice" data-size="medium">Medium<small>15 × 15</small></button><button class="choice" data-size="large">Large<small>21 × 21</small></button></div><p id="setupBest" style="margin:0;font-weight:800;font-size:13px;color:#5b4cbb">Best for this size: none yet</p></div>
+<div><div class="section-title">1. Pick your maze</div><div class="choices" id="sizeChoices"><button class="choice" data-size="beginner">Little<small>5 × 5</small></button><button class="choice active" data-size="small">Small<small>9 × 9</small></button><button class="choice" data-size="medium">Medium<small>15 × 15</small></button><button class="choice" data-size="large">Large<small>21 × 21</small></button></div><p id="setupBest" style="margin:0;font-weight:800;font-size:13px;color:#5b4cbb">Best for this size: none yet</p></div>
 <div><div class="section-title">2. Choose your kitty</div><div class="colors" id="colorChoices" aria-label="Choose cat fur color"></div></div>
 <button class="primary" id="newGame">Start a New Maze</button>
 </section>
-<section class="panel play-panel" id="playPanel"><div class="status"><div><strong id="mazeName">Small Maze</strong> <span id="steps">· 0 steps</span></div><span id="goalLabel">Find the fish</span></div><div class="board-wrap"><canvas id="maze" role="img" aria-label="Maze with a cat and a fish"></canvas></div><div class="play-side"><div class="below-board"><span id="bestSteps">Best route: —</span><button class="secondary" id="hintBtn">Hint</button><button class="secondary" id="reset">Start Over</button></div><div class="controls" data-nosfx aria-label="Movement controls"><button class="arrow up" data-dir="up" aria-label="Move up">↑</button><button class="arrow left" data-dir="left" aria-label="Move left">←</button><button class="arrow down" data-dir="down" aria-label="Move down">↓</button><button class="arrow right" data-dir="right" aria-label="Move right">→</button></div><p class="hint">Tap the arrows or swipe on the maze · One square per move</p></div></section>
+<section class="panel play-panel" id="playPanel"><div class="status"><div><strong id="mazeName">Small Maze</strong> <span id="steps">· 0 steps</span></div><span id="goalLabel">Find the fish</span></div><div class="board-wrap"><canvas id="maze" role="img" aria-label="Maze with a cat and a fish"></canvas></div><div class="play-side"><div class="below-board"><span id="bestSteps">Best route: —</span><button class="secondary" id="hintBtn">Hint</button><button class="secondary" id="reset">Start Over</button></div><div class="controls" data-nosfx aria-label="Movement controls"><button class="arrow up" data-dir="up" aria-label="Move up">↑</button><button class="arrow left" data-dir="left" aria-label="Move left">←</button><button class="arrow down" data-dir="down" aria-label="Move down">↓</button><button class="arrow right" data-dir="right" aria-label="Move right">→</button></div><p class="hint">Hold an arrow, or swipe one square at a time</p></div></section>
 </main>
 <div class="modal-back" id="winModal" role="dialog" aria-modal="true" aria-labelledby="winTitle"><div class="modal"><canvas id="cele" aria-label="Your kitty doing a happy dance"></canvas><h2 id="winTitle">Purr-fect!</h2><p id="winText">You found the fish!</p><div class="modal-actions"><button class="secondary" id="replay">Play Again</button><button class="primary" id="next">New Maze</button></div></div></div>
 
+<div class="modal-back" id="pauseModal" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><div class="modal"><h2 id="pauseTitle">A little garden break</h2><p>Your kitty will wait right here.</p><div class="modal-actions"><button class="primary" id="resumeMaze">Resume</button><button class="secondary" id="pauseSetup">Choose a maze</button></div></div></div>
 <script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
 <script src="../assets/kitty-ui.js"></script>
 <script src="../assets/stickers.js"></script>
 <script src="../assets/celebrate.js"></script>
-<script>
-(()=>{'use strict';
-const SFX=n=>{if(window.KittySFX)KittySFX.play(n);};const atlas=new Image();atlas.src='../assets/kitty-celebrations-v4.png';const ATLAS_COL=[2,1,0,1,3,2];let dancer=null;
-function celebrateWin(){const cv=document.getElementById('cele'),r=cv.getBoundingClientRect();if(dancer)dancer.stop();if(window.KittyCelebrate)dancer=KittyCelebrate.celebrate({canvas:cv,around:cv,atlas,col:ATLAS_COL[furIndex]||2,width:r.width||300,height:r.height||190}).dancer;}
-function stopCele(){if(dancer)dancer.stop();if(window.KittyCelebrate)KittyCelebrate.stop();}
-const sizes={small:9,medium:15,large:21}, fur=[{name:'Orange',color:'#f2a044'},{name:'Gray',color:'#a0a6b3'},{name:'Black',color:'#454252'},{name:'White',color:'#f8f8f5'},{name:'Brown',color:'#a87654'},{name:'Cream',color:'#edcf95'}];
-let size='small',furIndex=0,grid=[],player={x:0,y:0},steps=0,won=false,optimal=0,hintPath=[],hintTimer=0;
-const c=document.getElementById('maze'),ctx=c.getContext('2d'),colorChoices=document.getElementById('colorChoices');
-const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
-function catSVG(color){return `<svg class="cat-preview" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 17 7 4 17 11 23 11 33 4 33 17" fill="${color}" stroke="#5a4b50" stroke-width="1.5" stroke-linejoin="round"/><rect x="5" y="11" width="30" height="25" rx="13" fill="${color}" stroke="#5a4b50" stroke-width="1.4"/><circle cx="14" cy="23" r="2.3" fill="#343044"/><circle cx="26" cy="23" r="2.3" fill="#343044"/><path d="m18 29 2 2 2-2" stroke="#8d596a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M11 29 3 27 M29 29 37 27" stroke="#73606b" stroke-width="1"/></svg>`}
-fur.forEach((f,i)=>{const b=document.createElement('button');b.className='cat-option'+(i===furIndex?' active':'');b.title=f.name;b.setAttribute('aria-label',f.name+' cat');b.setAttribute('aria-pressed',String(i===furIndex));b.innerHTML=catSVG(f.color);b.onclick=()=>{furIndex=i;document.querySelectorAll('.cat-option').forEach((x,j)=>{x.classList.toggle('active',j===i);x.setAttribute('aria-pressed',String(j===i))});draw()};colorChoices.appendChild(b)});
-document.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{size=b.dataset.size;document.querySelectorAll('[data-size]').forEach(x=>x.classList.toggle('active',x===b));showBest();});
-// Randomized depth-first search creates a fully connected, loop-free maze.
-function generate(n){let cells=Array.from({length:n},(_,y)=>Array.from({length:n},(_,x)=>({x,y,walls:[true,true,true,true],seen:false})));let stack=[cells[0][0]];cells[0][0].seen=true;while(stack.length){let a=stack[stack.length-1],options=[];for(let [dx,dy,d,opp] of [[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]]){let nx=a.x+dx,ny=a.y+dy;if(nx>=0&&ny>=0&&nx<n&&ny<n&&!cells[ny][nx].seen)options.push({target:cells[ny][nx],d,opp})}if(!options.length){stack.pop();continue}let v=options[Math.floor(Math.random()*options.length)];a.walls[v.d]=false;v.target.walls[v.opp]=false;v.target.seen=true;stack.push(v.target)}return cells}
-function shortest(){let n=grid.length,q=[[0,0,0]],visited=new Set(['0,0']);for(let i=0;i<q.length;i++){let [x,y,d]=q[i];if(x===n-1&&y===n-1)return d;for(const [dx,dy,k] of [[0,-1,0],[1,0,1],[0,1,2],[-1,0,3]]){let xx=x+dx,yy=y+dy,key=xx+','+yy;if(!grid[y][x].walls[k]&&!visited.has(key)){visited.add(key);q.push([xx,yy,d+1])}}}return 0}
-function pathFrom(sx,sy){
-  const n=grid.length,prev={},q=[[sx,sy]],seen=new Set([sx+','+sy]);
-  const dirs=[[0,-1,0,'up'],[1,0,1,'right'],[0,1,2,'down'],[-1,0,3,'left']];
-  for(let i=0;i<q.length;i++){
-    const [x,y]=q[i];
-    if(x===n-1&&y===n-1){
-      const cells=[];let key=(n-1)+','+(n-1);
-      while(key!==sx+','+sy){const p=prev[key];cells.unshift({x:+key.split(',')[0],y:+key.split(',')[1],dir:p[1]});key=p[0];}
-      return cells;
-    }
-    for(const [dx,dy,k,d] of dirs){
-      const xx=x+dx,yy=y+dy,key=xx+','+yy;
-      if(xx>=0&&yy>=0&&xx<n&&yy<n&&!grid[y][x].walls[k]&&!seen.has(key)){seen.add(key);prev[key]=[x+','+y,d];q.push([xx,yy]);}
-    }
-  }
-  return [];
-}
-function bestKey(){return 'kittyMaze_best_'+size;}
-function loadBest(){try{const v=localStorage.getItem(bestKey());return v==null?null:+v;}catch(e){return null;}}
-function loadEfficiency(){try{const v=localStorage.getItem('kittyMaze_efficiency_'+size);if(v===null)return null;const n=Number(v);return Number.isInteger(n)&&n>=0&&n<=100?n:null;}catch(e){return null;}}
-function showBest(){
-  const b=loadBest(), efficiency=loadEfficiency(),label=b==null?'none yet':(b+' step'+(b===1?'':"s"));
-  const s=document.getElementById('setupBest');if(s)s.textContent='Best route: '+(efficiency==null?'none yet':efficiency+'%')+' · Fewest steps: '+label;
-  const p=document.getElementById('bestSteps');if(p)p.textContent='Best route: '+(efficiency==null?'—':efficiency+'%');
-}
-function saveBest(){
-  const b=loadBest();const better=b==null||steps<b;
-  if(better){try{localStorage.setItem(bestKey(),String(steps));}catch(e){}}
-  const efficiency=steps?Math.floor(100*optimal/steps):100,previous=loadEfficiency();
-  if(previous==null||efficiency>previous){try{localStorage.setItem('kittyMaze_efficiency_'+size,String(efficiency));}catch(e){}}
-  showBest();return better;
-}
-function showHint(){
-  if(won||!grid.length)return;
-  hintPath=pathFrom(player.x,player.y).slice(0,2);
-  clearTimeout(hintTimer);
-  hintTimer=setTimeout(()=>{hintPath=[];draw();},1600);
-  draw();
-  if(window.KittySFX)KittySFX.play('click');
-}
-
-function showSetup(){document.querySelector('.app').classList.remove('is-playing');document.querySelector('.app').classList.add('is-setup');}
-function showPlaying(){document.querySelector('.app').classList.remove('is-setup');document.querySelector('.app').classList.add('is-playing');requestAnimationFrame(()=>{draw();});}
-function start(){stopCele();hintPath=[];clearTimeout(hintTimer);grid=generate(sizes[size]);player={x:0,y:0};steps=0;won=false;optimal=shortest();document.getElementById('winModal').classList.remove('show');document.getElementById('mazeName').textContent=size[0].toUpperCase()+size.slice(1)+' Maze';showBest();update();showPlaying();draw()}
-function update(){document.getElementById('steps').textContent='· '+steps+' step'+(steps===1?'':'s');document.getElementById('goalLabel').textContent=won?'Fish found!':'Find the fish'}
-function draw(){if(!grid.length)return;const n=grid.length,logical=600,cell=logical/n,dpr=Math.min(window.devicePixelRatio||1,2);c.width=logical*dpr;c.height=logical*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,logical,logical);ctx.fillStyle='#fff9ee';ctx.fillRect(0,0,logical,logical);
-for(let y=0;y<n;y++)for(let x=0;x<n;x++){let px=x*cell,py=y*cell;if((x+y)%2===0){ctx.fillStyle='#f7f1e6';ctx.fillRect(px,py,cell,cell)}if(x===0&&y===0){ctx.fillStyle='#e4f4e5';ctx.fillRect(px+3,py+3,cell-6,cell-6)}if(x===n-1&&y===n-1){ctx.fillStyle='#fff0b9';ctx.fillRect(px+3,py+3,cell-6,cell-6)}}
-ctx.strokeStyle='#4e5181';ctx.lineWidth=Math.max(2.5,Math.min(5.5,cell*.10));ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();for(let y=0;y<n;y++)for(let x=0;x<n;x++){let w=grid[y][x].walls,px=x*cell,py=y*cell;if(w[0]){ctx.moveTo(px,py);ctx.lineTo(px+cell,py)}if(w[3]){ctx.moveTo(px,py);ctx.lineTo(px,py+cell)}if(x===n-1&&w[1]){ctx.moveTo(px+cell,py);ctx.lineTo(px+cell,py+cell)}if(y===n-1&&w[2]){ctx.moveTo(px,py+cell);ctx.lineTo(px+cell,py+cell)}}ctx.stroke();
-
-if(hintPath.length){
-  hintPath.forEach((h,i)=>{
-    ctx.fillStyle=i===0?'#ffe27dcc':'#ffe27d88';
-    const pad=cell*0.18;
-    ctx.beginPath();ctx.roundRect?ctx.roundRect(h.x*cell+pad,h.y*cell+pad,cell-pad*2,cell-pad*2,6):ctx.rect(h.x*cell+pad,h.y*cell+pad,cell-pad*2,cell-pad*2);
-    ctx.fill();
-    ctx.fillStyle='#5b4cbb';ctx.font='bold '+Math.floor(cell*0.45)+'px ui-rounded,system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText({up:'↑',right:'→',down:'↓',left:'←'}[h.dir],h.x*cell+cell/2,h.y*cell+cell/2);
-  });
-}
-// Render a stylized fish and a cat directly on canvas, keeping them crisp at every size.
-const fishX=(n-.5)*cell,fishY=(n-.5)*cell;ctx.save();ctx.translate(fishX,fishY);let scale=cell/50;ctx.scale(scale,scale);ctx.fillStyle='#3eabd6';ctx.beginPath();ctx.ellipse(1,0,14,9,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-23,-11);ctx.lineTo(-23,11);ctx.closePath();ctx.fill();ctx.fillStyle='white';ctx.beginPath();ctx.arc(8,-3,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#243550';ctx.beginPath();ctx.arc(9,-3,1.5,0,Math.PI*2);ctx.fill();ctx.restore();
-const px=(player.x+.5)*cell,py=(player.y+.5)*cell;ctx.save();ctx.translate(px,py);ctx.scale(cell/50,cell/50);ctx.fillStyle=fur[furIndex].color;ctx.strokeStyle='#5d4a57';ctx.lineWidth=1.4;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(-16,-9);ctx.lineTo(-17,-22);ctx.lineTo(-5,-15);ctx.lineTo(5,-15);ctx.lineTo(17,-22);ctx.lineTo(16,-9);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(0,2,19,18,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#343044';for(let ex of [-7,7]){ctx.beginPath();ctx.arc(ex,1,2.5,0,Math.PI*2);ctx.fill()}ctx.fillStyle='#db8594';ctx.beginPath();ctx.moveTo(-3,9);ctx.lineTo(3,9);ctx.lineTo(0,12);ctx.closePath();ctx.fill();ctx.strokeStyle='#6b5a67';ctx.lineWidth=1;for(let s of [-1,1]){ctx.beginPath();ctx.moveTo(s*7,11);ctx.lineTo(s*19,9);ctx.moveTo(s*7,14);ctx.lineTo(s*19,16);ctx.stroke()}ctx.restore()}
-function move(dir){if(won||!grid.length||!document.querySelector('.app').classList.contains('is-playing'))return;const data={up:[0,-1,0],right:[1,0,1],down:[0,1,2],left:[-1,0,3]}[dir];if(!data||grid[player.y][player.x].walls[data[2]]){SFX('tap');return}player.x+=data[0];player.y+=data[1];steps++;SFX('step');if(player.x===grid.length-1&&player.y===grid.length-1){won=true;hintPath=[];const nb=saveBest();if(window.KittyStickers){KittyStickers.award('maze-first-win');if(nb)KittyStickers.award('maze-new-best');}document.getElementById('winText').textContent=`Your kitty found the fish in ${steps} steps! ${Math.floor(100*optimal/steps)}% route efficiency.${steps===optimal?' That was the shortest path!':''}${nb?' New fewest-step best!':''}`;document.getElementById('winModal').classList.add('show');celebrateWin()}update();draw()}
-// Touch buttons fire one movement per tap; swipes on the maze work too.
-document.querySelectorAll('[data-dir]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();move(b.dataset.dir)}));
-let swipeStart=null;
-c.addEventListener('touchstart',e=>{const t=e.changedTouches[0];swipeStart={x:t.clientX,y:t.clientY}},{passive:true});
-c.addEventListener('touchend',e=>{if(!swipeStart)return;const t=e.changedTouches[0],dx=t.clientX-swipeStart.x,dy=t.clientY-swipeStart.y;swipeStart=null;if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))},{passive:true});window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key.slice(5).toLowerCase())}});document.getElementById('hintBtn').onclick=showHint;document.getElementById('newGame').onclick=start;showBest();document.getElementById('openSetup').onclick=()=>{stopCele();document.getElementById('winModal').classList.remove('show');showSetup();};document.getElementById('reset').onclick=()=>{stopCele();hintPath=[];player={x:0,y:0};steps=0;won=false;document.getElementById('winModal').classList.remove('show');update();draw()};document.getElementById('replay').onclick=()=>document.getElementById('reset').click();document.getElementById('next').onclick=start;showSetup();
-// test hook for automated checks: walks the shortest path to the fish
-window.addEventListener('resize',()=>{if(grid.length)draw();});
-window.__kittyMaze={isPlaying:()=>document.querySelector('.app').classList.contains('is-playing'),openSetup:()=>document.getElementById('openSetup').click(),start,showHint,pathFrom,loadBest,getSteps:()=>steps,getSize:()=>size,getHint:()=>hintPath.slice(),solve(){const n=grid.length,prev={},q=[[0,0]],seen=new Set(['0,0']);for(let i=0;i<q.length;i++){const [x,y]=q[i];for(const [dx,dy,k,d] of [[0,-1,0,'up'],[1,0,1,'right'],[0,1,2,'down'],[-1,0,3,'left']]){const xx=x+dx,yy=y+dy,key=xx+','+yy;if(!grid[y][x].walls[k]&&!seen.has(key)){seen.add(key);prev[key]=[x+','+y,d];q.push([xx,yy])}}}const path=[];let key=(n-1)+','+(n-1);while(key!=='0,0'){path.unshift(prev[key][1]);key=prev[key][0]}player={x:0,y:0};steps=0;won=false;path.forEach(d=>move(d));return path.length}};
-})();
-</script>
+<script src="garden.js"></script><script src="game.js"></script>
 </body></html>

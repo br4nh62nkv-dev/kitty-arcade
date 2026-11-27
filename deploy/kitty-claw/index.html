@@ -26,10 +26,10 @@
 @media(max-height:700px){.pad button{height:54px;min-height:48px}.pad button svg{width:28px;height:28px}.pad button.drop{font-size:18px}}
 @media(max-height:500px){.pad button{height:46px;min-height:44px}.pad button svg{width:24px;height:24px}.pad button.drop{font-size:16px}}
 </style>
-</head>
+<link rel="stylesheet" href="plush.css"></head>
 <body>
 <div class="app">
-<nav><a class="ka-home back" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<nav><a class="ka-home back" href="../index.html">&larr; Kitty Arcade</a><button type="button" id="shelf" aria-label="Open my toy shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3ZM3 13h18M8 5v16m8-16v16"/></svg><span>My toys</span></button><button type="button" data-sfx-toggle></button></nav>
 <h1>Kitty Claw</h1>
 <div class="hud"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span id="info"></span><button type="button" class="pausebtn" id="pause">Pause</button></div>
 <div class="stage"><canvas id="game" aria-label="Kitty Claw game board"></canvas><div class="overlay" id="overlay"></div></div>
@@ -38,13 +38,14 @@
 <button type="button" class="drop" data-k=" " aria-label="Drop the claw">Drop</button>
 <button type="button" data-k="ArrowRight" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg></button>
 </div>
-<p class="hint">Move the claw with the arrows or keys, then press Drop. You get 5 tries. P to pause.</p>
+<p class="hint">Line up the ring, then Drop. Practice: collect three toys. P to pause.</p>
 </div>
+<dialog id="toyShelf" aria-labelledby="shelfTitle"><header><div><p>YOUR LITTLE DISCOVERIES</p><h2 id="shelfTitle">My toy shelf</h2></div><button type="button" id="closeShelf" aria-label="Close toy shelf">×</button></header><div id="toyGrid"></div><p id="shelfNote"></p></dialog>
 <script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
 <script src="../assets/kitty-ui.js"></script>
 <script src="../assets/stickers.js"></script>
 <script src="../classic/classic.js"></script>
-<script src="game.js"></script>
+<script src="plush.js"></script><script src="game.js"></script>
 </body>
 </html>
