@@ -4,7 +4,8 @@
 const WIDTH=400, ROW=24, STEP=1/120;
 const MODES={
   little:{name:'Little Builder',width:258,speed:62,accel:2.1,maxSpeed:130,tolerance:.045,minTolerance:4,minWidth:20,recovery:4},
-  challenge:{name:'Tower Challenge',width:220,speed:102,accel:3,maxSpeed:200,tolerance:.022,minTolerance:2.5,minWidth:15,recovery:3}
+  challenge:{name:'Tower Challenge',width:220,speed:102,accel:3,maxSpeed:200,tolerance:.022,minTolerance:2.5,minWidth:15,recovery:3},
+  practice:{name:'Practice',width:258,speed:52,accel:1.8,maxSpeed:110,tolerance:.045,minTolerance:4,minWidth:20,recovery:4,practice:true}
 };
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function environment(floor){return floor<=10?0:floor<=25?1:floor<=50?2:3;}
@@ -14,6 +15,9 @@ function overlap(top,block,mode,streak){
   const left=Math.max(top.x-top.w/2,block.x-block.w/2);
   const right=Math.min(top.x+top.w/2,block.x+block.w/2);
   const width=Math.max(0,right-left);
+  if(mode.practice&&width>=mode.minWidth&&Math.abs(error)>tolerance){
+    return {perfect:false,miss:false,x:top.x,w:top.w,error,cut:0,assisted:true};
+  }
   if(Math.abs(error)<=tolerance){
     const recovery=streak>=2?mode.recovery:0;
     return {perfect:true,miss:false,x:top.x,w:Math.min(mode.width,top.w+recovery,2*(top.x-14),2*(WIDTH-14-top.x)),error,cut:0};
@@ -50,11 +54,12 @@ class Game {
     const a=this.active,top=this.top;
     const result=overlap(top,a,this.config,this.streak);
     if(result.miss){
+      if(this.config.practice){this.phase='retry';this.elapsed=0;this.emit('retry',{floor:this.floor});return;}
       this.fragment(a.x,a.w,a.y,a.color,result.error<0?-1:1);
       this.phase='miss';this.elapsed=0;
       this.emit('miss',{small:result.w>0});return;
     }
-    if(!result.perfect){
+    if(!result.perfect&&!result.assisted){
       const left=a.x-a.w/2,right=a.x+a.w/2;
       const keptLeft=result.x-result.w/2,keptRight=result.x+result.w/2;
       this.fragment((left+keptLeft)/2,keptLeft-left,a.y,a.color,-1);
@@ -90,6 +95,7 @@ class Game {
       a.vy+=1300*dt;a.y-=a.vy*dt;
       if(a.y<=a.row*ROW){a.y=a.row*ROW;this.land();}
     }else if(this.phase==='settling'&&this.elapsed>=.28){this.spawn();}
+    else if(this.phase==='retry'&&this.elapsed>=.65){this.spawn();}
     else if(this.phase==='miss'&&this.elapsed>=.65){this.phase='over';this.emit('over',{floor:this.floor});}
     for(const d of this.debris){d.age+=dt;d.vy-=800*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.angle+=d.spin*dt;}
     this.debris=this.debris.filter(d=>d.age<1.7);

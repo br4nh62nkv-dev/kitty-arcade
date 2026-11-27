@@ -1,0 +1,12 @@
+/* Independent outfit copies, bounded undo and optional picture ideas. */
+(function(root){'use strict';
+const KEY='kittyarcade-kitty-dressup-wardrobe-v1',SLOTS=['head','eyes','neck','body','skirt','cape','feet'];
+const IDEAS=[{id:'free',name:'Free style',items:[]},{id:'rain',name:'Rainy walk',items:['boots','scarf','cap']},{id:'garden',name:'Garden party',items:['sunhat','bowtie','tutu']},{id:'hero',name:'Super kitty',items:['cape','starglasses','redshoes']}];
+function object(v){return v&&typeof v==='object'&&!Array.isArray(v);}
+function look(value,items){const out={};if(!object(value))return out;for(const slot of SLOTS){const item=items.find(i=>i.id===value[slot]&&i.slot===slot);if(item)out[slot]=item.id;}return out;}
+function current(raw){if(raw===null)return {value:{},writable:true};try{if(typeof raw!=='string'||raw.length>8000)throw Error();const v=JSON.parse(raw);if(!object(v))throw Error();return {value:v,writable:true};}catch{return {value:{},writable:false};}}
+function read(raw,items){const empty={version:1,slots:[null,null,null]};if(raw===null)return {value:empty,writable:true};try{if(typeof raw!=='string'||raw.length>6000)throw Error();const v=JSON.parse(raw);if(!object(v)||v.version!==1||Object.keys(v).some(k=>k!=='version'&&k!=='slots')||!Array.isArray(v.slots)||v.slots.length!==3)throw Error();const slots=v.slots.map(s=>{if(s===null)return null;if(!object(s)||Object.keys(s).some(k=>k!=='look')||!object(s.look))throw Error();const value=look(s.look,items);if(Object.keys(s.look).some(k=>!SLOTS.includes(k)||value[k]!==s.look[k]))throw Error();return {look:value};});return {value:{version:1,slots},writable:true};}catch{return {value:empty,writable:false};}}
+function merge(raw,items,index,before,outfit){const saved=read(raw,items);if(!saved.writable)return {ok:false,reason:'protected'};if(!Number.isInteger(index)||index<0||index>2)return {ok:false,reason:'slot'};if(JSON.stringify(saved.value.slots[index])!==JSON.stringify(before))return {ok:false,reason:'changed'};saved.value.slots[index]={look:look(outfit,items)};return {ok:true,value:saved.value};}
+class History{constructor(){this.edits=[];}push(v){this.edits.push(JSON.parse(JSON.stringify(v)));if(this.edits.length>40)this.edits.shift();}pop(){return this.edits.pop()||null;}get length(){return this.edits.length;}}
+const api={KEY,SLOTS,IDEAS,look,current,read,merge,History};if(typeof module==='object'&&module.exports)module.exports=api;else root.KittyWardrobe=api;
+})(typeof window==='undefined'?globalThis:window);
