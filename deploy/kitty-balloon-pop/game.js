@@ -106,7 +106,7 @@
   $('restart').onclick=()=>{cancel();if(game.restart()){KittyCelebrate.stop();$('reaction').textContent='Fresh balloons for little paws.';controls();render();KittySFX.play('tap');}};
   $('record').onclick=()=>{recordOpen=!recordOpen;controls();};
   $('help').onclick=()=>{pause.pause();$('helpDialog').showModal();};
-  $('helpDialog').addEventListener('close',()=>{$('resume').focus({preventScroll:true});});
+  $('helpDialog').addEventListener('close',()=>{$(making?'resumeMaker':'resume').focus({preventScroll:true});});
   document.addEventListener('keydown',e=>{if(!e.repeat&&!$('helpDialog').open&&['p','P','Escape'].includes(e.key)){e.preventDefault();pause.toggle();}});
   window.addEventListener('blur',()=>{cancel();workshop.cancel();});window.addEventListener('pagehide',save);
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();workshop.cancel();save();}});
