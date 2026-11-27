@@ -64,10 +64,19 @@ def run(browser,engine,w,h,kind='regular'):
     p.locator('#makeBalloon').click();check(tag+' bounded canvas, no overflow, unchanged sticker timestamp and mute',state(p)['bitmap']<=1500000 and p.evaluate('document.documentElement.scrollHeight<=innerHeight+1&&document.documentElement.scrollWidth<=innerWidth+1') and p.evaluate('KittyStickers.owned()["tower-first"].at')==123 and p.evaluate('KittySFX.isMuted()'))
     check(tag+' no runtime errors or missing assets',not errors,errors);c.close()
 
+def interrupted_challenge(browser,engine):
+    c=browser.new_context(viewport={'width':390,'height':844},has_touch=True,reduced_motion='reduce');p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto(BASE+'/kitty-balloon-pop/',wait_until='networkidle');p.locator('#challenge').click();before=p.evaluate('KittyBalloons.snapshot()');target=next(b for b in before['balloons'] if b['alive'] and (before['round']['kind']=='any' or b[before['round']['kind']]==before['round']['value']));box=p.locator('#scene').bounding_box();p.touchscreen.tap(box['x']+target['x'],box['y']+target['y']);p.wait_for_function('KittyBalloons.snapshot().round.progress===1');p.wait_for_timeout(350);saved=p.evaluate('(k)=>localStorage.getItem(k)',KEY);round_before=p.evaluate('KittyBalloons.snapshot().round');p.locator('#makeBalloon').click();frozen=p.evaluate('KittyBalloons.snapshot().time');p.wait_for_timeout(220)
+    check(engine+' a naturally started challenge waits while making',p.evaluate('KittyBalloons.snapshot().time')==frozen)
+    for _ in range(3):p.locator('#pumpBalloon').tap()
+    p.locator('#releaseBalloon').click();r=p.locator('#popMyBalloon').bounding_box();p.touchscreen.tap(r['x']+r['width']/2,r['y']+r['height']/2);p.locator('#challenge').click()
+    check(engine+' a handmade pop returns to the exact partially completed challenge',p.evaluate('KittyBalloons.snapshot().round')==round_before and p.evaluate('KittyBalloons.snapshot().popped')==1 and not p.evaluate('KittyBalloons.snapshot().paused'))
+    check(engine+' handmade play preserves the original genuine pop record',p.evaluate('(k)=>localStorage.getItem(k)',KEY)==saved)
+    check(engine+' interrupted challenge has no runtime errors',not errors,errors);c.close()
+
 with sync_playwright() as pw:
     for engine in ['chromium','webkit']:
         browser=launch_chromium(pw) if engine=='chromium' else pw.webkit.launch()
         for w,h in [(375,667),(390,844),(667,375),(844,390),(768,1024),(1440,900)]:run(browser,engine,w,h)
         for kind in ['future','quota']:run(browser,engine,390,844,kind)
-        browser.close()
+        interrupted_challenge(browser,engine);browser.close()
 (OUT/'results.json').write_text(json.dumps(RESULTS,indent=2)+'\n');print(f'{sum(r["ok"] for r in RESULTS)}/{len(RESULTS)} Balloon workshop checks passed');sys.exit(0 if all(r['ok'] for r in RESULTS) else 1)
