@@ -1,6 +1,6 @@
 # Claw, Rescue and Maze review batch
 
-This batch follows the [approved Racing production release](racing-production-release-2026-11-27.md). Each game starts on its own feature branch from released main `313cd98`; `codex/arcade-garden-play-batch` combines them for one review PR. PR #29 was approved for publication on 27 November 2026. Release preparation changes only the site version marker and status documentation; the reviewed game runtime remains unchanged.
+This batch follows the [approved Racing production release](racing-production-release-2026-11-27.md). Each game starts on its own feature branch from released main `313cd98`; `codex/arcade-garden-play-batch` combines them for one review PR. PR #29 was approved, merged and published on 27 November 2026 as `2026-11-27-garden-play`. See the [production record](garden-play-production-release-2026-11-27.md). Release preparation changed only the site marker and status documentation; the reviewed game runtime remained unchanged.
 
 ## What to play
 

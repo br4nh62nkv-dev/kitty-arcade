@@ -30,6 +30,8 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 - [Builder production release](docs/builder-production-release-2026-11-23.md): latest garden, original version, preservation, and release verification.
 - [Builder garden album production release](docs/builder-gardens-production-release-2026-11-26.md): published source, exact-file verification and live preservation checks.
+- [Creative play review](docs/arcade-creative-play-batch.md): Tower milestones, saved Dress-Up looks and beginner Color Kitty pages.
+- [Claw, Rescue and Maze production release](docs/garden-play-production-release-2026-11-27.md): approved source and live verification.
 - [Claw, Rescue and Maze batch review](docs/arcade-garden-play-batch.md): plush collecting, editable trails, beginner hedge gardens, screenshots and validation.
 - [Racing production release](docs/racing-production-release-2026-11-27.md): approved live source and verification.
 - [Kitty Racing scenic refresh](docs/kitty-racing-refresh.md): short first drives, new courses, illustrated worlds, garage preservation and offline checks.
@@ -81,6 +83,10 @@ Run selected suites, or include the older Classic checks:
 python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
+python tools/run_tests.py tower_landmarks wardrobe color_studio color_brushes
+node tools/test_tower_landmarks_model.cjs
+node tools/test_wardrobe_model.cjs
+node tools/test_color_studio_model.cjs
 python tools/run_tests.py pond
 node tools/test_pond_model.cjs
 python tools/run_tests.py feed_care
@@ -112,7 +118,7 @@ node tools/test_builder_model.cjs
 node tools/test_builder_iso_model.cjs
 ```
 
-The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, plus Claw and Maze, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes the Claw/Rescue/Maze refresh suites, Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
+The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, plus Claw and Maze, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Tower milestones, Wardrobe, Color Studio and the Claw/Rescue/Maze refresh suites, Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso, fifteen for rescue, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
@@ -127,6 +133,10 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `phase2` | Shared features, homepage, saved data, stickers, and broader game checks |
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
+| `tower_landmarks` | Separate full-width Practice, pictured goals and continuation, visible building transformations, original mode records, real play, bounded art and six-size Chromium/WebKit checks |
+| `wardrobe` | Real clothing selections against released anchors, saved outfits/Wear/Undo, optional ideas, exact old metadata, picture export, Show Off, protected/full storage and six-size Chromium/WebKit checks |
+| `color_brushes` | Real Pencil/Marker/eraser gestures, confirmed Clear and Undo, keyboard/pointer brush consistency, clipping and zoomed drawing in Chromium/WebKit |
+| `color_studio` | Original PNG/artwork preservation, all beginner pages, actual fills/stamps/erase/Undo, delayed loading, keyboard cursor, zoom, dance/visibility, PNG export and responsive Chromium/WebKit checks |
 | `tower` | Kitty Tower: both modes, stacking, persistence, mobile/tablet/desktop fit, pause, input, reduced motion, Chromium and WebKit |
 | `builder_gardens` | Pictured starters, extra garden copies, earlier-copy opening/Undo, exact legacy saves, recovery, other-tab conflicts, protected/denied/quota data and responsive Chromium/WebKit checks |
 | `builder` | Kitty Builder: construction, support rules, kitty/toy interactions, saving, touch/keyboard, pause, responsive Chromium/WebKit checks |
