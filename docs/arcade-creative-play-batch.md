@@ -1,6 +1,6 @@
 # Tower, Dress-Up and Color Kitty review batch
 
-These three projects start on independent feature branches from released main `732fc614`. `codex/arcade-creative-play-batch` combines them for one review PR. The preceding Claw/Rescue/Maze batch is [already live](garden-play-production-release-2026-11-27.md); this creative-play batch awaits approval before merge or deployment.
+These three projects start on independent feature branches from released main `732fc614`. `codex/arcade-creative-play-batch` combines them for one review PR. The preceding Claw/Rescue/Maze batch is [already live](garden-play-production-release-2026-11-27.md); PR #30 is approved for publication following user review. Release preparation changes only the site marker and status documentation; its production record will identify the merged source and live verification.
 
 ## What to try
 
