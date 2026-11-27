@@ -84,7 +84,11 @@
   $('garden').onpointerdown=e=>{
     if(!e.isPrimary||gesture){cancelGesture();update();return;}if(game.paused||moving()||game.phase==='complete')return;
     const q=art.point(e.clientX,e.clientY),before=M.copy(game.raw);let kind=mode,index=-1,marked=false;
-    if(mode==='tap'&&game.phase==='drawing')index=game.raw.findIndex((p,i)=>i>0&&M.distance(p,q)<18);
+    if(mode==='tap'&&game.phase==='drawing'){
+      // A dot keeps a 44px touch area even when the whole garden is scaled down.
+      let nearest=Math.max(18,M.distance(q,art.point(e.clientX+22,e.clientY)));
+      game.raw.forEach((p,i)=>{const d=M.distance(p,q);if(i>0&&d<nearest){index=i;nearest=d;}});
+    }
     if(index>=0){game.checkpoint();marked=true;kind='edit';}
     else if(mode==='draw'){
       if(game.phase==='drawing'){
