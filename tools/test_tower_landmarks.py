@@ -30,7 +30,7 @@ with sync_playwright() as pw:
    p.locator('#game').focus();p.keyboard.press('Space')
    if natural:p.wait_for_function('__kittyTower.snapshot().floor===6',timeout=6000)
    else:tick(p)
-   rec(tag+' Keep building and real Space add another floor without repeating the goal',snap(p)['floor']==6 and not snap(p)['paused'] and p.locator('#overlay').evaluate('e=>e.classList.contains("hidden")'))
+   rec(tag+' Keep building and real Space add another floor without repeating the goal',snap(p)['floor']==6 and not snap(p)['paused'] and p.locator('#overlay').evaluate('e=>e.classList.contains("hidden")'));p.screenshot(path=str(OUT/f'{engine}-{w}x{h}-building.png'))
    p.locator('#pause').click();before=snap(p);p.wait_for_timeout(120)
    if not natural:tick(p,2)
    rec(tag+' pause freezes the actual tower',snap(p)==before);p.locator('#primary').click()
