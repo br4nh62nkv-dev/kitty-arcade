@@ -12,6 +12,8 @@ No saved-data migration, key or schema change occurs. Planning, editing, Undo, r
 
 ## Checks
 
+Run these commands from the combined `codex/arcade-garden-play-batch` branch, which registers the new suites.
+
 ```sh
 node tools/test_rescue_model.cjs
 node tools/test_rescue_trails_model.cjs
