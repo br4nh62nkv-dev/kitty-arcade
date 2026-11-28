@@ -1,0 +1,3659 @@
+{
+  "date": "2026-11-28",
+  "base": "db65ed2697458bb415ba30ac48192a12716a653c",
+  "deployTree": "068ae1ce2f6d87c8c45a0f7d7a2271c4c308f7dd",
+  "modelSuites": {
+    "passed": 25,
+    "total": 25,
+    "focusedChecks": 25,
+    "releasedVariantsCompared": 7,
+    "framesPerVariant": 2400,
+    "totalReleasedFrames": 16800
+  },
+  "browsers": {
+    "engines": [
+      "Chromium",
+      "WebKit"
+    ],
+    "responsiveSizes": [
+      "320x568",
+      "375x667",
+      "390x844",
+      "667x375",
+      "844x390",
+      "768x1024",
+      "1024x768",
+      "1440x900"
+    ],
+    "responsiveContexts": 16,
+    "roundPixelRatio": 1,
+    "artReviewPixelRatio": 2,
+    "newPassed": 670,
+    "newTotal": 670,
+    "legacySuites": {
+      "yarn_breaker": 112,
+      "phase1": 303,
+      "phase2": 242,
+      "arcade_progress": 184,
+      "kid_safe": 110,
+      "homepage": 382
+    },
+    "classicSmokeFlows": 10,
+    "legacyNamed": 1333
+  },
+  "verificationNote": "Scenario results combine the final full run, short helper-menu review, and a standalone rerun of the last WebKit desktop layout after a click timed out while another WebKit review was running. All scenario assertions pass; none were removed.",
+  "newBrowserChecks": [
+    {
+      "name": "chromium 390x844 normal opening writes no puzzle record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal untimed puzzle has no automatic gravity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal misplaced real drop offers a gentle retry and Undo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal Undo restores the piece and row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal corrected native drop really clears the row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal physical solution first-row",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal physical solution two-squares",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "O",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal physical solution turn-tall",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal physical solution two-wings",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal physical solution little-t",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "T",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal physical solution corner-l",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "L",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal physical solution little-zig",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "S",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal physical solution two-windows",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "O",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal physical solution corner-j",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "J",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal physical solution hold-a-friend",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 390x844 normal new score family only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal native Space opens the puzzle dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal completed puzzles survive reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal original Normal still falls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal pause freezes original Blocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal Blocks original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal Blocks earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal held native input clears a genuine formation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal every helper button fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal formation choice freezes threats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal pause also covers a pending helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal native Space selects wide yarn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal real voyage formation 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal real voyage formation 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal real voyage formation 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal real voyage formation 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal real voyage formation 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal completed voyage saves its own score and clears",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal voyage awards the existing sticker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal separate voyage high score survives reload or remains protected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal Invaders original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal Invaders earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal native Space opens the picture shelf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal sixteen real pictured stages, old unlocks honored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal selected picture is a separate gentle replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal picture replay pauses exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal escaping the picture shelf leaves play safely paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal real bouncing yarn clears the selected picture",
+      "ok": true,
+      "detail": {
+        "score": 1070,
+        "bricks": 0,
+        "gifts": true
+      }
+    },
+    {
+      "name": "chromium 390x844 normal picture score uses its own family",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal clearing a real picture awards existing stickers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal cleared picture survives reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal Yarn original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal Yarn earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 normal no errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal opening writes no puzzle record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal untimed puzzle has no automatic gravity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal misplaced real drop offers a gentle retry and Undo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal Undo restores the piece and row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal corrected native drop really clears the row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution first-row",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution two-squares",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "O",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution turn-tall",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution two-wings",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution little-t",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "T",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution corner-l",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "L",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution little-zig",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "S",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution two-windows",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "O",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution corner-j",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "J",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal physical solution hold-a-friend",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal new score family only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal native Space opens the puzzle dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal completed puzzles survive reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal original Normal still falls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal pause freezes original Blocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal Blocks original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal Blocks earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal held native input clears a genuine formation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal every helper button fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal formation choice freezes threats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal pause also covers a pending helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal native Space selects wide yarn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal real voyage formation 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal real voyage formation 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal real voyage formation 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal real voyage formation 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal real voyage formation 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal completed voyage saves its own score and clears",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal voyage awards the existing sticker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal separate voyage high score survives reload or remains protected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal Invaders original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal Invaders earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal native Space opens the picture shelf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal sixteen real pictured stages, old unlocks honored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal selected picture is a separate gentle replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal picture replay pauses exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal escaping the picture shelf leaves play safely paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal real bouncing yarn clears the selected picture",
+      "ok": true,
+      "detail": {
+        "score": 1235,
+        "bricks": 0,
+        "gifts": true
+      }
+    },
+    {
+      "name": "chromium 1440x900 normal picture score uses its own family",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal clearing a real picture awards existing stickers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal cleared picture survives reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal Yarn original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal Yarn earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 normal no errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future opening writes no puzzle record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future untimed puzzle has no automatic gravity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future misplaced real drop offers a gentle retry and Undo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future Undo restores the piece and row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future corrected native drop really clears the row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future physical solution turn-tall",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium future physical solution hold-a-friend",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium future new score family only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future original Normal still falls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future pause freezes original Blocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future Blocks original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future Blocks earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future held native input clears a genuine formation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future every helper button fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future formation choice freezes threats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future pause also covers a pending helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future native Space selects wide yarn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future eventual loss has a playable retry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future separate voyage high score survives reload or remains protected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future Invaders original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future Invaders earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future native Space opens the picture shelf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future sixteen real pictured stages, old unlocks honored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future selected picture is a separate gentle replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future picture replay pauses exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future escaping the picture shelf leaves play safely paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future real launch contacts the pictured bricks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future Yarn original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future Yarn earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future newer books and scores stay exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future errors do not escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota opening writes no puzzle record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota untimed puzzle has no automatic gravity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota misplaced real drop offers a gentle retry and Undo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota Undo restores the piece and row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota corrected native drop really clears the row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota physical solution turn-tall",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium quota physical solution hold-a-friend",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "chromium quota new score family only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota original Normal still falls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota pause freezes original Blocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota Blocks original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota Blocks earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota held native input clears a genuine formation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota every helper button fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota formation choice freezes threats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota pause also covers a pending helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota native Space selects wide yarn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota eventual loss has a playable retry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota separate voyage high score survives reload or remains protected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota Invaders original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota Invaders earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota native Space opens the picture shelf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota sixteen real pictured stages, old unlocks honored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota selected picture is a separate gentle replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota picture replay pauses exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota escaping the picture shelf leaves play safely paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota real launch contacts the pictured bricks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota Yarn original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota Yarn earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota blocked writes do not create completion books",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota errors do not escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 no console errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 375x667 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 no console errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 390x844 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 yarn actual rotation keeps the paused game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 blocks actual rotation keeps the paused game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 invaders actual rotation keeps the paused game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 no console errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 no console errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 844x390 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 no console errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 no console errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 no console errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 no console errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal opening writes no puzzle record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal untimed puzzle has no automatic gravity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal misplaced real drop offers a gentle retry and Undo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal Undo restores the piece and row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal corrected native drop really clears the row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal physical solution first-row",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal physical solution two-squares",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "O",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal physical solution turn-tall",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal physical solution two-wings",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal physical solution little-t",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "T",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal physical solution corner-l",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "L",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal physical solution little-zig",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "S",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal physical solution two-windows",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "O",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal physical solution corner-j",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "J",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal physical solution hold-a-friend",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 390x844 normal new score family only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal native Space opens the puzzle dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal completed puzzles survive reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal original Normal still falls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal pause freezes original Blocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal Blocks original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal Blocks earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal held native input clears a genuine formation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal every helper button fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal formation choice freezes threats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal pause also covers a pending helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal native Space selects wide yarn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal real voyage formation 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal real voyage formation 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal real voyage formation 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal real voyage formation 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal real voyage formation 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal completed voyage saves its own score and clears",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal voyage awards the existing sticker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal separate voyage high score survives reload or remains protected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal Invaders original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal Invaders earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal native Space opens the picture shelf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal sixteen real pictured stages, old unlocks honored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal selected picture is a separate gentle replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal picture replay pauses exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal escaping the picture shelf leaves play safely paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal real bouncing yarn clears the selected picture",
+      "ok": true,
+      "detail": {
+        "score": 1160,
+        "bricks": 0,
+        "gifts": true
+      }
+    },
+    {
+      "name": "webkit 390x844 normal picture score uses its own family",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal clearing a real picture awards existing stickers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal cleared picture survives reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal Yarn original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal Yarn earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 normal no errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal opening writes no puzzle record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal untimed puzzle has no automatic gravity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal misplaced real drop offers a gentle retry and Undo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal Undo restores the piece and row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal corrected native drop really clears the row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution first-row",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution two-squares",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "O",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution turn-tall",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution two-wings",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution little-t",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "T",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution corner-l",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "L",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution little-zig",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "S",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution two-windows",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "O",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution corner-j",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "J",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal physical solution hold-a-friend",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal new score family only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal native Space opens the puzzle dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal completed puzzles survive reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal original Normal still falls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal pause freezes original Blocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal Blocks original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal Blocks earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal held native input clears a genuine formation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal every helper button fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal formation choice freezes threats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal pause also covers a pending helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal native Space selects wide yarn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal real voyage formation 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal real voyage formation 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal real voyage formation 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal real voyage formation 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal real voyage formation 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal completed voyage saves its own score and clears",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal voyage awards the existing sticker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal separate voyage high score survives reload or remains protected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal Invaders original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal Invaders earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal native Space opens the picture shelf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal sixteen real pictured stages, old unlocks honored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal selected picture is a separate gentle replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal picture replay pauses exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal escaping the picture shelf leaves play safely paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal real bouncing yarn clears the selected picture",
+      "ok": true,
+      "detail": {
+        "score": 1040,
+        "bricks": 0,
+        "gifts": true
+      }
+    },
+    {
+      "name": "webkit 1440x900 normal picture score uses its own family",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal clearing a real picture awards existing stickers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal cleared picture survives reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal Yarn original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal Yarn earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 normal no errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future opening writes no puzzle record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future untimed puzzle has no automatic gravity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future misplaced real drop offers a gentle retry and Undo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future Undo restores the piece and row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future corrected native drop really clears the row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future physical solution turn-tall",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit future physical solution hold-a-friend",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit future new score family only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future original Normal still falls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future pause freezes original Blocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future Blocks original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future Blocks earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future held native input clears a genuine formation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future every helper button fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future formation choice freezes threats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future pause also covers a pending helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future native Space selects wide yarn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future eventual loss has a playable retry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future separate voyage high score survives reload or remains protected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future Invaders original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future Invaders earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future native Space opens the picture shelf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future sixteen real pictured stages, old unlocks honored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future selected picture is a separate gentle replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future picture replay pauses exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future escaping the picture shelf leaves play safely paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future real launch contacts the pictured bricks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future Yarn original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future Yarn earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future newer books and scores stay exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future errors do not escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota opening writes no puzzle record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota untimed puzzle has no automatic gravity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota misplaced real drop offers a gentle retry and Undo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota Undo restores the piece and row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota corrected native drop really clears the row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota physical solution turn-tall",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit quota physical solution hold-a-friend",
+      "ok": true,
+      "detail": {
+        "state": "over",
+        "status": "won",
+        "piece": "I",
+        "focus": "game"
+      }
+    },
+    {
+      "name": "webkit quota new score family only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota original Normal still falls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota pause freezes original Blocks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota Blocks original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota Blocks earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota held native input clears a genuine formation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota every helper button fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota formation choice freezes threats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota pause also covers a pending helper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota native Space selects wide yarn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota eventual loss has a playable retry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota separate voyage high score survives reload or remains protected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota Invaders original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota Invaders earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota native Space opens the picture shelf",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota sixteen real pictured stages, old unlocks honored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota selected picture is a separate gentle replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota picture replay pauses exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota escaping the picture shelf leaves play safely paused",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota real launch contacts the pictured bricks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota Yarn original scores, level progress, art and mute stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota Yarn earlier sticker timestamp stays intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota blocked writes do not create completion books",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota errors do not escape",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 no console errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 375x667 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 no console errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 390x844 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 yarn actual rotation keeps the paused game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 blocks actual rotation keeps the paused game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 invaders actual rotation keeps the paused game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 no console errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 no console errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 844x390 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 no console errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 no console errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 no console errors or missing assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 yarn original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 natural helper break fits the short screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 equipped helper captions and all choices still fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 natural helper break fits the short screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 natural helper break fits the short screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 natural helper break fits the short screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 equipped helper captions and all choices still fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 natural helper break fits the short screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 natural helper break fits the short screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 picture shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 yarn board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 yarn bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 yarn every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 yarn pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 yarn no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 blocks original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 puzzle shelf footer fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 blocks board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 blocks bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 blocks every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 blocks pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 blocks no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 invaders original Start fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 invaders board and Pause fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 invaders bounded HiDPI canvas",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 invaders every navigation and visible pad target fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 invaders pause freezes and Resume fits",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 invaders no document overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 no console errors or missing assets",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "limitations": [
+    "No physical iPhone/iPad Safari",
+    "No audible sound or child playtesting",
+    "120Hz comparison is model simulation, not hardware testing",
+    "No hosted preview or production deployment of this batch"
+  ]
+}

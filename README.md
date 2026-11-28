@@ -30,7 +30,9 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 - [Builder production release](docs/builder-production-release-2026-11-23.md): latest garden, original version, preservation, and release verification.
 - [Builder garden album production release](docs/builder-gardens-production-release-2026-11-26.md): published source, exact-file verification and live preservation checks.
-- [Finishing play review](docs/arcade-finishing-play-batch.md): Bakery icing/gift boxes, pictured Car Wash garage and cooperative Pong Practice (awaiting review).
+- [Classic variety review](docs/arcade-classic-variety-batch.md): replayable Yarn pictures, untimed Blocks puzzles and the six-wave Kitchen Voyage (review branch).
+- [Finishing play production release](docs/finishing-play-production-release-2026-11-28.md): approved Bakery gift boxes, pictured Car Wash garage and Pong Practice source and live verification.
+- [Finishing play review](docs/arcade-finishing-play-batch.md): Bakery icing/gift boxes, pictured Car Wash garage and cooperative Pong Practice (published).
 - [Picture play production release](docs/picture-play-production-release-2026-11-28.md): approved Search, Memory and Balloon making source and live verification.
 - [Picture play review](docs/arcade-picture-play-batch.md): focused Where’s Kitty looks, themed Memory decks and handmade balloons.
 - [Creative play production release](docs/creative-play-production-release-2026-11-27.md): approved Tower, Dress-Up and Color Kitty source and live verification.
@@ -84,6 +86,11 @@ python tools/run_tests.py
 Run selected suites, or include the older Classic checks:
 
 ```sh
+node tools/test_classic_variety_model.cjs
+python tools/run_tests.py classic_variety
+```
+
+```sh
 python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
@@ -132,10 +139,11 @@ node tools/test_builder_iso_model.cjs
 
 The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, plus Claw and Maze, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Bakery piping/gift boxes, the pictured Car Wash garage, cooperative Pong Practice, focused Search, Memory decks, Balloon making, Tower milestones, Wardrobe, Color Studio and the Claw/Rescue/Maze refresh suites, Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
 
-All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso, fifteen for rescue, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
+All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso/classic_variety, fifteen for rescue/car_wash_studio, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
 | Suite | Coverage |
 | --- | --- |
+| `classic_variety` | Real Yarn picture clears, ten physical Blocks solutions/Undo/Hold, all six voyage waves/helper choices, original records, safe storage, and eight-size Chromium/WebKit review |
 | `phase1` | Earlier gameplay fixes, phone/landscape fit, touch target sizes, pause, and Memory restart regression |
 | `pond` | Relaxed Fish Catch: real touch/swipe and keyboard catches, pictured book/discoveries, original challenges, exact old records, storage failures, pause, and eight-size Chromium/WebKit review |
 | `feed_care` | Cozy Feed: six meals, genuine held scoop/jug and brush gestures, tap/keyboard alternatives, pause, partial saves, legacy quick-game records, stickers, storage failures, and eight-size Chromium/WebKit review |

@@ -17,10 +17,10 @@ var GAMES=[
   {id:'dressup',name:'Kitty Dress-Up',url:'kitty-dressup/index.html',cover:'assets/covers/dressup.webp',category:'create',tag:'Create',alt:'Kitty Dress-Up'},
   {id:'feed',name:'Feed the Kitty',url:'kitty-feed/index.html',cover:'assets/covers/feed.webp',category:'create',tag:'Create',alt:'Feed the Kitty',description:'Make a little meal. Care for your kitty'},
   {id:'wheres',name:"Where's Kitty?",url:'wheres-kitty/index.html',cover:'assets/covers/wheres.webp',category:'create',tag:'Create',alt:"Where's Kitty?"},
-  {id:'yarn',name:'Yarn Breaker',url:'classic-yarn/index.html',cover:'assets/covers/yarn.webp',category:'classic',tag:'Classic',alt:'Yarn Breaker'},
+  {id:'yarn',name:'Yarn Breaker',url:'classic-yarn/index.html',cover:'assets/covers/yarn.webp',category:'classic',tag:'Classic',alt:'Yarn Breaker',description:'Bounce yarn. Revisit your favorite pictures'},
   {id:'pong',name:'Paw Pong',url:'classic-pong/index.html',cover:'assets/covers/pong.webp',category:'classic',tag:'Classic',alt:'Paw Pong'},
-  {id:'blocks',name:'Kitty Blocks',url:'classic-blocks/index.html',cover:'assets/covers/blocks.webp',category:'classic',tag:'Classic',alt:'Kitty Blocks'},
-  {id:'invaders',name:'Kitty Invaders',url:'classic-invaders/index.html',cover:'assets/covers/invaders.webp',category:'classic',tag:'Classic',alt:'Kitty Invaders'},
+  {id:'blocks',name:'Kitty Blocks',url:'classic-blocks/index.html',cover:'assets/covers/blocks.webp',category:'classic',tag:'Classic',alt:'Kitty Blocks',description:'Stack kitty blocks or solve a little row puzzle'},
+  {id:'invaders',name:'Kitty Invaders',url:'classic-invaders/index.html',cover:'assets/covers/invaders.webp',category:'classic',tag:'Classic',alt:'Kitty Invaders',description:'Defend the kitchen. Choose your next little helper'},
   {id:'mazecat',name:'Maze Cat',url:'classic-maze/index.html',cover:'assets/covers/maze-cat.webp',category:'classic',tag:'Classic',alt:'Maze Cat'},
   {id:'parade',name:'Kitten Parade',url:'classic-parade/index.html',cover:'assets/covers/parade-310b7fa9.webp',category:'classic',tag:'Classic',alt:'Kitten Parade'}
 ];

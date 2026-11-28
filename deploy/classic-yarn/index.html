@@ -8,21 +8,23 @@
 <title>Yarn Breaker | Kitty Arcade</title>
 <link rel="stylesheet" href="../classic/classic.css">
 <link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="../classic/cabinet.css">
 </head>
-<body>
+<body class="classic-refresh">
 <div class="app">
-<nav><a class="ka-home back" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<nav><a class="ka-home back" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button><button type="button" id="yarnBook" class="cabinet-book-button">Pictures</button></nav>
 <h1>Yarn Breaker</h1>
 <div class="hud"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span id="info"></span><button type="button" class="pausebtn" id="pause">Pause</button></div>
 <div class="stage"><canvas id="game" aria-label="Yarn Breaker game board"></canvas><div class="overlay" id="overlay"></div></div>
 
 <p class="hint">Drag on the board or use the arrow keys. Tap or press Space to launch. Catch falling gifts with your paw. P to pause.</p>
 </div>
+<dialog id="yarnPictures" class="cabinet-dialog" aria-labelledby="yarnPictureTitle"><h2 id="yarnPictureTitle">My picture shelf</h2><p id="yarnPictureHint" role="status"></p><div class="cabinet-speed"><button type="button" data-yarn-speed="easy">Gentle</button><button type="button" data-yarn-speed="normal">Classic pace</button></div><div id="yarnPictureGrid" class="cabinet-grid" role="group" aria-label="Choose a picture"></div><footer><button type="button" id="yarnPictureClose">Back</button><button type="button" id="yarnPicturePlay" class="primary">Play this picture</button></footer></dialog>
 <script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
 <script src="../assets/kitty-ui.js"></script>
 <script src="../assets/stickers.js"></script>
 <script src="../classic/classic.js"></script>
-<script src="game.js"></script>
+<script src="../classic/library.js"></script><script src="../classic/cabinet-art.js"></script><script src="picture-book.js"></script><script src="game.js"></script>
 </body>
 </html>
