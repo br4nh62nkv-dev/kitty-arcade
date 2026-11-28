@@ -1,0 +1,15 @@
+(function(){'use strict';const M=ParadeParty,C=ClassicActivities;let book,yard,bests={};
+function progress(){return book||(book=new ClassicLibrary.Book(M.KEY,M.GOALS.map(g=>g.id),{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)}));}
+function setting(){return yard||(yard=new C.Yard(M.YARD_KEY));}
+function best(mode){return bests[mode]||(bests[mode]=new C.Best('kittyClassic_parade_best_'+mode));}
+function install({A,start,apply,preview,state}){const d=document.getElementById('paradeYards'),themes=document.getElementById('paradeThemes'),goals=document.getElementById('paradeGoals');let theme=setting().theme,goal='three';
+ function refresh(){themes.querySelectorAll('[data-parade-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.paradeTheme===theme)));goals.querySelectorAll('[data-parade-goal]').forEach(b=>{const g=M.GOALS.find(g=>g.id===b.dataset.paradeGoal);b.setAttribute('aria-pressed',String(g.id===goal));b.textContent=g.count+' friends'+(progress().value.cleared.includes(g.id)?' · Done':'');});document.getElementById('paradeNote').textContent=setting().protected||setting().blocked||progress().protected||progress().blocked?'Play for this visit. Your earlier records stay safe.':'Little parades wrap around the yard. Crossing your friends is safe.';}
+ for(const id of ['garden','party']){const b=document.createElement('button'),cv=document.createElement('canvas'),title=document.createElement('b');b.type='button';b.dataset.paradeTheme=id;cv.width=180;cv.height=160;preview(cv,id);title.textContent=id==='garden'?'Garden':'Starlight party';b.append(cv,title);b.onclick=()=>{theme=id;refresh();};themes.append(b);}
+ for(const g of M.GOALS){const b=document.createElement('button');b.type='button';b.dataset.paradeGoal=g.id;b.onclick=()=>{goal=g.id;refresh();};goals.append(b);}
+ const dialog=C.dialog({A,id:'paradeYards',button:'paradeYardsOpen',onOpen:()=>{theme=setting().theme;refresh();}}),use=()=>{setting().set(theme);apply(theme);};
+ document.getElementById('paradeYardsBack').onclick=()=>dialog.close(true);document.getElementById('paradeYardsApply').onclick=()=>{use();dialog.close(true);};document.getElementById('paradeLittlePlay').onclick=()=>dialog.play(()=>{use();start('little',goal);});document.getElementById('paradePracticePlay').onclick=()=>dialog.play(()=>{use();start('practice',goal);});
+ document.getElementById('info').addEventListener('click',e=>{if(e.target.closest('#finishParade')&&A.state==='play')A.over('What a lovely parade!');});window.addEventListener('keydown',e=>{if(e.target.closest?.('#finishParade')&&[' ','Enter'].includes(e.key))e.stopImmediatePropagation();},true);
+ window.KittenParade={snapshot:()=>({...state(),yard:setting().snapshot(),book:progress().snapshot(),best:state().mode==='little'||state().mode==='practice'?best(state().mode).snapshot():null,dialog:dialog.open(),bitmap:A.canvas.width*A.canvas.height})};apply(setting().theme);
+}
+window.ParadeActivities={progress,setting,best,install};
+})();
