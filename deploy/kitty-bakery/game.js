@@ -11,7 +11,7 @@
   function save(){
     clearTimeout(saveTimer);saveTimer=0;if(!dirty||loaded.status==='future')return;
     try{const value=JSON.stringify(game.save());if(value.length>30000)throw Error('Save is too large');localStorage.setItem(KEY,value);dirty=false;blocked=false;$('saveNote').textContent='Your little creations are saved here.';}
-    catch(e){blocked=true;$('saveNote').textContent='Keep baking. Saving is unavailable here.';}
+    catch(e){blocked=true;$('saveNote').textContent='Keep baking. Saving is unavailable here.';$('hint').textContent='Your treat is for this visit. Your earlier saved treat is safe.';}
   }
   function queueSave(){dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(save,220);}
   function sound(id){const now=performance.now();if(now-lastSound>70){KittySFX.play(id);lastSound=now;}}
