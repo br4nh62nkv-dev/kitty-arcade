@@ -180,5 +180,6 @@ A.canvas.addEventListener('pointerdown',function(e){if(A.state!=='play')return;s
 A.canvas.addEventListener('pointermove',function(e){if(!s0)return;var p=A.pt(e),dx=p.x-s0.x,dy=p.y-s0.y;
   if(Math.max(Math.abs(dx),Math.abs(dy))>14){const v=Math.abs(dx)>Math.abs(dy)?[dx>0?1:-1,0]:[0,dy>0?1:-1];if(lesson)lesson.turn(v);else cat.nd=v;s0=p;}});
 ['pointerup','pointercancel'].forEach(function(ev){A.canvas.addEventListener(ev,function(){s0=null;});});
+window.addEventListener('blur',()=>{s0=null;});document.addEventListener('visibilitychange',()=>{if(document.hidden){s0=null;A.keys={};}});
 window.__kittyMazeCat={maps:function(){return MAPS.length;},level:function(){return lvl;},mapIndex:function(){return (lvl-1)%MAPS.length;},preview:function(i){lvl=(i%MAPS.length)+1;load();place();if(A&&A.hud)A.hud();}};
 })();
