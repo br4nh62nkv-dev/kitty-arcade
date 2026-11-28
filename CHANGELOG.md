@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 — Approved Classic companions publication
+
+- Owner-approved production release of PR #34: Kitten Parade short goals, no-tangle Practice and optional Starlight yard; Classic Maze Cat small fish/puppy lessons with original challenges and records retained.
+- Release marker: `2026-11-28-classic-companions`. Production source, deployment identity, exact public-file checks and post-publication browser results are recorded on [PR #34](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/34) once deployed. This entry records approval and release preparation, rather than asserting deployment success.
+- Existing full validation: 26 model/rally suites, 574 new browser checks, 1,221 existing named checks and ten Classic smoke flows. Physical-device and child playtesting remain outstanding.
+
+
 ## 2026-11-26 — Car Wash refresh release preparation
 
 - With owner approval, merged PR #22 with reviewed head `99c47c8ffcfc3f9b33e07bd99e47ba85e2da0550` pinned, producing `c68ccc9024dbe1b9352c326ca46d641194a732d1`. The realistic studio and corrected coating outlines retain old artwork and saved designs.
