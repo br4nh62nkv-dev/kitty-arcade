@@ -124,7 +124,13 @@ def run(browser,engine):
     rec(f'{engine} Kids returns entire grouped collection',set(ids(page))==catalog_ids)
     page.locator('[data-filter=puzzles]').click();page.locator('[data-filter=action]').click()
     rec(f'{engine} unrelated query params preserved',page.evaluate('location.search')=='?keep=1')
-    page.go_back();rec(f'{engine} Back restores category',all(page.locator('#grid .game').nth(i).get_attribute('data-cat')=='puzzles' for i in range(len(ids(page)))))
+    page.go_back()
+    # Same-document Back renders after hashchange. Wait for that render, then
+    # read one settled grid instead of mixing locator indexes across two grids.
+    page.wait_for_function("location.hash==='#puzzles'&&document.querySelectorAll('#grid .game').length===KITTY_GAMES.filter(g=>g.category==='puzzles').length")
+    categories=page.eval_on_selector_all('#grid .game','es=>es.map(e=>e.dataset.cat)')
+    expected=page.evaluate("KITTY_GAMES.filter(g=>g.category==='puzzles').map(g=>g.id)")
+    rec(f'{engine} Back restores category',bool(categories) and all(c=='puzzles' for c in categories) and ids(page)==expected)
     # Search stays scoped, handles apostrophes/tokens, and never injects HTML.
     page.locator('[data-filter=all]').click();search(page,"where kitty")
     rec(f'{engine} token search finds apostrophe title without totals',ids(page)==['wheres'] and page.locator('#announcement').inner_text()=='Matching games shown.')
