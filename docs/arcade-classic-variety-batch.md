@@ -1,6 +1,6 @@
 # Yarn pictures, Blocks puzzles and Kitchen Voyage
 
-Three independent feature branches start from published main `db65ed2697458bb415ba30ac48192a12716a653c`, combined in `codex/arcade-classic-variety-batch` for review. The approved [Bakery, Car Wash and Pong batch is now live](finishing-play-production-release-2026-11-28.md). PR #33 is approved for publication following user review. Release preparation changes only the marker and status documentation; a production record will identify the merged source and live verification.
+Three independent feature branches start from published main `db65ed2697458bb415ba30ac48192a12716a653c`, combined in `codex/arcade-classic-variety-batch` for review. The approved [Bakery, Car Wash and Pong batch is now live](finishing-play-production-release-2026-11-28.md). PR #33 is merged and published as `2026-11-28-classic-variety`. See the [production record](classic-variety-production-release-2026-11-28.md) for merged source, deployment and live verification.
 
 ## What to try
 

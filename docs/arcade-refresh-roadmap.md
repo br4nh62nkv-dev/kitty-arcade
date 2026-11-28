@@ -16,7 +16,9 @@ Approved for development on 26 November 2026 after the collection-wide review. T
 
 - `codex/kitty-bakery-piping`, `codex/kitty-car-wash-garage` and `codex/paw-pong-practice` start from published main `cb753416` and combine in `codex/arcade-finishing-play-batch`: actual icing gestures and mixed-treat gift boxes, pictured garage viewing/clean reopening, and separate cooperative Practice with court polish. See the [review](arcade-finishing-play-batch.md). PR #32 is merged and live as `2026-11-28-finishing-play`; see the [production record](finishing-play-production-release-2026-11-28.md).
 
-- `codex/yarn-breaker-picture-book`, `codex/kitty-blocks-puzzles` and `codex/kitty-invaders-voyage` start from published main `db65ed2`, combined in `codex/arcade-classic-variety-batch`: sixteen pictured replays, ten untimed placement puzzles with Undo, and a six-wave voyage with helper choices. Standard rule sets and records remain intact. See the [review guide](arcade-classic-variety-batch.md). PR #33 is approved for publication following user review. The production record will identify the merged source and live verification.
+- `codex/yarn-breaker-picture-book`, `codex/kitty-blocks-puzzles` and `codex/kitty-invaders-voyage` start from published main `db65ed2`, combined in `codex/arcade-classic-variety-batch`: sixteen pictured replays, ten untimed placement puzzles with Undo, and a six-wave voyage with helper choices. Standard rule sets and records remain intact. See the [review guide](arcade-classic-variety-batch.md). PR #33 is merged and live as `2026-11-28-classic-variety`; see the [production record](classic-variety-production-release-2026-11-28.md).
+
+- `codex/kitten-parade-party` and `codex/maze-cat-practice` start from published main `74d75c7`, combined for review in `codex/arcade-companions-batch`: short/no-tangle parades, optional Starlight artwork, and smaller fish/puppy lessons for Classic Maze Cat. This finishes the remaining first-pass Classic recommendations; Builder’s second-kitty/cooperative-toy project remains a later phase. See the [review guide](arcade-companions-batch.md). This batch is not deployed.
 
 No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are replaced. Older stacked Builder PRs #10–#14 remain open, but their reviewed runtime is already present on current main. Do not retarget, close, reset or merge those PRs as part of this work.
 
@@ -28,7 +30,7 @@ No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are repla
 4. Claw and Rescue: introductory fairness and plush prizes; richer environments and editable trails.
 5. Puzzle/creative content: beginner Maze and held movement; Tower transformations; saved Dress-Up outfits; Color pages/stamps; easier Where’s scenes; themed Memory decks.
 6. Balloon making, Bakery piping/gift boxes, the pictured Car Wash garage and Pong Practice are live.
-7. In review: Yarn Breaker picture-stage replay, Kitty Blocks untimed puzzles/placement clarity, and the separate Kitty Invaders voyage. Next candidates are Kitten Parade party/practice play and the later Builder second-kitty/cooperative-toy phase; these are not started in this batch.
+7. Yarn pictures, Blocks puzzles and Invaders Voyage are live. In review: Kitten Parade party/practice and Classic Maze Cat lessons. Next is the later Builder second-kitty/cooperative-toy phase, which is not started here.
 
 ## Per-game approved recommendations
 
