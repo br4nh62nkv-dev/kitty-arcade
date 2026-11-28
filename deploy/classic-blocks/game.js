@@ -43,28 +43,28 @@ function block(c,x,y,s,t,ghost){var col=CL[t];if(window.ClassicCabinet)return Cl
   c.fillStyle='#2a2140';c.fillRect(x+s*0.3,y+s*0.42,2.5,3.5);c.fillRect(x+s*0.62,y+s*0.42,2.5,3.5);
   c.fillStyle='#ff7aa2';c.fillRect(x+s/2-1.5,y+s*0.62,3,2);}
 function draw(c){c.fillStyle='#2c2552';c.fillRect(0,0,W,H);if(window.ClassicCabinet)ClassicCabinet.bg(c,'blocks');
-  c.fillStyle='#3a3168';for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++)if((x+y)%2)c.fillRect(x*S,y*S,S,S);
+  c.fillStyle='#343653';for(var y=0;y<ROWS;y++)for(var x=0;x<COLS;x++)if((x+y)%2)c.fillRect(x*S,y*S,S,S);
   for(y=0;y<ROWS;y++)for(x=0;x<COLS;x++)if(grid[y][x])block(c,x*S,y*S,S,grid[y][x]);
   if(A.state!=='start'){var g={x:cur.x,y:cur.y};while(fits({x:g.x,y:g.y+1},cur.c))g.y++;
     cells(g,cur.c).forEach(function(q){if(q[1]>=0)block(c,q[0]*S,q[1]*S,S,cur.t,true);});
     cells(cur).forEach(function(q){if(q[1]>=0)block(c,q[0]*S,q[1]*S,S,cur.t);});}
-  if(flash[1]>0){c.fillStyle='rgba(255,255,255,'+flash[1]*3+')';c.fillRect(0,0,COLS*S,H);}
+  if(flash[1]>0&&(!window.ClassicCabinet||!ClassicCabinet.reduced())){c.fillStyle='rgba(255,255,255,'+flash[1]*3+')';c.fillRect(0,0,COLS*S,H);}
   var px=COLS*S;c.fillStyle='#211c47';c.fillRect(px,0,W-px,H);
   c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.textAlign='center';var cx=px+(W-px)/2;
   c.fillText('NEXT',cx,26);KRR(c,px+12,36,W-px-24,74,10);c.fillStyle='#3a3168';c.fill();
   var mnx=9,mxx=0,mny=9,mxy=0;next.c.forEach(function(q){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1]);});
   var s=20,ox=cx-(mxx-mnx+1)*s/2,oy=73-(mxy-mny+1)*s/2;next.c.forEach(function(q){block(c,ox+(q[0]-mnx)*s,oy+(q[1]-mny)*s,s,next.t);});
-  c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.fillText('HOLD',cx,128);KRR(c,px+12,136,W-px-24,58,10);c.fillStyle='#3a3168';c.fill();
+  c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.fillText(canHold?'HOLD':'HELD',cx,128);KRR(c,px+12,136,W-px-24,58,10);c.fillStyle='#3a3168';c.fill();
   if(held){var hnx=9,hxx=0,hny=9,hxy=0;held.c.forEach(function(q){hnx=Math.min(hnx,q[0]);hxx=Math.max(hxx,q[0]);hny=Math.min(hny,q[1]);hxy=Math.max(hxy,q[1]);});var hs=16,hox=cx-(hxx-hnx+1)*hs/2,hoy=165-(hxy-hny+1)*hs/2;held.c.forEach(function(q){block(c,hox+(q[0]-hnx)*hs,hoy+(q[1]-hny)*hs,hs,held.t);});}
   c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.fillText('LINES',cx,214);c.fillText(puzzle?'GOAL':'LEVEL',cx,270);
   c.fillStyle='#fff';c.font='bold 26px system-ui';c.fillText(lines,cx,244);c.fillText(puzzle?puzzle.puzzle.goal:lvl,cx,300);
   KCat(c,cx,H-48,26,'#f6a04d',{stripes:'#d97a28',look:(cur.x-4)/3});
 }
 function syncPuzzle(){grid=puzzle.grid;cur=puzzle.cur;next=BlockPuzzles.make(puzzle.queue[0]||'O');held=puzzle.held?BlockPuzzles.make(puzzle.held):null;canHold=puzzle.canHold;lines=puzzle.lines;lvl=1;A&&(A.score=puzzle.score);A?.hud();}
-function endPuzzle(){if(puzzle.lastRows.length)flash=[puzzle.lastRows.slice(),.25];if(puzzle.status==='play')return;if(puzzle.status==='won')BlockPuzzleUI.progress().add(puzzle.puzzle.id);A.over(puzzle.status==='won'?'Lovely rows, made by you!':'Try another little plan');if(puzzle.status==='won'){const i=BlockPuzzles.PUZZLES.findIndex(p=>p.id===puzzleChoice),p=BlockPuzzles.PUZZLES[(i+1)%BlockPuzzles.PUZZLES.length],button=document.createElement('button');button.type='button';button.textContent='Next puzzle';button.onclick=()=>{puzzleChoice=p.id;A.opt='puzzles';A.start();};document.querySelector('#overlay .row').append(button);}}
-function undoPuzzle(){if(!puzzle||A.state!=='play'||!puzzle.undo())return;A.state='play';document.getElementById('overlay').classList.add('hidden');document.getElementById('pause').textContent='Pause';flash=[];syncPuzzle();A.sfx('flip');}
+function endPuzzle(){if(puzzle.lastRows.length)flash=[puzzle.lastRows.slice(),.25];if(puzzle.status==='play')return;if(puzzle.status==='won')BlockPuzzleUI.progress().add(puzzle.puzzle.id);A.over(puzzle.status==='won'?'Lovely rows, made by you!':'Try another little plan');if(puzzle.status==='won'){const i=BlockPuzzles.PUZZLES.findIndex(p=>p.id===puzzleChoice),p=BlockPuzzles.PUZZLES[(i+1)%BlockPuzzles.PUZZLES.length],button=document.createElement('button');button.type='button';button.textContent='Next puzzle';button.onclick=()=>{puzzleChoice=p.id;A.opt='puzzles';A.start();};document.querySelector('#overlay .row').append(button);}else{const undo=document.createElement('button');undo.type='button';undo.textContent='Undo last piece';undo.onclick=undoPuzzle;document.querySelector('#overlay .row').append(undo);}}
+function undoPuzzle(){if(!puzzle||!['play','over'].includes(A.state)||!puzzle.undo())return;A.state='play';document.getElementById('overlay').classList.add('hidden');document.getElementById('pause').textContent='Pause';flash=[];syncPuzzle();A.sfx('flip');}
 A=new Arcade({id:'blocks',title:'Kitty Blocks',w:W,h:H,legacyOpt:'normal',maxPixels:2000000,options:[{label:'Normal',value:'normal'},{label:'Easy',value:'easy'},{label:'Puzzles',value:'puzzles'}],
-  help:'Stack the falling kitty blocks and fill whole rows to clear them. Every 10 lines the blocks fall faster. Press C or Hold to save one piece and swap it later. Easy falls more slowly. Each level keeps its own high score.',
+  help:'Stack the falling kitty blocks and fill whole rows to clear them. Every 10 lines the blocks fall faster. Press C or Hold to save one piece and swap it later. Easy falls more slowly. Each level keeps its own high score. Open Puzzles for untimed row plans, with Undo (Z).',
   reset:reset,update:update,draw:draw,info:function(){if(puzzle)return 'Rows '+lines+'/'+puzzle.puzzle.goal+' <button type="button" id="puzzleUndo"'+(!puzzle.history.length?' disabled':'')+'>Undo</button>';return (diff==='easy'?'Easy':'Normal')+' · Lvl <b>'+lvl+'</b>';},
   key:function(k){if(puzzle&&k==='z'){undoPuzzle();return;}if(k==='ArrowLeft')move(-1);else if(k==='ArrowRight')move(1);else if(k==='ArrowUp'||k==='x'||k==='w')rot(cur);
     else if(k==='ArrowDown'){if(down())A.add(1);}else if(k===' ')hard();else if(k==='c'||k==='C'||k==='Shift')holdPiece();das[k]=0;}});
