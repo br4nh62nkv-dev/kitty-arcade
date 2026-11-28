@@ -1,6 +1,6 @@
 # Where’s Kitty, Memory and Balloon Pop review
 
-Three independent projects start from released main `01588ea4`, combined in `codex/arcade-picture-play-batch` for one review PR. The approved Tower/Dress-Up/Color batch is [already live](creative-play-production-release-2026-11-27.md). These next changes await review before merge or hosting deployment.
+Three independent projects start from released main `01588ea4`, combined in `codex/arcade-picture-play-batch` for one review PR. The approved Tower/Dress-Up/Color batch is [already live](creative-play-production-release-2026-11-27.md). PR #31 is approved for publication following user review. Release preparation changes only the site marker and status documentation; the production record will identify the merged source and live verification.
 
 ## What to try
 
