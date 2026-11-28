@@ -137,6 +137,7 @@
   $('pipeIcon').innerHTML=BakeryIcing.icon;$('pipeTool').onclick=()=>{cancel();decorTool='pipe';update();};$('toppingTool').onclick=()=>{cancel();decorTool='toppings';update();};
   function begin(e,el,kind){
     if(!e.isPrimary||gesture){cancel();return false;}if(game.paused||el.disabled)return false;
+    if(game.stage===3&&kind==='canvas'&&decorTool==='pipe'&&((game.design.piping?.length||0)>=BakeryIcing.MAX_STROKES||!M.onTreat(game.design.recipe,art.point(e.clientX,e.clientY))))return false;
     gesture={id:e.pointerId,el,kind,start:{x:e.clientX,y:e.clientY},last:art.point(e.clientX,e.clientY),moved:false};
     if(game.stage===3&&kind==='canvas'&&decorTool==='pipe'){gesture.pipe=true;gesture.color=pipeColor;gesture.points=[];BakeryIcing.append(gesture.points,M.RECIPES[game.design.recipe],gesture.last);art.draftPipe={color:pipeColor,points:gesture.points};art.pointer=gesture.last;render();}
     if(M.INGREDIENTS.includes(kind))game.selectIngredient(kind);
