@@ -3,6 +3,7 @@
   const M=BalloonPop,A=BalloonArt,$=id=>document.getElementById(id),KEY='kittyarcade-kitty-balloon-pop-v1';
   let raw=null,blocked=false;try{raw=localStorage.getItem(KEY);}catch(e){blocked=true;}
   const loaded=M.read(raw),game=new M.Game(loaded),art=new A.Art($('garden'));
+  let making=false;const workshop=new BalloonWorkshopView();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),awards=new Set(Object.keys(KittyStickers.owned()));
   let previous=0,gesture=null,saveTimer=0,dirty=false,recordOpen=false,lastPrompt='',lastReaction='',motionOverride=null;
   const calm=()=>motionOverride??reduced.matches,effectsCalm=()=>calm()||reduced.matches;
@@ -38,9 +39,10 @@
   });
   function controls() {
     $('pauseScreen').hidden=!game.paused;
-    $('free').setAttribute('aria-pressed',String(game.mode==='free'));
-    $('challenge').setAttribute('aria-pressed',String(game.mode==='challenge'));
-    for(const id of ['free','challenge','restart','nextRound'])$(id).disabled=game.paused;
+    $('free').setAttribute('aria-pressed',String(!making&&game.mode==='free'));
+    $('makeBalloon').setAttribute('aria-pressed',String(making));$('workshop').hidden=!making;document.querySelector('.play').hidden=making;
+    $('challenge').setAttribute('aria-pressed',String(!making&&game.mode==='challenge'));
+    for(const id of ['free','challenge','makeBalloon','restart','nextRound'])$(id).disabled=making?workshop.model.paused:game.paused;
     const r=game.round,done=game.mode==='challenge'&&r.done;
     $('roundResult').hidden=!done;$('reaction').hidden=done;$('restart').hidden=done;
     const signature=JSON.stringify([game.mode,r]);
@@ -67,6 +69,7 @@
     if(game.mode==='free'&&calm())$('promptHint').textContent='Calm motion · tap ? to change.';
   }
   function render() {
+    if(making){workshop.render();return;}
     art.draw(game,effectsCalm(),calm());
     for(const b of game.balloons) {
       const el=buttons[b.slot],p=art.position(b,game.time,calm()),size=art.r*2.35+12;
@@ -91,21 +94,22 @@
     }
     controls();render();
   }
-  const pause=KittyUI.bindPause({button:$('pause'),isPlaying:()=>true,isPaused:()=>game.paused,
-    pause:()=>{cancel();game.paused=true;previous=0;KittyCelebrate.stop();save();controls();render();},
-    resume:()=>{game.paused=false;previous=0;controls();render();}});
-  $('resume').onclick=()=>pause.resume();
+  const pause=KittyUI.bindPause({button:$('pause'),isPlaying:()=>true,isPaused:()=>making?workshop.model.paused:game.paused,
+    pause:()=>{cancel();if(making)workshop.setPaused(true);game.paused=true;previous=0;KittyCelebrate.stop();save();controls();render();},
+    resume:()=>{if(making)workshop.setPaused(false);game.paused=making;previous=0;controls();render();}});
+  $('resume').onclick=$('resumeMaker').onclick=()=>pause.resume();
+  $('makeBalloon').onclick=()=>{cancel();making=true;game.paused=true;workshop.active=true;workshop.setPaused(false);controls();workshop.resize();pause.refresh();};
   for(const [id,mode] of [['free','free'],['challenge','challenge']])$(id).onclick=()=>{
-    cancel();if(game.setMode(mode)){KittyCelebrate.stop();$('prompt').removeAttribute('aria-label');controls();render();KittySFX.play('tap');}
+    cancel();if(making){making=false;workshop.active=false;workshop.cancel();game.paused=false;controls();art.resize();game.configureMotion(art.motion());render();pause.refresh();}if(game.setMode(mode)){KittyCelebrate.stop();$('prompt').removeAttribute('aria-label');controls();render();KittySFX.play('tap');}
   };
   $('nextRound').onclick=()=>{cancel();if(game.nextRound()){KittyCelebrate.stop();controls();render();KittySFX.play('tap');}};
   $('restart').onclick=()=>{cancel();if(game.restart()){KittyCelebrate.stop();$('reaction').textContent='Fresh balloons for little paws.';controls();render();KittySFX.play('tap');}};
   $('record').onclick=()=>{recordOpen=!recordOpen;controls();};
   $('help').onclick=()=>{pause.pause();$('helpDialog').showModal();};
-  $('helpDialog').addEventListener('close',()=>{$('resume').focus({preventScroll:true});});
+  $('helpDialog').addEventListener('close',()=>{$(making?'resumeMaker':'resume').focus({preventScroll:true});});
   document.addEventListener('keydown',e=>{if(!e.repeat&&!$('helpDialog').open&&['p','P','Escape'].includes(e.key)){e.preventDefault();pause.toggle();}});
-  window.addEventListener('blur',cancel);window.addEventListener('pagehide',save);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();save();}});
+  window.addEventListener('blur',()=>{cancel();workshop.cancel();});window.addEventListener('pagehide',save);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();workshop.cancel();save();}});
   for(const b of document.querySelectorAll('[data-balloon-motion]'))b.onclick=()=>{
     cancel();motionOverride=!calm();game.particles=[];game.surprises=[];KittyCelebrate.stop();lastPrompt='';controls();render();
   };
@@ -119,7 +123,7 @@
   controls();render();
   function frame(now) {
     let dt=previous?Math.min(.15,(now-previous)/1000):0;previous=now;
-    if(!game.paused){
+    if(making&&!workshop.model.paused){while(dt>1e-8){const step=Math.min(1/120,dt);workshop.advance(step,calm());dt-=step;}if(workshop.model.held||workshop.model.phase==='floating'||workshop.model.burst>0)workshop.render();}else if(!making&&!game.paused){
       const replacing=game.balloons.some(b=>!b.alive);
       // Bounded small steps keep flight speed consistent even when drawing is slower.
       while(dt>1e-8){const step=Math.min(1/120,dt);game.advance(step,calm());dt-=step;}
@@ -129,7 +133,7 @@
   }
   requestAnimationFrame(frame);
   // Read-only state for actual browser-interaction checks; no scripted pop/advance hooks.
-  window.KittyBalloons={snapshot:()=>({mode:game.mode,paused:game.paused,popped:game.popped,completed:game.completed,
+  window.KittyBalloons={workshop:()=>({...workshop.snapshot(),active:making}),snapshot:()=>({mode:game.mode,paused:game.paused,popped:game.popped,completed:game.completed,
     round:game.round&&{...game.round},time:game.time,particles:game.particles.length,surprises:game.surprises.length,
     gesture:!!gesture,storageBlocked:blocked,calm:calm(),sprites:art.sprites.size,balloons:game.balloons.map(b=>({...b,...art.position(b,game.time,calm())}))})};
 })();
