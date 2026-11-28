@@ -1,7 +1,7 @@
 """Native input, real collisions, independent saves and eight-size Classic review.
 The controlled browser clock advances actual rAF frames; no production state is set.
 """
-import json,sys,time
+import json,sys,time,os,math
 from playwright.sync_api import sync_playwright
 from test_support import test_options,launch_chromium
 BASE,OUT=test_options('classic_variety');R=[]
@@ -9,13 +9,13 @@ KEEP={'kittyClassic_yarn_best':'99999','kittyClassic_yarn_best_normal':'99998','
 KEYS=['kittyClassic_yarn_pictures_v1','kittyClassic_blocks_puzzles_v1','kittyClassic_invaders_voyages_v1'];SCORES=['kittyClassic_yarn_best_book','kittyClassic_blocks_best_puzzles','kittyClassic_invaders_best_voyage']
 PLANS={'first-row':[(0,0,False)],'two-squares':[(0,0,False)],'turn-tall':[(1,0,False)],'two-wings':[(0,-3,False),(0,3,False)],'little-t':[(0,0,False)],'corner-l':[(0,0,False)],'little-zig':[(0,0,False)],'two-windows':[(0,-3,False),(0,2,False)],'corner-j':[(0,0,False)],'hold-a-friend':[(0,0,True)]}
 def rec(name,ok,detail=''):
- R.append({'name':name,'ok':bool(ok),'detail':detail});print(('OK ' if ok else 'FAIL ')+name+(' '+str(detail) if detail else ''),flush=True)
+ R.append({'name':name,'ok':bool(ok),'detail':detail});(OUT/'progress.json').write_text(json.dumps(R,indent=2)+'\n');print(('OK ' if ok else 'FAIL ')+name+(' '+str(detail) if detail else ''),flush=True)
 def snap(p,g):return p.evaluate({'yarn':'__yarnBreaker.state()','blocks':'KittyBlocks.snapshot()','invaders':'KittyInvaders.snapshot()'}[g])
 def boxfit(p,sel,w,h,target=False):
  b=p.locator(sel).bounding_box();return b and (not target or min(b['width'],b['height'])>=43.9) and b['x']>=-.5 and b['y']>=-.5 and b['x']+b['width']<=w+.5 and b['y']+b['height']<=h+.5
 
-def setup(b,w,h,case='normal'):
- c=b.new_context(viewport={'width':w,'height':h},has_touch=w<1100,is_mobile=w<1100,device_scale_factor=2,reduced_motion='reduce' if case!='normal' or w==1440 else 'no-preference');seed=dict(KEEP)
+def setup(b,w,h,case='normal',dpr=2):
+ c=b.new_context(viewport={'width':w,'height':h},has_touch=w<1100,is_mobile=w<1100,device_scale_factor=dpr,reduced_motion='reduce' if case!='normal' or w==1440 else 'no-preference');seed=dict(KEEP)
  if case=='future':seed.update({k:'{"version":9,"future":"keep"}' for k in KEYS+SCORES})
  script='if(!sessionStorage.varietySeed){'+''.join('localStorage.setItem('+json.dumps(k)+','+json.dumps(v)+');' for k,v in seed.items())+'sessionStorage.varietySeed="1";}'
  if case=='quota':script+='const write=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k.startsWith("kittyClassic")||k==="kittyarcade-stickers")throw new DOMException("full","QuotaExceededError");return write.call(this,k,v)};'
@@ -86,11 +86,20 @@ def invaders(p,tag,w,h,engine,case,full):
   rec(tag+' completed voyage saves its own score and clears',s['state']=='over' and len(s['progress']['cleared'])==6 and (case!='normal' or p.evaluate('Number(localStorage.getItem("kittyClassic_invaders_best_voyage"))')==s['score']))
   if case=='normal':rec(tag+' voyage awards the existing sticker',p.evaluate('!!KittyStickers.owned()["invaders-first"]'))
  else:
-  # An actual unprotected descent eventually ends the run; no state injection.
-  
-  for _ in range(60):
-   p.clock.run_for(3000);s=snap(p,'invaders')
+  # Use native arrows to meet real incoming dots without automatic drag firing.
+  held=None
+  for _ in range(2400):
+   s=snap(p,'invaders')
    if s['state']=='over':break
+   incoming=[d for d in s['dots'] if d['y']<s['me']['y']+12]
+   target=max(incoming,key=lambda d:d['y'])['x'] if incoming else s['me']['x']
+   delta=target-s['me']['x'];key=('ArrowRight' if delta>3 else 'ArrowLeft' if delta< -3 else None)
+   if key!=held:
+    if held:p.keyboard.up(held)
+    if key:p.keyboard.down(key)
+    held=key
+   p.clock.run_for(80)
+  if held:p.keyboard.up(held)
   rec(tag+' eventual loss has a playable retry',s['state']=='over' and p.get_by_role('button',name='Play Again',exact=True).is_visible())
  p.reload();p.locator('#overlay button:text-is("Voyage")').click();rec(tag+' separate voyage high score survives reload or remains protected',int(p.locator('#best').inner_text())>0 if case=='normal' else p.locator('#best').inner_text()=='0');preserved(p,tag+' Invaders')
 
@@ -104,6 +113,9 @@ def follow_yarn(p):
   else:
    offset=20 if (i//20)%2 else -20;x=ball['x']-offset if ball['vy']>0 and ball['y']>320 else ball['x']
    if drop and (ball['vy']<0 or ball['y']<250):x=drop['x']
+   if len(s['bricks'])<16 and ball['vy']>0 and ball['y']>250:
+    floor=s['paddle']['y']-s['paddle']['h']/2-ball['r'];land=ball['x']+ball['vx']*max(0,(floor-ball['y'])/ball['vy']);span=360-2*ball['r'];land=ball['r']+abs(((land-ball['r']+span)%(2*span))-span)
+    goal=min(s['bricks'],key=lambda b:abs(b['x']+b['w']/2-land));angle=math.atan2(goal['x']+goal['w']/2-land,max(50,floor-goal['y']-goal['h']/2));x=land-angle/1.05*s['paddle']['w']/2
   x=max(s['paddle']['w']/2,min(360-s['paddle']['w']/2,x));p.mouse.move(r['x']+x/360*r['width'],r['y']+r['height']*.9)
   if ball['stuck'] and s['banner']<=0:p.keyboard.press('Space')
   p.clock.run_for(85)
@@ -139,18 +151,37 @@ def layout(b,engine,w,h):
   if w==390:
    p.set_viewport_size({'width':h,'height':w});p.clock.run_for(100);turned=snap(p,g);rec(tag+' '+g+' actual rotation keeps the paused game',all(turned[k]==s[k] for k in s if k!='bitmap') and boxfit(p,'#game',h,w));p.set_viewport_size({'width':w,'height':h});p.clock.run_for(100)
   rec(tag+' '+g+' no document overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1'))
+  if g=='invaders' and (w in [320,375] or (w,h)==(667,375)):
+   p.locator('#overlay button:text-is("Resume")').click();st=follow_voyage(p)
+   rec(tag+' natural helper break fits the short screen',st['phase']=='choice' and all(boxfit(p,'[data-voyage-power='+json.dumps(k)+']',w,h,True) for k in ['wide','quick','shield']))
+   if w==320:
+    for power in ['wide','quick']:
+     p.locator('[data-voyage-power='+json.dumps(power)+']').click();st=follow_voyage(p)
+    rec(tag+' equipped helper captions and all choices still fit',st['phase']=='choice' and st['wide'] and st['quick'] and all(boxfit(p,'[data-voyage-power='+json.dumps(k)+']',w,h,True) for k in ['wide','quick','shield']))
+   p.screenshot(path=str(OUT/f'{engine}-{w}x{h}-invaders-choices.png'))
+
  rec(tag+' no console errors or missing assets',not errors,errors);c.close()
 
+SCENARIOS=set(os.environ.get('KITTY_VARIETY_SCENARIOS','core-phone,core-desktop,future,quota,layout').split(','))
+if not SCENARIOS or SCENARIOS-{'core-phone','core-desktop','future','quota','layout'}:raise SystemExit('Unknown or empty Classic variety scenario selection')
+ENGINES=os.environ.get('KITTY_VARIETY_ENGINES','chromium,webkit').split(',')
+if not ENGINES or set(ENGINES)-{'chromium','webkit'}:raise SystemExit('Unknown or empty browser selection')
 with sync_playwright() as pw:
- for engine in ['chromium','webkit']:
+ for engine in ENGINES:
   b=launch_chromium(pw) if engine=='chromium' else pw.webkit.launch()
   for w,h in [(390,844),(1440,900)]:
-   c,p,errors=setup(b,w,h);tag=f'{engine} {w}x{h} normal';blocks(p,tag,w,h,'normal');invaders(p,tag,w,h,engine,'normal',True);yarn(p,tag,w,h,'normal',True);rec(tag+' no errors or missing assets',not errors,errors);c.close()
+   if ('core-phone' if w==390 else 'core-desktop') not in SCENARIOS:continue
+   c,p,errors=setup(b,w,h,dpr=1);tag=f'{engine} {w}x{h} normal';blocks(p,tag,w,h,'normal');invaders(p,tag,w,h,engine,'normal',True);yarn(p,tag,w,h,'normal',True);rec(tag+' no errors or missing assets',not errors,errors);c.close()
   for case in ['future','quota']:
-   c,p,errors=setup(b,390,844,case);tag=f'{engine} {case}';blocks(p,tag,390,844,case,False);invaders(p,tag,390,844,engine,case,False);yarn(p,tag,390,844,case,False)
+   if case not in SCENARIOS:continue
+   c,p,errors=setup(b,390,844,case,dpr=1);tag=f'{engine} {case}';blocks(p,tag,390,844,case,False);invaders(p,tag,390,844,engine,case,False);yarn(p,tag,390,844,case,False)
    if case=='future':rec(tag+' newer books and scores stay exact',all(p.evaluate('(k)=>localStorage.getItem(k)',k)=='{"version":9,"future":"keep"}' for k in KEYS+SCORES))
    else:rec(tag+' blocked writes do not create completion books',all(p.evaluate('(k)=>localStorage.getItem(k)',k) is None for k in KEYS))
    rec(tag+' errors do not escape',not errors,errors);c.close()
-  for w,h in [(320,568),(375,667),(390,844),(667,375),(844,390),(768,1024),(1024,768),(1440,900)]:layout(b,engine,w,h)
+  if 'layout' in SCENARIOS:
+   sizes=os.environ.get('KITTY_VARIETY_SIZES','320x568,375x667,390x844,667x375,844x390,768x1024,1024x768,1440x900').split(',')
+   if not sizes or set(sizes)-{'320x568','375x667','390x844','667x375','844x390','768x1024','1024x768','1440x900'}:raise SystemExit('Unknown or empty layout size selection')
+   for size in sizes:
+    w,h=map(int,size.split('x'));layout(b,engine,w,h)
   b.close()
 (OUT/'results.json').write_text(json.dumps(R,indent=2)+'\n');print(f'{sum(r["ok"] for r in R)}/{len(R)} Classic variety browser checks passed');sys.exit(0 if all(r['ok'] for r in R) else 1)
