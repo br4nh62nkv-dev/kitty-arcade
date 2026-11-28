@@ -51,9 +51,11 @@ function draw(c){c.fillStyle='#2c2552';c.fillRect(0,0,W,H);if(window.ClassicCabi
   if(flash[1]>0&&(!window.ClassicCabinet||!ClassicCabinet.reduced())){c.fillStyle='rgba(255,255,255,'+flash[1]*3+')';c.fillRect(0,0,COLS*S,H);}
   var px=COLS*S;c.fillStyle='#211c47';c.fillRect(px,0,W-px,H);
   c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.textAlign='center';var cx=px+(W-px)/2;
-  c.fillText('NEXT',cx,26);KRR(c,px+12,36,W-px-24,74,10);c.fillStyle='#3a3168';c.fill();
+  c.fillText(puzzle&&!puzzle.queue.length?'LAST PIECE':'NEXT',cx,26);KRR(c,px+12,36,W-px-24,74,10);c.fillStyle='#3a3168';c.fill();
+  if(!puzzle||puzzle.queue.length){
   var mnx=9,mxx=0,mny=9,mxy=0;next.c.forEach(function(q){mnx=Math.min(mnx,q[0]);mxx=Math.max(mxx,q[0]);mny=Math.min(mny,q[1]);mxy=Math.max(mxy,q[1]);});
   var s=20,ox=cx-(mxx-mnx+1)*s/2,oy=73-(mxy-mny+1)*s/2;next.c.forEach(function(q){block(c,ox+(q[0]-mnx)*s,oy+(q[1]-mny)*s,s,next.t);});
+  }else{c.fillStyle='#e4dcf4';c.font='bold 11px system-ui';c.fillText('Take your time',cx,78);}
   c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.fillText(canHold?'HOLD':'HELD',cx,128);KRR(c,px+12,136,W-px-24,58,10);c.fillStyle='#3a3168';c.fill();
   if(held){var hnx=9,hxx=0,hny=9,hxy=0;held.c.forEach(function(q){hnx=Math.min(hnx,q[0]);hxx=Math.max(hxx,q[0]);hny=Math.min(hny,q[1]);hxy=Math.max(hxy,q[1]);});var hs=16,hox=cx-(hxx-hnx+1)*hs/2,hoy=165-(hxy-hny+1)*hs/2;held.c.forEach(function(q){block(c,hox+(q[0]-hnx)*hs,hoy+(q[1]-hny)*hs,hs,held.t);});}
   c.fillStyle='#ffe27d';c.font='bold 14px system-ui';c.fillText('LINES',cx,214);c.fillText(puzzle?'GOAL':'LEVEL',cx,270);
@@ -70,7 +72,7 @@ A=new Arcade({id:'blocks',title:'Kitty Blocks',w:W,h:H,legacyOpt:'normal',maxPix
     else if(k==='ArrowDown'){if(down())A.add(1);}else if(k===' ')hard();else if(k==='c'||k==='C'||k==='Shift')holdPiece();das[k]=0;}});
 if(window.ClassicLibrary)ClassicLibrary.guardScore(A,'puzzles','kittyClassic_blocks_best_puzzles');
 if(window.BlockPuzzleUI)BlockPuzzleUI.install({A,start:id=>{puzzleChoice=id;A.opt='puzzles';A.start();},undo:undoPuzzle,state:()=>puzzle?{...puzzle.snapshot(),history:puzzle.history.length}:null});
-window.KittyBlocks={snapshot:()=>({mode:diff,state:A.state,score:A.score,lines,lvl,grid:grid.map(r=>r.slice()),cur:JSON.parse(JSON.stringify(cur)),next:JSON.parse(JSON.stringify(next)),held:held&&JSON.parse(JSON.stringify(held)),canHold,bitmap:A.canvas.width*A.canvas.height})};
+window.KittyBlocks={snapshot:()=>({mode:diff,state:A.state,score:A.score,lines,lvl,grid:grid.map(r=>r.slice()),cur:JSON.parse(JSON.stringify(cur)),next:puzzle&&!puzzle.queue.length?null:JSON.parse(JSON.stringify(next)),held:held&&JSON.parse(JSON.stringify(held)),canHold,bitmap:A.canvas.width*A.canvas.height})};
 // touch: swipe sideways moves one column per step, tap rotates, quick swipe down hard-drops, slow drag down soft-drops
 var t0=null;
 A.canvas.addEventListener('pointerdown',function(e){if(A.state!=='play')return;var p=A.pt(e);t0={x:p.x,y:p.y,sx:p.x,sy:p.y,time:performance.now(),moved:false};A.canvas.setPointerCapture&&A.canvas.setPointerCapture(e.pointerId);});
