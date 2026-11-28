@@ -30,6 +30,8 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 - [Builder production release](docs/builder-production-release-2026-11-23.md): latest garden, original version, preservation, and release verification.
 - [Builder garden album production release](docs/builder-gardens-production-release-2026-11-26.md): published source, exact-file verification and live preservation checks.
+- [Finishing play review](docs/arcade-finishing-play-batch.md): Bakery icing/gift boxes, pictured Car Wash garage and cooperative Pong Practice (awaiting review).
+- [Picture play production release](docs/picture-play-production-release-2026-11-28.md): approved Search, Memory and Balloon making source and live verification.
 - [Picture play review](docs/arcade-picture-play-batch.md): focused Where’s Kitty looks, themed Memory decks and handmade balloons.
 - [Creative play production release](docs/creative-play-production-release-2026-11-27.md): approved Tower, Dress-Up and Color Kitty source and live verification.
 - [Creative play review](docs/arcade-creative-play-batch.md): Tower milestones, saved Dress-Up looks and beginner Color Kitty pages.
@@ -62,7 +64,7 @@ Open http://127.0.0.1:8770. Use HTTP rather than opening HTML files directly. Sa
 
 ## Browser checks
 
-Create a local Python environment and install the pinned browser driver and matching browsers:
+Use Node.js 18+ alongside Python: several browser suites generate validated fixtures with the JavaScript models. Create a local Python environment and install the pinned browser driver and matching browsers:
 
 ```sh
 python3 -m venv .venv
@@ -85,6 +87,10 @@ Run selected suites, or include the older Classic checks:
 python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower
+python tools/run_tests.py bakery_piping car_wash_garage pong_practice finishing_review
+node tools/test_bakery_piping_model.cjs
+node tools/test_car_wash_garage_model.cjs
+node tools/test_pong_practice_model.cjs
 python tools/run_tests.py little_search memory_decks balloon_workshop picture_review
 node tools/test_little_search_model.cjs
 node tools/test_memory_decks_model.cjs
@@ -124,7 +130,7 @@ node tools/test_builder_model.cjs
 node tools/test_builder_iso_model.cjs
 ```
 
-The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, plus Claw and Maze, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes focused Search, Memory decks, Balloon making, Tower milestones, Wardrobe, Color Studio and the Claw/Rescue/Maze refresh suites, Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
+The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, plus Claw and Maze, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Bakery piping/gift boxes, the pictured Car Wash garage, cooperative Pong Practice, focused Search, Memory decks, Balloon making, Tower milestones, Wardrobe, Color Studio and the Claw/Rescue/Maze refresh suites, Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso, fifteen for rescue, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
@@ -139,6 +145,10 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `phase2` | Shared features, homepage, saved data, stickers, and broader game checks |
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
+| `finishing_review` | Every recipe’s real icing/export pixels stay inside its original surface; phone/desktop pictures and actual Pong keyboard play in both engines |
+| `bakery_piping` | Real held icing, whole-line Undo/cancel, independent mixed-treat tap/drag/keyboard gift boxes, PNGs, old data, protected/full storage, seven sizes in Chromium/WebKit |
+| `car_wash_garage` | Actual saved-look thumbnails, read-only visits, deliberate clean reopening/fresh washing, exact decal coordinates, postcards, runoff and old/full storage across seven sizes in Chromium/WebKit |
+| `pong_practice` | Real cooperative returns, native touch/drag, retries, a complete original match, separate records, pause/cancel, saved-data preservation and seven sizes in Chromium/WebKit |
 | `picture_review` | Additional tablet-landscape flows, 36 original balloon rendering comparisons and eight handmade star attachment pixel checks in Chromium/WebKit |
 | `little_search` | Focused original-art searches, pictured gradual hints, real taps/keys, canceled contacts, independent protected progress and responsive Chromium/WebKit |
 | `memory_decks` | Actual wins in every theme, original levels/records, optional previews and missed-pair peeks, hidden timing, save/reload and responsive Chromium/WebKit |

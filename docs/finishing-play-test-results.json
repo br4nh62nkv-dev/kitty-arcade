@@ -1,0 +1,129 @@
+{
+  "date": "2026-11-28",
+  "base": "cb753416c207a367fc38093c66a4820e0958f537",
+  "deploy_tree": "3b25ea3812ce56345f49e3f64f5cf2f899853645",
+  "model_and_rally_suites": {
+    "passed": 24,
+    "failed": 0
+  },
+  "browser_suites": [
+    {
+      "name": "bakery_piping",
+      "passed": 402,
+      "total": 402
+    },
+    {
+      "name": "car_wash_garage",
+      "passed": 308,
+      "total": 308
+    },
+    {
+      "name": "pong_practice",
+      "passed": 220,
+      "total": 220
+    },
+    {
+      "name": "finishing_review",
+      "passed": 56,
+      "total": 56
+    },
+    {
+      "name": "bakery",
+      "passed": 664,
+      "total": 664
+    },
+    {
+      "name": "bakery_studio",
+      "passed": 276,
+      "total": 276
+    },
+    {
+      "name": "car_wash",
+      "passed": 556,
+      "total": 556
+    },
+    {
+      "name": "car_wash_studio",
+      "passed": 482,
+      "total": 482
+    },
+    {
+      "name": "car_wash_outline",
+      "passed": 388,
+      "total": 388
+    },
+    {
+      "name": "phase1",
+      "passed": 303,
+      "total": 303
+    },
+    {
+      "name": "phase2",
+      "passed": 242,
+      "total": 242
+    },
+    {
+      "name": "arcade_progress",
+      "passed": 184,
+      "total": 184
+    },
+    {
+      "name": "kid_safe",
+      "passed": 110,
+      "total": 110
+    },
+    {
+      "name": "homepage",
+      "passed": 382,
+      "total": 382
+    },
+    {
+      "name": "classic",
+      "passed_flows": 10,
+      "failed_flows": 0,
+      "engine": "Chromium"
+    }
+  ],
+  "browser_named_checks": 4573,
+  "new_mechanics_viewports": [
+    [
+      375,
+      667
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      667,
+      375
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "engines": [
+    "Chromium",
+    "WebKit"
+  ],
+  "real_devices_tested": false,
+  "logs": [
+    "/tmp/finishing-play-models-final.log",
+    "/tmp/finishing-play-browser-final.log",
+    "/tmp/finishing-play-followup.log",
+    "/tmp/finishing-play-controls-final.log"
+  ]
+}
