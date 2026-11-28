@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     p.locator('#next').click();p.wait_for_function('KittyBakery.snapshot().stage===3');ready(p)
     rec(name+' baking reaches decoration automatically',snap(p)['stage']==3 and p.locator('#decorTools').is_visible())
     rec(name+' decorating has six colors, six toppings and 44px tools',p.locator('[data-frosting]').count()==6 and p.locator('[data-topping]').count()==6 and fit(p) and targets(p))
-    rec(name+' worktop remains large enough for direct placement',p.locator('#bakery').bounding_box()['height']>=195)
+    worktop=p.locator('#bakery').bounding_box()['height'];rec(name+' worktop remains large enough for direct placement',worktop>=195,round(worktop,2))
     p.locator('[data-frosting=blue]').click();place_design(p);before=snap(p)['design'];rec(name+' fourteen real positions persist independently',len(before['decs'])==14 and len({(d['u'],d['v']) for d in before['decs']})==14 and before['frosting']=='blue')
     p.locator('#undo').click();rec(name+' undo removes only the last topping',snap(p)['design']['decs']==before['decs'][:-1]);p.locator('#stamp').click();before=snap(p)['design']
     p.locator('#clear').click();p.get_by_role('button',name='Keep my toppings',exact=True).click();rec(name+' cancel clear preserves the exact creation',snap(p)['design']==before and not snap(p)['paused'])
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
      download=dl.value;download.save_as(str(SHOT/(engine+'-'+label+'-treat.png')));rec(name+' PNG download is a valid local file',Path(download.path()).read_bytes().startswith(b'\x89PNG\r\n\x1a\n'))
     # Deliberate pause and help resume, at every viewport.
     p.locator('#pause').click();state=snap(p);p.wait_for_timeout(180);rec(name+' pause freezes clocks and interaction',snap(p)==state);p.locator('#resume').click();p.locator('#help').click();rec(name+' help pauses and explains pictured/tap controls',snap(p)['paused'] and p.locator('#dialog').is_visible());p.keyboard.press('Escape');rec(name+' closing help waits for deliberate resume',snap(p)['paused']);p.locator('#resume').click()
-    p.locator('a.ka-home').click();p.wait_for_function('location.pathname.endsWith("/index.html")&&location.hash===""');rec(name+' shared Home returns to All with its artwork',p.locator('#grid .game[data-id=bakery] img').evaluate('i=>i.complete&&i.naturalWidth>0'))
+    p.locator('a.ka-home').click();p.wait_for_function('location.pathname.endsWith("/index.html")&&location.hash===""');p.locator('#grid .game[data-id=bakery] img').scroll_into_view_if_needed();p.wait_for_function('document.querySelector("#grid .game[data-id=bakery] img")?.complete&&document.querySelector("#grid .game[data-id=bakery] img").naturalWidth>0');rec(name+' shared Home returns to All with its artwork',p.locator('#grid .game[data-id=bakery] img').evaluate('i=>i.complete&&i.naturalWidth>0'))
     for k,v in KEEP.items():
      if k!='kittyarcade-stickers':rec(name+' preserves '+k,p.evaluate('k=>localStorage.getItem(k)',k)==v)
     rec(name+' no script or asset failures',not errors,errors);c.close()
