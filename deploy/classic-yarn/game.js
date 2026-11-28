@@ -569,13 +569,13 @@ function drawBanner(c){
   c.fillStyle='#2a1d58f0';c.fill();
   c.strokeStyle='#ffe27d';c.lineWidth=3;c.stroke();
   c.fillStyle='#ffe27d';c.font='800 32px ui-rounded,system-ui';c.textAlign='center';c.textBaseline='middle';
-  c.fillText('Level '+level+'!',W/2,by-8);
+  c.fillText(bookMode?'Your picture!':'Level '+level+'!',W/2,by-8);
   c.fillStyle='#fff';c.font='700 16px ui-rounded,system-ui';
   c.fillText(bannerName||'',W/2,by+22);
   // sparkles
   c.fillStyle='#ffe27d';
   for(var i=0;i<6;i++){
-    var ang=A.t*2+i*1.1,sx=W/2+Math.cos(ang)*110,sy=by+Math.sin(ang*1.3)*28;
+    var ang=(window.ClassicCabinet&&ClassicCabinet.reduced()?0:A.t*2)+i*1.1,sx=W/2+Math.cos(ang)*110,sy=by+Math.sin(ang*1.3)*28;
     c.beginPath();c.arc(sx,sy,2,0,7);c.fill();
   }
   c.restore();c.textBaseline='alphabetic';
@@ -609,7 +609,7 @@ function draw(c){
   });
   drops.forEach(function(d){drawDrop(c,d);});
   drawPaddle(c);
-  balls.forEach(function(b){drawYarn(c,b.x,b.y,b.r,b.spin);});
+  balls.forEach(function(b){if(!b.stuck&&window.ClassicCabinet&&!ClassicCabinet.reduced()){const len=Math.hypot(b.vx,b.vy)||1;for(let i=3;i>=1;i--){c.globalAlpha=.07*(4-i);c.fillStyle='#ffe4a9';c.beginPath();c.arc(b.x-b.vx/len*i*5,b.y-b.vy/len*i*5,b.r*(1-i*.16),0,7);c.fill();}c.globalAlpha=1;}drawYarn(c,b.x,b.y,b.r,b.spin);});
   drawPowers(c);
   drawBanner(c);
 
@@ -623,7 +623,7 @@ function draw(c){
 A=new Arcade({
   id:'yarn',title:'Yarn Breaker',w:W,h:H,legacyOpt:'normal',
   options:[{label:'Normal',value:'normal'},{label:'Easy',value:'easy'},{label:'Picture book',value:'book'}],maxPixels:2000000,
-  help:'Bounce the yarn ball with your paw and break every picture. Catch falling gifts for a bigger paw, extra yarn balls, a slower ball, a sticky paw, laser whiskers, or an extra life. Easy is slower and drops more gifts. Your best score and highest level are saved.',
+  help:'Bounce the yarn ball with your paw and break every picture. Catch falling gifts for a bigger paw, extra yarn balls, a slower ball, a sticky paw, laser whiskers, or an extra life. Easy is slower and drops more gifts. Your best score and highest level are saved. Open Pictures for favorite replays and six little wonders.',
   reset:reset,update:update,draw:draw,
   info:function(){if(bookMode)return 'Picture book · Lives <b>'+lives+'</b>';return (diff==='easy'?'Easy':'Normal')+' · Lives <b>'+lives+'</b>';},
   extraOver:function(){if(bookMode)return '<br>Picture shelf · '+bookPicture.name;return '<br>Highest level: <b>'+Math.max(hiLevel||0,readHi(),level)+'</b>';},
