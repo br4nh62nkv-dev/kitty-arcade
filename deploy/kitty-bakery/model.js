@@ -1,6 +1,7 @@
 /* Small recipe/decor model. Browser storage, drawing, and sound stay outside it. */
 (function(root){
   'use strict';
+  const I=typeof module!=='undefined'&&module.exports?require('./icing.js'):root.BakeryIcing;
   const W=600,H=400,MAX_DECS=60,MAX_RECENT=3;
   const RECIPES={
     cupcake:{name:'Cupcake',frosting:'pink',cx:300,cy:198,rx:120,ry:65,batter:'#f6dfa2'},
@@ -23,7 +24,7 @@
   const fraction=n=>Number.isFinite(n)?round(clamp(n,0,1)):0;
   const shapeData=v=>({rolled:fraction(v?.rolled),slots:[0,1,2].map(i=>fraction(v?.slots?.[i])),fill:fraction(v?.fill)});
   const TRAY=[{x:205,y:264},{x:300,y:264},{x:395,y:264}];
-  const clone=d=>({...d,decs:d.decs.map(v=>({...v}))});
+  const clone=d=>({...d,decs:d.decs.map(v=>({...v})),...(d.piping?{piping:I.clone(d.piping)}:{})});
   function decoration(v){
     if(!v||!TOPPINGS.includes(v.kind)||![v.u,v.v,v.angle,v.scale].every(Number.isFinite)||
       Math.hypot(v.u,v.v)>.901||v.angle<0||v.angle>6.284||v.scale<.8||v.scale>1.2)return null;
@@ -33,12 +34,14 @@
     if(!v||typeof v.id!=='string'||!/^b[1-9]\d{0,8}$/.test(v.id)||!Object.hasOwn(RECIPES,v.recipe)||
       !Object.hasOwn(FROSTINGS,v.frosting)||!CUSTOMERS.includes(v.customer)||typeof v.completed!=='boolean'||
       !Array.isArray(v.decs)||v.decs.length>MAX_DECS||v.decs.some(d=>!decoration(d)))return null;
-    return {id:v.id,recipe:v.recipe,frosting:v.frosting,customer:v.customer,completed:v.completed,decs:v.decs.map(decoration)};
+    if(Object.hasOwn(v,'piping')&&!I.read(v.piping))return null;
+    return {id:v.id,recipe:v.recipe,frosting:v.frosting,customer:v.customer,completed:v.completed,decs:v.decs.map(decoration),...(Object.hasOwn(v,'piping')?{piping:I.read(v.piping)}:{})};
   }
   function read(raw){
     if(raw===null)return {status:'new'};
     let v;try{if(typeof raw!=='string'||raw.length>30000)throw Error();v=JSON.parse(raw);}catch(e){return {status:'invalid'};}
     if(Number.isInteger(v?.version)&&v.version>1)return {status:'future'};
+    if(v?.version===1&&[v.design,...(Array.isArray(v.recent)?v.recent:[])].some(d=>d&&Object.hasOwn(d,'piping')&&!I.read(d.piping)))return {status:'future'};
     if(v?.version!==1||!Number.isInteger(v.serial)||v.serial<1||v.serial>999999999||
       !['free','orders'].includes(v.mode)||!Number.isInteger(v.order)||v.order<0||v.order>=ORDERS.length||
       !Number.isInteger(v.stage)||v.stage<0||v.stage>4||!['work','served'].includes(v.view)||
@@ -147,6 +150,9 @@
       this.design.decs.push({kind,...uv,angle:round(seed*2.4%(Math.PI*2)),scale:round(.9+seed%5*.05)});
       this.events.push('save');return true;
     }
+    pipe(color,points){if(this.paused||this.stage!==3||(this.design.piping?.length||0)>=I.MAX_STROKES)return false;const lines=I.read([{color,points}]);if(!lines)return false;(this.design.piping||(this.design.piping=[])).push(lines[0]);this.events.push('save');return true;}
+    undoPipe(){if(this.paused||this.stage!==3||!this.design.piping?.length)return false;this.design.piping.pop();if(!this.design.piping.length)delete this.design.piping;this.events.push('save');return true;}
+    clearPipe(){if(this.paused||this.stage!==3||!this.design.piping?.length)return false;delete this.design.piping;this.events.push('save');return true;}
     stamp(kind){
       const n=this.design.decs.length,a=n*2.4,r=n?Math.min(.69,.18+Math.sqrt(n)*.1):0;
       return this.place(kind,point(this.design.recipe,Math.cos(a)*r,Math.sin(a)*r));
@@ -159,7 +165,7 @@
       if(this.stage>=3&&this.design.id!==id)this.archive();
       this.design=clone(found);this.stage=3;this.view='work';this.baking=false;this.serving=false;this.transition=0;this.ingredients=INGREDIENTS.slice();this.mix=1;this.events.push('save');return true;
     }
-    get customized(){return this.design.frosting!==RECIPES[this.design.recipe].frosting||this.design.decs.length>0;}
+    get customized(){return this.design.frosting!==RECIPES[this.design.recipe].frosting||this.design.decs.length>0||!!this.design.piping?.length;}
     get matched(){const o=ORDERS[this.order];return this.design.recipe===o.recipe&&(this.design.frosting===o.frosting||this.design.decs.some(d=>d.kind===o.topping));}
     advance(seconds,reduced=false){
       if(this.paused||!Number.isFinite(seconds)||seconds<=0)return;
