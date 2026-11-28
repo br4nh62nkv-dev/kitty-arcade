@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-11-28 — Builder companions (feature branch; not merged or deployed)
+
+- Added optional Play together with orange Pip and silver-blue Mochi, distinct walking paces, real ramp/bridge/slide/bounce traversal and reserved routes to keep the kitties apart. Solo exploration, all yarn hunts and original Builder remain available.
+- Added a cooperative rolling-yarn visit with reachable flat stations, six real received passes, replay, positive feedback and a return to exploring. Requests finish the current walking edge or complete toy ride, then approach without teleporting.
+- Added pictured camera choices for Both/Pip/Mochi, framing for the pair, fading around either friend, compact phone/landscape controls and the existing Bouncy Kitty sticker for real companion bounces. New-mode sticker feedback stays inside the garden.
+- No construction/schema/key migration, new image dependency or external runtime request. Existing gardens, backup/recovery/album bytes and earned sticker timestamps remain protected. Validation and actual captures are recorded in [the review guide](docs/kitty-builder-companions.md) after the preservation pass.
+
+
 ## 2026-11-28 — Approved Classic companions publication
 
 - Owner-approved production release of PR #34: Kitten Parade short goals, no-tangle Practice and optional Starlight yard; Classic Maze Cat small fish/puppy lessons with original challenges and records retained.

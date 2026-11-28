@@ -8,7 +8,7 @@
 <title>Kitty Builder · Pip’s Garden | Kitty Arcade</title>
 <link rel="icon" href="../favicon.ico">
 <link rel="stylesheet" href="../assets/kitty-ui.css">
-<link rel="stylesheet" href="style.css?v=garden-1">
+<link rel="stylesheet" href="style.css?v=friends-1">
 </head>
 <body>
 <main class="app">
@@ -32,6 +32,10 @@
 <button type="button" data-nudge="1,0" aria-label="Move preview down-right"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(45deg)"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 <button id="turn" type="button" aria-label="Turn piece" title="Turn piece">Turn</button><button id="place" type="button" class="primary">Place</button>
 </div>
+<div id="friendsBar" class="friends-bar" hidden aria-label="Pip and Mochi play together">
+<div class="friend-choices" role="group" aria-label="Follow a kitty"><button type="button" data-team-focus="both" aria-pressed="true">Both</button><button type="button" data-team-focus="pip" aria-pressed="false"><span class="friend-icon" aria-hidden="true"></span>Pip</button><button type="button" data-team-focus="mochi" aria-pressed="false"><span class="friend-icon" aria-hidden="true"></span>Mochi</button></div>
+<p id="friendsStatus" role="status" aria-live="polite">Exploring together</p><div class="friend-actions"><button id="rollYarn" type="button">Roll yarn</button><button id="exploreTogether" type="button">Explore</button></div>
+</div>
 <div class="playbar"><p id="hint" role="status" aria-live="polite">Try the garden! Pip follows the golden dots.</p><button id="play" class="primary" type="button">Let Pip play</button><button id="pause" type="button" hidden>Pause</button></div>
 </section>
 <section class="tools" aria-label="Building tools">
@@ -40,7 +44,7 @@
 <label class="piece-label" for="pieces">Picked piece</label><select id="pieces"><option value="">Select a placed piece</option></select>
 <button id="remove" type="button">Put away</button>
 <div class="pair"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button></div>
-<button id="hunt" type="button" class="hunt-start">Find the yarn</button>
+<div class="play-choices"><button id="hunt" type="button" class="hunt-start">Find the yarn</button><button id="together" type="button"><span aria-hidden="true"></span>Play together</button></div>
 <button id="randomHunt" type="button" class="hunt-secondary" hidden>Surprise hunt</button><div class="save-row"><button id="save" type="button">Save garden</button><button id="new" type="button">New garden</button><button id="gardens" type="button" aria-haspopup="dialog">My gardens</button></div>
 <p id="saveState" class="save-note">Edits are backed up in this browser. Save garden keeps your finished creation.</p>
 </section>
@@ -58,5 +62,5 @@
 <dialog id="gardenAlbum" aria-labelledby="albumTitle"><div class="album-header"><div><p class="eyebrow">LITTLE WORLDS YOU MADE</p><h2 id="albumTitle">My gardens</h2></div><button id="closeAlbum" type="button" aria-label="Close My gardens">&times;</button></div>
 <div class="working-garden"><canvas id="workingPicture" aria-label="The garden you are building"></canvas><div><h3>Your garden right now</h3><p>Save here keeps an extra copy. Open a garden to build on it.</p><small>Save garden keeps your everyday garden. My gardens keeps extra copies.</small></div></div>
 <p id="albumNotice" role="status" aria-live="polite"></p><section id="keepQuestion" hidden aria-label="Replace a garden picture"><h3 id="keepName"></h3><p>The garden here will stay available as an earlier copy.</p><button id="confirmKeep" type="button" class="primary">Keep this garden here</button><button id="cancelKeep" type="button">Keep the old picture</button></section><div id="gardenCards"></div></dialog>
-<script src="../assets/sfx.js"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/celebrate.js"></script><script src="model.js?v=garden-1"></script><script src="art.js?v=garden-1"></script><script src="library.js"></script><script src="library-ui.js"></script><script src="game.js?v=garden-1"></script>
+<script src="../assets/sfx.js"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/celebrate.js"></script><script src="../assets/stickers.js"></script><script src="model.js?v=garden-1"></script><script src="art.js?v=friends-1"></script><script src="library.js"></script><script src="library-ui.js"></script><script src="companions.js"></script><script src="game.js?v=friends-1"></script>
 </body></html>

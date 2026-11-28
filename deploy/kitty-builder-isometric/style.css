@@ -158,3 +158,31 @@ body.playing .app .garden{display:flex}
 .garden-picture-button:disabled{opacity:1}.garden-picture-button .garden-picture{height:100%}
 @media(max-width:680px){.garden-picture-button{grid-column:1;grid-row:2/4;height:108px}}
 @media(orientation:landscape) and (max-height:520px){.garden-picture-button{height:110px}}
+
+/* Optional two-kitty play keeps the original solo/hunt controls in place. */
+.play-choices{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:12px;grid-column:1/-1}
+.play-choices button{margin:0;grid-column:auto!important;padding:8px 5px;font-size:12px;min-width:44px}
+#together{display:flex;align-items:center;justify-content:center;gap:4px;background:linear-gradient(#fff0c9,#ffe5ad);border-color:#dfbb78;color:#765027;box-shadow:0 3px 0 #ead5a8}
+#together>span{display:flex;width:29px;flex:none}#together svg{width:28px;height:28px}#together svg+svg{margin-left:-17px;transform:translateY(3px)}
+.friends-bar{display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:6px 10px;background:linear-gradient(105deg,#fff3cf,#e8f5f2);border-top:1px solid #d9e2cf}
+.friend-choices,.friend-actions{display:contents}.friends-bar button{display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;min-width:44px;min-height:44px;padding:5px 10px}
+.friends-bar [data-team-focus][aria-pressed=true]{border-color:#6f54ae;background:#eee5fb;box-shadow:inset 0 -3px #9d80ca}
+.friend-icon svg{display:block;width:30px;height:30px}.friend-icon{pointer-events:none}
+#friendsStatus{font-size:11px;line-height:1.3;margin:0;padding:0 3px;font-weight:750;color:#506951}
+#rollYarn{background:#fff1c9;border-color:#d6b56a;color:#765022}
+@media(max-width:760px) and (orientation:portrait){.play-choices{margin:0}.friends-bar{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px 7px}.friends-bar button{padding:3px 5px;font-size:11px}#friendsStatus{font-size:10px}#together{font-size:12px}}
+@media(max-height:520px) and (min-width:600px){
+ .play-choices{margin-top:7px;gap:5px}.play-choices button{font-size:10px}#together>span{display:none}
+ body.together .app .garden{display:grid;grid-template-columns:126px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"friends stage" "friends view" "friends play"}
+ body.together .app .garden>.friends-bar{grid-area:friends;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:6px;border-top:0;border-right:1px solid #d9e2cf}
+ body.together .friends-bar button{width:100%;padding:4px 5px;font-size:11px}body.together #friendsStatus{padding:3px 0;font-size:10px;text-align:center}
+ body.together .app .garden>.stage{min-height:100px}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .app header .home-link{font-size:12px;white-space:nowrap}.app header>div{gap:5px}.app header button{font-size:12px;padding:7px 8px}
+ .app .view-controls{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:3px}.app .view-controls #focus{grid-column:span 2}
+ body.together .app .playbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:6px 9px}
+ body.together .app .playbar p{grid-column:1/-1;font-size:10px;line-height:1.25}body.together .app .playbar button{padding:6px;font-size:11px}
+}
+
+.stage>.ka-toast{position:absolute;bottom:12px;max-width:calc(100% - 20px);font-size:12px;pointer-events:none}
