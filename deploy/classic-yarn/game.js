@@ -1,5 +1,5 @@
 (function(){
-var W=360,H=480,A,diff='normal';
+var W=360,H=480,A,diff='normal',bookMode=false,bookChoice='original-1',bookSpeed='easy',bookPicture=null;
 var paddle,balls,bricks,drops,lasers,parts,lives,level,banner,bannerName,powers,basePadW,laserAcc,frozen,hiLevel,advancing;
 var COLS=13,BW=22,BH=14,GX=3,GY=3,OX=0,OY=56;
 var PAL={
@@ -144,6 +144,7 @@ var PUP_ORDER=['wide','multi','slow','sticky','laser'];
 function levelKey(){return 'kittyClassic_yarn_level_'+diff;}
 function readHi(){try{return +localStorage.getItem(levelKey())||0;}catch(e){return 0;}}
 function saveHi(){
+  if(bookMode)return;
   try{var prev=readHi();if(level>prev)localStorage.setItem(levelKey(),String(level));}catch(e){}
   hiLevel=Math.max(hiLevel||0,level,readHi());
 }
@@ -166,7 +167,7 @@ function parseMap(map){
   return out;
 }
 function build(){
-  var L=LEVELS[Math.max(0,Math.min(LEVELS.length-1,level-1))];
+  var L=bookMode?bookPicture:LEVELS[Math.max(0,Math.min(LEVELS.length-1,level-1))];
   bricks=parseMap(L.map);
   bannerName=L.name;
 }
@@ -194,7 +195,7 @@ function launch(){
 }
 
 function reset(d){
-  diff=d||'normal';
+  bookMode=d==='book'&&!!window.YarnPictures;diff=bookMode?bookSpeed:d||'normal';bookPicture=bookMode?YarnPictures.catalog(LEVELS).find(p=>p.id===bookChoice):null;
   basePadW=diff==='easy'?108:72;
   paddle={x:W/2,y:H-40,w:basePadW,h:diff==='easy'?18:14};
   lives=diff==='easy'?4:3;
@@ -282,6 +283,7 @@ function levelCleared(){
   advancing=true;
   A.add(100);A.sfx('sparkle');
   resetEffects();
+  if(bookMode){YarnPictures.book().add(bookChoice);frozen=true;A.over('A lovely '+bookPicture.name+'!');return;}
   if(level>=LEVELS.length){
     saveHi();
     award('yarn-clear');
@@ -426,6 +428,7 @@ function update(dt){
 function rr(c,x,y,w,h,r){KRR(c,x,y,w,h,r);}
 
 function drawYarn(c,x,y,r,rot,col){
+  if(window.ClassicCabinet)return ClassicCabinet.yarn(c,x,y,r,rot,col);
   col=col||'#ff6f9c';
   c.save();c.translate(x,y);c.rotate(rot||0);
   c.fillStyle=col;c.beginPath();c.arc(0,0,r,0,7);c.fill();
@@ -437,6 +440,7 @@ function drawYarn(c,x,y,r,rot,col){
 }
 
 function drawBrick(c,r){
+  if(window.ClassicCabinet)return ClassicCabinet.brick(c,r);
   rr(c,r.x,r.y,r.w,r.h,4);
   c.fillStyle=r.col;c.fill();
   if(r.maxHp>1&&r.hp>1){
@@ -581,12 +585,12 @@ function draw(c){
   var g=c.createLinearGradient(0,0,0,H);
   g.addColorStop(0,'#2a1d58');g.addColorStop(0.55,'#4a3488');g.addColorStop(1,'#6a4fb6');
   c.fillStyle=g;c.fillRect(0,0,W,H);
-  KStars(c,W,H,A.t*12);
+  if(window.ClassicCabinet)ClassicCabinet.bg(c,'yarn');else KStars(c,W,H,A.t*12);
 
   c.fillStyle='rgba(255,255,255,.16)';c.fillRect(0,0,W,28);
   c.fillStyle='#fff';c.font='bold 14px ui-rounded,system-ui';c.textAlign='left';c.textBaseline='alphabetic';
-  c.fillText('Level '+level,10,19);
-  var pic=LEVELS[Math.max(0,level-1)];
+  c.fillText(bookMode?'Picture':'Level '+level,10,19);
+  var pic=bookMode?bookPicture:LEVELS[Math.max(0,level-1)];
   if(pic&&banner<=0){
     c.fillStyle='rgba(255,255,255,.8)';c.font='bold 11px ui-rounded,system-ui';
     c.fillText(pic.name,86,19);
@@ -594,7 +598,7 @@ function draw(c){
   for(var i=0;i<lives;i++)KCat(c,W-18-i*24,15,8,'#f6a04d');
 
   bricks.forEach(function(r){drawBrick(c,r);});
-  parts.forEach(function(p){c.fillStyle=p.c;c.globalAlpha=Math.max(0,p.l/0.7);c.beginPath();c.arc(p.x,p.y,p.s||3,0,7);c.fill();});
+  if(!window.ClassicCabinet||!ClassicCabinet.reduced())parts.forEach(function(p){c.fillStyle=p.c;c.globalAlpha=Math.max(0,p.l/0.7);c.beginPath();c.arc(p.x,p.y,p.s||3,0,7);c.fill();});
   c.globalAlpha=1;
   lasers.forEach(function(L){
     c.fillStyle='rgba(255,226,125,.35)';rr(c,L.x-3,L.y,L.w+6,L.h+4,3);c.fill();
@@ -618,22 +622,24 @@ function draw(c){
 
 A=new Arcade({
   id:'yarn',title:'Yarn Breaker',w:W,h:H,legacyOpt:'normal',
-  options:[{label:'Normal',value:'normal'},{label:'Easy',value:'easy'}],
+  options:[{label:'Normal',value:'normal'},{label:'Easy',value:'easy'},{label:'Picture book',value:'book'}],maxPixels:2000000,
   help:'Bounce the yarn ball with your paw and break every picture. Catch falling gifts for a bigger paw, extra yarn balls, a slower ball, a sticky paw, laser whiskers, or an extra life. Easy is slower and drops more gifts. Your best score and highest level are saved.',
   reset:reset,update:update,draw:draw,
-  info:function(){return (diff==='easy'?'Easy':'Normal')+' · Lives <b>'+lives+'</b>';},
-  extraOver:function(){return '<br>Highest level: <b>'+Math.max(hiLevel||0,readHi(),level)+'</b>';},
+  info:function(){if(bookMode)return 'Picture book · Lives <b>'+lives+'</b>';return (diff==='easy'?'Easy':'Normal')+' · Lives <b>'+lives+'</b>';},
+  extraOver:function(){if(bookMode)return '<br>Picture shelf · '+bookPicture.name;return '<br>Highest level: <b>'+Math.max(hiLevel||0,readHi(),level)+'</b>';},
   key:function(k){if(k===' '||k==='ArrowUp')launch();}
 });
 
+if(window.ClassicLibrary)ClassicLibrary.guardScore(A,'book','kittyClassic_yarn_best_book');
+if(window.YarnPictures)YarnPictures.install({A,originals:LEVELS,start:(id,speed)=>{bookChoice=id;bookSpeed=speed;A.opt='book';A.start();},state:()=>({active:bookMode,picture:bookChoice,speed:diff})});
 var drag=false;
 A.canvas.addEventListener('pointerdown',function(e){if(A.state!=='play')return;drag=true;paddle.x=A.pt(e).x;if(banner<=0)launch();});
 window.addEventListener('pointermove',function(e){if(drag&&A.state==='play')paddle.x=A.pt(e).x;});
-window.addEventListener('pointerup',function(){drag=false;});
+window.addEventListener('pointerup',function(){drag=false;});A.canvas.addEventListener('pointercancel',function(){drag=false;});window.addEventListener('blur',function(){drag=false;});
 
 function snapshot(){
   return {
-    diff:diff,lives:lives,level:level,score:A.score,state:A.state,banner:banner,bannerName:bannerName,
+    book:bookMode,picture:bookMode?bookChoice:null,diff:diff,lives:lives,level:level,score:A.score,state:A.state,banner:banner,bannerName:bannerName,
     frozen:frozen,hiLevel:readHi(),
     paddle:{x:paddle.x,y:paddle.y,w:paddle.w,h:paddle.h},
     balls:balls.map(function(b){return {x:b.x,y:b.y,vx:b.vx,vy:b.vy,r:b.r,stuck:b.stuck};}),
