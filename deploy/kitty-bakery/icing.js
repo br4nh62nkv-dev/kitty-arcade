@@ -1,0 +1,12 @@
+/* Compact icing ribbons in thousandths of the existing treat surface. */
+(function(root){
+'use strict';const COLORS=['pink','vanilla','blue','purple','mint','chocolate'],MAX_STROKES=8,MAX_POINTS=16;
+const point=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isInteger)&&Math.hypot(...p)<=901;
+function read(value){if(!Array.isArray(value)||value.length>MAX_STROKES)return null;const out=[];for(const line of value){if(!line||Object.keys(line).some(k=>!['color','points'].includes(k))||!COLORS.includes(line.color)||!Array.isArray(line.points)||!line.points.length||line.points.length>MAX_POINTS||line.points.some(p=>!point(p)))return null;out.push({color:line.color,points:line.points.map(p=>p.slice())});}return out;}
+function project(recipe,p){if(!p||![p.x,p.y].every(Number.isFinite))return null;let u=(p.x-recipe.cx)/recipe.rx,v=(p.y-recipe.cy)/recipe.ry;const r=Math.hypot(u,v);if(r>.9){u*=.9/r;v*=.9/r;}return [Math.round(u*1000),Math.round(v*1000)];}
+function resample(points,max=MAX_POINTS){if(points.length<=max)return points.map(p=>p.slice());const lengths=[0];for(let i=1;i<points.length;i++)lengths.push(lengths.at(-1)+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));const total=lengths.at(-1);if(!total)return [points[0].slice()];let j=1;return Array.from({length:max},(_,i)=>{const d=total*i/(max-1);while(j<lengths.length-1&&lengths[j]<d)j++;const t=(d-lengths[j-1])/(lengths[j]-lengths[j-1]||1);return points[j].map((v,k)=>Math.round(points[j-1][k]+(v-points[j-1][k])*t));});}
+function append(points,recipe,p){const q=project(recipe,p);if(!q)return false;if(points.length&&Math.hypot(q[0]-points.at(-1)[0],q[1]-points.at(-1)[1])<12)return false;if(points.length>=128)points.splice(0,points.length,...resample(points,64));points.push(q);return true;}
+const clone=lines=>lines.map(l=>({color:l.color,points:l.points.map(p=>p.slice())}));
+const icon='<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M13 6 44 13 26 43 18 40z" fill="#fcebd5" stroke="#ba9273" stroke-width="2"/><path d="m16 10 19 5-14 22" fill="none" stroke="#fffdf1" stroke-width="4"/><path d="m18 40 8 3-6 9-4-2z" fill="#a4b8bf"/><path d="M20 51q12-11 22-3" fill="none" stroke="#efa7c5" stroke-width="4" stroke-linecap="round"/></svg>';
+const api={COLORS,MAX_STROKES,MAX_POINTS,point,read,project,resample,append,clone,icon};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.BakeryIcing=api;
+})(typeof window!=='undefined'?window:globalThis);
