@@ -12,6 +12,8 @@ Easy and Hard retain their released collision equations, paddle/ball dimensions,
 
 ## Review
 
+Run these suites from the combined `codex/arcade-finishing-play-batch` checkout:
+
 ```sh
 node tools/test_pong_rally.cjs
 node tools/test_pong_practice_model.cjs

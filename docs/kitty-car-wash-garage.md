@@ -12,6 +12,8 @@ There is no new storage key, version or migration. Browsing does not alter the a
 
 ## Review
 
+Run these suites from the combined `codex/arcade-finishing-play-batch` checkout:
+
 ```sh
 node tools/test_car_wash_model.cjs
 node tools/test_car_wash_garage_model.cjs

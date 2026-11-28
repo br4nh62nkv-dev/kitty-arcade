@@ -8,11 +8,13 @@ Icing is clipped to each original treat surface, beneath existing toppings. Colo
 
 **Gift box** appears beside decorating tools, on the served screen and in the preparation footer. Pick an actual pictured baked treat, then a box space; or drag its picture directly. Tap a filled space and another space to move/swap copies; dragging and native keyboard activation work too. Choose a ribbon, Pack my gift, and Share with kitties. Open my box allows rearrangement. Undo retains up to twenty box edits; New box asks before replacing its contents. Picture downloads a 1000×750 PNG. Back to baking returns to the same bake. Escape closes the dialog with deliberate Resume.
 
-Four slots hold independent copies, including icing. This never archives, replaces or removes a baked treat. Opening the box writes nothing. Its separate record protects malformed/future/nested-unknown data and changed other-tab bytes, while session packing stays usable. Full storage preserves earlier bytes. A shared `bakery-artist` sticker rewards actually sharing a packed box. No new sticker ID, dependency, image file or external runtime request is added.
+Four slots hold independent copies, including icing. This never archives, replaces or removes a baked treat. Opening the box creates no gift-box save. Its separate record protects malformed/future/nested-unknown data and changed other-tab bytes, while session packing stays usable. Full storage preserves earlier bytes. A shared `bakery-artist` sticker rewards actually sharing a packed box. No new sticker ID, dependency, image file or external runtime request is added.
 
 The original primary record stays version 1 with the same 30,000-character limit; designs without icing keep their original fields. Unsupported icing is protected as newer data. The maximum generated collection of four treats, each with sixty toppings and eight full ribbons, uses 23,038 characters in the model check. The writer also refuses an over-budget primary save, preserving an earlier valid near-limit record while edits remain playable for the visit. The gift box has its own 40,000-character cap. See [saved-data contracts](saved-data.md).
 
 ## Review
+
+Run these suites from the combined `codex/arcade-finishing-play-batch` checkout:
 
 ```sh
 node tools/test_bakery_model.cjs
