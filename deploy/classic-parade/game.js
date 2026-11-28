@@ -305,6 +305,7 @@ function draw(c){
     var f={x:fish.x*T+T/2,y:fish.y*T+T/2};
     drawFish(c,f.x,f.y,t);
   }
+  if(selectedTheme==='party'&&window.ParadePartyArt)ParadePartyArt.trail(c,body.map((b,i)=>lerpCell(fromBody&&fromBody[i]||b,b,moveT)));
   for(i=body.length-1;i>=0;i--){
     from=fromBody&&fromBody[i];
     to=body[i];
@@ -344,7 +345,7 @@ A=new Arcade({
   onOver:function(info){
     if(window.KittyStickers){
       KittyStickers.award('parade-first');
-      if(info&&(info.newBest||partyGame&&partyRecord))KittyStickers.award('parade-best');
+      if(info&&info.newBest)KittyStickers.award('parade-best');
     }
   }
 });
@@ -352,7 +353,7 @@ A=new Arcade({
 if(window.ParadeActivities){
  const legacyBest=A.best,legacyOver=A.over,legacyMenu=A.startScreen;
  A.best=function(){return A.opt==='little'||A.opt==='practice'?ParadeActivities.best(A.opt).value:legacyBest();};
- A.over=function(msg){const wasParty=!!partyGame;legacyOver(msg);if(wasParty){ClassicActivities.markButtons();if(!partyGame.practice&&partyGame.phase==='won'){const i=ParadeParty.GOALS.findIndex(g=>g.id===partyChoice),next=ParadeParty.GOALS[(i+1)%ParadeParty.GOALS.length],b=document.createElement('button');b.type='button';b.textContent='Next little parade';b.dataset.activityAction='';b.onclick=()=>{partyChoice=next.id;A.opt='little';A.start();A.canvas.focus({preventScroll:true});};document.querySelector('#overlay .row').append(b);}}};
+ A.over=function(msg){if(!partyGame)return legacyOver(msg);if(A.state!=='play')return;ParadeActivities.best(diff).add(A.score);if(window.KittyStickers&&A.score>0){KittyStickers.award('parade-first');if(partyRecord)KittyStickers.award('parade-best');}const buttons=[{label:'Play Again',fn:()=>{A.start();A.canvas.focus({preventScroll:true});}},{label:'Menu',fn:()=>A.startScreen()}];if(!partyGame.practice&&partyGame.phase==='won'){const i=ParadeParty.GOALS.findIndex(g=>g.id===partyChoice),next=ParadeParty.GOALS[(i+1)%ParadeParty.GOALS.length];buttons.push({label:'Next little parade',fn:()=>{partyChoice=next.id;A.opt='little';A.start();A.canvas.focus({preventScroll:true});}});}ClassicActivities.finish(A,msg,buttons);};
  A.startScreen=function(){if(A.opt==='little'||A.opt==='practice'){A.opt=lastClassic;partyGame=null;A.score=0;reset(lastClassic);}legacyMenu();};
  ParadeActivities.install({A,apply:theme=>{selectedTheme=theme;},start:(mode,id)=>{if(A.opt==='easy'||A.opt==='normal')lastClassic=A.opt;partyChoice=id;A.opt=mode;A.start();},preview:(cv,theme)=>{const c=cv.getContext('2d');c.scale(.5,.5);if(theme==='party')ParadePartyArt.background(c);else drawYard(c);for(let i=2;i>=0;i--)drawKitty(c,104+i*65,145+i*16,i?21:26,COATS[i],{mama:!i,face:[1,0],phase:i});},state:()=>({mode:diff,state:A.state,score:A.score,theme:selectedTheme,...(partyGame?partyGame.snapshot():{body:body.map(p=>({...p})),head:{...body[0]},fish:{...fish},dir:dir.slice(),alive})})});
 }
@@ -375,6 +376,7 @@ A.canvas.addEventListener('pointermove',function(e){
   A.canvas.addEventListener(ev,function(){s0=null;});
 });
 
+window.addEventListener('blur',()=>{s0=null;});document.addEventListener('visibilitychange',()=>{if(document.hidden){s0=null;A.keys={};}});
 window.__kittyParade={
   start:function(opt){A.opt=opt||'easy';A.start();},
   state:function(){return {state:A.state,score:A.score,len:body.length,kittens:kittens(),dir:dir.slice(),head:body[0],fish:fish&&{x:fish.x,y:fish.y},diff:diff,alive:alive};},
