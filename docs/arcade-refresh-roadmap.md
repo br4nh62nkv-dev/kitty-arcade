@@ -14,7 +14,9 @@ Approved for development on 26 November 2026 after the collection-wide review. T
 
 - The next batch starts `codex/wheres-kitty-little-search`, `codex/kitty-memory-decks` and `codex/kitty-balloon-workshop` from released main `01588ea4`, combined for review in `codex/arcade-picture-play-batch`: focused two-kitty looks and pictured clues, themed Memory decks/optional peeks, and gradual pump/release/pop balloon making. See the [picture-play review](arcade-picture-play-batch.md). PR #31 is merged and live as `2026-11-28-picture-play`; see the [production record](picture-play-production-release-2026-11-28.md).
 
-- `codex/kitty-bakery-piping`, `codex/kitty-car-wash-garage` and `codex/paw-pong-practice` start from published main `cb753416` and combine in `codex/arcade-finishing-play-batch`: actual icing gestures and mixed-treat gift boxes, pictured garage viewing/clean reopening, and separate cooperative Practice with court polish. See the [review](arcade-finishing-play-batch.md). PR #32 is approved for publication following user review. The production record will identify the merged source and live verification.
+- `codex/kitty-bakery-piping`, `codex/kitty-car-wash-garage` and `codex/paw-pong-practice` start from published main `cb753416` and combine in `codex/arcade-finishing-play-batch`: actual icing gestures and mixed-treat gift boxes, pictured garage viewing/clean reopening, and separate cooperative Practice with court polish. See the [review](arcade-finishing-play-batch.md). PR #32 is merged and live as `2026-11-28-finishing-play`; see the [production record](finishing-play-production-release-2026-11-28.md).
+
+- `codex/yarn-breaker-picture-book`, `codex/kitty-blocks-puzzles` and `codex/kitty-invaders-voyage` start from published main `db65ed2`, combined in `codex/arcade-classic-variety-batch`: sixteen pictured replays, ten untimed placement puzzles with Undo, and a six-wave voyage with helper choices. Standard rule sets and records remain intact. See the [review guide](arcade-classic-variety-batch.md). This batch awaits review; it is not deployed.
 
 No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are replaced. Older stacked Builder PRs #10–#14 remain open, but their reviewed runtime is already present on current main. Do not retarget, close, reset or merge those PRs as part of this work.
 
@@ -25,8 +27,8 @@ No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are repla
 3. Racing: scenery, course variety and optional short beginner races. Retain garage, Magic 8 Ball and offline support.
 4. Claw and Rescue: introductory fairness and plush prizes; richer environments and editable trails.
 5. Puzzle/creative content: beginner Maze and held movement; Tower transformations; saved Dress-Up outfits; Color pages/stamps; easier Where’s scenes; themed Memory decks.
-6. Balloon making is live. Bakery piping/gift boxes, the pictured Car Wash garage and Pong Practice are in the finishing-play review.
-7. Next: Yarn Breaker picture-stage replay, Kitty Blocks practice/placement clarity, and Kitty Invaders presentation/gentle variety, preserving standard rules and score families. A later Builder phase can add a second kitty and cooperative toys.
+6. Balloon making, Bakery piping/gift boxes, the pictured Car Wash garage and Pong Practice are live.
+7. In review: Yarn Breaker picture-stage replay, Kitty Blocks untimed puzzles/placement clarity, and the separate Kitty Invaders voyage. Next candidates are Kitten Parade party/practice play and the later Builder second-kitty/cooperative-toy phase; these are not started in this batch.
 
 ## Per-game approved recommendations
 
