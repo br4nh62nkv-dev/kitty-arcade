@@ -1,6 +1,6 @@
 # Little parades and Classic Maze Cat practice
 
-Two independent projects start from published main `74d75c7ab07f93926215617ed413ece4e627d0aa`, combined in `codex/arcade-companions-batch` for review. The approved [Yarn, Blocks and Invaders release is now live](classic-variety-production-release-2026-11-28.md). The owner approved production publication on 28 November 2026. Release marker: `2026-11-28-classic-companions`. The exact merged source, Cloudflare deployment, public-file verification and live-browser results will be recorded on [PR #34](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/34) after deployment.
+Two independent projects start from published main `74d75c7ab07f93926215617ed413ece4e627d0aa`, combined in `codex/arcade-companions-batch` for review. The approved [Yarn, Blocks and Invaders release is now live](classic-variety-production-release-2026-11-28.md). The owner approved production publication on 28 November 2026. Release marker: `2026-11-28-classic-companions`. PR #34 is now merged and live. See the [production record](classic-companions-production-release-2026-11-28.md) for merged source, Cloudflare deployment, public-file verification and live-browser results.
 
 ## What to try
 
