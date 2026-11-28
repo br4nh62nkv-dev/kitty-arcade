@@ -45,6 +45,7 @@ def pause(p,tag):
  p.locator('#pause').click();before=sim(p);p.clock.run_for(5000);rec(tag+' pause freezes both walkers and ball exactly',sim(p)==before and before['paused']);rec(tag+' paused toy controls cannot restart play',p.locator('#rollYarn').is_disabled() and p.locator('#exploreTogether').is_disabled());p.locator('#pause').click()
 def core(b,engine,w,h):
  c,p,errors,seed=setup(b,w,h);tag=f'{engine} {w}x{h} together'
+ p.evaluate('''()=>{window.__friendCanvasAllocations=0;const create=document.createElement.bind(document);document.createElement=function(tag,...args){if(String(tag).toLowerCase()==='canvas')__friendCanvasAllocations++;return create(tag,...args);};}''')
  original=snap(p)['objects'];p.locator('#play').click();rec(tag+' existing solo exploration is still available',sim(p).get('kind')!='together' and 'cats' not in sim(p));p.locator('#play').click();p.locator('#together').tap();s=sim(p)
  rec(tag+' two distinct named kitties join the actual saved garden',s['kind']=='together' and len(s['cats'])==2 and {w['name'] for w in s['walkers']}=={'Pip','Mochi'} and snap(p)['objects']==original)
  rec(tag+' original edit controls stay out of play',p.locator('.tools').is_hidden() and p.locator('.palette').is_hidden() and p.locator('#friendsBar').is_visible())
@@ -52,6 +53,7 @@ def core(b,engine,w,h):
  pause(p,tag+' exploration')
  end=wait_for(p,lambda s:all(w['metrics']['slides']>0 and w['metrics']['bounces']>0 for w in s['walkers']))
  rec(tag+' both kitties really complete a slide and a bounce',all(w['metrics']['slides']>0 and w['metrics']['bounces']>0 for w in end['walkers']))
+ rec(tag+' group camera reuses scenery instead of rebuilding it every frame',p.evaluate('__friendCanvasAllocations')<=500,p.evaluate('__friendCanvasAllocations'))
  rec(tag+' personalities retain different walking paces',[w['pace'] for w in end['walkers']]==[1,.82])
  p.locator('#pause').click();before=sim(p)['walkers']
  for id in ['mochi','pip','both']:
@@ -107,7 +109,9 @@ def layout(b,engine,w,h):
  p.locator('#together').tap();p.clock.run_for(2500);p.locator('#pause').click();rec(tag+' every visible control is at least 44 pixels',p.eval_on_selector_all('button,select','es=>es.filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().height).every(e=>{const r=e.getBoundingClientRect();return r.width>=43.9&&r.height>=43.9})'))
  rec(tag+' all essential together controls fit without scrolling',all(in_view(p,q,w,h) for q in ['#play','#pause','#rollYarn','#exploreTogether','[data-team-focus=both]','[data-team-focus=pip]','[data-team-focus=mochi]','#viewRight','#focus']))
  rec(tag+' Play has no page overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1'))
- p.screenshot(path=str(OUT/f'{engine}-{w}x{h}-together.png'));preserve(p,tag,seed);rec(tag+' no console or asset failures',not errors,errors);c.close()
+ box=p.locator('#garden').bounding_box();points=p.evaluate('()=>KittyIsometric.snapshot().simulation.cats.map(c=>KittyIsometric.screen(c.x,c.y,c.z))')
+ rec(tag+' Both framing keeps both kitty feet inside the garden',all(box['x']+6<=q['x']<=box['x']+box['width']-6 and box['y']+30<=q['y']<=box['y']+box['height']-3 for q in points))
+ p.locator('#pause').click();p.clock.run_for(100);p.screenshot(path=str(OUT/f'{engine}-{w}x{h}-together.png'));preserve(p,tag,seed);rec(tag+' no console or asset failures',not errors,errors);c.close()
 
 ENGINES=os.environ.get('KITTY_FRIEND_ENGINES','chromium,webkit').split(',');SCENARIOS=set(os.environ.get('KITTY_FRIEND_SCENARIOS','core,protection,layout').split(','))
 with sync_playwright() as pw:
