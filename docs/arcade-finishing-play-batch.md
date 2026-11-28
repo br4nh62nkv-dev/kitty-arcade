@@ -1,6 +1,6 @@
 # Bakery, Car Wash and Pong review
 
-Three independent projects start from published main `cb753416`, combined in `codex/arcade-finishing-play-batch` for one review PR. The approved [Search, Memory and Balloon making release](picture-play-production-release-2026-11-28.md) is already live. This finishing-play batch requires its own review and has not been deployed.
+Three independent projects start from published main `cb753416`, combined in `codex/arcade-finishing-play-batch` for one review PR. The approved [Search, Memory and Balloon making release](picture-play-production-release-2026-11-28.md) is already live. PR #32 is approved for publication following user review. Release preparation changes only the site marker and status documentation; the production record will identify the merged source and live verification.
 
 ## What to try
 
