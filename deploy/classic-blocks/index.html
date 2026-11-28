@@ -8,21 +8,23 @@
 <title>Kitty Blocks | Kitty Arcade</title>
 <link rel="stylesheet" href="../classic/classic.css">
 <link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="../classic/cabinet.css">
 </head>
-<body>
+<body class="classic-refresh">
 <div class="app">
-<nav><a class="ka-home back" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<nav><a class="ka-home back" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button><button type="button" id="blocksBook" class="cabinet-book-button">Puzzles</button></nav>
 <h1>Kitty Blocks</h1>
 <div class="hud"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span id="info"></span><button type="button" class="pausebtn" id="pause">Pause</button></div>
 <div class="stage"><canvas id="game" aria-label="Kitty Blocks game board"></canvas><div class="overlay" id="overlay"></div></div>
 <div class="pad touchonly" data-nosfx><button type="button" data-k="ArrowLeft" aria-label="Move left">&larr;</button><button type="button" data-k="ArrowUp" aria-label="Rotate">Turn</button><button type="button" data-k="ArrowRight" aria-label="Move right">&rarr;</button><button type="button" data-k="ArrowDown" aria-label="Soft drop">&darr;</button><button type="button" data-k=" " aria-label="Hard drop">Drop</button><button type="button" data-k="c" aria-label="Hold piece">Hold</button></div>
 <p class="hint">Swipe left/right to move, tap to turn, swipe down to drop. Keys: arrows, Up to turn, Space to drop, P to pause.</p>
 </div>
+<dialog id="blockPuzzles" class="cabinet-dialog" aria-labelledby="blockPuzzleTitle"><h2 id="blockPuzzleTitle">Little row puzzles</h2><p id="blockPuzzleHint" role="status"></p><div id="blockPuzzleGrid" class="cabinet-grid" role="group" aria-label="Choose a row puzzle"></div><footer><button type="button" id="blockPuzzleClose">Back</button><button type="button" id="blockPuzzlePlay" class="primary">Play this puzzle</button></footer></dialog>
 <script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
 <script src="../assets/kitty-ui.js"></script>
 <script src="../assets/stickers.js"></script>
 <script src="../classic/classic.js"></script>
-<script src="game.js"></script>
+<script src="../classic/library.js"></script><script src="../classic/cabinet-art.js"></script><script src="puzzles.js"></script><script src="puzzle-ui.js"></script><script src="game.js"></script>
 </body>
 </html>
