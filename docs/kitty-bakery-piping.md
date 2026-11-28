@@ -10,7 +10,7 @@ Icing is clipped to each original treat surface, beneath existing toppings. Colo
 
 Four slots hold independent copies, including icing. This never archives, replaces or removes a baked treat. Opening the box writes nothing. Its separate record protects malformed/future/nested-unknown data and changed other-tab bytes, while session packing stays usable. Full storage preserves earlier bytes. A shared `bakery-artist` sticker rewards actually sharing a packed box. No new sticker ID, dependency, image file or external runtime request is added.
 
-The original primary record stays version 1 with the same 30,000-character limit; designs without icing keep their original fields. Unsupported icing is protected as newer data. The maximum generated collection of four treats, each with sixty toppings and eight full ribbons, uses 23,038 characters in the model check. The gift box has its own 40,000-character cap. See [saved-data contracts](saved-data.md).
+The original primary record stays version 1 with the same 30,000-character limit; designs without icing keep their original fields. Unsupported icing is protected as newer data. The maximum generated collection of four treats, each with sixty toppings and eight full ribbons, uses 23,038 characters in the model check. The writer also refuses an over-budget primary save, preserving an earlier valid near-limit record while edits remain playable for the visit. The gift box has its own 40,000-character cap. See [saved-data contracts](saved-data.md).
 
 ## Review
 

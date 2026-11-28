@@ -10,7 +10,7 @@
   let cursor={x:300,y:225};window.__kaSkipPauseKey=true;
   function save(){
     clearTimeout(saveTimer);saveTimer=0;if(!dirty||loaded.status==='future')return;
-    try{localStorage.setItem(KEY,JSON.stringify(game.save()));dirty=false;blocked=false;$('saveNote').textContent='Your little creations are saved here.';}
+    try{const value=JSON.stringify(game.save());if(value.length>30000)throw Error('Save is too large');localStorage.setItem(KEY,value);dirty=false;blocked=false;$('saveNote').textContent='Your little creations are saved here.';}
     catch(e){blocked=true;$('saveNote').textContent='Keep baking. Saving is unavailable here.';}
   }
   function queueSave(){dirty=true;clearTimeout(saveTimer);saveTimer=setTimeout(save,220);}
