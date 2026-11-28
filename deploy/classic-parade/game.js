@@ -1,5 +1,6 @@
 (function(){
 var W=360,H=480,COLS=15,ROWS=18,T=24,A,diff='easy';
+var partyGame=null,partyChoice='three',selectedTheme='garden',partyRecord=false,lastClassic='easy';
 var body,dir,queued,fish,alive,justGrew,colors,fromBody,moveT,face,fx,decor,acc;
 var DIRS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],a:[-1,0],d:[1,0],w:[0,-1],s:[0,1],A:[-1,0],D:[1,0],W:[0,-1],S:[0,1]};
 var COATS=[
@@ -43,6 +44,7 @@ function makeDecor(){
 }
 
 function reset(d){
+  if((d==='little'||d==='practice')&&window.ParadeParty){diff=d;partyGame=new ParadeParty.Game(partyChoice,d==='practice');partyRecord=false;fx=[];if(!decor)makeDecor();syncParty();return;}partyGame=null;
   diff=d||'easy';
   var sx=3,sy=Math.floor(ROWS/2);
   body=[{x:sx,y:sy}];
@@ -55,6 +57,7 @@ function reset(d){
 }
 
 function setDir(vec){
+  if(partyGame){partyGame.turn(vec);return;}
   if(!vec||(!vec[0]&&!vec[1]))return;
   var cur=queued||dir;
   if(body.length>1&&reverse(vec,cur))return;
@@ -109,6 +112,7 @@ function step(instant){
 }
 
 function update(dt){
+  if(partyGame){for(var key in DIRS)if(A.keys[key])partyGame.turn(DIRS[key]);partyGame.advance(dt);updateFx(dt);syncParty();for(const event of partyGame.drain()){if(event==='fish'){const b=ParadeActivities.best(diff);partyRecord=b.add(partyGame.score)||partyRecord;A.sfx('good');addFx(body[0].x*T+T/2,body[0].y*T+T/2);if(partyGame.score>=10&&window.KittyStickers)KittyStickers.award('parade-ten');}else if(event==='won'){ParadeActivities.progress().add(partyGame.id);A.over('Your little parade is ready!');}}return;}
   if(!alive){updateFx(dt);return;}
   var k=A.keys||{},key;
   for(key in DIRS)if(k[key])setDir(DIRS[key]);
@@ -121,12 +125,12 @@ function update(dt){
 function lerpCell(a,b,t){
   if(!a)a=b;
   var dx=b.x-a.x,dy=b.y-a.y;
-  if(diff==='easy'){
+  if(diff==='easy'||partyGame){
     if(dx>COLS/2)dx-=COLS;if(dx<-COLS/2)dx+=COLS;
     if(dy>ROWS/2)dy-=ROWS;if(dy<-ROWS/2)dy+=ROWS;
   }
   var x=a.x+dx*t,y=a.y+dy*t;
-  if(diff==='easy'){x=wrapf(x,COLS);y=wrapf(y,ROWS);}
+  if(diff==='easy'||partyGame){x=wrapf(x,COLS);y=wrapf(y,ROWS);}
   return {x:x*T+T/2,y:y*T+T/2};
 }
 
@@ -224,7 +228,7 @@ function drawFish(c,x,y,t){
 
 function drawKitty(c,x,y,r,coat,opt){
   opt=opt||{};
-  var t=A&&A.t||0;
+  var t=(partyGame||selectedTheme==='party')&&window.ParadePartyArt&&ParadePartyArt.reduced()?0:A&&A.t||0;
   var bob=Math.sin(t*7+(opt.phase||0))* (opt.mama?1.2:1.6);
   var facing=(opt.face&&opt.face[0]<0)?-1:1;
   var dark=coat.dark||'#5a3a24';
@@ -296,12 +300,12 @@ function drawKitty(c,x,y,r,coat,opt){
 
 function draw(c){
   var t=A&&A.t||0, i,p,coat,r,faceVec,from,to;
-  drawYard(c);
-  drawFence(c);
+  if(selectedTheme==='party'&&window.ParadePartyArt){ParadePartyArt.background(c);ParadePartyArt.frame(c,partyGame?(partyGame.practice?'Untangled practice':'A little parade of friends'):diff==='easy'?'Easy · Edges wrap':'Normal · Mind the fence',diff==='easy'||!!partyGame);}else{drawYard(c);drawFence(c);}
   if(fish){
     var f={x:fish.x*T+T/2,y:fish.y*T+T/2};
     drawFish(c,f.x,f.y,t);
   }
+  if(selectedTheme==='party'&&window.ParadePartyArt)ParadePartyArt.trail(c,body.map((b,i)=>lerpCell(fromBody&&fromBody[i]||b,b,moveT)));
   for(i=body.length-1;i>=0;i--){
     from=fromBody&&fromBody[i];
     to=body[i];
@@ -313,15 +317,16 @@ function draw(c){
     else{
       var nxt=body[i-1], cur=body[i];
       faceVec=[Math.sign(nxt.x-cur.x)|| (face?face[0]:1), Math.sign(nxt.y-cur.y)];
-      if(diff==='easy'){
+      if(diff==='easy'||partyGame){
         var dx=nxt.x-cur.x;if(dx>COLS/2)dx-=COLS;if(dx<-COLS/2)dx+=COLS;
         var dy=nxt.y-cur.y;if(dy>ROWS/2)dy-=ROWS;if(dy<-ROWS/2)dy+=ROWS;
         faceVec=[Math.sign(dx)||1,Math.sign(dy)];
       }
     }
+    if(selectedTheme==='party'&&window.ParadePartyArt)ParadePartyArt.halo(c,p.x,p.y,r,i===0);
     drawKitty(c,p.x,p.y,r,coat,{mama:i===0,face:faceVec,phase:i});
   }
-  fx.forEach(function(p){
+  if(!window.ParadePartyArt||!ParadePartyArt.reduced())fx.forEach(function(p){
     c.globalAlpha=clamp(p.t/p.life,0,1);
     c.fillStyle=p.col;
     c.beginPath();c.moveTo(p.x,p.y-p.s);c.lineTo(p.x+p.s*0.35,p.y);c.lineTo(p.x,p.y+p.s);c.lineTo(p.x-p.s*0.35,p.y);c.closePath();c.fill();
@@ -329,12 +334,13 @@ function draw(c){
   });
 }
 
+function syncParty(){body=partyGame.body;dir=partyGame.dir;queued=partyGame.queued;fish=partyGame.fish;alive=true;fromBody=partyGame.from;moveT=partyGame.blend;face=dir;colors=body.map((_,i)=>COATS[i%COATS.length]);if(A&&A.score!==partyGame.score){A.score=partyGame.score;A.hud();}}
 A=new Arcade({
-  id:'parade',title:'Kitten Parade',w:W,h:H,legacyOpt:'normal',
+  id:'parade',title:'Kitten Parade',w:W,h:H,maxPixels:2000000,legacyOpt:'normal',
   options:[{label:'Easy',value:'easy'},{label:'Normal',value:'normal'}],
   help:'Steer the mama cat around the yard and eat the fish. Each fish adds a kitten to the parade. On Easy the parade is slower and can walk through one side and come out the other. On Normal the fence stops you. Bumping your own kittens ends the round. Your best is the longest parade.',
   reset:reset,update:update,draw:draw,
-  info:function(){return (diff==='easy'?'Easy':'Normal')+' · Kittens <b>'+kittens()+'</b>';},
+  info:function(){if(partyGame)return partyGame.practice?'Practice <button type="button" id="finishParade">Finish</button>':'Friends '+partyGame.score+'/'+partyGame.goal;return (diff==='easy'?'Easy':'Normal')+' · Kittens <b>'+kittens()+'</b>';},
   key:function(k){if(DIRS[k])setDir(DIRS[k]);},
   onOver:function(info){
     if(window.KittyStickers){
@@ -343,6 +349,14 @@ A=new Arcade({
     }
   }
 });
+
+if(window.ParadeActivities){
+ const legacyBest=A.best,legacyOver=A.over,legacyMenu=A.startScreen;
+ A.best=function(){return A.opt==='little'||A.opt==='practice'?ParadeActivities.best(A.opt).value:legacyBest();};
+ A.over=function(msg){if(!partyGame)return legacyOver(msg);if(A.state!=='play')return;ParadeActivities.best(diff).add(A.score);if(window.KittyStickers&&A.score>0){KittyStickers.award('parade-first');if(partyRecord)KittyStickers.award('parade-best');}const buttons=[{label:'Play Again',fn:()=>{A.start();A.canvas.focus({preventScroll:true});}},{label:'Menu',fn:()=>A.startScreen()}];if(!partyGame.practice&&partyGame.phase==='won'){const i=ParadeParty.GOALS.findIndex(g=>g.id===partyChoice),next=ParadeParty.GOALS[(i+1)%ParadeParty.GOALS.length];buttons.push({label:'Next little parade',fn:()=>{partyChoice=next.id;A.opt='little';A.start();A.canvas.focus({preventScroll:true});}});}ClassicActivities.finish(A,msg,buttons);};
+ A.startScreen=function(){if(A.opt==='little'||A.opt==='practice'){A.opt=lastClassic;partyGame=null;A.score=0;reset(lastClassic);}legacyMenu();};
+ ParadeActivities.install({A,apply:theme=>{selectedTheme=theme;},start:(mode,id)=>{if(A.opt==='easy'||A.opt==='normal')lastClassic=A.opt;partyChoice=id;A.opt=mode;A.start();},preview:(cv,theme)=>{const c=cv.getContext('2d');c.scale(.5,.5);if(theme==='party')ParadePartyArt.background(c);else drawYard(c);for(let i=2;i>=0;i--)drawKitty(c,104+i*65,145+i*16,i?21:26,COATS[i],{mama:!i,face:[1,0],phase:i});},state:()=>({mode:diff,state:A.state,score:A.score,theme:selectedTheme,...(partyGame?partyGame.snapshot():{body:body.map(p=>({...p})),head:{...body[0]},fish:{...fish},dir:dir.slice(),alive})})});
+}
 
 var s0=null;
 A.canvas.addEventListener('pointerdown',function(e){
@@ -362,6 +376,7 @@ A.canvas.addEventListener('pointermove',function(e){
   A.canvas.addEventListener(ev,function(){s0=null;});
 });
 
+window.addEventListener('blur',()=>{s0=null;});document.addEventListener('visibilitychange',()=>{if(document.hidden){s0=null;A.keys={};}});
 window.__kittyParade={
   start:function(opt){A.opt=opt||'easy';A.start();},
   state:function(){return {state:A.state,score:A.score,len:body.length,kittens:kittens(),dir:dir.slice(),head:body[0],fish:fish&&{x:fish.x,y:fish.y},diff:diff,alive:alive};},

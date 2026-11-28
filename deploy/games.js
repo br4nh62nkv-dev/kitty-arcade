@@ -21,8 +21,8 @@ var GAMES=[
   {id:'pong',name:'Paw Pong',url:'classic-pong/index.html',cover:'assets/covers/pong.webp',category:'classic',tag:'Classic',alt:'Paw Pong'},
   {id:'blocks',name:'Kitty Blocks',url:'classic-blocks/index.html',cover:'assets/covers/blocks.webp',category:'classic',tag:'Classic',alt:'Kitty Blocks',description:'Stack kitty blocks or solve a little row puzzle'},
   {id:'invaders',name:'Kitty Invaders',url:'classic-invaders/index.html',cover:'assets/covers/invaders.webp',category:'classic',tag:'Classic',alt:'Kitty Invaders',description:'Defend the kitchen. Choose your next little helper'},
-  {id:'mazecat',name:'Maze Cat',url:'classic-maze/index.html',cover:'assets/covers/maze-cat.webp',category:'classic',tag:'Classic',alt:'Maze Cat'},
-  {id:'parade',name:'Kitten Parade',url:'classic-parade/index.html',cover:'assets/covers/parade-310b7fa9.webp',category:'classic',tag:'Classic',alt:'Kitten Parade'}
+  {id:'mazecat',name:'Maze Cat',url:'classic-maze/index.html',cover:'assets/covers/maze-cat.webp',category:'classic',tag:'Classic',alt:'Maze Cat',description:'Try a little maze or the classic chase'},
+  {id:'parade',name:'Kitten Parade',url:'classic-parade/index.html',cover:'assets/covers/parade-310b7fa9.webp',category:'classic',tag:'Classic',alt:'Kitten Parade',description:'Gather little friends. Try a Starlight party'}
 ];
 GAMES.forEach(function(g){
   g.href=g.url;

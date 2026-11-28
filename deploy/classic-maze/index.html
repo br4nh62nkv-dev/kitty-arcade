@@ -8,21 +8,29 @@
 <title>Maze Cat | Kitty Arcade</title>
 <link rel="stylesheet" href="../classic/classic.css">
 <link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="../classic/cabinet.css">
+<link rel="stylesheet" href="../classic/activities.css">
 </head>
-<body>
+<body class="classic-refresh">
 <div class="app">
-<nav><a class="ka-home back" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button></nav>
+<nav><a class="ka-home back" href="../index.html">&larr; Kitty Arcade</a><button type="button" data-sfx-toggle></button><button type="button" class="cabinet-book-button" id="mazePracticeOpen">Practice</button></nav>
 <h1>Maze Cat</h1>
 <div class="hud"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span id="info"></span><button type="button" class="pausebtn" id="pause">Pause</button></div>
 <div class="stage"><canvas id="game" aria-label="Maze Cat game board"></canvas><div class="overlay" id="overlay"></div></div>
-<div class="pad touchonly" data-nosfx><button type="button" data-k="ArrowLeft" aria-label="Left">&larr;</button><button type="button" data-k="ArrowUp" aria-label="Up">&uarr;</button><button type="button" data-k="ArrowDown" aria-label="Down">&darr;</button><button type="button" data-k="ArrowRight" aria-label="Right">&rarr;</button></div>
+<div class="pad touchonly companion-pad" data-nosfx><button type="button" data-k="ArrowLeft" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6 M11 6 5 12l6 6"/></svg></button><button type="button" data-k="ArrowUp" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6 M6 11l6-6 6 6"/></svg></button><button type="button" data-k="ArrowDown" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13 M6 13l6 6 6-6"/></svg></button><button type="button" data-k="ArrowRight" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13 M13 6l6 6-6 6"/></svg></button></div>
 <p class="hint">Swipe on the board or use the arrows. Eat a fish to chase the dogs. P to pause.</p>
 </div>
+<dialog id="mazeLessons" class="cabinet-dialog activity-dialog" aria-labelledby="mazeLessonsTitle"><h2 id="mazeLessonsTitle">Little maze adventures</h2><p id="mazeLessonNote" class="activity-note" role="status"></p><div id="mazeLessonGrid" class="cabinet-grid activity-lessons" role="group" aria-label="Choose a practice maze"></div><footer><button type="button" id="mazeLessonBack">Back</button><button type="button" class="primary" id="mazeLessonPlay">Play this maze</button></footer></dialog>
 <script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
 <script src="../assets/kitty-ui.js"></script>
 <script src="../assets/stickers.js"></script>
 <script src="../classic/classic.js"></script>
+<script src="../classic/library.js"></script>
+<script src="../classic/activities.js"></script>
+<script src="lessons.js"></script>
+<script src="lesson-art.js"></script>
+<script src="lesson-ui.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
