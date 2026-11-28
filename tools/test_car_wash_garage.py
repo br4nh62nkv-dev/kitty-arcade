@@ -25,12 +25,12 @@ def run(browser,engine,w,h,quota=False):
  before=snap(p);rec(tag+' original partial wash loads without rewriting',p.evaluate('(k)=>localStorage.getItem(k)',KEY)==RAW and before['progress']>0)
  rec(tag+' original choices plus pictured garage fit',all(fit(p,s,w,h) for s in ['[data-vehicle=sports]','[data-vehicle=truck]','[data-vehicle=van]','#garage']))
  rec(tag+' vehicle choices show their actual completed designs',p.locator('[data-vehicle] canvas').count()==3)
- open_garage(p);rec(tag+' all three saved cars have explicit viewing and washing choices',p.locator('[data-view-car]').count()==3 and p.locator('[data-wash-car]').count()==3)
+ open_garage(p);rec(tag+' all three saved cars have explicit viewing and washing choices',p.locator('[data-view-car]').count()==3 and p.locator('[data-wash-car]').count()==3 and p.locator('[data-view-car]').evaluate_all('es=>new Set(es.map(e=>e.getAttribute("aria-label"))).size===3'))
  rec(tag+' every garage choice is comfortably reachable',all(fit(p,'[data-view-car="'+d['vehicle']+'"]',w,h) and fit(p,'[data-wash-car="'+d['vehicle']+'"]',w,h) for d in GARAGE))
  p.screenshot(path=str(OUT/f'{engine}-{w}x{h}-shelf.png'));images=p.locator('#garageGrid canvas').evaluate_all('es=>es.map(c=>c.toDataURL())');rec(tag+' saved designs have distinct actual pictures',len(set(images))==3)
  for d in GARAGE:
   p.locator('[data-view-car="'+d['vehicle']+'"]').click();rec(tag+' viewed '+d['vehicle']+' keeps the exact stored design',p.evaluate('KittyCarWash.garageView().selected')==d);p.locator('#garageBack').click()
- p.locator('#closeGarage').click();after=snap(p);rec(tag+' visiting never changes the active mask, style or saved bytes',all(after[k]==before[k] for k in ['marks','foamMarks','paintMarks','paint','wheels','decal','stage','garage']) and p.evaluate('(k)=>localStorage.getItem(k)',KEY)==RAW)
+ p.locator('#closeGarage').click();p.wait_for_function('["garage","garageSmall","garageResult"].includes(document.activeElement.id)');rec(tag+' Back restores focus to a visible garage control',p.evaluate('document.activeElement.getClientRects().length>0'));open_garage(p);p.keyboard.press('Escape');p.wait_for_function('!document.querySelector("#garageDialog").open&&document.activeElement.id==="resume"');rec(tag+' Escape leaves a focused deliberate Resume',snap(p)['paused']);p.locator('#resume').click();after=snap(p);rec(tag+' visiting never changes the active mask, style or saved bytes',all(after[k]==before[k] for k in ['marks','foamMarks','paintMarks','paint','wheels','decal','stage','garage']) and p.evaluate('(k)=>localStorage.getItem(k)',KEY)==RAW)
  open_garage(p);p.locator('[data-view-car=truck]').click();p.screenshot(path=str(OUT/f'{engine}-{w}x{h}-finished.png'))
  if w==390:
   with p.expect_download() as event:p.locator('#garagePicture').click()
