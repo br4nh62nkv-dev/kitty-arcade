@@ -1,0 +1,2667 @@
+[
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip Ideas is physically tappable in the original editor",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip all five pictured ideas are open",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip Escape returns focus to Ideas",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout a child can aim the piece with native arrow controls without Hint",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout a placed mission piece can be moved without changing its fixed deck",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout moving the piece back confirms the correct building buddy",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout replay is real and retains exact progress/sticker bytes",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip lookout Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bridge Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce the kitty really enters its bounded bounce",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce hiding the page freezes the active toy ride without a jump",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce showing the page requires deliberate Resume",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip bounce Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip slide Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip parade Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip reload retains all completed cards and the everyday garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip reload primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip reload original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip reload no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 390x844 pip no console errors or missing assets",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi Ideas is physically tappable in the original editor",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi all five pictured ideas are open",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi Escape returns focus to Ideas",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout a child can aim the piece with native arrow controls without Hint",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout a placed mission piece can be moved without changing its fixed deck",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout moving the piece back confirms the correct building buddy",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout replay is real and retains exact progress/sticker bytes",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi lookout Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bridge Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce the kitty really enters its bounded bounce",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce hiding the page freezes the active toy ride without a jump",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce showing the page requires deliberate Resume",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi bounce Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi slide Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi parade Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi reload retains all completed cards and the everyday garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi reload primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi reload original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi reload no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 1440x900 mochi no console errors or missing assets",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout original Ideas launcher is genuinely tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout decorative pictures allow vertical chooser gestures",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout native finger swipe over a picture scrolls without selecting a card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout chooser close stays tappable after scrolling",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout Build fits with no page overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout all essential Build actions are real 44px hit targets",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout Pause stays out of the editing view",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout preview Place and Cancel are real visible hit targets",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout Play fits without scrolling or exposed editing controls",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout play camera, Pause, return and Free build remain tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout original editor controls return in view",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium 320x568 layout no console or asset errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium future-book missions remain playable with protected or unavailable data",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium future-book returns the exact free garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium future-book primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium future-book original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium future-book no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium future-book protected mission book stays byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium future-book no browser errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium Reset restores only the idea starter",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium unfinished free preview and unsaved edits survive a whole mission visit",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium mission editing and Reset never overwrite recovery bytes",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium original Undo history survives the separate mission editor",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "chromium draft/history flow has no errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip Ideas is physically tappable in the original editor",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip all five pictured ideas are open",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip Escape returns focus to Ideas",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout a child can aim the piece with native arrow controls without Hint",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout a placed mission piece can be moved without changing its fixed deck",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout moving the piece back confirms the correct building buddy",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout replay is real and retains exact progress/sticker bytes",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip lookout Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bridge Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce the kitty really enters its bounded bounce",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce hiding the page freezes the active toy ride without a jump",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce showing the page requires deliberate Resume",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip bounce Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip slide Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip parade Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip reload retains all completed cards and the everyday garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip reload primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip reload original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip reload no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 390x844 pip no console errors or missing assets",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi Ideas is physically tappable in the original editor",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi all five pictured ideas are open",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi Escape returns focus to Ideas",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout a child can aim the piece with native arrow controls without Hint",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout a placed mission piece can be moved without changing its fixed deck",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout moving the piece back confirms the correct building buddy",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout replay is real and retains exact progress/sticker bytes",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi lookout Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bridge Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce the kitty really enters its bounded bounce",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce hiding the page freezes the active toy ride without a jump",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce showing the page requires deliberate Resume",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi bounce Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi slide Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade opens its independent unfinished construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade everyday saving and album remain unavailable inside the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade clicking Try alone cannot complete or record an unfinished goal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade Hint only previews a real piece with its orientation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade Place, Turn and Cancel are physically tappable before interaction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade native Place creates a solvable route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade camera rotation never edits construction",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade Try and Free build remain physically tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade actual simulation begins without claiming success",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade edit controls stay hidden during the adventure",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade camera label and accessible name identify the chosen kitty",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade Pause freezes the real kitty and route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade real goal actions and home arrival complete the idea",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade only actual completion marks its card",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade Helpful Builder is idempotent and uses the shared book",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi parade Free build returns the exact original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi reload retains all completed cards and the everyday garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi reload primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi reload original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi reload no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 1440x900 mochi no console errors or missing assets",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout original Ideas launcher is genuinely tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout decorative pictures allow vertical chooser gestures",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout chooser close stays tappable after scrolling",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout Build fits with no page overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout all essential Build actions are real 44px hit targets",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout Pause stays out of the editing view",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout preview Place and Cancel are real visible hit targets",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout Play fits without scrolling or exposed editing controls",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout play camera, Pause, return and Free build remain tappable",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout original editor controls return in view",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit 320x568 layout no console or asset errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit future-book missions remain playable with protected or unavailable data",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit future-book returns the exact free garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit future-book primary, four backups, album, original Builder, favorites, mute and artwork stay byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit future-book original sticker timestamps remain unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit future-book no construction recovery or unrelated key is created",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit future-book protected mission book stays byte-exact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit future-book no browser errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "live release marker matches the approved missions update",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "live homepage retains the Builder launch",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native homepage launch opens the original editable garden",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "native sound control preserves the shared muted preference",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit Reset restores only the idea starter",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit unfinished free preview and unsaved edits survive a whole mission visit",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit mission editing and Reset never overwrite recovery bytes",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit original Undo history survives the separate mission editor",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "webkit draft/history flow has no errors",
+    "ok": true,
+    "detail": []
+  }
+]

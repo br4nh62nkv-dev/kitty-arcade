@@ -1,0 +1,21 @@
+{
+  "pull_request": 36,
+  "owner_approval": "Looks good, please publish.",
+  "reviewed_head": "8adb3f70758e2767fe5212cb8717d923c0dfba69",
+  "release_head": "5d692389a0874e57b998367e5f6b1ef6f6356318",
+  "merged_source": "323d5dfb3015409c1835264fa74d593c16de3b1d",
+  "deploy_tree": "287348bcd7d46a673bd314dd1f28090e49669474",
+  "version": "2026-11-29-builder-missions",
+  "deployment": "5062308f-5530-4e94-a672-342cbb7d55df",
+  "success_utc": "2026-11-29T14:55:14.70634Z",
+  "live_url": "https://playkittyarcade.com/kitty-builder-isometric/",
+  "immutable_url": "https://5062308f.kitty-arcade.pages.dev",
+  "public_files_verified": 283,
+  "unique_asset_hashes": 282,
+  "new_uploads": 7,
+  "live_browser_checks_passed": 533,
+  "actual_five_mission_completions_across_profiles": 20,
+  "rollback_deployment": "92c4b300-4b5d-432e-95b5-b2492f2dcb8c",
+  "rollback_source": "9f2b7598d43b597523b486d827fa0e89b4569853",
+  "physical_device_audio_120Hz_child_playtesting": false
+}

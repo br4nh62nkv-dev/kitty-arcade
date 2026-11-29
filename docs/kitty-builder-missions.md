@@ -51,4 +51,4 @@ Native tests cover all five builds and real home returns with Pip and Mochi, man
 
 Runtime: `c3173a2`; deploy tree: `bbc78cc87ab0d98ccd345de706fd3eed707517b4`. Models remained byte-exact through the final hit-target and camera-name corrections. Original model, renderer, companions engine, library files, existing test assertions, artwork files, homepage registry and Racing worker remain unchanged. Physical iPhone/iPad Safari, audible sound, real 120Hz hardware and child playtesting remain necessary.
 
-The preceding companions phase is live in PR #35. This missions phase is **not merged or deployed** and requires its own review and future publication approval.
+The preceding companions phase is live in PR #35. This missions phase is **merged and live** following owner approval of PR #36. See the [production record](builder-missions-production-release-2026-11-29.md).
