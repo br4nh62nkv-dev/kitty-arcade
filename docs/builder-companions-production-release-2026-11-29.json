@@ -1,0 +1,18 @@
+{
+  "pull_request": 35,
+  "reviewed_head": "e68e2dad9bfdc2f36a7e97be43fe1c4fd207fb4a",
+  "release_head": "219a36e4d4f755d63b43ab0111eabfe4180f0872",
+  "merged_source": "9f2b7598d43b597523b486d827fa0e89b4569853",
+  "version": "2026-11-29-builder-companions",
+  "deployment": "92c4b300-4b5d-432e-95b5-b2492f2dcb8c",
+  "success_utc": "2026-11-29T03:56:45.568733Z",
+  "live_url": "https://playkittyarcade.com/kitty-builder-isometric/",
+  "immutable_url": "https://92c4b300.kitty-arcade.pages.dev",
+  "public_files_verified": 281,
+  "unique_asset_hashes": 280,
+  "new_asset_uploads": 6,
+  "release_model_suites": 27,
+  "live_browser_checks": 188,
+  "rollback_deployment": "75435c9b-dd38-457e-84c7-f371f6aad67b",
+  "rollback_source": "ae124c38ccb770753a9b0517aad57e123a0ac28c"
+}
