@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-29 — Builder building missions (feature branch; not merged or deployed)
+
+- Added five optional pictured building ideas, Pip/Mochi selection, small inventories, editable previews, hints and reset. Genuine ramps, bridge traversal, bounces, slides and safe home arrivals determine completion.
+- Kept the original Free Build editor, history, unfinished preview, gardens, recovery, backups and album independent. Completed cards use one separate guarded namespace; Helpful Builder extends the shared sticker catalog with an idempotent real-play award.
+- Passed 28 model/rally suites, 831 new browser checks, 4,315 existing browser checks and 40 original-art comparisons. Screenshots, a real-time demo and limitations are in [the building missions guide](docs/kitty-builder-missions.md).
+
 ## 2026-11-29 — Builder companions production release
 
 - Owner approved publication of PR #35. Published `2026-11-29-builder-companions` from merged main `9f2b759`. All 281 public files and 188 live browser checks passed; see the [production record](docs/builder-companions-production-release-2026-11-29.md).

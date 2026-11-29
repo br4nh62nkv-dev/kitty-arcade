@@ -32,6 +32,8 @@ No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are repla
 6. Balloon making, Bakery piping/gift boxes, the pictured Car Wash garage and Pong Practice are live.
 7. Yarn pictures, Blocks puzzles and Invaders Voyage are live. Kitten Parade party/practice and Classic Maze Cat lessons are live (PR #34). Builder’s second-kitty/shared-yarn phase is merged and live as PR #35, `2026-11-29-builder-companions`; see the [production record](builder-companions-production-release-2026-11-29.md).
 
+Builder’s pictured-missions phase is ready for review on `codex/kitty-builder-missions` from released main `9f2b759`: five optional pictured build-and-try ideas, gentle hints, real kitty-goal checks and an independent mission workspace. See the [review guide](kitty-builder-missions.md). It requires separate review and publication approval.
+
 ## Per-game approved recommendations
 
 The following records retain the full audit scope. Items are queued unless explicitly described above as implemented in a review branch. Each project must include real pointer/keyboard checks, phone/tablet/desktop review, persistence round trips and relevant maintained suites. Real iPhone/iPad Safari and child playtesting remain additional release checks.
