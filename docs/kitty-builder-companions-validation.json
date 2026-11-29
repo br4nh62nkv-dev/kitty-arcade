@@ -1,0 +1,3186 @@
+{
+  "generated_utc": "2026-11-29T01:22:24.278491+00:00",
+  "branch": "codex/kitty-builder-companions",
+  "base": "ae124c38ccb770753a9b0517aad57e123a0ac28c",
+  "runtime_commit": "a62c32da625540fd90daa715afa3058ea9e64ba3",
+  "deploy_tree": "b6423e3efeeeb1a3ca7f77794bd0b87f4d224832",
+  "model_suites": [
+    {
+      "suite": "test_bakery_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.09
+    },
+    {
+      "suite": "test_bakery_piping_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.099
+    },
+    {
+      "suite": "test_balloon_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.13
+    },
+    {
+      "suite": "test_balloon_workshop_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.036
+    },
+    {
+      "suite": "test_builder_companions_model.cjs",
+      "exit_code": 0,
+      "seconds": 1.262
+    },
+    {
+      "suite": "test_builder_gardens_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.431
+    },
+    {
+      "suite": "test_builder_iso_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.475
+    },
+    {
+      "suite": "test_builder_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.399
+    },
+    {
+      "suite": "test_car_wash_garage_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.07
+    },
+    {
+      "suite": "test_car_wash_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.174
+    },
+    {
+      "suite": "test_classic_companions_model.cjs",
+      "exit_code": 0,
+      "seconds": 2.046
+    },
+    {
+      "suite": "test_classic_variety_model.cjs",
+      "exit_code": 0,
+      "seconds": 4.097
+    },
+    {
+      "suite": "test_claw_plush_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.556
+    },
+    {
+      "suite": "test_color_studio_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.037
+    },
+    {
+      "suite": "test_feed_care_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.042
+    },
+    {
+      "suite": "test_little_search_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.057
+    },
+    {
+      "suite": "test_maze_garden_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.143
+    },
+    {
+      "suite": "test_memory_decks_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.04
+    },
+    {
+      "suite": "test_pond_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.042
+    },
+    {
+      "suite": "test_pong_practice_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.096
+    },
+    {
+      "suite": "test_pong_rally.cjs",
+      "exit_code": 0,
+      "seconds": 0.061
+    },
+    {
+      "suite": "test_racing_model.cjs",
+      "exit_code": 0,
+      "seconds": 1.187
+    },
+    {
+      "suite": "test_rescue_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.087
+    },
+    {
+      "suite": "test_rescue_trails_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.038
+    },
+    {
+      "suite": "test_tower_landmarks_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.097
+    },
+    {
+      "suite": "test_tower_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.049
+    },
+    {
+      "suite": "test_wardrobe_model.cjs",
+      "exit_code": 0,
+      "seconds": 0.029
+    }
+  ],
+  "focused_companion_model_checks": 21,
+  "solo_art_pixel_comparisons": [
+    {
+      "name": "chromium unchanged solo artwork view 0 simulation -1",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 0 simulation 0",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 0 simulation 240",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 0 simulation 2400",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 0 simulation 8400",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 1 simulation -1",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 1 simulation 0",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 1 simulation 240",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 1 simulation 2400",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 1 simulation 8400",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 2 simulation -1",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 2 simulation 0",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 2 simulation 240",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 2 simulation 2400",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 2 simulation 8400",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 3 simulation -1",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 3 simulation 0",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 3 simulation 240",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 3 simulation 2400",
+      "ok": true
+    },
+    {
+      "name": "chromium unchanged solo artwork view 3 simulation 8400",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 0 simulation -1",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 0 simulation 0",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 0 simulation 240",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 0 simulation 2400",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 0 simulation 8400",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 1 simulation -1",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 1 simulation 0",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 1 simulation 240",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 1 simulation 2400",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 1 simulation 8400",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 2 simulation -1",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 2 simulation 0",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 2 simulation 240",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 2 simulation 2400",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 2 simulation 8400",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 3 simulation -1",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 3 simulation 0",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 3 simulation 240",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 3 simulation 2400",
+      "ok": true
+    },
+    {
+      "name": "webkit unchanged solo artwork view 3 simulation 8400",
+      "ok": true
+    }
+  ],
+  "native_browser_checks": [
+    {
+      "name": "chromium 390x844 together existing solo exploration is still available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together two distinct named kitties join the actual saved garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together original edit controls stay out of play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together native sound toggle uses the shared setting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together mute is restored through the shared control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together exploration pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together exploration paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together both kitties really complete a slide and a bounce",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together group camera reuses scenery instead of rebuilding it every frame",
+      "ok": true,
+      "detail": 99
+    },
+    {
+      "name": "chromium 390x844 together personalities retain different walking paces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together native Space follows mochi without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together native Space follows pip without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together native Space follows both without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together view 0 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together view 1 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together view 2 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together view 3 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together native Enter starts a shared yarn visit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together gathering pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together gathering paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together rolling pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together rolling paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together a counted yarn pass reaches its receiver 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together a counted yarn pass reaches its receiver 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together a counted yarn pass reaches its receiver 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together a counted yarn pass reaches its receiver 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together a counted yarn pass reaches its receiver 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together a counted yarn pass reaches its receiver 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together six actual passes finish one cooperative game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together Roll again starts another real game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together Explore removes only the shared ball",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together simulated hidden event pauses both kitties without a time jump",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together showing the page awaits Resume",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together rotation keeps both cats and the construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together rotated play controls remain on screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together renderer retains the existing 20 MiB fragment budget",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together canvas remains below two million backing pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together Back to building restores the same editable pieces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together reload restores the original design in Build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together reload primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together reload play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 together no browser errors or missing local assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 1440x900 together existing solo exploration is still available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together two distinct named kitties join the actual saved garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together original edit controls stay out of play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together native sound toggle uses the shared setting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together mute is restored through the shared control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together exploration pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together exploration paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together both kitties really complete a slide and a bounce",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together group camera reuses scenery instead of rebuilding it every frame",
+      "ok": true,
+      "detail": 115
+    },
+    {
+      "name": "chromium 1440x900 together personalities retain different walking paces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together native Space follows mochi without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together native Space follows pip without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together native Space follows both without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together view 0 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together view 1 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together view 2 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together view 3 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together native Enter starts a shared yarn visit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together gathering pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together gathering paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together rolling pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together rolling paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together a counted yarn pass reaches its receiver 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together a counted yarn pass reaches its receiver 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together a counted yarn pass reaches its receiver 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together a counted yarn pass reaches its receiver 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together a counted yarn pass reaches its receiver 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together a counted yarn pass reaches its receiver 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together six actual passes finish one cooperative game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together Roll again starts another real game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together Explore removes only the shared ball",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together simulated hidden event pauses both kitties without a time jump",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together showing the page awaits Resume",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together rotation keeps both cats and the construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together rotated play controls remain on screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together renderer retains the existing 20 MiB fragment budget",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together canvas remains below two million backing pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together Back to building restores the same editable pieces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together reload restores the original design in Build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together reload primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together reload play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 together no browser errors or missing local assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium legacy1 two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy1 a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy1 primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy1 play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy1 no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium legacy2 two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy2 a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy2 primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy2 play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy2 no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium legacy3 two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy3 both friends begin ordinary routes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy3 yarn responds after the current edge rather than a distant route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy3 a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy3 primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy3 play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy3 no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium legacy4 two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy4 a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy4 primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy4 play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium legacy4 no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium future two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium future no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium malformed two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium malformed a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium malformed primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium malformed play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium malformed no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium quota two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium quota no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium read two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium read a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium read primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium read play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium read no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium blocked blocked gate keeps the original design safely in Build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium blocked primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium blocked play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium blocked no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium award a real companion bounce awards the existing Bouncy Kitty sticker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award another real bounce retains the original sticker timestamp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award sticker feedback stays inside the garden above the play controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award the sticker is the only changed storage record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium award-quota primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award-quota play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award-quota actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium award-future primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award-future play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award-future actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium award-malformed primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award-malformed play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award-malformed actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium award-read primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award-read play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium award-read actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 320x568 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 320x568 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout compact solo Play starts and moves to the visible return bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout compact yarn hunt retains its original start and return controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 320x568 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 375x667 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 375x667 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout compact solo Play starts and moves to the visible return bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout compact yarn hunt retains its original start and return controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 375x667 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 390x844 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 390x844 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout compact solo Play starts and moves to the visible return bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout compact yarn hunt retains its original start and return controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 390x844 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 430x932 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 430x932 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout compact solo Play starts and moves to the visible return bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout compact yarn hunt retains its original start and return controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 430x932 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 667x375 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 667x375 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 667x375 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 844x390 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 844x390 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 844x390 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 768x1024 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 768x1024 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 768x1024 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 1024x768 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 1024x768 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1024x768 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 1440x900 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "chromium 1440x900 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "chromium 1440x900 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 390x844 together existing solo exploration is still available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together two distinct named kitties join the actual saved garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together original edit controls stay out of play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together native sound toggle uses the shared setting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together mute is restored through the shared control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together exploration pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together exploration paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together both kitties really complete a slide and a bounce",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together group camera reuses scenery instead of rebuilding it every frame",
+      "ok": true,
+      "detail": 99
+    },
+    {
+      "name": "webkit 390x844 together personalities retain different walking paces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together native Space follows mochi without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together native Space follows pip without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together native Space follows both without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together view 0 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together view 1 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together view 2 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together view 3 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together native Enter starts a shared yarn visit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together gathering pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together gathering paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together rolling pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together rolling paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together a counted yarn pass reaches its receiver 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together a counted yarn pass reaches its receiver 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together a counted yarn pass reaches its receiver 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together a counted yarn pass reaches its receiver 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together a counted yarn pass reaches its receiver 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together a counted yarn pass reaches its receiver 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together six actual passes finish one cooperative game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together Roll again starts another real game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together Explore removes only the shared ball",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together simulated hidden event pauses both kitties without a time jump",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together showing the page awaits Resume",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together rotation keeps both cats and the construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together rotated play controls remain on screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together renderer retains the existing 20 MiB fragment budget",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together canvas remains below two million backing pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together Back to building restores the same editable pieces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together reload restores the original design in Build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together reload primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together reload play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 together no browser errors or missing local assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 1440x900 together existing solo exploration is still available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together two distinct named kitties join the actual saved garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together original edit controls stay out of play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together native sound toggle uses the shared setting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together mute is restored through the shared control",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together exploration pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together exploration paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together both kitties really complete a slide and a bounce",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together group camera reuses scenery instead of rebuilding it every frame",
+      "ok": true,
+      "detail": 110
+    },
+    {
+      "name": "webkit 1440x900 together personalities retain different walking paces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together native Space follows mochi without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together native Space follows pip without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together native Space follows both without changing either route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together view 0 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together view 1 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together view 2 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together view 3 leaves both model positions intact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together native Enter starts a shared yarn visit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together gathering pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together gathering paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together rolling pause freezes both walkers and ball exactly",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together rolling paused toy controls cannot restart play",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together a counted yarn pass reaches its receiver 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together a counted yarn pass reaches its receiver 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together a counted yarn pass reaches its receiver 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together a counted yarn pass reaches its receiver 4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together a counted yarn pass reaches its receiver 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together a counted yarn pass reaches its receiver 6",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together six actual passes finish one cooperative game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together Roll again starts another real game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together Explore removes only the shared ball",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together simulated hidden event pauses both kitties without a time jump",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together showing the page awaits Resume",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together rotation keeps both cats and the construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together rotated play controls remain on screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together renderer retains the existing 20 MiB fragment budget",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together canvas remains below two million backing pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together Back to building restores the same editable pieces",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together reload restores the original design in Build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together reload primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together reload play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 together no browser errors or missing local assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit legacy1 two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy1 a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy1 primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy1 play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy1 no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit legacy2 two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy2 a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy2 primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy2 play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy2 no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit legacy3 two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy3 both friends begin ordinary routes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy3 yarn responds after the current edge rather than a distant route",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy3 a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy3 primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy3 play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy3 no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit legacy4 two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy4 a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy4 primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy4 play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit legacy4 no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit future two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit future no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit malformed two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit malformed a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit malformed primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit malformed play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit malformed no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit quota two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit quota no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit read two-kitty play works with protected or unavailable saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit read a real shared yarn game stays available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit read primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit read play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit read no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit blocked blocked gate keeps the original design safely in Build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit blocked primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit blocked play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit blocked no browser errors or missing assets",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit award a real companion bounce awards the existing Bouncy Kitty sticker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award another real bounce retains the original sticker timestamp",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award sticker feedback stays inside the garden above the play controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award the sticker is the only changed storage record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit award-quota primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award-quota play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award-quota actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit award-future primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award-future play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award-future actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit award-malformed primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award-malformed play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award-malformed actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit award-read primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award-read play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit award-read actual bouncing remains playable without errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 320x568 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 320x568 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout compact solo Play starts and moves to the visible return bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout compact yarn hunt retains its original start and return controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 320x568 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 375x667 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 375x667 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout compact solo Play starts and moves to the visible return bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout compact yarn hunt retains its original start and return controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 375x667 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 390x844 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 390x844 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout compact solo Play starts and moves to the visible return bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout compact yarn hunt retains its original start and return controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 390x844 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 430x932 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 430x932 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout compact solo Play starts and moves to the visible return bar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout compact yarn hunt retains its original start and return controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 430x932 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 667x375 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 667x375 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 667x375 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 844x390 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 844x390 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 844x390 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 768x1024 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 768x1024 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 768x1024 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 1024x768 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 1024x768 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1024x768 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 1440x900 layout Build fits with no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout both existing Play and new together controls fit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout editor controls are actually tappable above clipping and overlays",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "webkit 1440x900 layout preview Place, Turn and Cancel are actually tappable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout preview guidance is fully inside its garden panel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout cancelling a native preview preserves construction",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout every visible control is at least 44 pixels",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout all essential together controls fit without scrolling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout Play has no page overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout Both framing keeps both kitty feet inside the garden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout primary, backups, album, original Builder, art, favorites, mute and stickers stay byte-exact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout play creates no recovery copy or new save key",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "webkit 1440x900 layout no console or asset failures",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "new_browser_total": 552,
+  "existing_regressions": {
+    "summaries": [
+      {
+        "passed": 533,
+        "total": 533
+      },
+      {
+        "passed": 88,
+        "total": 88
+      },
+      {
+        "passed": 262,
+        "total": 262
+      },
+      {
+        "passed": 184,
+        "total": 184
+      },
+      {
+        "passed": 110,
+        "total": 110
+      },
+      {
+        "passed": 382,
+        "total": 382
+      }
+    ],
+    "passed": 1559,
+    "all_suites_passed": true,
+    "rerun_after_editor_fix": {
+      "counts": [
+        88,
+        262,
+        184,
+        110
+      ],
+      "passed": 644,
+      "log": "/tmp/builder-editor-regressions.log"
+    },
+    "unaffected_exact_source_reused": {
+      "builder": 533,
+      "homepage": 382
+    }
+  },
+  "full_isometric_regressions": [
+    {
+      "engine": "chromium",
+      "passed": 981,
+      "total": 981
+    },
+    {
+      "engine": "webkit",
+      "passed": 981,
+      "total": 981
+    }
+  ],
+  "existing_browser_total": 3521,
+  "scenery_allocation_checks": [
+    {
+      "name": "chromium 390x844 together group camera reuses scenery instead of rebuilding it every frame",
+      "ok": true,
+      "detail": 99
+    },
+    {
+      "name": "chromium 1440x900 together group camera reuses scenery instead of rebuilding it every frame",
+      "ok": true,
+      "detail": 115
+    },
+    {
+      "name": "webkit 390x844 together group camera reuses scenery instead of rebuilding it every frame",
+      "ok": true,
+      "detail": 99
+    },
+    {
+      "name": "webkit 1440x900 together group camera reuses scenery instead of rebuilding it every frame",
+      "ok": true,
+      "detail": 110
+    }
+  ],
+  "screenshots": {
+    "phone-yarn.webp": "chromium-390-rolling.png",
+    "desktop-yarn.webp": "chromium-1440-rolling.png",
+    "phone-exploring.webp": "chromium-390-exploring.png",
+    "desktop-exploring.webp": "chromium-1440-exploring.png",
+    "small-phone.webp": "webkit-320x568-together.png",
+    "landscape.webp": "webkit-667x375-together.png",
+    "tablet.webp": "webkit-768x1024-together.png",
+    "tablet-landscape.webp": "webkit-1024x768-together.png",
+    "large-phone.webp": "chromium-430x932-together.png",
+    "phone-editor.webp": "webkit-375x667-build.png",
+    "small-editor.webp": "webkit-320x568-preview.png"
+  },
+  "release_status": "feature branch only; not merged or deployed",
+  "limitations": [
+    "Physical iPhone/iPad Safari not tested",
+    "Audible sound not verified",
+    "Actual 120 Hz hardware performance not measured",
+    "Child playtesting not performed"
+  ],
+  "logs": [
+    "/tmp/builder-editor-models.log",
+    "/tmp/builder-final-native.log",
+    "/tmp/builder-editor-regressions.log",
+    "/tmp/builder-final-iso-chromium.log",
+    "/tmp/builder-final-iso-webkit.log"
+  ],
+  "demo": {
+    "path": "kitty-builder-companions-screenshots/build-play-share.mp4",
+    "runtime_commit": "a62c32da625540fd90daa715afa3058ea9e64ba3",
+    "duration_seconds": 18.96,
+    "bytes": 458771,
+    "actual_received_passes": 6,
+    "clock": "real-time; no virtual clock",
+    "audio": "muted",
+    "browser_errors": []
+  }
+}

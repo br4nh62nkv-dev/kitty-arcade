@@ -30,7 +30,8 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Kitty Tower review guide](docs/kitty-tower.md): controls, screenshots, acceptance checks, and validation.
 - [Builder production release](docs/builder-production-release-2026-11-23.md): latest garden, original version, preservation, and release verification.
 - [Builder garden album production release](docs/builder-gardens-production-release-2026-11-26.md): published source, exact-file verification and live preservation checks.
-- [Classic companion review](docs/arcade-companions-batch.md): short untangled parades, an optional Starlight yard and beginner Classic Maze Cat lessons (review branch).
+- [Classic companions production release](docs/classic-companions-production-release-2026-11-28.md): published Parade and Classic Maze Cat source and live verification.
+- [Classic companion review](docs/arcade-companions-batch.md): short untangled parades, an optional Starlight yard and beginner Classic Maze Cat lessons (published).
 - [Classic variety production release](docs/classic-variety-production-release-2026-11-28.md): published Yarn pictures, Blocks puzzles and Invaders Voyage source and live verification.
 - [Classic variety review](docs/arcade-classic-variety-batch.md): replayable Yarn pictures, untimed Blocks puzzles and the six-wave Kitchen Voyage (published).
 - [Finishing play production release](docs/finishing-play-production-release-2026-11-28.md): approved Bakery gift boxes, pictured Car Wash garage and Pong Practice source and live verification.
@@ -43,6 +44,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Claw, Rescue and Maze batch review](docs/arcade-garden-play-batch.md): plush collecting, editable trails, beginner hedge gardens, screenshots and validation.
 - [Racing production release](docs/racing-production-release-2026-11-27.md): approved live source and verification.
 - [Kitty Racing scenic refresh](docs/kitty-racing-refresh.md): short first drives, new courses, illustrated worlds, garage preservation and offline checks.
+- [Kitty Builder companions](docs/kitty-builder-companions.md): optional two-kitty exploration, shared rolling yarn, preserved gardens and review checks.
 - [Kitty Builder garden album](docs/kitty-builder-garden-library.md): pictured starters, extra saved gardens, earlier copies, preserved recovery and checks.
 - [Fish Catch production release](docs/fish-catch-production-release-2026-11-26.md): approved live source and verification.
 - [Kitty Builder prototype guide](docs/kitty-builder.md): controls, saving, physics limits, and review evidence.
@@ -135,13 +137,15 @@ node tools/test_maze_garden_model.cjs
 python tools/run_tests.py rescue
 node tools/test_rescue_model.cjs
 python tools/run_tests.py builder_gardens
+node tools/test_builder_companions_model.cjs
+python tools/run_tests.py builder_companions
 node tools/test_builder_gardens_model.cjs
 python tools/run_tests.py builder builder_iso
 node tools/test_builder_model.cjs
 node tools/test_builder_iso_model.cjs
 ```
 
-The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, plus Claw and Maze, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Bakery piping/gift boxes, the pictured Car Wash garage, cooperative Pong Practice, focused Search, Memory decks, Balloon making, Tower milestones, Wardrobe, Color Studio and the Claw/Rescue/Maze refresh suites, Tower, original Builder, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
+The optional Node commands check Rescue, Bakery, Balloon Pop, Car Wash, Tower, and both Builder models, plus Claw and Maze, including safe persistence and 60/120 Hz physics equivalence where applicable (Node 18+; no npm dependencies). The default browser run includes Bakery piping/gift boxes, the pictured Car Wash garage, cooperative Pong Practice, focused Search, Memory decks, Balloon making, Tower milestones, Wardrobe, Color Studio and the Claw/Rescue/Maze refresh suites, Tower, original Builder, two-kitty Builder companions, Rescue, Bakery (including its hands-on studio), Car Wash (including its hands-on studio), Balloon Pop (content and floating-motion checks), and the homepage; use builder_iso explicitly for the expanded isometric suite.
 
 All selected suites run even if one fails; the runner exits nonzero if any fails or exceeds its time budget (twenty minutes for builder_iso/classic_variety/classic_companions, fifteen for rescue/car_wash_studio, ten for other suites). Screenshots default to ignored `review-screens/<suite>/` directories. Run checks against a disposable local server: suites deliberately seed and overwrite test browser storage.
 
@@ -171,6 +175,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `color_brushes` | Real Pencil/Marker/eraser gestures, confirmed Clear and Undo, keyboard/pointer brush consistency, clipping and zoomed drawing in Chromium/WebKit |
 | `color_studio` | Original PNG/artwork preservation, all beginner pages, actual fills/stamps/erase/Undo, delayed loading, keyboard cursor, zoom, dance/visibility, PNG export and responsive Chromium/WebKit checks |
 | `tower` | Kitty Tower: both modes, stacking, persistence, mobile/tablet/desktop fit, pause, input, reduced motion, Chromium and WebKit |
+| `builder_companions` | Native two-kitty rides, actual yarn passes/replay, both-camera choices, protected old saves/stickers, pause/rotation and nine sizes in Chromium/WebKit |
 | `builder_gardens` | Pictured starters, extra garden copies, earlier-copy opening/Undo, exact legacy saves, recovery, other-tab conflicts, protected/denied/quota data and responsive Chromium/WebKit checks |
 | `builder` | Kitty Builder: construction, support rules, kitty/toy interactions, saving, touch/keyboard, pause, responsive Chromium/WebKit checks |
 | `classic` | Older keyboard/touch play and pause smoke checks for five Classic games |

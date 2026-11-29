@@ -1,9 +1,18 @@
 # Changelog
 
+## 2026-11-29 — Builder companions approved release preparation
+
+- Owner approved publication of PR #35. Prepared the release marker `2026-11-29-builder-companions`; production verification will be recorded after deployment.
+- Added optional Play together with orange Pip and silver-blue Mochi, distinct walking paces, real ramp/bridge/slide/bounce traversal and reserved routes to keep the kitties apart. Solo exploration, all yarn hunts and original Builder remain available.
+- Added a cooperative rolling-yarn visit with reachable flat stations, six real received passes, replay, positive feedback and a return to exploring. Requests finish the current walking edge or complete toy ride, then approach without teleporting.
+- Added pictured camera choices for Both/Pip/Mochi, framing for the pair, fading around either friend, compact phone/landscape controls and the existing Bouncy Kitty sticker for real companion bounces. New-mode sticker feedback stays inside the garden.
+- No construction/schema/key migration, new image dependency or external runtime request. Existing gardens, backup/recovery/album bytes and earned sticker timestamps remain protected. All 27 model/rally suites, 552 new browser checks, 3521 existing browser checks and 40 solo-art pixel comparisons pass. Actual captures and limitations are in [the review guide](docs/kitty-builder-companions.md).
+
+
 ## 2026-11-28 — Approved Classic companions publication
 
 - Owner-approved production release of PR #34: Kitten Parade short goals, no-tangle Practice and optional Starlight yard; Classic Maze Cat small fish/puppy lessons with original challenges and records retained.
-- Release marker: `2026-11-28-classic-companions`. Production source, deployment identity, exact public-file checks and post-publication browser results are recorded on [PR #34](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/34) once deployed. This entry records approval and release preparation, rather than asserting deployment success.
+- Release marker: `2026-11-28-classic-companions`. PR #34 is merged and live. Production source, deployment identity, exact public-file checks and post-publication browser results are recorded in the [production record](docs/classic-companions-production-release-2026-11-28.md).
 - Existing full validation: 26 model/rally suites, 574 new browser checks, 1,221 existing named checks and ten Classic smoke flows. Physical-device and child playtesting remain outstanding.
 
 
