@@ -363,7 +363,11 @@
     if(d&&(ghost||selected)&&!looking){e.preventDefault();nudge(...d);}
   });
   function resize(){cancelGesture();art.resize();if(sim&&following)findKitties();else if(!sim&&!looking){const active=ghost||editor.objects.find(p=>p.id===selected);if(active)focusPiece(active,art.camera.zoom);}controls();paint();}
-  new ResizeObserver(resize).observe($('garden'));compactEditor.addEventListener('change',resize);
+  // Reparenting phone controls can change the observed box. Coalesce outside the
+  // observer delivery cycle so WebKit never receives a recursive resize mutation.
+  let resizeFrame=0;
+  function queueResize(){if(resizeFrame)return;resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resize();});}
+  new ResizeObserver(queueResize).observe($('garden'));compactEditor.addEventListener('change',queueResize);
   window.addEventListener('blur',cancelGesture);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelGesture();keepRecovery();}});window.addEventListener('pagehide',keepRecovery);
   function frame(now){
     if(sim&&!sim.paused){const dt=prior?Math.max(0,Math.min(.25,(now-prior)/1000)):0;let remaining=dt;while(remaining>1e-8){const step=Math.min(.1,remaining);sim.advance(step);remaining-=step;}if(following){if(sim.kind==='together'&&sim.focus==='both'){const target=groupZoom(),zoom=art.camera.zoom;/* Half-step zoom with hysteresis keeps scenery fragments reusable during follow. Pan still eases each frame. */if(target<zoom-.1||target>zoom+.6)art.setView({...art.camera,zoom:Math.max(1,Math.floor(target*2)/2)});}const target=cameraTarget(),q=art.project(target.x,target.y,target.z),factor=Math.min(1,dt*8),dx=art.width/2-q.x,dy=art.height*.6-q.y;if(Math.abs(dx)+Math.abs(dy)>.3)art.setView({...art.camera,panX:art.camera.panX+dx*factor,panY:art.camera.panY+dy*factor});}for(const event of sim.drain()){
