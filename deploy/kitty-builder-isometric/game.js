@@ -51,6 +51,7 @@
     return JSON.stringify(ghost)!==JSON.stringify(editor.objects.find(p=>p.id===ghost.id));
   }
   function recompute(){graph=M.buildGraph(editor.objects);const high=M.lookout(graph);path=high?M.route(graph,M.startId(),high):[];}
+  function soloName(){return sim?.kind==='mission'&&sim.kitty==='mochi'?'Mochi':'Pip';}
   function cameraTarget(){return sim?.kind==='together'?sim.cameraTarget():sim?.cat;}
   function groupZoom(){
     if(sim?.kind!=='together'||sim.focus!=='both')return art.camera.zoom;
@@ -103,8 +104,8 @@
     document.body.classList.toggle('hunting',sim?.kind==='hunt');$('huntbar').hidden=sim?.kind!=='hunt';
     if(sim?.kind==='hunt')updateHunt();
     $('zoomOut').disabled=art.camera.zoom<=1.001;$('zoomIn').disabled=art.camera.zoom>=3.999;
-    $('focus').setAttribute('aria-pressed',String(!!sim&&following));$('focusLabel').textContent=sim?(sim.kind==='together'?(sim.focus==='both'?'Both':sim.focus==='mochi'?'Mochi':'Pip'):'Pip'):ghost||selected?'Piece':'Gate';
-    $('focus').setAttribute('aria-label',sim?(following?'Stop following '+(sim.kind==='together'?'the kitties':'Pip'):'Find and follow '+(sim.kind==='together'?'the kitties':'Pip')):ghost||selected?'Find selected piece':'Find the kitty gate');
+    $('focus').setAttribute('aria-pressed',String(!!sim&&following));$('focusLabel').textContent=sim?(sim.kind==='together'?(sim.focus==='both'?'Both':sim.focus==='mochi'?'Mochi':'Pip'):soloName()):ghost||selected?'Piece':'Gate';
+    $('focus').setAttribute('aria-label',sim?(following?'Stop following '+(sim.kind==='together'?'the kitties':soloName()):'Find and follow '+(sim.kind==='together'?'the kitties':soloName())):ghost||selected?'Find selected piece':'Find the kitty gate');
     $('look').setAttribute('aria-pressed',String(looking));document.body.classList.toggle('looking',looking);
     $('stageLabel').textContent=looking?'LOOK MODE · DRAG TO EXPLORE':sim?(sim.kind==='together'?'PIP & MOCHI · PLAY TOGETHER':sim.kind==='hunt'?'PIP’S YARN HUNT':'PIP’S GARDEN ADVENTURE'):ghost?(ghost.type!=='yarn'&&M.base(ghost)>=M.STORIES?'THREE STORIES MAX':(ghost.type==='yarn'?(ghost.z?'ROOF '+ghost.z:'GRASS'):'STORY '+(M.base(ghost)+1))+' · PREVIEW'):!allFloors?'STORY '+(level+1)+' · HIGHER PIECES FADE':'BUILD & EXPLORE';
     const active=ghost||editor.objects.find(p=>p.id===selected);
@@ -350,7 +351,7 @@
   $('zoomIn').onclick=()=>viewChange({zoom:art.camera.zoom+.5});$('zoomOut').onclick=()=>viewChange({zoom:art.camera.zoom-.5});
   $('fit').onclick=()=>{following=false;viewChange({turn:0,zoom:1,panX:0,panY:0});say(looking?'Whole garden in view. Drag to look around.':'Whole garden in view. Your pieces have not moved.');};
   $('look').onclick=()=>{cancelGesture();looking=!looking;if(looking)following=false;say(looking?'Drag the garden to move the view. Tap Look again to build.':'Look mode is off. Your garden is unchanged.');controls();paint();};
-  $('focus').onclick=()=>{cancelGesture();looking=false;if(sim){following=!following;if(following)findKitties();say(following?(sim.kind==='together'?'Following your kitties!':'Following Pip!')+' Look or Fit lets you explore freely.':'Camera follow is off.');}else{const p=ghost||editor.objects.find(p=>p.id===selected);if(p)focusPiece(p);else art.focus(M.GATE.x+.5,M.GATE.y+.5);say(p?'Here is your piece.':'Here is Pip’s little gate.');}controls();paint();};
+  $('focus').onclick=()=>{cancelGesture();looking=false;if(sim){following=!following;if(following)findKitties();say(following?(sim.kind==='together'?'Following your kitties!':'Following '+soloName()+'!')+' Look or Fit lets you explore freely.':'Camera follow is off.');}else{const p=ghost||editor.objects.find(p=>p.id===selected);if(p)focusPiece(p);else art.focus(M.GATE.x+.5,M.GATE.y+.5);say(p?'Here is your piece.':'Here is Pip’s little gate.');}controls();paint();};
   function cancelGesture(){
     if(gesture){
       ghost=gesture.beforeGhost?M.clone(gesture.beforeGhost):null;selected=gesture.beforeSelected;level=gesture.beforeLevel;gesture=null;
