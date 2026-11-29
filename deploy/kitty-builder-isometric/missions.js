@@ -9,7 +9,7 @@
     {id:'lookout',title:'Little treehouse',subtitle:'Build a way up',instruction:'Add a ramp so your kitty can visit the raised deck.',hint:'The ramp’s flag touches the deck. Its paw stays on the grass.',parts:[piece(1,'platform',3,4),flower,tree],spots:[piece(90,'ramp',2,4)],goals:[{owner:'i1',part:0}],needs:{ramps:1},target:{x:3.5,y:4.5,z:1},color:'#d5eee1'},
     {id:'bridge',title:'Cross the gap',subtitle:'Join two little ledges',instruction:'Add a bridge between the two blocks.',hint:'Bridge dots touch the two blocks. Turn the bridge to face across the gap.',parts:[piece(1,'block',2,4),piece(2,'block',5,4),piece(3,'ramp',1,4),flower,tree],spots:[piece(90,'bridge',3,4)],goals:[{owner:'i2',part:0}],needs:{ramps:1,bridges:2},target:{x:5.5,y:4.5,z:1},color:'#dcdafa'},
     {id:'bounce',title:'A bouncy hello',subtitle:'Make room for a bounce',instruction:'Put a trampoline on the star’s diamond.',hint:'The star is on the grass. Put the Bounce piece there, with clear space above it.',parts:[flower,tree],spots:[piece(90,'trampoline',3,4)],goals:[{type:'trampoline',x:3,y:4,rot:0,part:0}],needs:{bounces:1},target:{x:3.5,y:4.5,z:0},color:'#fbe2ef'},
-    {id:'slide',title:'Slide surprise',subtitle:'Up, then whee!',instruction:'Build a slide facing the star’s trail.',hint:'Place the ladder on the star. The slide arrow points toward the next diamond on its right.',parts:[flower,tree],spots:[piece(90,'slide',3,4)],goals:[{type:'slide',x:3,y:4,rot:0,part:0}],needs:{slides:1},target:{x:3.5,y:4.5,z:0},color:'#ffe8bf'},
+    {id:'slide',title:'Slide surprise',subtitle:'Up, then whee!',instruction:'Put the slide’s ladder on the star.',hint:'The ladder starts at the star. Follow the arrow on the slide preview, and leave both landings clear.',parts:[flower,tree],spots:[piece(90,'slide',3,4)],goals:[{type:'slide',x:3,y:4,part:0}],needs:{slides:1},target:{x:3.5,y:4.5,z:0},color:'#ffe8bf'},
     {id:'parade',title:'Playground parade',subtitle:'Bring your ideas together',instruction:'Add a ramp and bridge. Your kitty will cross, slide and come home.',hint:'First join the gate to the left block with a ramp. Then bridge the gap between the blocks.',parts:[piece(1,'block',2,4),piece(2,'block',5,4),piece(4,'slide',7,5,1),flower,piece(81,'tree',9,3)],spots:[piece(90,'ramp',1,4),piece(91,'bridge',3,4)],goals:[{owner:'i2',part:0},{owner:'i4',part:0},{ground:true,x:8,y:7}],needs:{ramps:1,bridges:2,slides:1},target:{x:8.5,y:7.5,z:0},color:'#ddf0ef'}
   ];
   const get=id=>M.clone(definitions.find(d=>d.id===id)||null);
@@ -28,7 +28,7 @@
     const d=get(id),error=validate(id,objects);if(error)return {ready:false,message:error,path:[],goals:[]};
     const graph=M.buildGraph(objects),goals=[];let from=M.startId(),path=[from];
     for(const goal of d.goals){
-      const node=[...graph.nodes.values()].find(n=>goal.ground?n.type==='ground'&&n.x===goal.x&&n.y===goal.y:goal.owner?n.owner===goal.owner&&n.part===goal.part:n.type===goal.type&&n.x===goal.x&&n.y===goal.y&&n.rot===goal.rot&&n.part===goal.part);
+      const node=[...graph.nodes.values()].find(n=>goal.ground?n.type==='ground'&&n.x===goal.x&&n.y===goal.y:goal.owner?n.owner===goal.owner&&n.part===goal.part:n.type===goal.type&&n.x===goal.x&&n.y===goal.y&&(goal.rot===undefined||n.rot===goal.rot)&&n.part===goal.part);
       const section=node?M.plan(graph,from,node.id):[];
       if(!section.length)return {ready:false,message:d.hint,path:[],goals:[]};
       path.push(...section.slice(1));goals.push(node.id);from=section.at(-1);

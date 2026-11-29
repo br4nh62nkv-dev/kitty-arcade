@@ -51,10 +51,22 @@ def core(b,engine,w,h,kitty):
  for id,parts,needs in IDEAS:
   label=tag+' '+id;pick(p,id,kitty);s=snap(p);before=s['objects'];rec(label+' opens its independent unfinished construction',s['mission']['id']==id and not s['mission']['readiness']['ready'] and s['objects']!=free and s['simulation'] is None)
   rec(label+' everyday saving and album remain unavailable inside the idea',p.locator('#save').is_disabled() and p.locator('#gardens').is_disabled());p.locator('#play').click();rec(label+' clicking Try alone cannot complete or record an unfinished goal',snap(p)['simulation'] is None and BOOK not in store(p) if id=='lookout' else snap(p)['simulation'] is None)
-  p.locator('#missionHint').click();p.clock.run_for(50);preview=snap(p);rec(label+' Hint only previews a real piece with its orientation',preview['ghost'] is not None and preview['objects']==before and preview['ghost']['z']==0);rec(label+' Place, Turn and Cancel are physically tappable before interaction',all(tappable(p,q) for q in ['#place','#cancel']) and p.locator('#turn').bounding_box()['height']>=44);p.locator('#place').tap();p.clock.run_for(80)
+  p.locator('#missionHint').click();p.clock.run_for(50);preview=snap(p);rec(label+' Hint only previews a real piece with its orientation',preview['ghost'] is not None and preview['objects']==before and preview['ghost']['z']==0);rec(label+' Place, Turn and Cancel are physically tappable before interaction',all(tappable(p,q) for q in ['#place','#cancel']) and p.locator('#turn').bounding_box()['height']>=44);
+  if id=='lookout':
+   p.locator('#cancel').tap();p.locator('[data-piece=ramp]').tap();g=snap(p)['ghost'];p.locator('#garden').focus()
+   for key,steps in [('ArrowLeft',g['x']-2),('ArrowRight',2-g['x']),('ArrowUp',g['y']-4),('ArrowDown',4-g['y'])]:
+    for _ in range(max(0,steps)):p.keyboard.press(key)
+   rec(label+' a child can aim the piece with native arrow controls without Hint',snap(p)['ghost']['x']==2 and snap(p)['ghost']['y']==4)
+  p.locator('#place').tap();p.clock.run_for(80)
   if parts==2:build(p,1)
   built=snap(p)['objects'];rec(label+' native Place creates a solvable route',snap(p)['mission']['readiness']['ready']);p.locator('#viewRight').click();rec(label+' camera rotation never edits construction',snap(p)['objects']==built);rec(label+' Try and Free build remain physically tappable',tappable(p,'#play') and tappable(p,'#missionExit'));p.screenshot(path=str(OUT/f'{engine}-{w}-{id}-build.png'));p.locator('#play').tap();p.clock.run_for(250)
   rec(label+' actual simulation begins without claiming success',snap(p)['simulation']['kind']=='mission' and not snap(p)['simulation']['completed']);rec(label+' edit controls stay hidden during the adventure',p.locator('.tools').is_hidden() and p.locator('.palette').is_hidden())
+  if id=='bounce':
+   for _ in range(80):
+    if snap(p)['simulation']['activity']:break
+    p.clock.run_for(150)
+   rec(label+' the kitty really enters its bounded bounce',snap(p)['simulation']['activity'] is not None)
+   p.evaluate('Object.defineProperty(document,"hidden",{configurable:true,get:()=>true});document.dispatchEvent(new Event("visibilitychange"))');hidden=snap(p)['simulation'];p.clock.run_for(4000);rec(label+' hiding the page freezes the active toy ride without a jump',hidden['paused'] and snap(p)['simulation']==hidden);p.evaluate('delete document.hidden;document.dispatchEvent(new Event("visibilitychange"))');rec(label+' showing the page requires deliberate Resume',snap(p)['simulation']['paused']);p.locator('#pause').click()
   p.locator('#pause').click();paused=snap(p)['simulation'];p.clock.run_for(2500);rec(label+' Pause freezes the real kitty and route',snap(p)['simulation']==paused and paused['paused']);p.locator('#pause').click()
   end=finish(p);rec(label+' real goal actions and home arrival complete the idea',end['completed'] and end['current']=='g:0:4' and end['cat']['coat']==kitty and all(end['metrics'][k]>=v for k,v in needs.items()) and end['visited']==end['goals'] and end['activity'] is None)
   rec(label+' only actual completion marks its card',id in json.loads(store(p)[BOOK])['done']);stamp=json.loads(store(p)['kittyarcade-stickers'])['builder-helpful'];first_award=first_award or stamp;rec(label+' Helpful Builder is idempotent and uses the shared book',stamp==first_award and stamp['title']=='Helpful Builder');p.screenshot(path=str(OUT/f'{engine}-{w}-{id}-complete.png'));original_bytes(p,label,seed)
