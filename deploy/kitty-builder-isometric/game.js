@@ -51,7 +51,7 @@
     return JSON.stringify(ghost)!==JSON.stringify(editor.objects.find(p=>p.id===ghost.id));
   }
   function recompute(){graph=M.buildGraph(editor.objects);const high=M.lookout(graph);path=high?M.route(graph,M.startId(),high):[];}
-  function soloName(){return sim?.kind==='mission'&&sim.kitty==='mochi'?'Mochi':'Pip';}
+  function soloName(){return mission?.kitty==='mochi'?'Mochi':'Pip';}
   function cameraTarget(){return sim?.kind==='together'?sim.cameraTarget():sim?.cat;}
   function groupZoom(){
     if(sim?.kind!=='together'||sim.focus!=='both')return art.camera.zoom;
@@ -179,7 +179,7 @@
     if(error){say(error);return;}
     if(tool==='stairs'){changed(editor.stamp(p),'Stairs placed! Pip can climb '+M.stairStories(p)+' '+(M.stairStories(p)===1?'story.':'stories.'),before);}
     else if(tool){const result=editor.place(tool,p.x,p.y,p.rot,p.z);changed(result.error,tool==='yarn'?'Yarn placed! Add another or try Play my hunt.':M.TYPES[tool].name+' placed! Tap another diamond to preview.',before);}
-    else changed(editor.change(editor.objects.map(o=>o.id===p.id?p:o)),'Piece placed. Let Pip try it!',before);
+    else changed(editor.change(editor.objects.map(o=>o.id===p.id?p:o)),'Piece placed. Let '+soloName()+' try it!',before);
   }
   for(const b of document.querySelectorAll('[data-piece]')){b.querySelector('.icon').innerHTML=IsoArt.icon(b.dataset.piece);b.onclick=()=>choose(b.dataset.piece);}
   $('select').onclick=()=>choose('');

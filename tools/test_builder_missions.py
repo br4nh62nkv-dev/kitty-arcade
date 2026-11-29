@@ -59,6 +59,8 @@ def core(b,engine,w,h,kitty):
    rec(label+' a child can aim the piece with native arrow controls without Hint',snap(p)['ghost']['x']==2 and snap(p)['ghost']['y']==4)
   p.locator('#place').tap();p.clock.run_for(80)
   if parts==2:build(p,1)
+  if id=='lookout':
+   p.locator('#missionHint').click();p.locator('#garden').focus();p.keyboard.press('ArrowUp');p.locator('#place').click();rec(label+' a placed mission piece can be moved without changing its fixed deck',not snap(p)['mission']['readiness']['ready']);p.locator('#missionHint').click();p.locator('#place').click();rec(label+' moving the piece back confirms the correct building buddy',('Mochi' if kitty=='mochi' else 'Pip') in p.locator('#hint').inner_text() and snap(p)['mission']['readiness']['ready'])
   built=snap(p)['objects'];rec(label+' native Place creates a solvable route',snap(p)['mission']['readiness']['ready']);p.locator('#viewRight').click();rec(label+' camera rotation never edits construction',snap(p)['objects']==built);rec(label+' Try and Free build remain physically tappable',tappable(p,'#play') and tappable(p,'#missionExit'));p.screenshot(path=str(OUT/f'{engine}-{w}-{id}-build.png'));p.locator('#play').tap();p.clock.run_for(250)
   rec(label+' actual simulation begins without claiming success',snap(p)['simulation']['kind']=='mission' and not snap(p)['simulation']['completed']);rec(label+' edit controls stay hidden during the adventure',p.locator('.tools').is_hidden() and p.locator('.palette').is_hidden());rec(label+' camera label and accessible name identify the chosen kitty',p.locator('#focusLabel').inner_text()==('Mochi' if kitty=='mochi' else 'Pip') and ('Mochi' if kitty=='mochi' else 'Pip') in p.locator('#focus').get_attribute('aria-label'))
   if id=='bounce':
