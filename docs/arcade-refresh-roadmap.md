@@ -30,7 +30,7 @@ No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are repla
 4. Claw and Rescue: introductory fairness and plush prizes; richer environments and editable trails.
 5. Puzzle/creative content: beginner Maze and held movement; Tower transformations; saved Dress-Up outfits; Color pages/stamps; easier Where’s scenes; themed Memory decks.
 6. Balloon making, Bakery piping/gift boxes, the pictured Car Wash garage and Pong Practice are live.
-7. Yarn pictures, Blocks puzzles and Invaders Voyage are live. Kitten Parade party/practice and Classic Maze Cat lessons are live (PR #34). Builder’s second-kitty/shared-toy phase is in development on `codex/kitty-builder-companions`; see the [review guide](kitty-builder-companions.md).
+7. Yarn pictures, Blocks puzzles and Invaders Voyage are live. Kitten Parade party/practice and Classic Maze Cat lessons are live (PR #34). Builder’s second-kitty/shared-yarn phase is ready for review on `codex/kitty-builder-companions`; see the [review guide](kitty-builder-companions.md).
 
 ## Per-game approved recommendations
 
