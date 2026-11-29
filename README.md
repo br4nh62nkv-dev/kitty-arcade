@@ -44,6 +44,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Claw, Rescue and Maze batch review](docs/arcade-garden-play-batch.md): plush collecting, editable trails, beginner hedge gardens, screenshots and validation.
 - [Racing production release](docs/racing-production-release-2026-11-27.md): approved live source and verification.
 - [Kitty Racing scenic refresh](docs/kitty-racing-refresh.md): short first drives, new courses, illustrated worlds, garage preservation and offline checks.
+- [Builder companions production release](docs/builder-companions-production-release-2026-11-29.md): approved source and live verification.
 - [Kitty Builder companions](docs/kitty-builder-companions.md): optional two-kitty exploration, shared rolling yarn, preserved gardens and review checks.
 - [Kitty Builder garden album](docs/kitty-builder-garden-library.md): pictured starters, extra saved gardens, earlier copies, preserved recovery and checks.
 - [Fish Catch production release](docs/fish-catch-production-release-2026-11-26.md): approved live source and verification.
