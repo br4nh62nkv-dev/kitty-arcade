@@ -24,6 +24,7 @@ test('both kitties complete real slide rides and trampoline bounces',()=>{
 });
 test('both reach story three and cross the existing short and long bridges',()=>{
  const t=new Team(M.example());run(t,180,60,safe);for(const w of t.walkers){assert.equal(w.metrics.maxHeight,3);assert.ok(w.metrics.bridges>=4);assert.ok(w.metrics.ramps>=6);}
+ const expanded=new Team(M.expansionExample());run(expanded,180,60,safe);for(const w of expanded.walkers){assert.ok(w.seen.has('bridge:i4'),'short bridge was not crossed');assert.ok(w.seen.has('bridge:i6'),'long bridge was not crossed');}
 });
 test('legacy gardens 1–4 remain unmodified while two kitties explore',()=>{
  for(let v=1;v<=4;v++){

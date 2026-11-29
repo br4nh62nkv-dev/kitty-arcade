@@ -41,10 +41,10 @@
 <section class="tools" aria-label="Building tools">
 <div class="tool-heading"><h2>Build &amp; play</h2></div>
 <p class="tool-note" id="toolNote">Tap a piece to preview a move. Place confirms it.</p>
-<label class="piece-label" for="pieces">Picked piece</label><select id="pieces"><option value="">Select a placed piece</option></select>
+<div class="edit-actions"><label class="piece-label" for="pieces">Picked piece</label><select id="pieces" aria-label="Choose a placed piece to move or put away"><option value="">Select a placed piece</option></select>
 <button id="remove" type="button">Put away</button>
 <div class="pair"><button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button></div>
-<div class="play-choices"><button id="hunt" type="button" class="hunt-start">Find the yarn</button><button id="together" type="button"><span aria-hidden="true"></span>Play together</button></div>
+</div><div class="play-choices" id="playChoices" role="group" aria-label="Ways to play in your garden"><button id="hunt" type="button" class="hunt-start">Find the yarn</button><button id="together" type="button"><span aria-hidden="true"></span>Play together</button></div>
 <button id="randomHunt" type="button" class="hunt-secondary" hidden>Surprise hunt</button><div class="save-row"><button id="save" type="button">Save garden</button><button id="new" type="button">New garden</button><button id="gardens" type="button" aria-haspopup="dialog">My gardens</button></div>
 <p id="saveState" class="save-note">Edits are backed up in this browser. Save garden keeps your finished creation.</p>
 </section>

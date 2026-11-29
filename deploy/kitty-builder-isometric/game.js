@@ -28,6 +28,18 @@
   try{const backup=M.read(localStorage.getItem(BACKUP4));if(backup.status==='loaded'&&backup.version===4)playgroundBackup=backup.objects;}catch(e){}
   let gardenAlbum=null;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const compactEditor=matchMedia('(max-width:760px) and (orientation:portrait)');
+  function layoutEditor(){
+    const compact=compactEditor.matches&&!sim,playParent=compact?$('playChoices'):document.querySelector('.playbar'),nav=document.querySelector('.version-nav'),link=$('originalBuilder');
+    document.body.classList.toggle('compact-editor',compact);
+    const choices=$('playChoices'),edits=document.querySelector('.edit-actions'),random=$('randomHunt');
+    if(compact){if(choices.nextElementSibling!==edits)edits.before(choices);if(random.parentElement!==choices)choices.appendChild(random);}
+    else{if(edits.nextElementSibling!==choices)edits.after(choices);if(random.parentElement!==choices.parentElement)choices.after(random);}
+    if($('play').parentElement!==playParent)playParent.insertBefore($('play'),compact?$('hunt'):$('pause'));
+    const linkParent=compact?document.querySelector('.save-row'):nav;if(link.parentElement!==linkParent)linkParent.appendChild(link);
+    link.textContent=compact?'Original Builder':'Play original Builder';nav.hidden=compact;
+    if($('pieces').options[0])$('pieces').options[0].textContent=compact?'Placed piece':'Select a placed piece';
+  }
   const say=text=>{$('hint').textContent=text;};
   const sound=name=>KittySFX.play(name);
   function errorFor(p){return M.validate(M.previewObjects(editor.objects,p));}
@@ -67,6 +79,7 @@
   }
   function paint(){art.draw(editor.objects,sim,{selected,ghost,level,allFloors,support:ghost?M.supportPoints(editor.objects.filter(o=>o.id!==ghost.id),ghost):null,valid:ghost?!errorFor(ghost):true,graph,path:sim?.kind==='hunt'&&sim.guided?sim.path.slice(sim.index):sim||ghost?null:path,reduced:reduced.matches});}
   function controls(){
+    layoutEditor();
     const pending=hasDraft();
     gardenAlbum?.sync(!!sim||pending);
     $('placement').hidden=!ghost||!!sim||looking;
@@ -80,7 +93,7 @@
     $('yarnRoof3').hidden=!yarn;$('yarnRoof3').setAttribute('aria-pressed',String(yarn&&level===3));$('yarnRoof3').disabled=!!sim;
     $('allFloors').hidden=yarn;$('allFloors').setAttribute('aria-pressed',String(allFloors));$('allFloors').disabled=!!sim;
     $('together').disabled=!!sim||pending;$('save').disabled=!!sim||pending;$('play').disabled=!sim&&pending;$('hunt').disabled=!!sim||pending;$('randomHunt').disabled=!!sim||pending;
-    const custom=editor.objects.some(p=>p.type==='yarn');$('randomHunt').hidden=!custom||!!sim;$('hunt').textContent=custom?'Play my hunt':'Find the yarn';
+    const custom=editor.objects.some(p=>p.type==='yarn');$('playChoices').classList.toggle('has-custom',custom);$('randomHunt').hidden=!custom||!!sim;$('hunt').textContent=custom?'Play my hunt':'Find the yarn';
     document.body.classList.toggle('together',sim?.kind==='together');$('friendsBar').hidden=sim?.kind!=='together';if(sim?.kind==='together')updateFriends();
     document.body.classList.toggle('hunting',sim?.kind==='hunt');$('huntbar').hidden=sim?.kind!=='hunt';
     if(sim?.kind==='hunt')updateHunt();
@@ -350,7 +363,7 @@
     if(d&&(ghost||selected)&&!looking){e.preventDefault();nudge(...d);}
   });
   function resize(){cancelGesture();art.resize();if(sim&&following)findKitties();else if(!sim&&!looking){const active=ghost||editor.objects.find(p=>p.id===selected);if(active)focusPiece(active,art.camera.zoom);}controls();paint();}
-  new ResizeObserver(resize).observe($('garden'));
+  new ResizeObserver(resize).observe($('garden'));compactEditor.addEventListener('change',resize);
   window.addEventListener('blur',cancelGesture);document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelGesture();keepRecovery();}});window.addEventListener('pagehide',keepRecovery);
   function frame(now){
     if(sim&&!sim.paused){const dt=prior?Math.max(0,Math.min(.25,(now-prior)/1000)):0;let remaining=dt;while(remaining>1e-8){const step=Math.min(.1,remaining);sim.advance(step);remaining-=step;}if(following){if(sim.kind==='together'&&sim.focus==='both'){const target=groupZoom(),zoom=art.camera.zoom;/* Half-step zoom with hysteresis keeps scenery fragments reusable during follow. Pan still eases each frame. */if(target<zoom-.1||target>zoom+.6)art.setView({...art.camera,zoom:Math.max(1,Math.floor(target*2)/2)});}const target=cameraTarget(),q=art.project(target.x,target.y,target.z),factor=Math.min(1,dt*8),dx=art.width/2-q.x,dy=art.height*.6-q.y;if(Math.abs(dx)+Math.abs(dy)>.3)art.setView({...art.camera,panX:art.camera.panX+dx*factor,panY:art.camera.panY+dy*factor});}for(const event of sim.drain()){

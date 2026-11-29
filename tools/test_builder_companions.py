@@ -35,6 +35,8 @@ def preserve(p,tag,seed):
  rec(tag+' play creates no recovery copy or new save key',p.evaluate('Object.keys(localStorage).sort()')==sorted(seed))
 def in_view(p,selector,w,h):
  b=p.locator(selector).bounding_box();return bool(b and b['x']>=-.5 and b['y']>=-.5 and b['x']+b['width']<=w+.5 and b['y']+b['height']<=h+.5)
+def can_tap(p,selector):
+ return p.locator(selector).evaluate("""e=>{const r=e.getBoundingClientRect();return r.width>=43.9&&r.height>=43.9&&r.x>=-.5&&r.y>=-.5&&r.right<=innerWidth+.5&&r.bottom<=innerHeight+.5&&[[.5,.5],[.25,.25],[.75,.25],[.25,.75],[.75,.75]].every(([x,y])=>{const hit=document.elementFromPoint(r.x+r.width*x,r.y+r.height*y);return hit&&(hit===e||e.contains(hit));});}""")
 def wait_for(p,predicate,limit=180000):
  for _ in range(limit//500):
   s=sim(p)
@@ -106,6 +108,15 @@ def layout(b,engine,w,h):
  c,p,errors,seed=setup(b,w,h,dpr=2);tag=f'{engine} {w}x{h} layout'
  rec(tag+' Build fits with no page overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1'))
  rec(tag+' both existing Play and new together controls fit',in_view(p,'#play',w,h) and in_view(p,'#together',w,h) and in_view(p,'#hunt',w,h))
+ targets=['#play','#hunt','#randomHunt','#together','#viewRight','#focus','#save','#new','#gardens','#originalBuilder']
+ blocked=[q for q in targets if not can_tap(p,q)];rec(tag+' editor controls are actually tappable above clipping and overlays',not blocked,blocked)
+ if w<=760 and h>w:p.screenshot(path=str(OUT/f'{engine}-{w}x{h}-build.png'))
+ before=snap(p)['objects'];p.locator('[data-piece=block]').tap();rec(tag+' preview Place, Turn and Cancel are actually tappable',all(can_tap(p,q) for q in ['#place','#turn','#cancel']))
+ rec(tag+' preview guidance is fully inside its garden panel',p.locator('#hint').evaluate('e=>{const a=e.getBoundingClientRect(),b=e.closest(".garden").getBoundingClientRect();return a.y>=b.y-.5&&a.bottom<=b.bottom+.5}'))
+ if w==320 and h==568:p.screenshot(path=str(OUT/f'{engine}-{w}x{h}-preview.png'))
+ p.locator('#cancel').tap();rec(tag+' cancelling a native preview preserves construction',snap(p)['objects']==before)
+ if w<=760 and h>w:
+  p.locator('#play').tap();rec(tag+' compact solo Play starts and moves to the visible return bar',sim(p).get('kind')!='together' and can_tap(p,'#play'));p.locator('#play').tap();p.locator('#hunt').tap();rec(tag+' compact yarn hunt retains its original start and return controls',sim(p)['kind']=='hunt' and can_tap(p,'#play'));p.locator('#play').tap()
  p.locator('#together').tap();p.clock.run_for(2500);p.locator('#pause').click();rec(tag+' every visible control is at least 44 pixels',p.eval_on_selector_all('button,select','es=>es.filter(e=>e.getBoundingClientRect().width&&e.getBoundingClientRect().height).every(e=>{const r=e.getBoundingClientRect();return r.width>=43.9&&r.height>=43.9})'))
  rec(tag+' all essential together controls fit without scrolling',all(in_view(p,q,w,h) for q in ['#play','#pause','#rollYarn','#exploreTogether','[data-team-focus=both]','[data-team-focus=pip]','[data-team-focus=mochi]','#viewRight','#focus']))
  rec(tag+' Play has no page overflow',p.evaluate('document.documentElement.scrollWidth<=innerWidth+1&&document.documentElement.scrollHeight<=innerHeight+1'))
