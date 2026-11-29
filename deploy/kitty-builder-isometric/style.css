@@ -241,3 +241,4 @@ body.mission.playing .tools{display:none!important}.mission .play-choices #play{
 
 body.mission:not(.playing) #pause{display:none!important}
 @media(max-height:520px) and (min-width:600px){body.mission .app .garden>.palette .tray{display:flex;flex-direction:column;justify-content:flex-start}body.mission .app .garden>.palette .tray button{width:100%;min-width:44px;min-height:44px}}
+@media(max-width:760px) and (orientation:portrait){body.mission.compact-editor .app .tray{display:flex;justify-content:center;gap:6px}body.mission.compact-editor .app .tray button{flex:0 1 100px;min-width:64px;min-height:48px;height:48px;flex-direction:row;gap:5px}}
