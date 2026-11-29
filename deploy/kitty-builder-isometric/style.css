@@ -238,3 +238,6 @@ body.mission .floor-controls,body.mission .save-row,body.mission .save-note,body
 
 body.mission.playing .tools{display:none!important}.mission .play-choices #play{font-size:14px;min-height:48px}.ideas-header{position:sticky;top:-20px;background:#fffaf0;z-index:2;padding-block:4px}
 @media(max-width:570px){.ideas-header{top:-14px}}
+
+body.mission:not(.playing) #pause{display:none!important}
+@media(max-height:520px) and (min-width:600px){body.mission .app .garden>.palette .tray{display:flex;flex-direction:column;justify-content:flex-start}body.mission .app .garden>.palette .tray button{width:100%;min-width:44px;min-height:44px}}

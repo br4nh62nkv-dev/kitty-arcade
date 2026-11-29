@@ -32,9 +32,9 @@
     finish(id){this.session.add(id);try{this.saved=BuilderMissions.award(id,localStorage);}catch(e){this.saved=false;}}
     sync(mission,sim){
       this.$('missionBar').hidden=!mission;if(!mission){this.state='';return;}
-      const idea=BuilderMissions.get(mission.id),ready=!sim&&this.actions.ready().ready,key=[mission.id,mission.kitty,!!sim,sim?.completed,sim?.paused,ready].join(':');
+      const idea=BuilderMissions.get(mission.id),ready=!sim&&this.actions.ready().ready,preview=!sim&&this.actions.preview(),key=[mission.id,mission.kitty,!!sim,sim?.completed,sim?.paused,ready,preview].join(':');
       if(key===this.state)return;this.state=key;this.$('missionTitle').textContent=idea.title;
-      this.$('missionMessage').textContent=sim?.completed?'You did it! Your kitty is safely home.':sim?sim.paused?'Taking a little break.':(mission.kitty==='mochi'?'Mochi':'Pip')+' is trying your creation…':ready?'Ready! Let your kitty try it.':idea.instruction;
+      this.$('missionMessage').textContent=sim?.completed?'You did it! Your kitty is safely home.':sim?sim.paused?'Taking a little break.':(mission.kitty==='mochi'?'Mochi':'Pip')+' is trying your creation…':preview?idea.hint:ready?'Ready! Let your kitty try it.':idea.instruction;
       this.$('missionHint').disabled=!!sim;this.$('missionReset').disabled=!!sim;this.$('missionIdeas').disabled=!!sim&&!sim.completed;this.$('missionIdeas').textContent=sim?.completed?'More ideas':'Ideas';
     }
   }

@@ -297,7 +297,7 @@
     const spot=idea.spots.find(p=>!editor.objects.some(q=>q.type===p.type&&q.x===p.x&&q.y===p.y&&q.rot===p.rot&&M.base(q)===0))||idea.spots[0];
     const existing=editor.objects.find(p=>!idea.parts.some(q=>q.id===p.id)&&p.type===spot.type);
     choose(existing?'':spot.type);selected=existing?.id||'';tool=existing?'':spot.type;rotation=spot.rot;level=0;
-    ghost={...candidate({x:spot.x,y:spot.y}),type:spot.type,rot:spot.rot,z:0};refresh();focusPiece(ghost);say(idea.hint+' Place confirms the preview.');paint();
+    ghost={...candidate({x:spot.x,y:spot.y}),type:spot.type,rot:spot.rot,z:0};refresh();focusPiece(ghost);say('Adjust the preview, then Place.');paint();
   }
   function startMissionTrial(){
     const checked=BuilderMissions.assess(mission.id,editor.objects);if(!checked.ready){say(checked.message+' Hint can show a preview.');sound('tap');return;}
@@ -442,7 +442,7 @@
     load:(objects,name)=>loadCreation(objects,name+' is open. Undo brings your latest edits back. Save garden keeps it as your everyday garden.'),
     saved:name=>{say('An extra copy is saved in '+name+'.');sound('good');}
   });
-  ideas=new BuilderIdeas({start:startIdea,exit:leaveIdea,reset:()=>{if(mission&&!sim)startIdea(mission.id,mission.kitty);},hint:showIdeaHint,ready:()=>mission?BuilderMissions.assess(mission.id,editor.objects):{ready:false},beforeOpen:()=>{if(sim)pause.pause();cancelGesture();}});
+  ideas=new BuilderIdeas({start:startIdea,exit:leaveIdea,reset:()=>{if(mission&&!sim)startIdea(mission.id,mission.kitty);},hint:showIdeaHint,preview:()=>!!ghost,ready:()=>mission?BuilderMissions.assess(mission.id,editor.objects):{ready:false},beforeOpen:()=>{if(sim)pause.pause();cancelGesture();}});
   art.resize();refresh();if(loaded.status==='new'&&!recovered){art.frameGarden(editor.objects);paint();}requestAnimationFrame(frame);
   window.KittyIsometric={snapshot:()=>({mission:mission?{...mission,readiness:BuilderMissions.assess(mission.id,editor.objects)}:null,objects:M.clone(editor.objects),selected,tool,rotation,stairsStories,level,allFloors,dirty,storageBlocked,looking,following,renderCache:{bytes:art.spriteBytes,fragments:art.sprites.size},fading:{targets:[...art.fadeTargets],alphas:Object.fromEntries(art.fades)},yarn:graph?M.yarnStatus(graph):[],camera:{...art.camera},simulation:sim?.snapshot()||null,ghost:ghost?M.clone(ghost):null}),screen:(x,y,z)=>art.screen(x,y,z),yarnScreen:i=>{if(sim?.kind!=='hunt'||!sim.pickups[i])return null;const q=art.yarnPoint(sim.pickups[i],i,sim.time,reduced.matches),r=$('garden').getBoundingClientRect();return {x:q.x+r.left,y:q.y+r.top};},destination:(x,y)=>sim?.kind==='hunt'?art.destination(x,y,sim,reduced.matches):null,cell:(x,y,z)=>art.cell(x,y,z),pick:(x,y)=>art.pick(x,y)};
 })();
