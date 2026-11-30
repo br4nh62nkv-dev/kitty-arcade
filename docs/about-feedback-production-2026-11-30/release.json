@@ -30,13 +30,23 @@
   },
   "live_layout_checks": 68,
   "live_negative_and_source_checks": 7,
-  "real_form_submission_confirmed": false,
-  "real_form_owner_confirmation_pending": true,
+  "real_form_submission_confirmed": true,
+  "real_form_owner_confirmation_pending": false,
   "prior_service_delivery_confirmed": true,
   "physical_safari_tested": false,
   "limitations": [
     "Automated Chromium could not complete the genuine human challenge, including a normal visible-checkbox activation; no real-form test email was sent by automation.",
     "Automated WebKit emitted a third-party challenge cross-origin frame error; own page scripts and assets passed.",
-    "Live form submission, saved email credential and genuine challenge together await the owner browser check."
-  ]
+    "Owner-confirmed live submission closes the delivery check; automated real-token replay and independent physical Safari testing were not performed."
+  ],
+  "saved_pages_email_credential_confirmed": true,
+  "production_spam_verification_flow_confirmed": true,
+  "reply_to_confirmed": true,
+  "selected_game_confirmed": "Kitty Bakery",
+  "launch_checklist_complete": true,
+  "owner_confirmation": {
+    "date": "2026-11-30",
+    "report": "Test complete.",
+    "evidence": "Owner-supplied email receipt screenshot shows the form-generated subject, selected game, submitted message and matching Reply-To. Screenshot and personal addresses are not copied into this repository."
+  }
 }
