@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 — Owner-supplied game covers (PR only; not merged or deployed)
+
+- Replaced the homepage covers for Kitty Bakery, Kitty Car Wash, Kitty Balloon Pop and Kitty Rescue with the four supplied illustrations. Optimized local WebP files retain the complete 4:3 composition and use distinct filenames for reliable cache updates.
+- Kept every earlier artwork file and all game IDs, routes, gameplay and saved data. Review screenshots, source checksums and validation are in [the cover review](docs/game-cover-refresh.md).
+
 ## 2026-11-29 — Builder missions approved release preparation
 
 - Owner approved publication of PR #36. Prepared `2026-11-29-builder-missions`; deployment verification will be recorded after publication.

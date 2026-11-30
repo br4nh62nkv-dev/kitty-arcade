@@ -1,0 +1,46 @@
+[
+  {
+    "game": "bakery",
+    "source": "1-Photo-1.jpg",
+    "source_sha256": "16ebc2106b50a37e320fb39949f93f5be70641c9abed83be939c8804e91aec77",
+    "asset": "deploy/assets/covers/bakery-16ebc210.webp",
+    "sha256": "b6addc45fcef30cc442e6c9b987ad453d658b489abeae68f83b712b507ea1d88",
+    "width": 960,
+    "height": 720,
+    "bytes": 204152,
+    "source_bytes": 489665
+  },
+  {
+    "game": "carwash",
+    "source": "2-Photo-2.jpg",
+    "source_sha256": "3032c0ae775eec98d3ac48969213c460d35366499435a952b42188ce2cbff241",
+    "asset": "deploy/assets/covers/carwash-3032c0ae.webp",
+    "sha256": "a7238d92fd2c68a13ebe5f9d5d9b98cbb4cbaad1e21ace73a9ff737943b3a9f8",
+    "width": 960,
+    "height": 720,
+    "bytes": 255438,
+    "source_bytes": 584357
+  },
+  {
+    "game": "balloons",
+    "source": "3-Photo-3.jpg",
+    "source_sha256": "26c7d1fd6b31bec830319132757e48aaebba6b0777d54f2dd5656d2c6b02a8d6",
+    "asset": "deploy/assets/covers/balloons-26c7d1fd.webp",
+    "sha256": "aa87b5e6aef30cc7919ebfc86bcb049abd199d0acd551050a425633226546c51",
+    "width": 960,
+    "height": 720,
+    "bytes": 179710,
+    "source_bytes": 444048
+  },
+  {
+    "game": "rescue",
+    "source": "4-Photo-4.jpg",
+    "source_sha256": "df88a907263ceab5f42e08131f8fa23e5418dc97cf9e1f766d745fd84ddeb805",
+    "asset": "deploy/assets/covers/rescue-df88a907.webp",
+    "sha256": "d8a9d4b78d9d087121c78695be8b79ef7adc4f0e05d6f7e7f52e92c5e98cbebf",
+    "width": 960,
+    "height": 720,
+    "bytes": 218396,
+    "source_bytes": 497753
+  }
+]
