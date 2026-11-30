@@ -24,9 +24,9 @@ The application never logs message contents, personal addresses, tokens or provi
 
 ## Production setup — after approval
 
-Current read-only account inspection found no verified matching destination and no sending subdomain. Before publishing this feature:
+Latest read-only inspection on 2026-11-30 confirms the supplied owner inbox is verified. No sending subdomain, feedback widget or Pages feedback settings exist yet. The connection can read/configure the site but cannot create API credentials: the account token-permission endpoint returned HTTP 403 for missing Account API Tokens scope. Before publishing this feature:
 
-1. Register/verify the owner's supplied inbox as an Email Service destination; the owner must click the verification link. Keep the actual address out of Git history and public configuration.
+1. **Completed:** the owner registered and verified the supplied inbox. Keep the actual address out of Git history and public configuration.
 2. Onboard a sending domain in the existing zone. A dedicated sending subdomain such as `messages.playkittyarcade.com` avoids replacing root mailbox MX records. Verify the required sending DNS/authentication records. Set a fixed sender on that domain.
 3. Create a managed Turnstile widget for the production apex/www hostnames with action `feedback`. Do not register localhost on the production widget or include localhost in production backend hostnames. Use separate test credentials for local checks. No widget has been created yet.
 4. Create a narrowly scoped Email Sending API credential for the intended account and store it privately in Pages. Do not reuse a broad administrative token. Confirm the Email Sending entitlement and destination verification. Enable appropriate Pages function diagnostics without logging private content; use compatibility date `2026-11-30` for this new function.
@@ -42,6 +42,24 @@ Current read-only account inspection found no verified matching destination and 
 | `FEEDBACK_EMAIL_TOKEN` | Private credential with only the required email-sending scope |
 | `FEEDBACK_TO` | Owner's verified inbox, private |
 | `FEEDBACK_FROM` | Fixed sender on the verified sending domain |
+
+### Prepared settings and approval checkpoint
+
+The setup action was rejected by automatic approval review before application. It requires explicit approval for persistent production widget creation and Pages secret/runtime changes. A fresh read confirms no widget or settings were created and production still points to deployment `2819e498-a2af-47a5-824b-bea61052355b`, source `103b9fe`. No deployment was attempted.
+
+The concrete proposed changes are:
+
+- A managed **Kitty Arcade feedback** Turnstile widget limited to `playkittyarcade.com` and `www.playkittyarcade.com`, with no clearance cookies.
+- A sending subdomain `messages.playkittyarcade.com`. The DNS preview contains only three Cloudflare bounce MX records plus SPF, DKIM and DMARC records beneath this subdomain. No root-domain mailbox MX change is needed. Proposed sender: `feedback@messages.playkittyarcade.com`.
+- Production Pages values from the table above: widget sitekey and hostname list; private widget secret and recipient; target account ID and sender. Set the new function's compatibility date to `2026-11-30`. Keep unrelated settings and existing secrets intact.
+- No merge, hosted preview, website deployment or test email as part of this configuration-only step. The new page remains unpublished until separately approved.
+
+The owner can supply the remaining email-only credential without sending it in chat:
+
+1. Open Cloudflare **My Profile → API Tokens → Create Token → Create Custom Token**.
+2. Name it **Kitty Arcade feedback email**. Grant only **Account → Email Sending → Edit**, restricted to the account containing Kitty Arcade.
+3. Save its value directly under **Workers & Pages → kitty-arcade → Settings → Variables and Secrets**, in the **Production** environment, as a **Secret** named `FEEDBACK_EMAIL_TOKEN`.
+4. Report only that the secret was saved. Subsequent setup must preserve this secret rather than attempting to read its value or overwrite it.
 
 ### Direct Upload packaging
 
