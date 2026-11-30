@@ -1,6 +1,6 @@
 # About, feedback and support
 
-Prepared on `codex/about-feedback-support` from latest main `103b9fea5b52422be503bc93c51007b1f2bcf257`. The owner subsequently approved Cloudflare configuration while keeping the page unpublished. Inbox verification, sender DNS, the Turnstile widget and private production Pages settings are configured. The owner then requested and confirmed receipt of one real email delivery test. No merge, hosted preview or website deployment has occurred. See the [configuration verification record](about-feedback-cloudflare-setup-2026-11-30.json) and [confirmed delivery test](about-feedback-delivery-test-2026-11-30.json).
+Prepared on `codex/about-feedback-support` from main `103b9fe`, then launched with owner approval from merged source `583770e`. The page is live at https://playkittyarcade.com/about/. [Publication evidence and outstanding real-form check](about-feedback-production-release-2026-11-30.md). Inbox verification, sender DNS, Turnstile and private production Pages settings are configured; an earlier service-only email was received by the owner. The full live form send awaits a real owner-browser check.
 
 ## Visitor experience
 
@@ -20,18 +20,18 @@ The POST handler requires same-origin requests, rejects cross-site fetch metadat
 
 Pages Functions do not expose the native `send_email` binding in the current supported bindings list, so this Pages endpoint uses the documented Email Sending REST API with a narrowly scoped secret token. Both plain text and escaped HTML are sent; the email subject and destination are fixed. An optional reply address is passed through the structured `reply_to` field. The response must report a message ID and an accepted queued/delivered owner recipient; suppressed or bounced messages fail. Waiting for the service response avoids false success from abandoned background work. Queue acceptance does not establish inbox delivery.
 
-The application never logs message contents, personal addresses, tokens or provider responses. Its single delivery-error log is a static event name. All API responses use `Cache-Control: no-store` and do not expose infrastructure errors or private configuration. Cloudflare's normal service processing and the owner's email provider remain involved in delivery. The production project has its private feedback settings ready; the new function and About page remain unpublished.
+The application never logs message contents, personal addresses, tokens or provider responses. Its single delivery-error log is a static event name. All API responses use `Cache-Control: no-store` and do not expose infrastructure errors or private configuration. Cloudflare's normal service processing and the owner's email provider remain involved in delivery. The production project now serves the About page and feedback function with its private settings. A successful real form send remains pending the owner-browser check.
 
 ## Production setup — after approval
 
-Approved setup completed on 2026-11-30 at approximately **3:30 p.m. America/Chicago**. The supplied owner inbox is verified. The owner created the email-only credential and saved it privately in Production; this configuration step did not overwrite that secret. The connection cannot create API credentials itself. Publication still requires separate owner approval.
+Approved setup completed on 2026-11-30 at approximately **3:30 p.m. America/Chicago**. The supplied owner inbox is verified. The owner created the email-only credential and saved it privately in Production; this configuration step did not overwrite that secret. The connection cannot create API credentials itself. The owner subsequently approved publication; the current production source is `583770e`.
 
 1. **Completed:** the owner registered and verified the supplied inbox. Keep the actual address out of Git history and public configuration.
 2. **Completed:** onboarded `messages.playkittyarcade.com`, with sender `feedback@messages.playkittyarcade.com`. Cloudflare created three bounce MX records plus SPF, DKIM and DMARC beneath the subdomain. Sending DNS reports `ready` with no errors; both pre-existing zone records remain identical.
 3. **Completed:** created managed **Kitty Arcade feedback** widget for the production apex/www only, with no clearance cookies. Localhost is not registered. A real Siteverify negative probe returned `invalid-input-response` for the intentionally invalid challenge token, confirming the widget secret was accepted. A fresh real browser challenge remains untested until an approved deployment can serve the page.
 4. **Completed:** the owner created the Email Sending-only credential and saved it as a Production secret. The update preserved that key without reading or replacing its value. The new function's compatibility date is `2026-11-30`. During publication, confirm available Pages diagnostics without logging private content.
 5. **Completed:** all seven production Pages values below are configured. Recipient, widget secret and owner credential use `secret_text`; the public sitekey, hostname list, account ID and sender use `plain_text`. No preview settings were changed. Missing configuration still disables sending honestly.
-6. Publish the exact approved source including the Worker/routing parts, then validate a real fresh Turnstile token, a single real owner-inbox notification, structured Reply-To, and rejection of replay. Confirm inbox delivery with the owner; API acceptance alone is not enough. Update the release marker for the approved publication and verify all earlier games/assets.
+6. **Published with approval:** the Worker/routing parts and `2026-11-30-about-feedback` marker are live; all 290 public files match source. A fresh real challenge, saved-credential send, owner inbox receipt and replay rejection remain the final integration check. API acceptance alone is not inbox confirmation.
 
 | Pages environment value | Purpose |
 | --- | --- |
@@ -45,7 +45,7 @@ Approved setup completed on 2026-11-30 at approximately **3:30 p.m. America/Chic
 
 ### Prepared settings and approval checkpoint
 
-The initial setup action was rejected by automatic approval review before application. The owner then explicitly approved the widget, sending DNS and production form settings while keeping the page unpublished. Those approved changes are now applied and verified. Production still points to deployment `2819e498-a2af-47a5-824b-bea61052355b`, source `103b9fe`; apex/www still serve the existing `2026-11-30-game-covers` marker with no-store. No deployment was attempted.
+The initial setup action was rejected by automatic approval review before application. The owner then explicitly approved the widget, sending DNS and production form settings while keeping the page unpublished. Those approved changes are now applied and verified. At that configuration-only checkpoint, production remained on deployment `2819e498-a2af-47a5-824b-bea61052355b`, source `103b9fe`, without a deployment attempt. The later owner-approved launch is recorded separately in the publication guide.
 
 The concrete applied changes are:
 

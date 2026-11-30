@@ -1,0 +1,35 @@
+[
+  {
+    "case": "method",
+    "status": 405,
+    "passed": true
+  },
+  {
+    "case": "origin",
+    "status": 403,
+    "passed": true
+  },
+  {
+    "case": "content_type",
+    "status": 415,
+    "passed": true
+  },
+  {
+    "case": "invalid",
+    "status": 400,
+    "passed": true
+  },
+  {
+    "case": "verification",
+    "status": 403,
+    "passed": true
+  },
+  {
+    "case": "_worker.js not served as static source",
+    "passed": true
+  },
+  {
+    "case": "_routes.json not served as static source",
+    "passed": true
+  }
+]

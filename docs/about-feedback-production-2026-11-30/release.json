@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-30",
+  "client_timezone": "America/Chicago",
+  "published_at_utc": "2026-11-30T21:44:46.283676Z",
+  "published_at_local": "2026-11-30 15:44:46 America/Chicago",
+  "pr": 38,
+  "approved_feature_source": "6ec87e0904cfedd438655022071a5acdd0d66632",
+  "approved_release_head": "34f27ba5bef7ec23cf47f3000ebf6bdd7ebcbbef",
+  "production_source": "583770ea2df04b389f97005957c89a08dacea1e2",
+  "version": "2026-11-30-about-feedback",
+  "deployment_id": "9205f5b4-f97f-46b2-b46e-47bc7a149247",
+  "deployment_url": "https://9205f5b4.kitty-arcade.pages.dev",
+  "public_url": "https://playkittyarcade.com/about/",
+  "uses_functions": true,
+  "status": "success",
+  "previous_deployment": "2819e498-a2af-47a5-824b-bea61052355b",
+  "verified_public_files": 290,
+  "mismatches": 0,
+  "worker_special_part": true,
+  "routes_special_part": true,
+  "headers_preserved": true,
+  "invocation_routes": [
+    "/api/feedback",
+    "/api/feedback/config"
+  ],
+  "pre_release_checks": {
+    "backend": 46,
+    "about_browser": 256,
+    "homepage": 382
+  },
+  "live_layout_checks": 68,
+  "live_negative_and_source_checks": 7,
+  "real_form_submission_confirmed": false,
+  "real_form_owner_confirmation_pending": true,
+  "prior_service_delivery_confirmed": true,
+  "physical_safari_tested": false,
+  "limitations": [
+    "Automated Chromium could not complete the genuine human challenge, including a normal visible-checkbox activation; no real-form test email was sent by automation.",
+    "Automated WebKit emitted a third-party challenge cross-origin frame error; own page scripts and assets passed.",
+    "Live form submission, saved email credential and genuine challenge together await the owner browser check."
+  ]
+}

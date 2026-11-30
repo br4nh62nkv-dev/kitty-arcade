@@ -1,0 +1,383 @@
+{
+  "passed": 68,
+  "checks": [
+    {
+      "name": "chromium desktop native homepage link opens family story",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop live configuration ready and private",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop API is never cached",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop correct Ko-fi link",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop normal selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop shared mute honored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop existing records unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop game registry reused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop 44px control #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop 44px control #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop 44px control #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop 44px control #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop 44px control .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop own-page scripts and assets clean",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "chromium desktop vendor challenge observations",
+      "third_party_errors": []
+    },
+    {
+      "name": "chromium desktop records still preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop Games returns to catalog",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone native homepage link opens family story",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone live configuration ready and private",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone API is never cached",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone correct Ko-fi link",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone normal selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone shared mute honored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone existing records unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone game registry reused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone 44px control #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone 44px control #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone 44px control #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone 44px control #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone 44px control .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone own-page scripts and assets clean",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "chromium phone vendor challenge observations",
+      "third_party_errors": []
+    },
+    {
+      "name": "chromium phone records still preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone Games returns to catalog",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop native homepage link opens family story",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop live configuration ready and private",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop API is never cached",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop correct Ko-fi link",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop normal selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop shared mute honored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop existing records unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop game registry reused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop 44px control #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop 44px control #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop 44px control #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop 44px control #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop 44px control .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop own-page scripts and assets clean",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "webkit desktop vendor challenge observations",
+      "third_party_errors": [
+        "/challenges.cloudflare.com\" from accessing a frame with origin \"https://playkittyarcade.com\". Protocols, domains, and ports must match."
+      ]
+    },
+    {
+      "name": "webkit desktop records still preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop Games returns to catalog",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone native homepage link opens family story",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone live configuration ready and private",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone API is never cached",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone correct Ko-fi link",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone normal selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone shared mute honored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone existing records unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone game registry reused",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone 44px control #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone 44px control #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone 44px control #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone 44px control #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone 44px control .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone own-page scripts and assets clean",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "webkit phone vendor challenge observations",
+      "third_party_errors": [
+        "/challenges.cloudflare.com\" from accessing a frame with origin \"https://playkittyarcade.com\". Protocols, domains, and ports must match."
+      ]
+    },
+    {
+      "name": "webkit phone records still preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone Games returns to catalog",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "real_form": {
+    "attempted": false,
+    "success": false,
+    "challenge_ready": false,
+    "replay_rejected": false
+  }
+}

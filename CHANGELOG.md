@@ -1,9 +1,9 @@
 # Changelog
 
-## 2026-11-30 — Approved About/contact launch preparation
+## 2026-11-30 — About/contact production release
 
-- Owner approved launch of PR #38. Prepared `2026-11-30-about-feedback` on the feature branch; the reviewed About page, homepage link, feedback handler, routes and artwork remain unchanged.
-- Deployment will include the Pages function and invocation routes as separate API upload parts. Production configuration is ready and a prior service-only email test reached the owner. A fresh real browser submission through the deployed form remains part of launch verification.
+- Owner approved launch of PR #38. Merged source `583770e` is live with marker `2026-11-30-about-feedback`. All 290 public files match; 68 live layout/data checks and seven endpoint/source checks pass.
+- Worker and invocation routes were included as separate API upload parts. A genuine automated human challenge did not complete; a real owner-browser submission is still pending. Earlier email service delivery was confirmed. [Publication evidence and limits](docs/about-feedback-production-release-2026-11-30.md).
 
 ## 2026-11-30 — Feedback email delivery confirmed (page unpublished)
 
