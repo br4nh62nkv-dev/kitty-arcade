@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-11-30 — Approved About/contact launch preparation
+
+- Owner approved launch of PR #38. Prepared `2026-11-30-about-feedback` on the feature branch; the reviewed About page, homepage link, feedback handler, routes and artwork remain unchanged.
+- Deployment will include the Pages function and invocation routes as separate API upload parts. Production configuration is ready and a prior service-only email test reached the owner. A fresh real browser submission through the deployed form remains part of launch verification.
+
+## 2026-11-30 — Feedback email delivery confirmed (page unpublished)
+
+- At the owner's request, sent one clearly labeled delivery test through the configured Cloudflare Email Sending service. The owner confirmed receipt. No private Pages credential was read or used, and the About page remains unmerged/unpublished.
+- This confirms sender-to-inbox delivery; the saved Pages credential, deployed handler and real browser Turnstile challenge still require a published-form integration check during an approved launch. See the [delivery record](docs/about-feedback-delivery-test-2026-11-30.json).
+
+## 2026-11-30 — Approved feedback service configuration (page unpublished)
+
+- With explicit owner approval, configured the Kitty Arcade feedback Turnstile widget, dedicated sending subdomain/DNS and private production Pages form settings. Preserved the owner-saved email credential, both original DNS records, unrelated widgets and the existing live deployment.
+- Sending DNS reports ready with no errors; the widget secret passed a negative Siteverify probe. The About page/handler remain unmerged and unpublished, and no email was sent. Actual browser challenge/inbox delivery still require verification during an approved launch. See the [setup record](docs/about-feedback-cloudflare-setup-2026-11-30.json).
+
+## 2026-11-30 — About, feedback and support (PR only; not merged or deployed)
+
+- Added a family-story page featuring the original kitty racing and magic 8-ball idea, the shared kitty artwork and sound control, and an optional Ko-fi support link for grown-ups. The homepage footer now links to About & contact.
+- Added a private feedback form with required message, optional reply email/game, verified spam checks, bounded server validation and fixed-recipient email delivery. Drafts survive errors; success requires the email service to accept the message. No personal inbox address or credentials enter the public page or repository.
+- Added a narrowly routed Pages function, local-only review adapter and server/browser checks. Real inbox/domain/widget activation and delivery verification remain prerequisites for an approved publication; no live settings or email were changed. See [the review and setup guide](docs/about-feedback-support.md).
+
 ## 2026-11-30 — Approved game-cover release preparation
 
 - Owner approved publication of PR #37. Prepared `2026-11-30-game-covers` so existing open homepages can offer the usual refresh button. Deployment verification will be recorded after publication.

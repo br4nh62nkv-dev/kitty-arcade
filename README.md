@@ -6,6 +6,8 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 
 - `deploy/`: static website served by Cloudflare Pages. Each game has its own folder.
 - `deploy/games.js`: homepage game catalog, IDs, covers, categories, and addresses.
+- `deploy/about/`: family story, private feedback form and optional Ko-fi support; linked from the homepage footer. [Review and email setup](docs/about-feedback-support.md).
+- `deploy/_worker.js` and `_routes.json`: dependency-free Pages feedback endpoint; only `/api/feedback` and `/api/feedback/config` invoke it. Games and ordinary pages remain static.
 - `deploy/assets/`: shared artwork, sound, celebrations, stickers, and navigation/pause helpers.
 - `deploy/classic/`: shared Classic game engine and styling (also used by Kitty Claw).
 - `deploy/kitty-racing/`: Racing, including its scoped service worker and offline assets.
@@ -71,6 +73,15 @@ python3 -m http.server 8770 --bind 127.0.0.1 --directory deploy
 Open http://127.0.0.1:8770. Use HTTP rather than opening HTML files directly. Saved progress belongs to a browser profile and origin (scheme, host, and port); local progress is separate from production. Service workers require localhost or HTTPS.
 
 ## Browser checks
+
+About/contact checks run through a local-only Pages adapter that simulates email and Turnstile; no messages are sent:
+
+```sh
+node tools/test_feedback.mjs
+python tools/test_about.py --screenshots /tmp/kitty-about-review
+```
+
+The adapter can also be run with `node tools/serve_about_review.mjs`; it prints a loopback URL. Production email setup and Direct Upload packaging requirements are in [the About guide](docs/about-feedback-support.md). The ordinary static Python server cannot process feedback.
 
 Use Node.js 18+ alongside Python: several browser suites generate validated fixtures with the JavaScript models. Create a local Python environment and install the pinned browser driver and matching browsers:
 
