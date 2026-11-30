@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 — Approved feedback service configuration (page unpublished)
+
+- With explicit owner approval, configured the Kitty Arcade feedback Turnstile widget, dedicated sending subdomain/DNS and private production Pages form settings. Preserved the owner-saved email credential, both original DNS records, unrelated widgets and the existing live deployment.
+- Sending DNS reports ready with no errors; the widget secret passed a negative Siteverify probe. The About page/handler remain unmerged and unpublished, and no email was sent. Actual browser challenge/inbox delivery still require verification during an approved launch. See the [setup record](docs/about-feedback-cloudflare-setup-2026-11-30.json).
+
 ## 2026-11-30 — About, feedback and support (PR only; not merged or deployed)
 
 - Added a family-story page featuring the original kitty racing and magic 8-ball idea, the shared kitty artwork and sound control, and an optional Ko-fi support link for grown-ups. The homepage footer now links to About & contact.

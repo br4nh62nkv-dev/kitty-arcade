@@ -1,0 +1,99 @@
+{
+  "verified_at_utc": "2026-11-30 21:29:59 UTC",
+  "canonical_deployment": "2819e498-a2af-47a5-824b-bea61052355b",
+  "production_source": "103b9fea5b52422be503bc93c51007b1f2bcf257",
+  "production_unchanged": true,
+  "existing_dns_preserved": true,
+  "existing_dns_count": 2,
+  "new_dns": [
+    {
+      "name": "cf-bounce.messages.playkittyarcade.com",
+      "type": "MX",
+      "priority": 36
+    },
+    {
+      "name": "cf-bounce.messages.playkittyarcade.com",
+      "type": "MX",
+      "priority": 50
+    },
+    {
+      "name": "cf-bounce.messages.playkittyarcade.com",
+      "type": "MX",
+      "priority": 90
+    },
+    {
+      "name": "cf-bounce._domainkey.messages.playkittyarcade.com",
+      "type": "TXT"
+    },
+    {
+      "name": "cf-bounce.messages.playkittyarcade.com",
+      "type": "TXT"
+    },
+    {
+      "name": "_dmarc.messages.playkittyarcade.com",
+      "type": "TXT"
+    }
+  ],
+  "new_dns_scope_valid": true,
+  "unrelated_widgets_preserved": true,
+  "widget": {
+    "name": "Kitty Arcade feedback",
+    "sitekey": "0x4AAAAAAGaOvxtiW2VF9Jq7",
+    "domains": [
+      "playkittyarcade.com",
+      "www.playkittyarcade.com"
+    ],
+    "mode": "managed"
+  },
+  "settings": [
+    {
+      "key": "FEEDBACK_ACCOUNT_ID",
+      "type": "plain_text"
+    },
+    {
+      "key": "FEEDBACK_EMAIL_TOKEN",
+      "type": "secret_text"
+    },
+    {
+      "key": "FEEDBACK_FROM",
+      "type": "plain_text"
+    },
+    {
+      "key": "FEEDBACK_TO",
+      "type": "secret_text"
+    },
+    {
+      "key": "TURNSTILE_HOSTNAMES",
+      "type": "plain_text"
+    },
+    {
+      "key": "TURNSTILE_SECRET",
+      "type": "secret_text"
+    },
+    {
+      "key": "TURNSTILE_SITEKEY",
+      "type": "plain_text"
+    }
+  ],
+  "compatibility_date": "2026-11-30",
+  "sender": "feedback@messages.playkittyarcade.com",
+  "allowed_hostnames": "playkittyarcade.com,www.playkittyarcade.com",
+  "sender_dns_status": "ready",
+  "sender_dns_errors": [],
+  "authorization": "Owner approved widget, sending DNS and production Pages configuration while keeping the page unpublished.",
+  "client_timezone": "America/Chicago",
+  "sender_id": "7b294d8fb9ce44eb9cfb0d616f96ce17",
+  "siteverify_negative_probe": {
+    "passed": true,
+    "error_codes": [
+      "invalid-input-response"
+    ],
+    "real_challenge_verified": false
+  },
+  "owner_email_secret_overwritten": false,
+  "email_sent": false,
+  "real_email_delivery_tested": false,
+  "real_turnstile_challenge_tested": false,
+  "merged": false,
+  "deployed": false
+}

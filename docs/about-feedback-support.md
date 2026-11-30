@@ -1,6 +1,6 @@
 # About, feedback and support
 
-Prepared on `codex/about-feedback-support` from latest main `103b9fea5b52422be503bc93c51007b1f2bcf257`. This is repository/local-review work only. No merge, hosted preview, deployment, email, widget, DNS change or live account-setting change is included.
+Prepared on `codex/about-feedback-support` from latest main `103b9fea5b52422be503bc93c51007b1f2bcf257`. The owner subsequently approved Cloudflare configuration while keeping the page unpublished. Inbox verification, sender DNS, the Turnstile widget and private production Pages settings are now configured. No merge, hosted preview, website deployment or test email has occurred. See the [configuration verification record](about-feedback-cloudflare-setup-2026-11-30.json).
 
 ## Visitor experience
 
@@ -20,17 +20,17 @@ The POST handler requires same-origin requests, rejects cross-site fetch metadat
 
 Pages Functions do not expose the native `send_email` binding in the current supported bindings list, so this Pages endpoint uses the documented Email Sending REST API with a narrowly scoped secret token. Both plain text and escaped HTML are sent; the email subject and destination are fixed. An optional reply address is passed through the structured `reply_to` field. The response must report a message ID and an accepted queued/delivered owner recipient; suppressed or bounced messages fail. Waiting for the service response avoids false success from abandoned background work. Queue acceptance does not establish inbox delivery.
 
-The application never logs message contents, personal addresses, tokens or provider responses. Its single delivery-error log is a static event name. All API responses use `Cache-Control: no-store` and do not expose infrastructure errors or private configuration. Cloudflare's normal service processing and the owner's email provider remain involved in delivery. One-time verification/domain setup is still required; the current production project has not been configured for feedback.
+The application never logs message contents, personal addresses, tokens or provider responses. Its single delivery-error log is a static event name. All API responses use `Cache-Control: no-store` and do not expose infrastructure errors or private configuration. Cloudflare's normal service processing and the owner's email provider remain involved in delivery. The production project has its private feedback settings ready; the new function and About page remain unpublished.
 
 ## Production setup — after approval
 
-Latest read-only inspection on 2026-11-30 confirms the supplied owner inbox is verified. No sending subdomain, feedback widget or Pages feedback settings exist yet. The connection can read/configure the site but cannot create API credentials: the account token-permission endpoint returned HTTP 403 for missing Account API Tokens scope. Before publishing this feature:
+Approved setup completed on 2026-11-30 at approximately **3:30 p.m. America/Chicago**. The supplied owner inbox is verified. The owner created the email-only credential and saved it privately in Production; this configuration step did not overwrite that secret. The connection cannot create API credentials itself. Publication still requires separate owner approval.
 
 1. **Completed:** the owner registered and verified the supplied inbox. Keep the actual address out of Git history and public configuration.
-2. Onboard a sending domain in the existing zone. A dedicated sending subdomain such as `messages.playkittyarcade.com` avoids replacing root mailbox MX records. Verify the required sending DNS/authentication records. Set a fixed sender on that domain.
-3. Create a managed Turnstile widget for the production apex/www hostnames with action `feedback`. Do not register localhost on the production widget or include localhost in production backend hostnames. Use separate test credentials for local checks. No widget has been created yet.
-4. Create a narrowly scoped Email Sending API credential for the intended account and store it privately in Pages. Do not reuse a broad administrative token. Confirm the Email Sending entitlement and destination verification. Enable appropriate Pages function diagnostics without logging private content; use compatibility date `2026-11-30` for this new function.
-5. Configure the production Pages environment values below. Preview environments need separate settings, if explicitly authorized later. Missing configuration disables sending with an honest error and Retry; it never substitutes fake credentials or claims a message was sent.
+2. **Completed:** onboarded `messages.playkittyarcade.com`, with sender `feedback@messages.playkittyarcade.com`. Cloudflare created three bounce MX records plus SPF, DKIM and DMARC beneath the subdomain. Sending DNS reports `ready` with no errors; both pre-existing zone records remain identical.
+3. **Completed:** created managed **Kitty Arcade feedback** widget for the production apex/www only, with no clearance cookies. Localhost is not registered. A real Siteverify negative probe returned `invalid-input-response` for the intentionally invalid challenge token, confirming the widget secret was accepted. A fresh real browser challenge remains untested until an approved deployment can serve the page.
+4. **Completed:** the owner created the Email Sending-only credential and saved it as a Production secret. The update preserved that key without reading or replacing its value. The new function's compatibility date is `2026-11-30`. During publication, confirm available Pages diagnostics without logging private content.
+5. **Completed:** all seven production Pages values below are configured. Recipient, widget secret and owner credential use `secret_text`; the public sitekey, hostname list, account ID and sender use `plain_text`. No preview settings were changed. Missing configuration still disables sending honestly.
 6. Publish the exact approved source including the Worker/routing parts, then validate a real fresh Turnstile token, a single real owner-inbox notification, structured Reply-To, and rejection of replay. Confirm inbox delivery with the owner; API acceptance alone is not enough. Update the release marker for the approved publication and verify all earlier games/assets.
 
 | Pages environment value | Purpose |
@@ -45,16 +45,16 @@ Latest read-only inspection on 2026-11-30 confirms the supplied owner inbox is v
 
 ### Prepared settings and approval checkpoint
 
-The setup action was rejected by automatic approval review before application. It requires explicit approval for persistent production widget creation and Pages secret/runtime changes. A fresh read confirms no widget or settings were created and production still points to deployment `2819e498-a2af-47a5-824b-bea61052355b`, source `103b9fe`. No deployment was attempted.
+The initial setup action was rejected by automatic approval review before application. The owner then explicitly approved the widget, sending DNS and production form settings while keeping the page unpublished. Those approved changes are now applied and verified. Production still points to deployment `2819e498-a2af-47a5-824b-bea61052355b`, source `103b9fe`; apex/www still serve the existing `2026-11-30-game-covers` marker with no-store. No deployment was attempted.
 
-The concrete proposed changes are:
+The concrete applied changes are:
 
 - A managed **Kitty Arcade feedback** Turnstile widget limited to `playkittyarcade.com` and `www.playkittyarcade.com`, with no clearance cookies.
 - A sending subdomain `messages.playkittyarcade.com`. The DNS preview contains only three Cloudflare bounce MX records plus SPF, DKIM and DMARC records beneath this subdomain. No root-domain mailbox MX change is needed. Proposed sender: `feedback@messages.playkittyarcade.com`.
 - Production Pages values from the table above: widget sitekey and hostname list; private widget secret and recipient; target account ID and sender. Set the new function's compatibility date to `2026-11-30`. Keep unrelated settings and existing secrets intact.
 - No merge, hosted preview, website deployment or test email as part of this configuration-only step. The new page remains unpublished until separately approved.
 
-The owner can supply the remaining email-only credential without sending it in chat:
+The owner completed the following private credential steps (retained here for future replacement):
 
 1. Open Cloudflare **My Profile → API Tokens → Create Token → Create Custom Token**.
 2. Name it **Kitty Arcade feedback email**. Grant only **Account → Email Sending → Edit**, restricted to the account containing Kitty Arcade.
@@ -87,7 +87,7 @@ python tools/run_tests.py homepage --screenshots /tmp/kitty-home-review
 
 The new browser script starts `tools/serve_about_review.mjs`, a loopback-only static/Pages adapter using the actual handler. The adapter hardcodes **fake** test addresses/credentials, forbids unexpected external fetches and simulates Siteverify and email acceptance. Its in-memory review message endpoint exists only in this tool, never in the deployed handler. Browser automation substitutes a test widget and exercises successful submissions through the real HTTP handler, new tokens, anonymous/reply feedback, errors, preserved drafts and double activation. No actual email or production resource is touched.
 
-Production Turnstile, the live Pages runtime and real email delivery remain **unverified**. This local adapter exercises Web Request/Response behavior in Node, not Cloudflare's deployed runtime. Physical iPhone/iPad Safari, real touch keyboards and inbox delivery need verification before final launch claims. The existing game runtime and all game artwork are byte-for-byte unchanged; only the homepage footer/link styling changes among earlier public files.
+A fresh real production Turnstile challenge, the live Pages runtime and real email delivery remain **unverified**. Widget ownership/domain configuration and a negative Siteverify secret probe passed, and sending DNS reports ready. This local adapter exercises Web Request/Response behavior in Node, not Cloudflare's deployed runtime. Physical iPhone/iPad Safari, real touch keyboards and inbox delivery need verification before final launch claims. The existing game runtime and all game artwork are byte-for-byte unchanged; only the homepage footer/link styling changes among earlier public files.
 
 ## Screenshots
 
