@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-30",
+  "base_main": "323d5dfb3015409c1835264fa74d593c16de3b1d",
+  "suite": "homepage",
+  "passed": 382,
+  "failed": 0,
+  "engines": [
+    "chromium",
+    "webkit"
+  ],
+  "viewports": [
+    [
+      375,
+      667
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      1000
+    ]
+  ],
+  "screenshots": "Actual homepage favorite cards, four covers selected in disposable local contexts; Chromium/WebKit, 390x844 and 1440x1000, scale 2.",
+  "additional_capture_review": [
+    "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+    "PASS chromium phone: all four supplied covers, full 4:3 composition, original routes, no errors or overflow; chromium-phone.webp",
+    "PASS chromium desktop: all four supplied covers, full 4:3 composition, original routes, no errors or overflow; chromium-desktop.webp",
+    "Skipping host requirements validation logic because `PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS` env variable is set.",
+    "PASS webkit phone: all four supplied covers, full 4:3 composition, original routes, no errors or overflow; webkit-phone.webp",
+    "PASS webkit desktop: all four supplied covers, full 4:3 composition, original routes, no errors or overflow; webkit-desktop.webp"
+  ],
+  "physical_devices_tested": false,
+  "merged": false,
+  "deployed": false
+}
