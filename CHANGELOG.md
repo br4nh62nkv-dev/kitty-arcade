@@ -1,8 +1,8 @@
 # Changelog
 
-## 2026-11-30 — Approved game-cover release preparation
+## 2026-11-30 — Game covers production release
 
-- Owner approved publication of PR #37. Prepared `2026-11-30-game-covers` so existing open homepages can offer the usual refresh button. Deployment verification will be recorded after publication.
+- Owner approved publication of PR #37. Merged source `103b9fe` is live with marker `2026-11-30-game-covers`. All 287 public files and 104 live Chromium/WebKit checks pass; see the [production record](docs/game-covers-production-release-2026-11-30.md).
 - The reviewed illustrations, game registry and gameplay remain unchanged from tested cover commit `f2b532a`; release preparation changes only this log and the version marker.
 
 ## 2026-11-30 — Owner-supplied game covers (PR only; not merged or deployed)

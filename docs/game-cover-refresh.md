@@ -1,6 +1,6 @@
 # Owner-supplied game covers
 
-Prepared 2026-11-30 on `codex/refresh-four-game-covers`, based on current main `323d5dfb3015409c1835264fa74d593c16de3b1d`. Repository review only; this change has not been merged or deployed. The About/contact page and Ko-fi integration are separate planned work.
+Prepared 2026-11-30 on `codex/refresh-four-game-covers`, based on current main `323d5dfb3015409c1835264fa74d593c16de3b1d`. Published with owner approval from merged main `103b9fe` on 2026-11-30; see the [production record](game-covers-production-release-2026-11-30.md). The About/contact page and Ko-fi integration are separate planned work.
 
 ## Artwork
 
@@ -15,7 +15,7 @@ The four attached illustrations replace the corresponding homepage covers throug
 
 Total: 857,696 bytes, approximately 57.5% smaller than the 2,015,823-byte supplied JPEGs. These four detailed pictures are larger than the earlier displayed covers (403,150 bytes combined); existing lazy loading still bounds initial requests. The older artwork remains in the repository. Distinct source-checksum filenames avoid reusing the previous URLs. [Asset provenance](cover-refresh-2026-11-30/assets.json) records source and output checksums.
 
-Only the four `cover` fields change in the game registry. Every game ID, route, category, description and other field is unchanged. No game runtime, shared helper, storage key, save format, sound control, sticker definition, navigation or cache rule changes. The production version marker remains unchanged until an approved release.
+Only the four `cover` fields change in the game registry. Every game ID, route, category, description and other field is unchanged. No game runtime, shared helper, storage key, save format, sound control, sticker definition, navigation or cache rule changes. The approved release sets the production version marker to `2026-11-30-game-covers`.
 
 ## Screenshots
 
@@ -35,4 +35,4 @@ These are actual homepage cards in disposable local browser contexts, with the f
 
 The standard suite covers six phone, landscape, tablet and desktop sizes in each engine, all catalog image loads, navigation, favorites, shared mute, sticker display, search, filters, unavailable storage and future catalog entries. No new test suite or dependency was added for this artwork-only change.
 
-Physical iPhone/iPad Safari and child playtesting were not performed. The first test launch could not open a loopback socket under the default sandbox; the suite was rerun with network access for its disposable local server. Nothing was published to preview or production hosting.
+Physical iPhone/iPad Safari and child playtesting were not performed. The first test launch could not open a loopback socket under the default sandbox; the suite was rerun with network access for its disposable local server. Those preparation checks used local hosting. The later approved production release and its additional live checks are recorded separately.
