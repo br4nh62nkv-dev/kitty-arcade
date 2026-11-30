@@ -1,0 +1,1315 @@
+{
+  "passed": 256,
+  "checks": [
+    {
+      "name": "chromium small family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium small clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "chromium phone family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone network preserves text and unlocks fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone bad-json preserves text and unlocks fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone rate-limit preserves text and unlocks fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone double activation sends exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone expired challenge disables sending",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone challenge error offers retry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone challenge can recover",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium phone clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "chromium landscape family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium landscape clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "chromium tablet family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium tablet clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "chromium desktop family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium desktop clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "chromium unavailable setup cannot send",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium connection retry keeps draft",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium homepage footer fits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium About link has a 44px target",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium homepage keyboard link opens About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium Games link returns to original catalog",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit small clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "webkit phone family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone network preserves text and unlocks fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone bad-json preserves text and unlocks fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone rate-limit preserves text and unlocks fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone double activation sends exactly once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone expired challenge disables sending",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone challenge error offers retry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone challenge can recover",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit phone clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "webkit landscape family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit landscape clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "webkit tablet family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit tablet clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "webkit desktop family story and magic 8-ball retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop no horizontal overflow",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop support goes to supplied Ko-fi in new tab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop support is always optional and every game available",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop only message required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop optional game list follows shared registry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop shared mute respected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop no storage writes on About load",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop labels and mobile keyboard fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop grown-up page keeps ordinary selection and zoom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop usable target #message",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop usable target #replyEmail",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop usable target #game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop usable target #sendFeedback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop usable target .support-button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop verification action fixed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop whitespace-only message stays unsent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop confirmed send clears form and success survives widget reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop actual backend receives anonymous feedback once",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop sending does not alter game data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop delivery failure keeps draft and optional reply email",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop retry includes a reply-to and stays fixed to owner inbox",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit desktop clean scripts and local assets",
+      "passed": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "name": "webkit unavailable setup cannot send",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit connection retry keeps draft",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit homepage footer fits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit About link has a 44px target",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit homepage keyboard link opens About",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit Games link returns to original catalog",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

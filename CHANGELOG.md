@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-30 — About, feedback and support (PR only; not merged or deployed)
+
+- Added a family-story page featuring the original kitty racing and magic 8-ball idea, the shared kitty artwork and sound control, and an optional Ko-fi support link for grown-ups. The homepage footer now links to About & contact.
+- Added a private feedback form with required message, optional reply email/game, verified spam checks, bounded server validation and fixed-recipient email delivery. Drafts survive errors; success requires the email service to accept the message. No personal inbox address or credentials enter the public page or repository.
+- Added a narrowly routed Pages function, local-only review adapter and server/browser checks. Real inbox/domain/widget activation and delivery verification remain prerequisites for an approved publication; no live settings or email were changed. See [the review and setup guide](docs/about-feedback-support.md).
+
 ## 2026-11-30 — Approved game-cover release preparation
 
 - Owner approved publication of PR #37. Prepared `2026-11-30-game-covers` so existing open homepages can offer the usual refresh button. Deployment verification will be recorded after publication.
