@@ -3,7 +3,7 @@
 ## 2026-11-30 — About/contact production release
 
 - Owner approved launch of PR #38. Merged source `583770e` is live with marker `2026-11-30-about-feedback`. All 290 public files match; 68 live layout/data checks and seven endpoint/source checks pass.
-- Worker and invocation routes were included as separate API upload parts. A genuine automated human challenge did not complete; a real owner-browser submission is still pending. Earlier email service delivery was confirmed. [Publication evidence and limits](docs/about-feedback-production-release-2026-11-30.md).
+- Worker and invocation routes were included as separate API upload parts. The owner completed a real public-form submission and confirmed the received email, including the selected game and Reply-To. The launch checklist is complete; automated challenge/device limitations remain documented. [Publication evidence](docs/about-feedback-production-release-2026-11-30.md).
 
 ## 2026-11-30 — Feedback email delivery confirmed (page unpublished)
 
