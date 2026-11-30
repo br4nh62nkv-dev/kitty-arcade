@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 — Approved About/contact launch preparation
+
+- Owner approved launch of PR #38. Prepared `2026-11-30-about-feedback` on the feature branch; the reviewed About page, homepage link, feedback handler, routes and artwork remain unchanged.
+- Deployment will include the Pages function and invocation routes as separate API upload parts. Production configuration is ready and a prior service-only email test reached the owner. A fresh real browser submission through the deployed form remains part of launch verification.
+
 ## 2026-11-30 — Feedback email delivery confirmed (page unpublished)
 
 - At the owner's request, sent one clearly labeled delivery test through the configured Cloudflare Email Sending service. The owner confirmed receipt. No private Pages credential was read or used, and the About page remains unmerged/unpublished.
