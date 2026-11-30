@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-30 — Feedback email delivery confirmed (page unpublished)
+
+- At the owner's request, sent one clearly labeled delivery test through the configured Cloudflare Email Sending service. The owner confirmed receipt. No private Pages credential was read or used, and the About page remains unmerged/unpublished.
+- This confirms sender-to-inbox delivery; the saved Pages credential, deployed handler and real browser Turnstile challenge still require a published-form integration check during an approved launch. See the [delivery record](docs/about-feedback-delivery-test-2026-11-30.json).
+
 ## 2026-11-30 — Approved feedback service configuration (page unpublished)
 
 - With explicit owner approval, configured the Kitty Arcade feedback Turnstile widget, dedicated sending subdomain/DNS and private production Pages form settings. Preserved the owner-saved email credential, both original DNS records, unrelated widgets and the existing live deployment.

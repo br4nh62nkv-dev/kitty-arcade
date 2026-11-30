@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-30",
+  "client_timezone": "America/Chicago",
+  "recorded_at_utc": "2026-11-30 21:35:40 UTC",
+  "authorization": "Owner requested a form delivery test and offered to check the inbox.",
+  "subject": "Kitty Arcade feedback — delivery test",
+  "sender": "feedback@messages.playkittyarcade.com",
+  "message_id": "<qLAdm2kk2Kp9IiFU5KC24TCfxlYz92FKWT7Q@messages.playkittyarcade.com>",
+  "send_count": 1,
+  "provider_accepted": true,
+  "initial_provider_result": {
+    "queued_count": 1,
+    "delivered_count": 0,
+    "bounce_count": 0,
+    "suppressed_count": 0
+  },
+  "owner_confirmed_receipt": true,
+  "owner_confirmation": "Received, thanks.",
+  "method": "Cloudflare Email Sending REST API through the connected Cloudflare tool, using the verified sender and owner destination.",
+  "private_pages_email_token_read_or_used": false,
+  "live_form_submission_tested": false,
+  "real_turnstile_challenge_tested": false,
+  "website_deployed": false,
+  "pr_merged": false,
+  "limitation": "Confirms sender-to-inbox delivery; does not exercise the saved Pages credential, unpublished frontend, or deployed Pages handler. The message-details lookup returned not-found; actual receipt was confirmed directly by the owner."
+}

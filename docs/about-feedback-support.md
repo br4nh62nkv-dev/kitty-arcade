@@ -1,6 +1,6 @@
 # About, feedback and support
 
-Prepared on `codex/about-feedback-support` from latest main `103b9fea5b52422be503bc93c51007b1f2bcf257`. The owner subsequently approved Cloudflare configuration while keeping the page unpublished. Inbox verification, sender DNS, the Turnstile widget and private production Pages settings are now configured. No merge, hosted preview, website deployment or test email has occurred. See the [configuration verification record](about-feedback-cloudflare-setup-2026-11-30.json).
+Prepared on `codex/about-feedback-support` from latest main `103b9fea5b52422be503bc93c51007b1f2bcf257`. The owner subsequently approved Cloudflare configuration while keeping the page unpublished. Inbox verification, sender DNS, the Turnstile widget and private production Pages settings are configured. The owner then requested and confirmed receipt of one real email delivery test. No merge, hosted preview or website deployment has occurred. See the [configuration verification record](about-feedback-cloudflare-setup-2026-11-30.json) and [confirmed delivery test](about-feedback-delivery-test-2026-11-30.json).
 
 ## Visitor experience
 
@@ -87,7 +87,13 @@ python tools/run_tests.py homepage --screenshots /tmp/kitty-home-review
 
 The new browser script starts `tools/serve_about_review.mjs`, a loopback-only static/Pages adapter using the actual handler. The adapter hardcodes **fake** test addresses/credentials, forbids unexpected external fetches and simulates Siteverify and email acceptance. Its in-memory review message endpoint exists only in this tool, never in the deployed handler. Browser automation substitutes a test widget and exercises successful submissions through the real HTTP handler, new tokens, anonymous/reply feedback, errors, preserved drafts and double activation. No actual email or production resource is touched.
 
-A fresh real production Turnstile challenge, the live Pages runtime and real email delivery remain **unverified**. Widget ownership/domain configuration and a negative Siteverify secret probe passed, and sending DNS reports ready. This local adapter exercises Web Request/Response behavior in Node, not Cloudflare's deployed runtime. Physical iPhone/iPad Safari, real touch keyboards and inbox delivery need verification before final launch claims. The existing game runtime and all game artwork are byte-for-byte unchanged; only the homepage footer/link styling changes among earlier public files.
+A fresh real production Turnstile challenge, the live Pages runtime and the stored Pages email credential remain **unverified**. Widget ownership/domain configuration and a negative Siteverify secret probe passed, and sending DNS reports ready. A separate real service-delivery test reached the owner inbox, as described below. The local adapter exercises Web Request/Response behavior in Node, not Cloudflare's deployed runtime. Physical iPhone/iPad Safari, real touch keyboards and a real published form submission still need verification before final launch claims. The existing game runtime and all game artwork are byte-for-byte unchanged; only the homepage footer/link styling changes among earlier public files.
+
+### Confirmed service-delivery test
+
+On 2026-11-30 the owner explicitly requested a test message and then confirmed **“Received, thanks.”** Exactly one message, **Kitty Arcade feedback — delivery test**, was sent from the configured sender to the verified owner inbox through the connected Cloudflare Email Sending API. Cloudflare accepted it as queued with no bounced/suppressed recipient; the owner confirmed actual receipt. The message-details lookup was unavailable (not-found), so inbox confirmation comes from the owner rather than a provider status claim.
+
+This establishes real sender-to-inbox delivery. It did not submit the unpublished public form, solve a fresh production Turnstile challenge or use the private `FEEDBACK_EMAIL_TOKEN` saved in Pages. That credential was not read. Those final integration checks remain for an owner-approved launch. No additional email or website deployment was performed. [Test record](about-feedback-delivery-test-2026-11-30.json).
 
 ## Screenshots
 
