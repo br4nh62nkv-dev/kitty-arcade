@@ -58,5 +58,11 @@
     "builder_missions": "initial 600-second timeout; later mock clock setup error: Cannot fast-forward to the past"
   },
   "physical_iphone_ipad": false,
-  "deployed": false
+  "deployed": false,
+  "additional_passed": {
+    "bakery_piping": {
+      "passed": 402,
+      "total": 402
+    }
+  }
 }
