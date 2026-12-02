@@ -19,7 +19,7 @@
   }
   function unlock(){
     var c=ensure();if(!c)return;
-    if(c.state==='suspended'&&c.resume)c.resume().catch(function(){});
+    if((c.state==='suspended'||c.state==='interrupted')&&c.resume)c.resume().catch(function(){});
     if(!unlocked){try{var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);}catch(e){}unlocked=true;}
   }
   ['pointerdown','touchstart','touchend','mousedown','keydown','click'].forEach(function(ev){
@@ -91,7 +91,7 @@
   function play(name){
     if(muted||!SOUNDS[name])return;
     var c=ensure();if(!c)return;
-    if(c.state==='suspended'){if(c.resume)c.resume().catch(function(){});}
+    if(c.state==='suspended'||c.state==='interrupted'){if(c.resume)c.resume().catch(function(){});}
     var now=c.currentTime,gap=GAP[name]||0.03;
     if(last[name]&&now-last[name]<gap)return;last[name]=now;
     try{SOUNDS[name]();}catch(e){}
@@ -103,6 +103,12 @@
     syncButtons();
   }
   window.addEventListener('storage',function(e){if(e.key===KEY){muted=e.newValue==='1';listeners.forEach(function(fn){fn(muted);});syncButtons();}});
+
+  // A page restored from Back/Forward cache can have missed storage events.
+  window.addEventListener('pageshow',function(e){if(!e.persisted)return;
+    try{muted=localStorage.getItem(KEY)==='1';}catch(err){}
+    listeners.forEach(function(fn){try{fn(muted);}catch(err){}});syncButtons();
+  });
 
   // ---- shared mute button (drawn SVG speaker + text label) ----
   var ICON_ON='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';

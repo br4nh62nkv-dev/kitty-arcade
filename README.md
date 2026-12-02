@@ -18,6 +18,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 - [Kitty Fish Catch pond refresh](docs/kitty-fish-catch-refresh.md): relaxed net catching, a saved pond book, original challenges, artwork and checks.
 - [Controls and Feed production release](docs/controls-feed-production-release-2026-11-26.md): approved live source and verification.
 - [Feed the Kitty cozy-care refresh](docs/kitty-feed-care.md): hands-on meals, kitten care, preserved quick game, artwork, and checks.
+- [Mobile polish and reliability](docs/mobile-polish-reliability.md): rotation, interruption recovery, saved-data preservation and device review.
 - [Graphics and gameplay roadmap](docs/arcade-refresh-roadmap.md): approved collection-wide projects and current review branches.
 - [Controls and progress review](docs/arcade-controls-and-progress.md): the first audit-fix batch and validation.
 - [Kitty Rescue review guide](docs/kitty-rescue.md): twelve draw-a-path scenes, directional kittens, bridges, safe retries, progress, media, and checks.
@@ -110,6 +111,10 @@ python tools/run_tests.py classic_variety
 ```
 
 ```sh
+python tools/test_runner_cleanup.py
+node tools/test_mobile_audio.cjs
+python tools/run_tests.py mobile_reliability
+KITTY_RACING_FIXTURE=racing-v8 python tools/run_tests.py racing_offline
 python tools/run_tests.py phase1 phase2 new_games yarn_breaker classic over
 python tools/run_tests.py phase2 --screenshots /tmp/kitty-checks
 python tools/run_tests.py tower

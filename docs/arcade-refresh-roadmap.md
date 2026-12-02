@@ -2,12 +2,18 @@
 
 Approved for development on 26 November 2026 after the collection-wide review. This is a sequence of reviewable projects, with a feature branch for each. Development approval does not authorize merging or any hosting deployment. Existing artwork, routes, saved records, and earned stickers stay compatible.
 
+## Current phase — mobile polish and reliability
+
+The initial improvement batches, Builder companions/missions, supplied game covers and About/contact/Ko-fi page are published. The owner confirmed actual feedback delivery after launch. Some historical review notes below describe earlier stages; they are not outstanding launch tasks.
+
+Approved on 2 December 2026: `codex/mobile-polish-reliability`, based on main `583770e`, reviews mobile rotation, touch/navigation, interruption recovery and existing saves. See the [review guide](mobile-polish-reliability.md). This is a feature-branch review, not a publication. Physical iPhone/iPad checks remain separate from browser automation.
+
 ## Released and current review
 
 - Controls/progress [PR #24](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/24) and cozy Feed [PR #25](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/25) are merged and live following express user approval. See the [production release record](controls-feed-production-release-2026-11-26.md).
 - `codex/kitty-fish-catch-refresh` starts from released main `985149a`. It adds a detailed pond, relaxed net catching, fish collections and discoveries, with the original challenges and records preserved. See the [review guide](kitty-fish-catch-refresh.md). PR #26 is merged and live following user approval. See the [production record](fish-catch-production-release-2026-11-26.md).
 
-- `codex/kitty-builder-garden-library` starts from released main `98cf956`: pictured starters, independent garden copies with earlier versions, and material/story visibility polish. See the [garden album review guide](kitty-builder-garden-library.md). PR #27 is merged and published as `2026-11-26-builder-gardens`; see the [production record](builder-gardens-production-release-2026-11-26.md). A second kitty and cooperative toys remain a later Builder phase.
+- `codex/kitty-builder-garden-library` starts from released main `98cf956`: pictured starters, independent garden copies with earlier versions, and material/story visibility polish. See the [garden album review guide](kitty-builder-garden-library.md). PR #27 is merged and published as `2026-11-26-builder-gardens`; see the [production record](builder-gardens-production-release-2026-11-26.md). The second kitty and cooperative toys subsequently shipped in PR #35.
 - `codex/kitty-racing-refresh` starts from released main `c01d1c1`: illustrated worlds, distinct scenic courses, optional Little lap, drawn UI icons, garage preservation and v7-to-v8 offline validation. See the [Racing review guide](kitty-racing-refresh.md). PR #28 is merged and live as `2026-11-27-racing-scenic`; see the [production record](racing-production-release-2026-11-27.md).
 - The next batch develops `codex/kitty-claw-plush`, `codex/kitty-rescue-trails` and `codex/kitty-maze-garden` from released main `313cd98`, combined for review in `codex/arcade-garden-play-batch`. It adds dependable Practice grabs/pictured toys, editable Rescue trails/clearance previews/storybook ground, and beginner hedge Maze/held movement. See the [batch review](arcade-garden-play-batch.md). PR #29 is merged and live as `2026-11-27-garden-play`; see the [production record](garden-play-production-release-2026-11-27.md).
 - `codex/kitty-tower-landmarks`, `codex/kitty-dressup-wardrobe` and `codex/color-kitty-studio` start from released main `732fc614`, combined in `codex/arcade-creative-play-batch`: independent Practice/pictured Tower goals and visible milestones, a cozy saved-look wardrobe with Undo, and beginner coloring pages/stamps with saved-paint preservation. See the [creative-play review](arcade-creative-play-batch.md). PR #30 is merged and live as `2026-11-27-creative-play`; see the [production record](creative-play-production-release-2026-11-27.md).
@@ -18,7 +24,7 @@ Approved for development on 26 November 2026 after the collection-wide review. T
 
 - `codex/yarn-breaker-picture-book`, `codex/kitty-blocks-puzzles` and `codex/kitty-invaders-voyage` start from published main `db65ed2`, combined in `codex/arcade-classic-variety-batch`: sixteen pictured replays, ten untimed placement puzzles with Undo, and a six-wave voyage with helper choices. Standard rule sets and records remain intact. See the [review guide](arcade-classic-variety-batch.md). PR #33 is merged and live as `2026-11-28-classic-variety`; see the [production record](classic-variety-production-release-2026-11-28.md).
 
-- `codex/kitten-parade-party` and `codex/maze-cat-practice` start from published main `74d75c7`, combined for review in `codex/arcade-companions-batch`: short/no-tangle parades, optional Starlight artwork, and smaller fish/puppy lessons for Classic Maze Cat. This finishes the remaining first-pass Classic recommendations; Builder’s second-kitty/cooperative-toy project remains a later phase. See the [review guide](arcade-companions-batch.md). PR #34 is merged and live as `2026-11-28-classic-companions`; see the [production record](classic-companions-production-release-2026-11-28.md).
+- `codex/kitten-parade-party` and `codex/maze-cat-practice` start from published main `74d75c7`, combined for review in `codex/arcade-companions-batch`: short/no-tangle parades, optional Starlight artwork, and smaller fish/puppy lessons for Classic Maze Cat. This finishes the remaining first-pass Classic recommendations; Builder’s second-kitty/cooperative-toy project subsequently shipped in PR #35. See the [review guide](arcade-companions-batch.md). PR #34 is merged and live as `2026-11-28-classic-companions`; see the [production record](classic-companions-production-release-2026-11-28.md).
 
 No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are replaced. Older stacked Builder PRs #10–#14 remain open, but their reviewed runtime is already present on current main. Do not retarget, close, reset or merge those PRs as part of this work.
 
@@ -32,11 +38,11 @@ No artwork or saves on `chatgpt/color-kitty` or `chatgpt/wheres-kitty` are repla
 6. Balloon making, Bakery piping/gift boxes, the pictured Car Wash garage and Pong Practice are live.
 7. Yarn pictures, Blocks puzzles and Invaders Voyage are live. Kitten Parade party/practice and Classic Maze Cat lessons are live (PR #34). Builder’s second-kitty/shared-yarn phase is merged and live as PR #35, `2026-11-29-builder-companions`; see the [production record](builder-companions-production-release-2026-11-29.md).
 
-Builder’s pictured-missions phase is ready for review on `codex/kitty-builder-missions` from released main `9f2b759`: five optional pictured build-and-try ideas, gentle hints, real kitty-goal checks and an independent mission workspace. See the [review guide](kitty-builder-missions.md). It requires separate review and publication approval.
+Builder’s pictured-missions phase is published through PR #36: five optional pictured build-and-try ideas, gentle hints, real kitty-goal checks and an independent mission workspace. See the [review guide](kitty-builder-missions.md). It is already live; additional mission content would be a new project.
 
 ## Per-game approved recommendations
 
-The following records retain the full audit scope. Items are queued unless explicitly described above as implemented in a review branch. Each project must include real pointer/keyboard checks, phone/tablet/desktop review, persistence round trips and relevant maintained suites. Real iPhone/iPad Safari and child playtesting remain additional release checks.
+The following records retain the original audit findings and full scope; they describe the starting point before the published improvement batches. They are not a current queue of unfinished work. Further expansions require a new scoped project. Each project must include real pointer/keyboard checks, phone/tablet/desktop review, persistence round trips and relevant maintained suites. Real iPhone/iPad Safari and child playtesting remain additional release checks.
 
 ### Feed the Kitty
 

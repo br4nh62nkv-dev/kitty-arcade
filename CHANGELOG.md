@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-02 — Mobile polish and reliability (feature review; unpublished)
+
+- Fixed Memory board sizing to include its decorative borders and safe-area bottom padding, avoiding unwanted scrolling after rotation. Bound grids to the viewport and observe layout changes so a wide WebKit board can shrink back to phone size.
+- Added explicit hidden/revealed Memory faces for WebKit renderers that flatten nested 3D card faces.
+- Recover shared sound from Safari’s interrupted state on interaction; refresh the shared mute choice after a cached Back/Forward restore.
+- Pause shared games, Classic games and Racing on page departure/cached restoration; clear Classic held controls. Returning requires deliberate Resume.
+- Bumped Racing’s scoped offline cache/client to v9 for the changed shared helpers. Added checks using both released v7 and v8 clients, with original assets and saved progress retained.
+- Fixed POSIX test-runner timeout cleanup so browser descendants cannot keep running after an interrupted suite; added a real child-process regression.
+- Added collection-wide rotation/navigation/storage checks and interruption regressions. See [review and physical-device checklist](docs/mobile-polish-reliability.md). Passed 540 mobile, 360 Memory deck, 10 controlled audio, 4 runner, 256 About and 64 offline-update assertions, plus the listed maintained core suites. The previously incomplete Builder/Classic checks now pass after isolated follow-up runs (builder_missions: 831/831, builder_companions: 552/552, classic_companions: 594/594, classic_variety: 670/670); their initial interrupted attempts remain documented. No merge or deployment.
+
+
 ## 2026-11-30 — Approved About/contact launch preparation
 
 - Owner approved launch of PR #38. Prepared `2026-11-30-about-feedback` on the feature branch; the reviewed About page, homepage link, feedback handler, routes and artwork remain unchanged.
