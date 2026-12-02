@@ -23,6 +23,7 @@ Use the pinned Playwright setup in README. In this Cloud environment:
 ```sh
 export PLAYWRIGHT_BROWSERS_PATH=/workspace/playwright-browsers
 export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
+python tools/test_runner_cleanup.py
 node tools/test_mobile_audio.cjs
 python tools/run_tests.py mobile_reliability
 python tools/run_tests.py racing_offline
@@ -32,9 +33,18 @@ python tools/test_about.py
 
 The rotation suite visits the homepage and every game route in Chromium/WebKit with touch enabled, moves through 375×667 → 667×375 → 768×1024 → 1024×768 → 1440×1000 → 375×667 without reloading, checks fit, taps Home, uses browser Back, verifies seeded storage bytes and checks missing assets/uncaught errors. Additional Memory checks retain a real matched pair at all three levels while rotating. Lifecycle events are dispatched explicitly for repeatable handler checks; browser Back does not guarantee BFCache eligibility. The audio test uses a controlled context, not audible hardware output. About tests use only the local mock adapter and send no email.
 
-Validation results and selected actual browser captures are recorded below after the checks complete.
+Completed checks: **540/540** mobile reliability assertions in Chromium/WebKit, **10/10** controlled audio checks, **4/4** POSIX runner checks, **256/256** local About checks, and **32/32** offline checks for each released v7/v8 client upgrading to v9. The maintained `kid_safe`, `phase1`, `phase2`, `new_games`, `yarn_breaker`, `classic`, `over`, `homepage`, `arcade_progress` and `racing_offline` suites passed. The directly affected Memory deck suite passed **360/360** assertions on an isolated rerun after resource cleanup.
 
-Initial concurrent runs reached the old 600-second runner limit in the long Builder and collection-wide suites, without failing assertions. The Builder mission/companion and collection-wide rotation suites now have the same 1,200-second allowance as the other long scenario suites; Memory deck coverage has 900 seconds. Reruns retain every assertion. The final results distinguish completed engine runs from interrupted attempts. An early About run also ran out of temporary disk space; old generated screenshots were recompressed and all 256 About checks passed on rerun.
+The extra long scenario attempts are **not** recorded as passing: Builder companions reached 600 seconds after all 276 Chromium checks and partial WebKit coverage; Classic companions reached 1,200 seconds; Classic variety was stopped while isolating resources. Builder missions reached its initial limit and its later run stopped in test-clock setup with `Cannot fast-forward to the past`. No success is claimed for their unfinished portions. The queued broad enhancement batch was stopped. These are additional coverage limits alongside the unperformed physical-device checks.
+
+[Machine-readable validation](mobile-polish-review/validation.json) · [All rotation measurements](mobile-polish-review/rotation-results.json)
+
+![WebKit hard deck on a narrow phone](mobile-polish-review/webkit-memory-hard-375.jpg)
+![A real pair revealed while remaining pictures stay concealed](mobile-polish-review/webkit-memory-match-375.jpg)
+![WebKit hard deck after landscape rotation](mobile-polish-review/webkit-memory-hard-667.jpg)
+![Existing Builder desktop layout preserved](mobile-polish-review/chromium-builder-1440.jpg)
+
+Initial concurrent runs reached the old 600-second runner limit in the long Builder and collection-wide suites, without failing assertions. The Builder mission/companion and collection-wide rotation suites now have the same 1,200-second allowance as the other long scenario suites; Memory deck coverage has 900 seconds. Reruns retain every assertion. Timeouts had left test browser descendants running and competing for resources. These task-owned processes were stopped; the runner now isolates POSIX suites and terminates their owned process groups on timeout, including detached browser sessions. A real parent/detached-descendant integration check verifies cleanup. The final results distinguish completed engine runs from interrupted attempts. An early About run also ran out of temporary disk space; old generated screenshots were recompressed and all 256 About checks passed on rerun.
 
 ## Physical iPhone/iPad review before publication
 

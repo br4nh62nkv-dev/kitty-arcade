@@ -7,7 +7,8 @@
 - Recover shared sound from Safari’s interrupted state on interaction; refresh the shared mute choice after a cached Back/Forward restore.
 - Pause shared games, Classic games and Racing on page departure/cached restoration; clear Classic held controls. Returning requires deliberate Resume.
 - Bumped Racing’s scoped offline cache/client to v9 for the changed shared helpers. Added checks using both released v7 and v8 clients, with original assets and saved progress retained.
-- Added collection-wide rotation/navigation/storage checks and interruption regressions. See [review and physical-device checklist](docs/mobile-polish-reliability.md). No merge or deployment.
+- Fixed POSIX test-runner timeout cleanup so browser descendants cannot keep running after an interrupted suite; added a real child-process regression.
+- Added collection-wide rotation/navigation/storage checks and interruption regressions. See [review and physical-device checklist](docs/mobile-polish-reliability.md). Passed 540 mobile, 360 Memory deck, 10 controlled audio, 4 runner, 256 About and 64 offline-update assertions, plus the listed maintained core suites. Long Builder/Classic scenario attempts remain incomplete and are documented. No merge or deployment.
 
 
 ## 2026-11-30 — Approved About/contact launch preparation

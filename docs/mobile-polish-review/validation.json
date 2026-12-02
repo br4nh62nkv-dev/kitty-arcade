@@ -1,0 +1,62 @@
+{
+  "base": "583770ea2df04b389f97005957c89a08dacea1e2",
+  "mobile_reliability": {
+    "passed": 540,
+    "total": 540,
+    "engines": [
+      "chromium",
+      "webkit"
+    ]
+  },
+  "audio": {
+    "passed": 10,
+    "total": 10,
+    "controlled_context": true
+  },
+  "runner_cleanup": {
+    "passed": 4,
+    "total": 4,
+    "platform": "posix"
+  },
+  "about": {
+    "passed": 256,
+    "total": 256,
+    "local_mock_only": true
+  },
+  "offline_updates": {
+    "v7_to_v9": {
+      "passed": 32,
+      "total": 32
+    },
+    "v8_to_v9": {
+      "passed": 32,
+      "total": 32
+    }
+  },
+  "maintained_core_passed": [
+    "kid_safe",
+    "phase1",
+    "phase2",
+    "new_games",
+    "yarn_breaker",
+    "classic",
+    "over",
+    "homepage",
+    "arcade_progress",
+    "racing_offline",
+    "memory_decks"
+  ],
+  "memory_decks": {
+    "passed": 360,
+    "total": 360,
+    "isolated_rerun": true
+  },
+  "incomplete_extra_scenarios": {
+    "builder_companions": "600-second timeout after all 276 Chromium assertions and partial WebKit checks",
+    "classic_companions": "1200-second timeout",
+    "classic_variety": "stopped during resource isolation",
+    "builder_missions": "initial 600-second timeout; later mock clock setup error: Cannot fast-forward to the past"
+  },
+  "physical_iphone_ipad": false,
+  "deployed": false
+}

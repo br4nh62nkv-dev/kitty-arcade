@@ -111,6 +111,7 @@ python tools/run_tests.py classic_variety
 ```
 
 ```sh
+python tools/test_runner_cleanup.py
 node tools/test_mobile_audio.cjs
 python tools/run_tests.py mobile_reliability
 KITTY_RACING_FIXTURE=racing-v8 python tools/run_tests.py racing_offline
