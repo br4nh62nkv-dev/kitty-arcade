@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02 — Approved parent guide and privacy draft publication preparation
+
+- Owner approved publication of PR #40. Prepared release marker `2026-12-02-parents-privacy-draft` on the feature branch. The privacy notice stays visibly marked as an unfinished review draft with `noindex`; no operator details or retention promises were invented.
+- Existing games, artwork, local saves, feedback handler and Cloudflare analytics/settings are unchanged. Publication verification will be recorded separately after deployment.
+
 ## 2026-12-02 — Privacy and parent information (draft PR; unpublished)
 
 - Added a polished parent guide and plain-language privacy review draft using existing artwork and shared sound. Explain ages/Classic challenges, device-specific saves and removal, current Cloudflare analytics/security, private feedback, optional Ko-fi support and parent requests.

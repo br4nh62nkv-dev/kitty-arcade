@@ -68,3 +68,7 @@ python tools/run_tests.py homepage --screenshots /tmp/kitty-family-home
 ![Parent guide on a phone](privacy-parent-review/parents-phone.jpg)
 ![Parent guide on desktop](privacy-parent-review/parents-desktop.jpg)
 ![Privacy draft on desktop](privacy-parent-review/privacy-desktop.jpg)
+
+## Approved publication preparation — 2 December 2026
+
+The owner subsequently requested: “Looks good, please publish.” This authorizes publication of the parent guide and the explicitly marked privacy draft, not invented operator details, retention practices or a compliance claim. The draft banner and `noindex` remain. Its banner now makes clear that this is not a final privacy policy. Release marker: `2026-12-02-parents-privacy-draft`. Analytics, DNS, mail routing, feedback configuration and games remain unchanged. The checklist above still applies before the privacy policy can be finalized.
