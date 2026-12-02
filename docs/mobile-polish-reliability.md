@@ -26,6 +26,7 @@ export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1
 python tools/test_runner_cleanup.py
 node tools/test_mobile_audio.cjs
 python tools/run_tests.py mobile_reliability
+python tools/run_tests.py builder_missions builder_companions classic_companions classic_variety
 python tools/run_tests.py racing_offline
 KITTY_RACING_FIXTURE=racing-v8 python tools/run_tests.py racing_offline
 python tools/test_about.py
@@ -35,7 +36,16 @@ The rotation suite visits the homepage and every game route in Chromium/WebKit w
 
 Completed checks: **540/540** mobile reliability assertions in Chromium/WebKit, **10/10** controlled audio checks, **4/4** POSIX runner checks, **256/256** local About checks, and **32/32** offline checks for each released v7/v8 client upgrading to v9. The maintained `kid_safe`, `phase1`, `phase2`, `new_games`, `yarn_breaker`, `classic`, `over`, `homepage`, `arcade_progress` and `racing_offline` suites passed. The additional Bakery piping suite passed **402/402** checks. The directly affected Memory deck suite passed **360/360** assertions on an isolated rerun after resource cleanup.
 
-The extra long scenario attempts are **not** recorded as passing: Builder companions reached 600 seconds after all 276 Chromium checks and partial WebKit coverage; Classic companions reached 1,200 seconds; Classic variety was stopped while isolating resources. Builder missions reached its initial limit and its later run stopped in test-clock setup with `Cannot fast-forward to the past`. No success is claimed for their unfinished portions. The queued broad enhancement batch was stopped. These are additional coverage limits alongside the unperformed physical-device checks.
+The four previously incomplete scenario suites now pass in full, in both engines, after sequential isolated runs and the test-clock setup correction:
+
+| Suite | Passed |
+| --- | --- |
+| [builder_missions](mobile-polish-review/builder_missions-results.json) | 831/831 |
+| [builder_companions](mobile-polish-review/builder_companions-results.json) | 552/552 |
+| [classic_companions](mobile-polish-review/classic_companions-results.json) | 594/594 |
+| [classic_variety](mobile-polish-review/classic_variety-results.json) | 670/670 |
+
+The Builder helpers now pause the simulated clock safely in the future on the blank page before loading the game. This removes the race with a 100ms target on a busy host; every existing gameplay, preservation and layout assertion remains. All previously reported automated gaps are closed. Physical-device and child playtests below remain unperformed.
 
 [Machine-readable validation](mobile-polish-review/validation.json) · [All rotation measurements](mobile-polish-review/rotation-results.json)
 
@@ -44,7 +54,7 @@ The extra long scenario attempts are **not** recorded as passing: Builder compan
 ![WebKit hard deck after landscape rotation](mobile-polish-review/webkit-memory-hard-667.jpg)
 ![Existing Builder desktop layout preserved](mobile-polish-review/chromium-builder-1440.jpg)
 
-Initial concurrent runs reached the old 600-second runner limit in the long Builder and collection-wide suites, without failing assertions. The Builder mission/companion and collection-wide rotation suites now have the same 1,200-second allowance as the other long scenario suites; Memory deck coverage has 900 seconds. Reruns retain every assertion. Timeouts had left test browser descendants running and competing for resources. These task-owned processes were stopped; the runner now isolates POSIX suites and terminates their owned process groups on timeout, including detached browser sessions. A real parent/detached-descendant integration check verifies cleanup. The final results distinguish completed engine runs from interrupted attempts. An early About run also ran out of temporary disk space; old generated screenshots were recompressed and all 256 About checks passed on rerun.
+Initial concurrent runs reached the old 600-second runner limit in the long Builder and collection-wide suites, without failing assertions. The Builder mission/companion and collection-wide rotation suites now have the same 1,200-second allowance as the other long scenario suites; Memory deck coverage has 900 seconds. Reruns retain every assertion. Timeouts had left test browser descendants running and competing for resources. These task-owned processes were stopped; the runner now isolates POSIX suites and terminates their owned process groups on timeout, including detached browser sessions. A real parent/detached-descendant integration check verifies cleanup. The initial interrupted attempts are retained as history in the validation JSON; the complete isolated follow-up results supersede them. An early About run also ran out of temporary disk space; old generated screenshots were recompressed and all 256 About checks passed on rerun.
 
 ## Physical iPhone/iPad review before publication
 

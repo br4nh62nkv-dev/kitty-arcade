@@ -51,12 +51,6 @@
     "total": 360,
     "isolated_rerun": true
   },
-  "incomplete_extra_scenarios": {
-    "builder_companions": "600-second timeout after all 276 Chromium assertions and partial WebKit checks",
-    "classic_companions": "1200-second timeout",
-    "classic_variety": "stopped during resource isolation",
-    "builder_missions": "initial 600-second timeout; later mock clock setup error: Cannot fast-forward to the past"
-  },
   "physical_iphone_ipad": false,
   "deployed": false,
   "additional_passed": {
@@ -64,5 +58,47 @@
       "passed": 402,
       "total": 402
     }
-  }
+  },
+  "historical_attempts": {
+    "builder_companions": "600-second timeout after all 276 Chromium assertions and partial WebKit checks",
+    "classic_companions": "1200-second timeout",
+    "classic_variety": "stopped during resource isolation",
+    "builder_missions": "initial 600-second timeout; later mock clock setup error: Cannot fast-forward to the past"
+  },
+  "incomplete_extra_scenarios": {},
+  "isolated_followup": {
+    "builder_missions": {
+      "passed": 831,
+      "total": 831,
+      "engines": [
+        "chromium",
+        "webkit"
+      ]
+    },
+    "builder_companions": {
+      "passed": 552,
+      "total": 552,
+      "engines": [
+        "chromium",
+        "webkit"
+      ]
+    },
+    "classic_companions": {
+      "passed": 594,
+      "total": 594,
+      "engines": [
+        "chromium",
+        "webkit"
+      ]
+    },
+    "classic_variety": {
+      "passed": 670,
+      "total": 670,
+      "engines": [
+        "chromium",
+        "webkit"
+      ]
+    }
+  },
+  "all_reported_automated_gaps_resolved": true
 }
