@@ -1,11 +1,12 @@
 # Kitty Arcade
 
-Kitty Arcade is a free, cat-themed browser game collection at https://playkittyarcade.com. The main games are designed primarily for ages 4–8, with a separate Classic Arcade area for older players. There are no ads, accounts, or tracking.
+Kitty Arcade is a free, cat-themed browser game collection at https://playkittyarcade.com. The main games are designed primarily for ages 4–8, with a separate Classic Arcade area for older players. The games have no ads, accounts, paid upgrades or public chat. Progress stays in the browser. Hosting, analytics, feedback and optional-support data handling are documented in the [privacy and parent information review](docs/privacy-and-parents.md).
 
 ## Repository map
 
 - `deploy/`: static website served by Cloudflare Pages. Each game has its own folder.
 - `deploy/games.js`: homepage game catalog, IDs, covers, categories, and addresses.
+- `deploy/parents/` and `deploy/privacy/`: parent guide and privacy review draft, with links from the homepage and About. [Review and publication checklist](docs/privacy-and-parents.md).
 - `deploy/about/`: family story, private feedback form and optional Ko-fi support; linked from the homepage footer. [Review and email setup](docs/about-feedback-support.md).
 - `deploy/_worker.js` and `_routes.json`: dependency-free Pages feedback endpoint; only `/api/feedback` and `/api/feedback/config` invoke it. Games and ordinary pages remain static.
 - `deploy/assets/`: shared artwork, sound, celebrations, stickers, and navigation/pause helpers.
@@ -78,6 +79,7 @@ About/contact checks run through a local-only Pages adapter that simulates email
 
 ```sh
 node tools/test_feedback.mjs
+python tools/test_family_info.py
 python tools/test_about.py --screenshots /tmp/kitty-about-review
 ```
 

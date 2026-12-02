@@ -1,0 +1,31 @@
+{
+  "base": "583770ea2df04b389f97005957c89a08dacea1e2",
+  "family_information": {
+    "passed": 334,
+    "total": 334
+  },
+  "about": {
+    "passed": 256,
+    "total": 256,
+    "email": "local mocks only"
+  },
+  "homepage": {
+    "passed": 382,
+    "total": 382
+  },
+  "unchanged_existing_deploy_files": 291,
+  "existing_deploy_changes": [
+    "deploy/about/index.html",
+    "deploy/index.html"
+  ],
+  "current_web_analytics": {
+    "enabled": true,
+    "auto_install": true,
+    "verified": "2026-12-02",
+    "configuration_changed": false
+  },
+  "physical_devices_tested": false,
+  "policy_status": "draft; operator/contact and retention awaiting confirmation",
+  "merged": false,
+  "deployed": false
+}
