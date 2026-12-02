@@ -1,0 +1,36 @@
+{
+  "source": "583770ea2df04b389f97005957c89a08dacea1e2",
+  "sha256": {
+    "index.html": "b5077dc55e4aff91fa060acb404c40888020131c013f0b53c99f040fa8a688a2",
+    "style.css": "c3cf7b01d028d889d138583b9938120be5b2b478c24fb24df565d57316f95c70",
+    "racing-v2.css": "e2ef34a64f3724665fa0eaccbeab5f1573264b93f9605321aa8dfaf49448fed1",
+    "racing-v4.css": "21a93a050658220cf7f9baa225c028ac4c661f3d2410672be18783cdcd5f2dfb",
+    "racing-refresh.css": "73293d089ed6498cec8aef52d1e25586f757c27791a7b087d0640ff3be431a67",
+    "icons.js": "9fc49bd6569789e5b2a3f97e024f1b9870d48cf128f854a42c2b9d76a39a6ff4",
+    "preferences.js": "691da67876c3d569fbee335f327248372d1d4217b91ca09eb5604294d6817469",
+    "app.js": "cc67f9bf9bb72c7b1f2cc09680e29b4d5b300e51ba5a04d86c6cf3834ea667b2",
+    "race.js": "484b298fadd3ebcdf1282946493883fc2912c7b9aa4f55edb2ac3062bc707d9e",
+    "render.js": "e131c10f995d8790fb658eb4ae00037d05a625b33497d0be14685c888c1731bd",
+    "facts.js": "ff4e375283459366a560ae03dce6b53c2e302ea196049b43cce76cb1ae459a4a",
+    "closet.js": "02b303f60f301d7c271605cb29794976100c61cd127ebe109587be9f986843f8",
+    "garage.js": "89af683acae2be3d46b8d8c210ce93d4f5c57738fe175ea70368a129e3264b02",
+    "manifest.webmanifest": "5eedc0ee4a7147dabd76c25d52eec3396bcae64aca4067e64c3cd67cdb60284e",
+    "sw.js": "f9ade445e179c6d4bdd56d84675980998f47c88f60c5fc4c8b2923896f9afaec"
+  },
+  "unchangedAssets": {
+    "kitty-racing/assets/beach-landscape.webp": "8cfa201986d7a44c9d864c19f2c398e7e2d76d13a7fd3ee50df47a034adccb05",
+    "kitty-racing/assets/desert-landscape.webp": "a2b740b81b0f298a61b1aaeed556f2c942b74154ea757881374a0af56ead47c5",
+    "kitty-racing/assets/meadow-landscape.webp": "c2ed32b81af8b0531cac103bae0beca0892a04e546a358289b712366b4ccd164",
+    "kitty-racing/assets/kitty-atlas-v2.png": "192c0f70f6d6a155eec8e886b3966b65863960ddd3266dbd592c0ba43ae48f41",
+    "kitty-racing/assets/kitty-celebrations-v4.png": "306d4690d780a482783f41d49105f0595e1913646cc43446f951ef4d87051eb3",
+    "kitty-racing/icons/icon-180.png": "be4c482ab41aebf1b281f30403f5a5832fcf97b007ce661fb7be09dffe652008",
+    "kitty-racing/icons/icon-192.png": "21035c75efd4f3e6ef10374175dae32ecd088ce8517a403ab7a3fc1007fb4921",
+    "kitty-racing/icons/icon-512.png": "3c3135e923d65a33d3340a42940d3f434c5bac63e0ead22cf78f7f331495b06c",
+    "assets/sfx.js": "c10463d0f531cb67dc971a46362479ee595846831a7eef4281c9568b0e05556a",
+    "assets/celebrate.js": "dcf3b92bf70c1be092221e3c1e6af67edaece7ff29fd1b72153a226737d8c80d",
+    "assets/kitty-ui.css": "dea72e71cdd35d1aecdb41023acdc6b2ab6bb63867f16a2442d014b36dd9ed7a",
+    "assets/kitty-ui.js": "34643af8a03dbbf543a4c27cfc416e762b7352a6637d47e0de82a87669ebc057",
+    "assets/stickers.js": "fb178ee431960fa738a659117766178cef65951432be7e010f63cdcdab85ef87",
+    "games.js": "0029766c36085d1db3702aea7ed7c35cf3e6c645e4ef8ecafa509c99aba70b6a"
+  }
+}

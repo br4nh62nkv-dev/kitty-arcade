@@ -1,5 +1,5 @@
-"""Update a real released v7 client to v8, then finish a race without a network."""
-import hashlib,json,re,socket,sys,time
+"""Update a released v7 or v8 client to v9, then finish a race offline."""
+import hashlib,json,re,socket,sys,time,os
 from urllib.request import urlopen
 from pathlib import Path
 from urllib.parse import urlsplit,urljoin
@@ -7,7 +7,7 @@ from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from threading import Thread
 from playwright.sync_api import sync_playwright
 from test_support import test_options,launch_chromium
-_,SHOT=test_options('racing_offline');ROOT=Path(__file__).resolve().parents[1]/'deploy';FIXTURE=Path(__file__).resolve().parent/'fixtures'/'racing-v7';old=True;unplugged=False;checks=[]
+_,SHOT=test_options('racing_offline');ROOT=Path(__file__).resolve().parents[1]/'deploy';FIXTURE=Path(__file__).resolve().parent/'fixtures'/os.environ.get('KITTY_RACING_FIXTURE','racing-v7');OLD_VERSION=8 if FIXTURE.name=='racing-v8' else 7;old=True;unplugged=False;checks=[]
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*args,**kwargs):super().__init__(*args,directory=str(ROOT),**kwargs)
     def log_message(self,*args):pass
@@ -15,12 +15,15 @@ class Handler(SimpleHTTPRequestHandler):
         if unplugged:
             self.connection.shutdown(socket.SHUT_RDWR);self.connection.close();return
         pathname=urlsplit(self.path).path
+        shared=FIXTURE/'shared'/pathname.lstrip('/')
+        if old and shared.is_file():
+            data=shared.read_bytes();self.send_response(200);self.send_header('Content-Type','text/javascript');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data);return
         relative=pathname.removeprefix('/kitty-racing/')
         if pathname in ['/kitty-racing/','/kitty-racing']:relative='index.html'
         fixture=FIXTURE/relative
         if pathname.startswith('/kitty-racing') and (fixture.is_file() if old else relative=='app.js'):
             data=fixture.read_bytes() if old else (ROOT/'kitty-racing'/'app.js').read_bytes()
-            if relative=='app.js':data=('window.__offlineFixtureVersion='+('7' if old else '8')+';\n').encode()+data
+            if relative=='app.js':data=('window.__offlineFixtureVersion='+(str(OLD_VERSION) if old else '9')+';\n').encode()+data
             kind='text/javascript' if relative.endswith('.js') else self.guess_type(str(fixture))
             self.send_response(200);self.send_header('Content-Type',kind);self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
         else:super().do_GET()
@@ -36,8 +39,8 @@ def wait_async(page,expression):
     state=page.evaluate('async()=>{const r=await navigator.serviceWorker.getRegistration();return {caches:await caches.keys(),changes:window.__racingControllerChanges,updateError:window.__racingUpdateError,controllerState:navigator.serviceWorker.controller?.state,active:r?.active?.state,waiting:r?.waiting?.state,installing:r?.installing?.state};}')
     raise AssertionError('Async browser condition did not become true: '+expression+'; state='+json.dumps(state))
 manifest=json.loads((FIXTURE/'manifest.json').read_text())
-rec('previous client fixture matches released source',manifest['source']=='c01d1c142894e110d6aa7e39a5897ffe955fcb99' and all(hashlib.sha256((FIXTURE/name).read_bytes()).hexdigest()==digest for name,digest in manifest['sha256'].items()))
-rec('previous unchanged artwork and shared files match released source',all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest for name,digest in manifest['unchangedAssets'].items()))
+rec('previous client fixture matches released source',manifest['source']==('583770ea2df04b389f97005957c89a08dacea1e2' if OLD_VERSION==8 else 'c01d1c142894e110d6aa7e39a5897ffe955fcb99') and all(hashlib.sha256((FIXTURE/name).read_bytes()).hexdigest()==digest for name,digest in manifest['sha256'].items()))
+rec('previous unchanged artwork and shared files match released source',all(hashlib.sha256(((FIXTURE/'shared'/name) if (FIXTURE/'shared'/name).is_file() else ROOT/name).read_bytes()).hexdigest()==digest for name,digest in manifest['unchangedAssets'].items()))
 with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
     Thread(target=server.serve_forever,daemon=True).start();base='http://127.0.0.1:'+str(server.server_port)
     with sync_playwright() as p:
@@ -48,21 +51,21 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
             context.add_init_script('if(!sessionStorage.seed){localStorage.setItem("kitty-racing",'+json.dumps(seed)+');localStorage.setItem("kittyArcadeMuted","1");localStorage.setItem("unrelated-record","keep");sessionStorage.seed="1";}')
             page=context.new_page();errors=[];missing=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('response',lambda r:missing.append(r.url) if r.status>=400 else None)
             page.goto(base+'/kitty-racing/',wait_until='networkidle')
-            wait_async(page,'async()=>navigator.serviceWorker.controller?.state==="activated"&&(await caches.keys()).includes("kitty-racing-v7")')
+            wait_async(page,'async()=>navigator.serviceWorker.controller?.state==="activated"&&(await caches.keys()).includes("kitty-racing-v'+str(OLD_VERSION)+'")')
             page.evaluate('async()=>{const cache=await caches.open("unrelated-cache");await cache.put("/keep.txt",new Response("keep"));}')
-            rec(engine+' actual v7 client and cache installed',page.evaluate('window.__offlineFixtureVersion')==7 and page.evaluate('fetch("app.js").then(r=>r.text()).then(s=>s.includes("version:7"))'))
+            rec(engine+f' actual v{OLD_VERSION} client and cache installed',page.evaluate('window.__offlineFixtureVersion')==OLD_VERSION and page.evaluate('fetch("app.js").then(r=>r.text()).then(s=>s.includes("version:'+str(OLD_VERSION)+'"))'))
             page.locator('#start').click();page.wait_for_function('document.getElementById("top-status").textContent==="You steer. We zoom."');boot=page.evaluate('performance.timeOrigin')
             old=False;page.evaluate('window.__previousRacingWorker=navigator.serviceWorker.controller;window.__racingControllerChanges=0;navigator.serviceWorker.addEventListener("controllerchange",()=>window.__racingControllerChanges++);navigator.serviceWorker.getRegistration().then(r=>{r.update().catch(e=>window.__racingUpdateError=String(e));})')
-            wait_async(page,'async()=>{const keys=await caches.keys();return navigator.serviceWorker.controller?.state==="activated"&&navigator.serviceWorker.controller!==window.__previousRacingWorker&&window.__racingControllerChanges>0&&keys.includes("kitty-racing-v8")&&!keys.includes("kitty-racing-v7");}')
-            rec(engine+' update leaves the open v7 race running without a reload',page.evaluate('performance.timeOrigin')==boot and page.evaluate('window.__offlineFixtureVersion')==7 and page.locator('#top-status').inner_text()=='You steer. We zoom.')
+            wait_async(page,'async()=>{const keys=await caches.keys();return navigator.serviceWorker.controller?.state==="activated"&&navigator.serviceWorker.controller!==window.__previousRacingWorker&&window.__racingControllerChanges>0&&keys.includes("kitty-racing-v9")&&!keys.includes("kitty-racing-v'+str(OLD_VERSION)+'");}')
+            rec(engine+f' update leaves the open v{OLD_VERSION} race running without a reload',page.evaluate('performance.timeOrigin')==boot and page.evaluate('window.__offlineFixtureVersion')==OLD_VERSION and page.locator('#top-status').inner_text()=='You steer. We zoom.')
             page.reload(wait_until='networkidle');page.wait_for_function('!!window.__kittyRacing?.snapshot')
-            rec(engine+' deliberate reload runs the new version 8 client',page.evaluate('window.__offlineFixtureVersion')==8)
+            rec(engine+' deliberate reload runs the new version 9 client',page.evaluate('window.__offlineFixtureVersion')==9)
             rec(engine+' Racing progress remains byte-exact through update',page.evaluate('localStorage.getItem("kitty-racing")')==seed)
             rec(engine+' other saved progress and caches remain intact',page.evaluate('localStorage.getItem("unrelated-record")==="keep"') and page.evaluate('caches.open("unrelated-cache").then(c=>c.match("/keep.txt")).then(r=>r.text())')=='keep')
-            cache=page.evaluate('caches.open("kitty-racing-v8").then(c=>c.keys()).then(rs=>rs.map(r=>new URL(r.url).pathname))')
+            cache=page.evaluate('caches.open("kitty-racing-v9").then(c=>c.keys()).then(rs=>rs.map(r=>new URL(r.url).pathname))')
             assets=json.loads(re.search(r'const ASSETS=(\[[^;]+\]);',(ROOT/'kitty-racing'/'sw.js').read_text()).group(1).replace("'",'"'))
             expected=[urlsplit(urljoin(base+'/kitty-racing/',asset)).path for asset in assets]
-            rec(engine+' every v8 dependency is cached before activation',sorted(cache)==sorted(expected))
+            rec(engine+' every v9 dependency is cached before activation',sorted(cache)==sorted(expected))
             rec(engine+' cache includes landscapes, new modules, shared UI and stickers',all(path in cache for path in ['/kitty-racing/assets/beach-landscape.webp','/kitty-racing/assets/desert-landscape.webp','/kitty-racing/assets/meadow-landscape.webp','/kitty-racing/preferences.js','/kitty-racing/icons.js','/kitty-racing/racing-refresh.css','/games.js','/assets/kitty-ui.css','/assets/kitty-ui.js','/assets/stickers.js']))
             # WebKit's Playwright offline emulation aborts service-worker
             # navigations internally. Drop the actual origin connections in

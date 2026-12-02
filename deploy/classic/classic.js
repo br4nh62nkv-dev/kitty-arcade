@@ -70,7 +70,7 @@ function Arcade(o){
   A.resume=function(){if(A.state!=='paused')return;A.state='play';pb.textContent='Pause';ov.classList.add('hidden');last=performance.now();};
   pb.addEventListener('click',function(){if(A.state==='play')A.pause();else if(A.state==='paused')A.resume();});
   pb.setAttribute('data-nosfx','');
-  document.addEventListener('visibilitychange',function(){if(document.hidden)A.pause();});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)interrupt();});
   A.keys={};
   window.addEventListener('keydown',function(e){
     var k=e.key;
@@ -80,7 +80,10 @@ function Arcade(o){
     if(!A.keys[k]&&o.key)o.key(k);A.keys[k]=true;
   });
   window.addEventListener('keyup',function(e){A.keys[e.key]=false;if(o.keyup)o.keyup(e.key);});
-  window.addEventListener('blur',function(){A.keys={};A.pause();});
+  function interrupt(){A.keys={};document.querySelectorAll('[data-k].on').forEach(function(b){b.classList.remove('on');});A.pause();}
+  window.addEventListener('blur',interrupt);
+  window.addEventListener('pagehide',interrupt);
+  window.addEventListener('pageshow',function(e){if(e.persisted)interrupt();});
   // pointer position in game coordinates
   A.pt=function(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*o.w/r.width,y:(e.clientY-r.top)*o.h/r.height};};
   Array.prototype.forEach.call(document.querySelectorAll('[data-k]'),function(b){var k=b.getAttribute('data-k');

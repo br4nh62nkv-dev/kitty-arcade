@@ -17,8 +17,11 @@ function layout(){
   const gap=n>12?7:9;
   // Fit every card on screen (no scrolling), as large as the screen allows.
   const top=board.getBoundingClientRect().top;
-  const availH=Math.max(90,window.innerHeight-top-12);
-  const availW=Math.max(120,document.querySelector('.app').clientWidth-10);
+  const frame=getComputedStyle(board),body=getComputedStyle(document.body);
+  const borders=parseFloat(frame.borderTopWidth)+parseFloat(frame.borderBottomWidth);
+  const availH=Math.max(90,window.innerHeight-top-borders-parseFloat(body.paddingBottom));
+  const viewportWidth=window.innerWidth-parseFloat(body.paddingLeft)-parseFloat(body.paddingRight);
+  const availW=Math.max(120,Math.min(viewportWidth,document.querySelector('.app').clientWidth)-10);
   const maxCell=Math.min(380,Math.max(130,Math.round(window.innerHeight/3)));
   let best=null;
   for(let c=2;c<=Math.min(n,10);c++){
@@ -33,6 +36,10 @@ function layout(){
   board.style.width=(cell*c+gap*(c-1))+'px';
 }
 window.addEventListener('resize',layout);
+// WebKit may deliver window resize after the responsive header has reflowed.
+// Observe the actual layout as well, including split-view and browser chrome changes.
+if(window.ResizeObserver)new ResizeObserver(layout).observe(document.querySelector('.app'));
+if(window.visualViewport)window.visualViewport.addEventListener('resize',layout);
 function newGame(p){
   round++;pending=[];cancelAnimationFrame(timer);timer=0;lastTick=0;assisted=$("firstLook").checked;misses=0;
   pairs=p||pairs;matches=0;moves=0;flipped=[];lock=false;

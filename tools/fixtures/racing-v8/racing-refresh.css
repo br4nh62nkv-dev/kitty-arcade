@@ -1,0 +1,70 @@
+/* Final scoped layer: the established car art, controls and dialogs stay intact. */
+.race-icon{width:24px;height:24px;display:inline-block;vertical-align:middle;flex-shrink:0;stroke:#365174;stroke-width:1.6;fill:none;pointer-events:none}
+.logo-mark .race-icon{width:42px;height:42px;stroke:#7252ba}.logo-mark{display:flex}.primary .race-icon{stroke:currentColor}
+html,body{height:100%;overflow:hidden}
+.app{display:flex;flex-direction:column;width:100%;max-width:1120px;height:100svh;max-height:100svh;padding:6px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:hidden}
+.app>nav{padding:3px 4px 5px!important;flex-shrink:0}.app>nav a{min-height:44px;display:inline-flex;align-items:center}
+header{flex-shrink:0;padding:2px 4px 10px}.intro,footer{display:none}
+main,.racing main{display:flex;flex-direction:column;flex:1;min-height:0;padding:10px 0 0!important;overflow:hidden}
+.game-shell{display:flex;flex-direction:column;position:relative;max-width:none;width:100%;flex:1;min-height:0;padding:0}
+.game-top{position:static;width:100%;height:48px;min-height:48px;flex-shrink:0;padding:0 12px;font-size:12px}
+.viewport,.racing .viewport,body.racing .viewport{flex:1;min-height:0!important;max-height:none!important;height:auto!important}
+.below-game{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-shrink:0;margin:2px 4px 0!important;min-height:44px;font-size:10px;padding:0}.below-game .text-btn{min-height:44px;font-size:11px}
+body.racing .below-game{display:none}
+.controls{position:static;flex-shrink:0;width:100%;display:grid;grid-template-columns:1fr minmax(108px,.95fr) 1fr;padding:10px 12px 15px;gap:12px}
+body:not(.racing) .controls{display:none}
+.controls #left,.controls #right,.controls #magic{order:initial;grid-column:auto}
+.steer-button,.magic-button{height:66px;min-height:66px}
+.magic-button>span:nth-child(2){font-size:9px}.magic-button small{font-size:9px}
+#menu.menu{padding:12px 20px;display:flex;justify-content:flex-start;overflow:hidden;background:linear-gradient(135deg,#102540ee,#172447ed 70%,#283454ed);gap:10px}
+.menu-heading{flex-shrink:0}.menu-heading h2{margin:4px 0 0;font-size:26px}.menu-heading .mini-eyebrow{font-size:8px;color:#bdd9ff}
+.menu-choices{overflow:auto;min-height:0;width:100%;max-width:790px;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;align-content:start;padding:4px 4px 8px;scrollbar-color:#8d80bd #14243b}
+.menu-choices>section{min-width:0}.menu .picker-label{font-size:9px;letter-spacing:1px;margin:0 0 7px;color:#c3d9f1}
+.cats,.worlds{width:100%;max-width:none;gap:6px}.cat-card{min-height:88px;padding:7px 4px;max-width:none;border-radius:14px}.cat-card canvas{width:60px;height:57px}.cat-card strong{font-size:12px}.cat-card small{display:none}
+.cat-card.selected{background:linear-gradient(#4c407e,#2c3962);border-color:#d4bcff}.cat-card.selected:after{font-size:12px;color:#fff3bb}
+.world-card{min-height:88px;padding:8px 5px;max-width:none;flex-direction:column;gap:5px;text-align:center;position:relative;isolation:isolate;overflow:hidden;border-color:#637e99;background-size:cover;background-position:50% 46%}
+.world-card:before{content:'';position:absolute;inset:0;background:linear-gradient(#071a3f30,#0e203fe8);z-index:-1}
+.world-card[data-world=beach]{background-image:url('./assets/beach-landscape.webp')}.world-card[data-world=desert]{background-image:url('./assets/desert-landscape.webp')}.world-card[data-world=meadow]{background-image:url('./assets/meadow-landscape.webp')}
+.world-card.selected{border-color:#a6f5cc;box-shadow:0 0 0 1px #a6f5cc}.world-card strong{font-size:11px;text-shadow:0 1px 3px #00142f}.world-card small{display:none}.world-icon{height:32px;display:grid;place-items:center}.world-icon .race-icon{width:32px;height:32px;filter:drop-shadow(0 1px 1px #07182e90)}
+.course-picker{display:flex;gap:8px}.course-picker button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;min-height:68px;padding:8px;border-radius:13px;border:2px solid #557394;background:#1a3452;text-align:left;color:#f1f7ff}
+.course-picker button[aria-pressed=true]{border-color:#d4bcff;background:#483d76}.course-picker strong{display:block;font-size:13px}.course-picker small{display:block;font-size:10px;line-height:1.35;color:#c4d8ef;margin-top:3px}.course-picker .race-icon{width:30px;height:30px}
+.menu-actions{flex-shrink:0;width:100%;max-width:790px;margin-top:auto;padding-top:2px}.menu-actions>p{margin:0 0 8px;font-size:11px;text-align:center;color:#c5daef;line-height:1.4}
+.launch-actions{display:flex;align-items:stretch;gap:10px;justify-content:center;flex-wrap:wrap}
+#start.start-btn{min-width:0;width:auto;min-height:52px;margin:0;flex:1;align-items:center;gap:12px;font-size:17px}
+#dress-up.garage-open{margin:0;min-height:52px;min-width:0;flex:1;display:flex;gap:10px;align-items:center;justify-content:center;padding:7px 10px;font-size:12px;border-color:#8f80c3;background:#283953;color:white;border-radius:13px;text-align:left}
+#dress-up strong{font-size:10px;margin-top:3px;display:block;color:#fce79c}#dress-up #closet-count{display:block;font-size:9px;color:#d2def1;margin-top:3px}
+.menu .reward-ready{display:flex;gap:8px;align-items:center;justify-content:center;min-height:48px;margin:0;padding:8px;font-size:12px}.menu-actions #save-notice{margin:8px 0 0;color:#ffeab2;font-size:11px}
+.game-shell button:focus-visible,dialog button:focus-visible{outline:3px solid #fff1a3;outline-offset:2px}
+.hud-badge{min-width:54px}.power-badge .race-icon{width:28px;height:28px}.pickup-tracker .race-icon{width:21px;height:21px}
+.course-goal{position:absolute;top:83px;left:12px;background:#173858ec;color:#fff4b4;border:1px solid #e4d995;border-radius:12px;padding:7px 10px;font-size:11px;font-weight:750;pointer-events:none;z-index:3}
+.progress-area>span{font-size:8px;color:#14334f;text-shadow:0 1px 3px #fff,0 0 6px #fff}
+.finish-layer,.pause-layer,.offer-layer{position:fixed;inset:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));z-index:60;border-radius:20px;padding:12px;background:#09172fce;backdrop-filter:blur(5px)}
+.finish-card{width:400px;max-width:100%;max-height:100%;overflow:auto;padding:15px 20px}.finish-card #celebration{width:200px;margin:5px auto}.finish-card h2{margin:7px 0 4px;font-size:25px}.finish-card .finish-course{font-weight:750;color:#6051a8;font-size:12px}
+.emote-buttons button,.finish-extras button{min-width:48px;min-height:44px}
+.finish-card .finish-actions>button{min-height:66px}.finish-card .finish-actions>button>span{line-height:1}.finish-actions .race-icon{width:25px;height:25px}
+.offer-card .offer-actions button{min-height:52px;display:flex;align-items:center;gap:12px;justify-content:center;font-size:15px}.outcome-icon .race-icon{width:56px;height:56px}.offer-card .outcome-icon{padding:4px}
+.pause-card button{min-height:48px}.pause-card .text-btn{margin-top:12px}
+dialog .icon-btn{min-width:44px;min-height:44px}.dialog-heading{position:sticky;top:-19px;background:#10273f;z-index:2;padding:3px 0 5px}.guide-item b .race-icon{width:30px;height:30px}.guide-item p{font-size:13px}.guide-item strong{font-size:14px}.guide-item b{min-width:44px;min-height:44px}.small,.install-box p{font-size:12px}#native-install{min-height:48px}
+#garage-stats .race-icon{align-self:center;width:28px;height:28px}#garage-upgrades .race-icon,.closet-row>strong .race-icon{width:25px;height:25px}#garage-upgrades>div>span:first-child{display:flex;gap:6px;align-items:center}.closet-row>strong{display:flex;align-items:center;gap:7px}.closet-row .race-icon{width:28px;height:28px}.locked-car .race-icon{width:34px;height:34px}#reward-icon .race-icon{width:60px;height:60px}
+@media(max-width:700px){
+ .app{padding-top:max(3px,env(safe-area-inset-top))}.app>nav{padding-bottom:2px!important}.logo{font-size:22px}.logo-mark .race-icon{width:35px;height:35px}.logo small{font-size:6px}header{padding-bottom:7px}
+ main,.racing main{padding-top:8px!important}.game-top{font-size:11px}.top-right{font-size:9px}#menu.menu{padding:12px 10px;gap:8px}.menu-heading h2{font-size:22px}.menu-heading .mini-eyebrow{font-size:7px}.menu-choices{display:flex;flex-direction:column;gap:10px;padding:3px 3px 6px}.menu-choices>section{flex-shrink:0}.menu .picker-label{font-size:8px;margin-bottom:5px}.cat-card{min-height:78px}.cat-card canvas{width:50px;height:47px}.cat-card strong{font-size:11px}.world-card{min-height:72px;flex-direction:row;gap:4px}.world-icon .race-icon{width:25px;height:25px}.world-card strong{font-size:10px}.course-picker button{min-height:56px;padding:7px;gap:7px}.course-picker strong{font-size:12px}.course-picker small{font-size:10px}.course-picker .race-icon{width:25px;height:25px}
+ .menu-actions>p{font-size:10px;margin-bottom:7px}.launch-actions{gap:8px}#start.start-btn{font-size:15px;min-height:54px;padding:8px 12px}#dress-up.garage-open{font-size:11px;padding:6px;gap:6px}#dress-up #closet-count{font-size:8px}.menu .reward-ready{flex-basis:100%;min-height:44px}
+ .controls{padding:8px 9px 12px;gap:9px}.steer-button,.magic-button{height:62px;min-height:62px}.magic-button>span:nth-child(2){font-size:8px}.magic-button small{font-size:8px}.course-goal{top:78px;font-size:10px;padding:6px 8px;left:10px}
+ .finish-card #celebration{width:180px}.finish-card p{font-size:12px}.finish-card .finish-actions>button{min-height:64px}.finish-card .finish-extras button{min-height:44px}.emote-buttons button{min-height:44px}
+}
+@media(orientation:portrait) and (max-width:700px) and (max-height:720px){
+ #menu.menu{padding:8px 10px;gap:5px}.menu-heading .mini-eyebrow{display:none}.menu-heading h2{font-size:20px;margin:0}.menu-choices{gap:7px;padding:2px 3px 4px}.menu .picker-label{margin-bottom:4px}.cat-card{min-height:64px;padding:4px}.cat-card canvas{width:42px;height:38px}.cat-card strong{margin-top:1px}.world-card{min-height:56px}.course-picker button{min-height:44px;padding:5px 7px}.course-picker strong{font-size:11px}.course-picker small{font-size:9px;margin-top:2px}.menu-actions #course-description,#dress-up #closet-count{display:none}#start.start-btn,#dress-up.garage-open{min-height:46px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .app{padding:2px max(10px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;grid-template-columns:1fr 1fr;grid-template-rows:48px minmax(0,1fr);gap:3px 8px}
+ .app>nav{padding:0!important;align-self:center}.app>header{border:0;padding:0;justify-content:flex-end;gap:15px}.logo{font-size:19px}.logo small{display:none}.logo-mark .race-icon{width:32px;height:32px}
+ .app>main,.racing main{grid-column:1/-1;padding:0!important}.below-game{display:none}
+ body.racing .game-shell{padding-right:144px}.game-top{min-height:44px;height:44px}.top-right #top-status{display:none}body.racing .game-top{position:absolute;right:0;top:0;width:144px;z-index:5;gap:6px;padding:0 7px}body.racing .track-title{font-size:9px}body.racing .track-dot{display:none}
+ body.racing .controls{position:absolute;right:0;top:50px;width:144px;display:grid;grid-template-columns:1fr 1fr;padding:8px;gap:8px}.controls #magic{grid-column:1/-1}.controls #left{order:0}.controls #right{order:1}.controls #magic{order:2}.steer-button,.magic-button{min-height:56px;height:56px}.steer-button svg{width:32px;height:32px}.magic-button small{font-size:8px}.magic-button>span:nth-child(2){font-size:8px}
+ #menu.menu{padding:7px 10px;gap:5px}.menu-heading{display:none}.menu-choices{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;overflow:auto;flex:1}.menu .picker-label{font-size:8px;margin:0 0 4px}.cat-card{min-height:64px;padding:3px}.cat-card canvas{width:42px;height:38px}.cat-card strong{font-size:10px}.world-card{min-height:64px;padding:4px;flex-direction:row}.world-card strong{font-size:10px}.world-icon .race-icon{width:24px;height:24px}.course-picker button{min-height:46px;padding:4px;gap:6px}.course-picker .race-icon{width:23px;height:23px}.course-picker strong{font-size:11px}.course-picker small{font-size:9px}
+ .menu-actions{margin-top:0}.menu-actions #course-description{display:none}#start.start-btn,#dress-up.garage-open{min-height:44px;padding:5px 10px}#start.start-btn{font-size:14px}.menu .reward-ready{min-height:44px;flex-basis:auto}.launch-actions{flex-wrap:nowrap}#dress-up #closet-count{display:none}#dress-up strong{display:inline;margin-left:5px}.menu-actions #save-notice{font-size:10px;margin:3px 0 0}
+ .race-hud{top:7px;left:9px;right:9px}.hud-badge{padding:5px 7px}.hud-badge strong{font-size:22px}.course-goal{top:68px;left:9px}.kitty-reaction{bottom:44px}.pickup-tracker{bottom:7px}.speed-readout{bottom:8px}.progress-area>span{font-size:7px}
+ .finish-card{width:580px;padding:10px 16px;display:grid;grid-template-columns:155px minmax(0,1fr);gap:3px 14px}.finish-card>.mini-eyebrow{grid-column:1/-1}.finish-card #celebration{grid-column:1;grid-row:2/6;width:150px;margin:0}.finish-card .emote-buttons{grid-column:1;grid-row:6;gap:4px}.finish-card .emote-buttons button{padding:0 6px;min-width:44px;min-height:44px}.finish-card h2{grid-column:2;grid-row:2;font-size:22px;margin:3px 0}.finish-card #finish-copy{grid-column:2;grid-row:3;margin:0}.finish-card #finish-course{grid-column:2;grid-row:4;margin:0}.finish-card #reward-announcement{grid-column:2;grid-row:5;margin:0;padding:6px;font-size:11px}.finish-card .finish-extras{grid-column:2;grid-row:6;margin:0}.finish-card .finish-actions{grid-column:1/-1;grid-row:7;margin-top:3px}.finish-card .finish-actions>button{flex-direction:row;min-height:44px;font-size:12px;gap:8px}.finish-card .finish-actions #new-adventure{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

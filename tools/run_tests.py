@@ -9,8 +9,8 @@ import sys
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITES = ('builder_missions', 'builder_companions', 'classic_companions', 'classic_variety', 'bakery_piping', 'car_wash_garage', 'pong_practice', 'finishing_review', 'little_search', 'memory_decks', 'balloon_workshop', 'picture_review', 'tower_landmarks', 'wardrobe', 'color_studio', 'color_brushes', 'claw_plush', 'rescue_trails', 'maze_garden', 'racing_refresh', 'builder_gardens', 'pond', 'feed_care', 'arcade_progress', 'racing_offline', 'kid_safe', 'phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage', 'builder', 'builder_iso', 'builder_release', 'car_wash', 'car_wash_studio', 'car_wash_outline', 'balloon_pop', 'balloon_motion', 'bakery', 'bakery_studio', 'rescue')
-DEFAULT_SUITES = ('builder_missions', 'builder_companions', 'classic_companions', 'classic_variety', 'bakery_piping', 'car_wash_garage', 'pong_practice', 'finishing_review', 'little_search', 'memory_decks', 'balloon_workshop', 'picture_review', 'tower_landmarks', 'wardrobe', 'color_studio', 'color_brushes', 'claw_plush', 'rescue_trails', 'maze_garden', 'racing_refresh', 'builder_gardens', 'pond', 'feed_care', 'arcade_progress', 'racing_offline', 'kid_safe', 'phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage', 'builder', 'car_wash', 'car_wash_studio', 'car_wash_outline', 'balloon_pop', 'balloon_motion', 'bakery', 'bakery_studio', 'rescue')
+SUITES = ('mobile_reliability', 'builder_missions', 'builder_companions', 'classic_companions', 'classic_variety', 'bakery_piping', 'car_wash_garage', 'pong_practice', 'finishing_review', 'little_search', 'memory_decks', 'balloon_workshop', 'picture_review', 'tower_landmarks', 'wardrobe', 'color_studio', 'color_brushes', 'claw_plush', 'rescue_trails', 'maze_garden', 'racing_refresh', 'builder_gardens', 'pond', 'feed_care', 'arcade_progress', 'racing_offline', 'kid_safe', 'phase1', 'phase2', 'new_games', 'yarn_breaker', 'classic', 'over', 'tower', 'homepage', 'builder', 'builder_iso', 'builder_release', 'car_wash', 'car_wash_studio', 'car_wash_outline', 'balloon_pop', 'balloon_motion', 'bakery', 'bakery_studio', 'rescue')
+DEFAULT_SUITES = ('mobile_reliability', 'builder_missions', 'builder_companions', 'classic_companions', 'classic_variety', 'bakery_piping', 'car_wash_garage', 'pong_practice', 'finishing_review', 'little_search', 'memory_decks', 'balloon_workshop', 'picture_review', 'tower_landmarks', 'wardrobe', 'color_studio', 'color_brushes', 'claw_plush', 'rescue_trails', 'maze_garden', 'racing_refresh', 'builder_gardens', 'pond', 'feed_care', 'arcade_progress', 'racing_offline', 'kid_safe', 'phase1', 'phase2', 'new_games', 'yarn_breaker', 'tower', 'homepage', 'builder', 'car_wash', 'car_wash_studio', 'car_wash_outline', 'balloon_pop', 'balloon_motion', 'bakery', 'bakery_studio', 'rescue')
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -37,7 +37,7 @@ def main():
                 print(f'Running {suite} against {base}', flush=True)
                 # Isometric Builder covers successive construction phases and hunts
                 # at eight sizes in both engines, including real-time toy journeys.
-                suite_timeout = 1200 if suite in ('builder_iso','classic_variety','classic_companions') else 900 if suite in ('rescue','car_wash_studio') else 600
+                suite_timeout = 1200 if suite in ('mobile_reliability','builder_iso','builder_missions','builder_companions','classic_variety','classic_companions') else 900 if suite in ('rescue','car_wash_studio','memory_decks') else 600
                 try:
                     result = subprocess.run([sys.executable, '-u', str(ROOT / 'tools' / f'test_{suite}.py'),
                                              base, str(args.screenshots.resolve() / suite)],

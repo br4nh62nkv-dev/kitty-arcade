@@ -100,7 +100,7 @@ def racing(browser,engine):
     page.locator('#pause').click();page.locator('#back-menu').click();started=time.monotonic();page.locator('#start').click();page.wait_for_function('document.getElementById("top-status").textContent==="You steer. We zoom."');elapsed=time.monotonic()-started
     rec(engine+' replay skips intro and shortens countdown',elapsed<2.8,round(elapsed,2))
     page.locator('#pause').click();rec(engine+' quick race pauses',page.locator('#pause-layer').is_visible());page.locator('#resume').click();rec(engine+' quick race resumes',not page.locator('#pause-layer').is_visible())
-    page.screenshot(path=str(SHOT/f'{engine}-racing-replay.png'));rec(engine+' scoped offline cache updated','kitty-racing-v8' in page.evaluate('fetch("sw.js").then(r=>r.text())'))
+    page.screenshot(path=str(SHOT/f'{engine}-racing-replay.png'));rec(engine+' scoped offline cache updated','kitty-racing-v9' in page.evaluate('fetch("sw.js").then(r=>r.text())'))
     rec(engine+' racing no errors',not errors,errors);context.close()
 with sync_playwright() as playwright:
     for engine in ['chromium','webkit']:
