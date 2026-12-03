@@ -1,5 +1,7 @@
 # Confirmed privacy details and analytics removal — December 3, 2026
 
+**Publication status:** Cloudflare Web Analytics is disabled live. The revised privacy page and Racing cache refresh are in PR #41, unmerged and unpublished. Automatic approval review rejected the merge because this new PR requires explicit owner approval; no alternate merge or deployment was attempted. Release marker `2026-12-03-privacy-details` is prepared on the feature branch only.
+
 Branch `codex/privacy-details` starts from current main `fbc5379ced495db37f1cbe69d237998dd32537c3`, the published parent guide and marked privacy draft. This follows the owner's publication request and subsequent privacy decisions. Main is not edited directly. PR #39 remains separate; older Builder PRs and both `chatgpt` branches are untouched.
 
 ## Confirmed information
