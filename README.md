@@ -6,6 +6,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 
 - `deploy/`: static website served by Cloudflare Pages. Each game has its own folder.
 - `deploy/games.js`: homepage game catalog, IDs, covers, categories, and addresses.
+- [Sharing previews and home-screen icons](docs/sharing-home-screen.md): static link-card metadata, reusable paw icons, asset generation, review images and iPhone testing notes.
 - `deploy/parents/` and `deploy/privacy/`: parent guide and privacy review draft, with links from the homepage and About. [Review and publication checklist](docs/privacy-and-parents.md); [confirmed privacy details and analytics removal](docs/privacy-details.md).
 - `deploy/about/`: family story, private feedback form and optional Ko-fi support; linked from the homepage footer. [Review and email setup](docs/about-feedback-support.md).
 - `deploy/_worker.js` and `_routes.json`: dependency-free Pages feedback endpoint; only `/api/feedback` and `/api/feedback/config` invoke it. Games and ordinary pages remain static.
