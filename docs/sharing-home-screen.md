@@ -46,3 +46,7 @@ The editable card layout is `tools/branding/share-card.html`; icon review source
 1. Verify the actual public HTML and absolute image/icon endpoints, including correct content types, before testing a newly sent link. Apple/other services choose whether to show a large or compact card and may retain earlier previews; metadata cannot force a particular Messages layout or immediate cache refresh.
 2. Add a fresh shortcut from Safari to check the icon and “Kitty Arcade” label. Existing shortcuts may retain their old artwork. Keep existing shortcuts until the new one is checked; do not clear website data to refresh branding, because doing so removes game progress and creations.
 3. Check real iPhone/iPad Safari and a newly sent Messages link. Do not claim those tests from desktop emulation alone.
+
+## Approved publication preparation — December 3, 2026
+
+Owner subsequently approved: “Looks good, go live.” The feature branch adds release marker `2026-12-03-sharing-icons`; the 419 checked implementation and artwork are otherwise unchanged. Merge and exact-source production publication are authorized. Final deployment/source and live checks will be recorded in PR #43. Physical iPhone/Messages rendering still needs verification after publication.

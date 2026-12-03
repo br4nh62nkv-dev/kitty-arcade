@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 — Approved sharing/icon publication preparation
+
+- Owner approved PR #43: “Looks good, go live.” Prepared `2026-12-03-sharing-icons` on the feature branch so open screens can detect the update. Reviewed icons, sharing card, homepage metadata and game runtime remain unchanged.
+- No Racing precache change is needed. Final production verification is recorded after deployment.
+
 ## 2026-12-03 — Sharing previews and home-screen branding (unpublished)
 
 - Added a purple-and-white paw Apple touch icon, matching multi-size favicon/SVG and a 1200×630 sharing card using the existing kitty crew. Retained the original favicon as an archived asset.
