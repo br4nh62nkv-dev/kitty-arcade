@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03 — Confirmed privacy details and analytics removal
+
+- Owner confirmed public operator Ben Jenkins, Oklahoma; private personal inbox; feedback deletion within 30 days after resolution; and Stripe support without separate supporter exports. Updated the privacy review draft without inventing a public address or payment-record retention period.
+- Disabled Cloudflare Web Analytics at the owner’s request and verified that 30 live HTML responses across apex/www no longer contain the injected analytics script. Hosting, security and feedback spam protection remain.
+- Prepared Racing cache/client version 10 to replace older analytics-bearing offline HTML without clearing local saves, touching unrelated caches or interrupting an open race. Version 9 is already reserved by the separate mobile PR #39; that PR must use a newer cache version when rebased. No other game behavior changed.
+- Validation and publication status are documented in [the follow-up guide](docs/privacy-details.md).
+
 ## 2026-12-02 — Approved parent guide and privacy draft publication preparation
 
 - Owner approved publication of PR #40. Prepared release marker `2026-12-02-parents-privacy-draft` on the feature branch. The privacy notice stays visibly marked as an unfinished review draft with `noindex`; no operator details or retention promises were invented.

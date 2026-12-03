@@ -1,0 +1,19 @@
+{
+  "base": "fbc5379ced495db37f1cbe69d237998dd32537c3",
+  "unchanged_deploy_files": 292,
+  "changed_deploy_files": [
+    "deploy/kitty-racing/app.js",
+    "deploy/kitty-racing/sw.js",
+    "deploy/privacy/index.html",
+    "deploy/version.json"
+  ],
+  "family_checks": 364,
+  "racing_models": 35,
+  "offline_checks": 37,
+  "analytics_http_responses": 30,
+  "physical_devices": false,
+  "email_sent": false,
+  "privacy_status": "review draft; additional public contact disclosures and applicable privacy review remain",
+  "analytics_ruleset_enabled": false,
+  "analytics_disabled_date": "2026-12-03"
+}

@@ -65,7 +65,7 @@ function test(name,fn){fn();passed++;console.log('OK '+name);}
  test('denied and quota-full storage keep an in-memory race and all earlier bytes',()=>{const denied={getItem(){throw Error('denied');},setItem(){throw Error('denied');}};assert.equal(readProgress(denied).writable,false);assert.equal(readRoutes(denied).writable,false);const storage=new Storage({'kitty-racing':'{"races":5}'});storage.setItem=()=>{throw Error('quota');};const session=readProgress(storage),garage=loadGarage(session.data);finishRace(garage,'starter');assert.equal(saveProgress(storage,session,{garage,outfit:garage.outfit}),false);assert.equal(storage.getItem('kitty-racing'),'{"races":5}');assert.equal(garage.completed,6);});
  // A ready message makes the previous client enumerate/open Racing caches.
  // Announcing before cleanup lets that reader recreate a just-deleted cache.
- const handlers={},cacheNames=new Set(['unrelated-cache','kitty-racing-v7','kitty-racing-v8']),announcements=[];let claimed=false,activation;
+ const handlers={},cacheNames=new Set(['unrelated-cache','kitty-racing-v7','kitty-racing-v8','kitty-racing-v9','kitty-racing-v10']),announcements=[];let claimed=false,activation;
  const worker={
   addEventListener(type,handler){handlers[type]=handler;},
   clients:{
@@ -75,6 +75,6 @@ function test(name,fn){fn();passed++;console.log('OK '+name);}
  };
  vm.runInNewContext(fs.readFileSync(path.join(base,'sw.js'),'utf8'),{self:worker,caches:{async keys(){return [...cacheNames];},async delete(key){return cacheNames.delete(key);}}});
  handlers.activate({waitUntil(promise){activation=promise;}});await activation;
- test('offline-ready reaches older clients only after scoped cache cleanup',()=>{assert.equal(announcements.length,1);assert.equal(announcements[0].message,'offline-ready');assert.equal(announcements[0].claimed,true);assert.ok(!announcements[0].names.includes('kitty-racing-v7'),'a legacy reader must not enumerate the retired cache');assert.deepEqual([...cacheNames].sort(),['kitty-racing-v8','unrelated-cache']);});
+ test('offline-ready reaches older clients only after scoped cache cleanup',()=>{assert.equal(announcements.length,1);assert.equal(announcements[0].message,'offline-ready');assert.equal(announcements[0].claimed,true);assert.ok(!announcements[0].names.includes('kitty-racing-v7'),'a legacy reader must not enumerate the retired cache');assert.deepEqual([...cacheNames].sort(),['kitty-racing-v10','unrelated-cache']);});
  console.log(`${passed}/${passed} Racing model scenarios passed`);
 })().catch(e=>{console.error(e);process.exitCode=1;});
