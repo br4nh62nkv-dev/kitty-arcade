@@ -42,8 +42,11 @@ try:
       check(tag+' save-removal link reaches real instructions',p.locator('#local-data').is_visible() and 'removes local progress' in p.locator('#local-data').inner_text())
      else:
       check(tag+' policy draft is excluded from indexing',p.locator('meta[name=robots]').get_attribute('content')=='noindex')
-      check(tag+' unresolved policy details clearly marked',p.locator('.draft-notice').is_visible() and 'awaiting confirmation' in p.locator('.draft-notice').inner_text() and p.locator('.retention-review').count()==1)
-      check(tag+' current analytics and feedback processors disclosed',all(t in p.locator('main').inner_text() for t in ['Web Analytics is currently enabled','Turnstile','Gmail','Ko-fi','aggregated storage']))
+      check(tag+' unresolved policy details clearly marked',p.locator('.draft-notice').is_visible() and 'awaiting confirmation' in p.locator('.draft-notice').inner_text() and p.locator('.retention-review').count()==0)
+      check(tag+' current analytics and feedback processors disclosed',all(t in p.locator('main').inner_text() for t in ['Web Analytics is disabled','Turnstile','Gmail','Ko-fi','Stripe','already open page','does not erase measurements already collected']))
+      check(tag+' confirmed operator and private contact are accurate',all(t in p.locator('#contact').inner_text() for t in ['Ben Jenkins','Oklahoma, United States','personal email address is kept private']) and not p.locator('a[href^="mailto:"]').count())
+      check(tag+' feedback retention is explicit without promising automation',all(t in p.locator('.retention-policy').inner_text() for t in ['30 days after the matter is resolved','does not automatically delete email']))
+      check(tag+' current payments and separate retention disclosed',all(t in p.locator('#support-data').inner_text() for t in ['Stripe','do not download','separate supporter database','not a promise to delete payment-provider records after 30 days']) and p.locator('a[href="https://stripe.com/privacy"]').count()==1)
       check(tag+' deletion describes local saves and sent messages separately',all(t in p.locator('#local-data').inner_text() for t in ['www.playkittyarcade.com','messages already sent','cached offline files']))
       p.locator('.policy-contents a[href="#parents-rights"]').click();check(tag+' contents link reaches parent requests',p.evaluate('location.hash')=='#parents-rights' and p.locator('#parents-rights').is_visible())
      if (w,h) in [(390,844),(1440,1000)]:

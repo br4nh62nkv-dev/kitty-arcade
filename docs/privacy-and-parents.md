@@ -1,5 +1,7 @@
 # Privacy and parent information — review draft
 
+**December 3 update:** the owner confirmed Ben Jenkins, Oklahoma; private recipient email; feedback deletion 30 days after resolution; Stripe without separate supporter exports; and disabling optional analytics. See [confirmed details, cache coordination and verification](privacy-details.md). The December 2 inventory below is historical; analytics is now disabled. Public contact disclosures and privacy review remain outstanding.
+
 Feature branch `codex/privacy-and-parents`, based on latest main `583770ea2df04b389f97005957c89a08dacea1e2`. This project adds information pages and navigation. It is not a merge, preview-hosting deployment, production publication, analytics change, DNS/mail-routing change, or legal certification.
 
 ## What is implemented
@@ -11,7 +13,7 @@ Feature branch `codex/privacy-and-parents`, based on latest main `583770ea2df04b
 
 The existing game registry, game code/assets/routes, saved-data contracts, sound helper, Racing cache and feedback handler/configuration remain unchanged. PR #39 remains a separate mobile project; it has not been merged into this branch. `chatgpt/color-kitty`, `chatgpt/wheres-kitty` and older stacked Builder PRs are untouched.
 
-## Verified data inventory
+## Initial reviewed data inventory — December 2, 2026
 
 | Information | Current handling | Review implications |
 | --- | --- | --- |

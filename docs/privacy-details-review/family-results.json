@@ -1,0 +1,1882 @@
+[
+  {
+    "name": "chromium 320x568 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 320x568 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 320x568 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 320x568 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 320x568 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320x568 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 320x568 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 320 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 320 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 390x844 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 390x844 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 390x844 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 390x844 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390x844 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 390x844 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 390 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 390 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 844x390 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 844x390 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 844x390 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 844x390 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844x390 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 844x390 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 844 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 844 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 768x1024 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 768x1024 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 768x1024 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 768x1024 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768x1024 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 768x1024 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 768 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 768 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 1440x1000 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 1440x1000 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 1440x1000 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 1440x1000 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440x1000 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "chromium 1440x1000 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "chromium 1440 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium 1440 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium homepage reaches parents",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium parent footer reaches privacy",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium form privacy link opens the actual notice separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium reading privacy preserves unsent message and reply address",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium reading privacy sends no feedback",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium parents works without JavaScript",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "chromium privacy works without JavaScript",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 320x568 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 320x568 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 320x568 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 320x568 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320x568 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 320x568 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 320 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 320 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 390x844 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 390x844 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 390x844 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 390x844 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390x844 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 390x844 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 390 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 390 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 844x390 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 844x390 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 844x390 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 844x390 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844x390 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 844x390 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 844 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 844 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 768x1024 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 768x1024 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 768x1024 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 768x1024 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768x1024 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 768x1024 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 768 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 768 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 1440x1000 parents shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents FAQ opens natively",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents save-removal link reaches real instructions",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 parents no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 1440x1000 parents no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 1440x1000 privacy text renders and has one page heading",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy no horizontal overflow",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy text selection and zoom are available",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy current-page navigation is accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy visible touch targets have usable size",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 1440x1000 privacy shared mute respected",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy no game saves are changed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy policy draft is excluded from indexing",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy unresolved policy details clearly marked",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy current analytics and feedback processors disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy confirmed operator and private contact are accurate",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy feedback retention is explicit without promising automation",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy current payments and separate retention disclosed",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy deletion describes local saves and sent messages separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy contents link reaches parent requests",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy sound can be changed explicitly",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440x1000 privacy no extra external requests or missing assets",
+    "ok": true,
+    "detail": [
+      [],
+      []
+    ]
+  },
+  {
+    "name": "webkit 1440x1000 privacy no script errors",
+    "ok": true,
+    "detail": []
+  },
+  {
+    "name": "webkit 1440 keyboard skip link is first",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit 1440 skip link reaches main",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit homepage reaches parents",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit parent footer reaches privacy",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit form privacy link opens the actual notice separately",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit reading privacy preserves unsent message and reply address",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit reading privacy sends no feedback",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit parents works without JavaScript",
+    "ok": true,
+    "detail": null
+  },
+  {
+    "name": "webkit privacy works without JavaScript",
+    "ok": true,
+    "detail": null
+  }
+]

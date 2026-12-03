@@ -6,7 +6,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 
 - `deploy/`: static website served by Cloudflare Pages. Each game has its own folder.
 - `deploy/games.js`: homepage game catalog, IDs, covers, categories, and addresses.
-- `deploy/parents/` and `deploy/privacy/`: parent guide and privacy review draft, with links from the homepage and About. [Review and publication checklist](docs/privacy-and-parents.md).
+- `deploy/parents/` and `deploy/privacy/`: parent guide and privacy review draft, with links from the homepage and About. [Review and publication checklist](docs/privacy-and-parents.md); [confirmed privacy details and analytics removal](docs/privacy-details.md).
 - `deploy/about/`: family story, private feedback form and optional Ko-fi support; linked from the homepage footer. [Review and email setup](docs/about-feedback-support.md).
 - `deploy/_worker.js` and `_routes.json`: dependency-free Pages feedback endpoint; only `/api/feedback` and `/api/feedback/config` invoke it. Games and ordinary pages remain static.
 - `deploy/assets/`: shared artwork, sound, celebrations, stickers, and navigation/pause helpers.
@@ -175,7 +175,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `feed_care` | Cozy Feed: six meals, genuine held scoop/jug and brush gestures, tap/keyboard alternatives, pause, partial saves, legacy quick-game records, stickers, storage failures, and eight-size Chromium/WebKit review |
 | `arcade_progress` | Larger puzzle controls, bounded Builder bitmap, Play layout and exact recovery/reload, Maze efficiency versus legacy records, and faster Racing replay in Chromium/WebKit |
 | `racing_refresh` | Nine sizes in Chromium/WebKit, course choices, genuine short finishes, pointer/keyboard and Chromium held touch, garage/reward round trips, safe storage and reduced motion |
-| `racing_offline` | Real released v7 → v8 client update, exact saved progress and unrelated-cache preservation, complete dependency cache, and genuine offline short-race finishes in Chromium/WebKit |
+| `racing_offline` | Real released v7 → v10 client update, retired analytics-bearing v8 cache cleanup, exact saved progress and unrelated-cache preservation, complete dependency cache, and genuine offline short-race finishes in Chromium/WebKit |
 | `phase2` | Shared features, homepage, saved data, stickers, and broader game checks |
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
@@ -239,7 +239,7 @@ npx wrangler pages deploy deploy --project-name kitty-arcade --branch main
 
 Every page loads `assets/kitty-ui.js`, which checks `deploy/version.json` when a page opens, when the screen wakes up, and every five minutes. `_headers` serves that file with `Cache-Control: no-store`, and all other files revalidate on each load. **Change the `version` value in `deploy/version.json` in every release** (for example `2026-12-01-new-game`). Screens already showing the homepage then show a "New games are ready! Tap to refresh" button; games are never interrupted, and the next Home tap loads the new files.
 
-Kitty Racing also keeps an offline copy through `kitty-racing/sw.js`. When any Racing file changes, bump its cache name (`kitty-racing-vN`) and the matching `client-version` number in `kitty-racing/app.js` together, or installed copies keep the old files.
+Kitty Racing also keeps an offline copy through `kitty-racing/sw.js`. When any Racing file changes, bump its cache name (`kitty-racing-vN`) and the matching `client-version` number in `kitty-racing/app.js` together, or installed copies keep the old files. Use a fresh cache number above the current production release when merging parallel branches; never reuse a cache number for changed precached source. See [privacy/cache coordination](docs/privacy-details.md) before publishing the separate mobile PR #39.
 
 ### Kid-safe touch
 
