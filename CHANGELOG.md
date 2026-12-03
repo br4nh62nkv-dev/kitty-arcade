@@ -1,6 +1,12 @@
 # Changelog
 
-## 2026-12-03 — Confirmed privacy details (PR #41; analytics disabled live, site update unpublished)
+## 2026-12-03 — Racing canonical HTML cache repair (unpublished)
+
+- The approved privacy release’s live verification exposed a pre-existing Racing installation failure: Cloudflare Pages redirects `index.html` to its folder URL, but the worker rejected every redirected response.
+- Accept only the same-origin, exact canonical folder response for the index alias; continue rejecting other redirects and failed responses. Prepare cache/client version 11 without changing gameplay, artwork or saved data.
+- Add deployment-style 308 coverage to the complete Chromium/WebKit offline-update suite and seven direct/redirect/error model scenarios. See [the repair review](docs/racing-offline-redirects.md). Publication needs separate approval.
+
+## 2026-12-03 — Confirmed privacy details (PR #41; published)
 
 - Owner confirmed public operator Ben Jenkins, Oklahoma; private personal inbox; feedback deletion within 30 days after resolution; and Stripe support without separate supporter exports. Updated the privacy review draft without inventing a public address or payment-record retention period.
 - Disabled Cloudflare Web Analytics at the owner’s request and verified that 30 live HTML responses across apex/www no longer contain the injected analytics script. Hosting, security and feedback spam protection remain.

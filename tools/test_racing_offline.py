@@ -1,4 +1,4 @@
-"""Update a real released v7 client to v10, then finish a race without a network."""
+"""Update a real released v7 client to v11, then finish a race without a network."""
 import hashlib,json,re,socket,sys,time
 from urllib.request import urlopen
 from pathlib import Path
@@ -17,10 +17,14 @@ class Handler(SimpleHTTPRequestHandler):
         pathname=urlsplit(self.path).path
         relative=pathname.removeprefix('/kitty-racing/')
         if pathname in ['/kitty-racing/','/kitty-racing']:relative='index.html'
+        # Cloudflare Pages canonicalizes index.html. Reproduce that real
+        # deployment response during the new worker's installation.
+        if not old and pathname=='/kitty-racing/index.html':
+            self.send_response(308);self.send_header('Location','/kitty-racing/');self.end_headers();return
         fixture=FIXTURE/relative
         if pathname.startswith('/kitty-racing') and (fixture.is_file() if old else relative=='app.js'):
             data=fixture.read_bytes() if old else (ROOT/'kitty-racing'/'app.js').read_bytes()
-            if relative=='app.js':data=('window.__offlineFixtureVersion='+('7' if old else '10')+';\n').encode()+data
+            if relative=='app.js':data=('window.__offlineFixtureVersion='+('7' if old else '11')+';\n').encode()+data
             kind='text/javascript' if relative.endswith('.js') else self.guess_type(str(fixture))
             self.send_response(200);self.send_header('Content-Type',kind);self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
         else:super().do_GET()
@@ -59,17 +63,17 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
             rec(engine+' legacy v8 HTML cache contains the old analytics script',page.evaluate('caches.open("kitty-racing-v8").then(c=>c.match(new URL("index.html",location.href))).then(r=>r.text()).then(t=>t.includes("static.cloudflareinsights.com"))'))
             page.locator('#start').click();page.wait_for_function('document.getElementById("top-status").textContent==="You steer. We zoom."');boot=page.evaluate('performance.timeOrigin')
             old=False;page.evaluate('window.__previousRacingWorker=navigator.serviceWorker.controller;window.__racingControllerChanges=0;navigator.serviceWorker.addEventListener("controllerchange",()=>window.__racingControllerChanges++);navigator.serviceWorker.getRegistration().then(r=>{r.update().catch(e=>window.__racingUpdateError=String(e));})')
-            wait_async(page,'async()=>{const keys=await caches.keys();return navigator.serviceWorker.controller?.state==="activated"&&navigator.serviceWorker.controller!==window.__previousRacingWorker&&window.__racingControllerChanges>0&&keys.includes("kitty-racing-v10")&&!keys.includes("kitty-racing-v7");}')
+            wait_async(page,'async()=>{const keys=await caches.keys();return navigator.serviceWorker.controller?.state==="activated"&&navigator.serviceWorker.controller!==window.__previousRacingWorker&&window.__racingControllerChanges>0&&keys.includes("kitty-racing-v11")&&!keys.includes("kitty-racing-v7");}')
             rec(engine+' update leaves the open v7 race running without a reload',page.evaluate('performance.timeOrigin')==boot and page.evaluate('window.__offlineFixtureVersion')==7 and page.locator('#top-status').inner_text()=='You steer. We zoom.')
             page.reload(wait_until='networkidle');page.wait_for_function('!!window.__kittyRacing?.snapshot')
-            rec(engine+' deliberate reload runs the new version 10 client',page.evaluate('window.__offlineFixtureVersion')==10)
+            rec(engine+' deliberate reload runs the new version 11 client',page.evaluate('window.__offlineFixtureVersion')==11)
             rec(engine+' old analytics HTML cache is retired and new HTML is clean',page.evaluate('async()=>!(await caches.keys()).includes("kitty-racing-v8")&&!(await (await fetch("index.html")).text()).includes("static.cloudflareinsights.com")'))
             rec(engine+' Racing progress remains byte-exact through update',page.evaluate('localStorage.getItem("kitty-racing")')==seed)
             rec(engine+' other saved progress and caches remain intact',page.evaluate('localStorage.getItem("unrelated-record")==="keep"') and page.evaluate('caches.open("unrelated-cache").then(c=>c.match("/keep.txt")).then(r=>r.text())')=='keep')
-            cache=page.evaluate('caches.open("kitty-racing-v10").then(c=>c.keys()).then(rs=>rs.map(r=>new URL(r.url).pathname))')
+            cache=page.evaluate('caches.open("kitty-racing-v11").then(c=>c.keys()).then(rs=>rs.map(r=>new URL(r.url).pathname))')
             assets=json.loads(re.search(r'const ASSETS=(\[[^;]+\]);',(ROOT/'kitty-racing'/'sw.js').read_text()).group(1).replace("'",'"'))
             expected=[urlsplit(urljoin(base+'/kitty-racing/',asset)).path for asset in assets]
-            rec(engine+' every v10 dependency is cached before activation',sorted(cache)==sorted(expected))
+            rec(engine+' every v11 dependency is cached before activation',sorted(cache)==sorted(expected))
             rec(engine+' cache includes landscapes, new modules, shared UI and stickers',all(path in cache for path in ['/kitty-racing/assets/beach-landscape.webp','/kitty-racing/assets/desert-landscape.webp','/kitty-racing/assets/meadow-landscape.webp','/kitty-racing/preferences.js','/kitty-racing/icons.js','/kitty-racing/racing-refresh.css','/games.js','/assets/kitty-ui.css','/assets/kitty-ui.js','/assets/stickers.js']))
             # WebKit's Playwright offline emulation aborts service-worker
             # navigations internally. Drop the actual origin connections in
