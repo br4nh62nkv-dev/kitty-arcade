@@ -133,6 +133,7 @@ python tools/run_tests.py feed_care
 node tools/test_feed_care_model.cjs
 python tools/run_tests.py arcade_progress
 node tools/test_pong_rally.cjs
+node tools/test_racing_cache_redirects.cjs
 python tools/test_racing_offline.py
 python tools/run_tests.py racing_refresh
 node tools/test_racing_model.cjs
@@ -175,7 +176,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `feed_care` | Cozy Feed: six meals, genuine held scoop/jug and brush gestures, tap/keyboard alternatives, pause, partial saves, legacy quick-game records, stickers, storage failures, and eight-size Chromium/WebKit review |
 | `arcade_progress` | Larger puzzle controls, bounded Builder bitmap, Play layout and exact recovery/reload, Maze efficiency versus legacy records, and faster Racing replay in Chromium/WebKit |
 | `racing_refresh` | Nine sizes in Chromium/WebKit, course choices, genuine short finishes, pointer/keyboard and Chromium held touch, garage/reward round trips, safe storage and reduced motion |
-| `racing_offline` | Real released v7 → v10 client update, retired analytics-bearing v8 cache cleanup, exact saved progress and unrelated-cache preservation, complete dependency cache, and genuine offline short-race finishes in Chromium/WebKit |
+| `racing_offline` | Real released v7 → v11 client update with Cloudflare-style canonical HTML redirects, retired analytics-bearing v8 cache cleanup, exact saved progress and unrelated-cache preservation, complete dependency cache, and genuine offline short-race finishes in Chromium/WebKit |
 | `phase2` | Shared features, homepage, saved data, stickers, and broader game checks |
 | `new_games` | Kitty Claw and Kitten Parade gameplay, saves, stickers, and layout |
 | `yarn_breaker` | Power-ups, picture levels, level-clear freezing regressions; Chromium plus WebKit |
