@@ -1,0 +1,234 @@
+{
+  "passed": 37,
+  "checks": [
+    {
+      "name": "raw crawler HTML contains unique complete metadata",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "descriptions and image alternatives provided",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "canonical points to public apex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "home-screen icon and name explicit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "existing browser mode retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "apple-touch-icon.png served as an image",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "assets/brand/kitty-arcade-share-v1.jpg served as an image",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "assets/brand/paw.svg served as an image",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "favicon.ico served as an image",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "sharing card is lightweight",
+      "passed": true,
+      "detail": 113033
+    },
+    {
+      "name": "favicon 16 frame has valid bounds and format",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "favicon 32 frame has valid bounds and format",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "favicon 48 frame has valid bounds and format",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "favicon has distinct 16/32/48 resolutions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium crawler and touch metadata survives without JavaScript",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium image 180 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium icon 180 has solid background and visible paw",
+      "passed": true,
+      "detail": {
+        "w": 180,
+        "h": 180,
+        "opaque": true,
+        "white": 0.2279320987654321
+      }
+    },
+    {
+      "name": "chromium image 16 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium icon 16 has solid background and visible paw",
+      "passed": true,
+      "detail": {
+        "w": 16,
+        "h": 16,
+        "opaque": true,
+        "white": 0.13671875
+      }
+    },
+    {
+      "name": "chromium image 32 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium icon 32 has solid background and visible paw",
+      "passed": true,
+      "detail": {
+        "w": 32,
+        "h": 32,
+        "opaque": true,
+        "white": 0.1865234375
+      }
+    },
+    {
+      "name": "chromium image 48 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "chromium icon 48 has solid background and visible paw",
+      "passed": true,
+      "detail": {
+        "w": 48,
+        "h": 48,
+        "opaque": true,
+        "white": 0.203125
+      }
+    },
+    {
+      "name": "chromium image 1200 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit crawler and touch metadata survives without JavaScript",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit image 180 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit icon 180 has solid background and visible paw",
+      "passed": true,
+      "detail": {
+        "w": 180,
+        "h": 180,
+        "opaque": true,
+        "white": 0.2279320987654321
+      }
+    },
+    {
+      "name": "webkit image 16 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit icon 16 has solid background and visible paw",
+      "passed": true,
+      "detail": {
+        "w": 16,
+        "h": 16,
+        "opaque": true,
+        "white": 0.13671875
+      }
+    },
+    {
+      "name": "webkit image 32 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit icon 32 has solid background and visible paw",
+      "passed": true,
+      "detail": {
+        "w": 32,
+        "h": 32,
+        "opaque": true,
+        "white": 0.1865234375
+      }
+    },
+    {
+      "name": "webkit image 48 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "webkit icon 48 has solid background and visible paw",
+      "passed": true,
+      "detail": {
+        "w": 48,
+        "h": 48,
+        "opaque": true,
+        "white": 0.203125
+      }
+    },
+    {
+      "name": "webkit image 1200 decodes at correct size",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original favicon preserved byte for byte",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all other existing deployed files preserved",
+      "passed": true,
+      "detail": 294
+    },
+    {
+      "name": "homepage body and scripts unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "source_base": "219a25204f008f225a430b2928006ce3dc85d563",
+  "physical_ios_tested": false,
+  "apple_imessage_preview_tested": false,
+  "published": false
+}

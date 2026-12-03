@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-03 — Approved sharing/icon publication preparation
+
+- Owner approved PR #43: “Looks good, go live.” Prepared `2026-12-03-sharing-icons` on the feature branch so open screens can detect the update. Reviewed icons, sharing card, homepage metadata and game runtime remain unchanged.
+- No Racing precache change is needed. Final production verification is recorded after deployment.
+
+## 2026-12-03 — Sharing previews and home-screen branding (unpublished)
+
+- Added a purple-and-white paw Apple touch icon, matching multi-size favicon/SVG and a 1200×630 sharing card using the existing kitty crew. Retained the original favicon as an archived asset.
+- Added static homepage social metadata, public canonical/image URLs and an explicit Kitty Arcade shortcut name. No homepage body, game artwork, behavior, progress, shared helper or Racing cache change.
+- Browser-decoded exports and raw crawler HTML passed 37/37 checks in Chromium/WebKit; 382/382 maintained homepage checks also passed. Review media and results are in [the guide](docs/sharing-home-screen.md). No merge/deployment; physical iPhone/Messages testing remains outstanding.
+
 ## 2026-12-03 — Racing canonical HTML cache repair (unpublished)
 
 - The approved privacy release’s live verification exposed a pre-existing Racing installation failure: Cloudflare Pages redirects `index.html` to its folder URL, but the worker rejected every redirected response.
