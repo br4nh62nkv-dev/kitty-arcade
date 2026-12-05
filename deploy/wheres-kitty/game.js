@@ -59,15 +59,20 @@ var MAXZ=4;
 function S(){return SCENES[scene];}
 function artOf(s){return ART[s.art];}
 function layout(){
- var vw=window.innerWidth,vh=window.innerHeight,r=frame.getBoundingClientRect();
- var top=0,bottom=vh,left=0,right=vw,portrait=vh>vw;
- if(portrait){
-  var rl=$('railLeft').getBoundingClientRect(),rr=$('railRight').getBoundingClientRect();top=Math.max(rl.bottom,rr.bottom)+8;
-  var f=$('found');if(f.offsetParent)bottom=f.getBoundingClientRect().top-8;
+ var vw=window.innerWidth,vh=window.innerHeight,r=frame.getBoundingClientRect(),portrait=vh>vw;
+ var rl=$('railLeft').getBoundingClientRect(),rr=$('railRight').getBoundingClientRect(),f=$('found'),fr=f.offsetParent?f.getBoundingClientRect():null;
+ function fit(top,bottom,left,right){var aw=Math.max(1,right-left),ah=Math.max(1,bottom-top),s=Math.min(aw/W,ah/H),w=W*s,h=H*s;return {scale:s,x:left+(aw-w)/2,y:top+(ah-h)/2,w:w,h:h};}
+ /* would a kitty sit under a floating panel at this fit? */
+ function covered(v,rects){return S().cats.some(function(c){var b=c.bbox,x0=v.x+b[0]*v.scale-6,y0=v.y+b[1]*v.scale-6,x1=v.x+b[2]*v.scale+6,y1=v.y+b[3]*v.scale+6;return rects.some(function(q){return q&&x1>q.left&&x0<q.right&&y1>q.top&&y0<q.bottom;});});}
+ var v;
+ if(portrait){v=fit(Math.max(rl.bottom,rr.bottom)+8,fr?fr.top-8:vh,0,vw);}
+ else{
+  v=fit(0,vh,0,vw);
+  if(covered(v,[rl,rr,fr]))v=fit(0,vh,rl.right+6,rr.left-6);
+  if(covered(v,[fr]))v=fit(0,fr.top-6,rl.right+6,rr.left-6);
  }
- var aw=Math.max(1,right-left),ah=Math.max(1,bottom-top),s=Math.min(aw/W,ah/H);
- var w=W*s,h=H*s;view={scale:s,left:left+(aw-w)/2-r.left,top:top+(ah-h)/2-r.top,w:w,h:h};
- board.style.width=w+'px';board.style.height=h+'px';board.style.left=view.left+'px';board.style.top=view.top+'px';
+ view={scale:v.scale,left:v.x-r.left,top:v.y-r.top,w:v.w,h:v.h};
+ board.style.width=v.w+'px';board.style.height=v.h+'px';board.style.left=view.left+'px';board.style.top=view.top+'px';
  queuePaint();
 }
 window.addEventListener('resize',layout);
@@ -92,7 +97,7 @@ function catAt(wx,wy,radius){
  for(var y=iy-r;y<=iy+r;y++)for(var x=ix-r;x<=ix+r;x++){var d=(x-wx)*(x-wx)+(y-wy)*(y-wy);if(d>r*r||d>=bd)continue;var v=idAt(x,y);if(v){best=ids[v];bd=d;}}
  return best;
 }
-function tapRadius(){var cssPerWorld=view.scale*zoom;return Math.min(130,44/Math.max(.05,cssPerWorld));}
+function tapRadius(){var cssPerWorld=view.scale*zoom;return Math.min(160,44/Math.max(.05,cssPerWorld));}
 function findAt(i){
  var got=found[scene],list=S().cats;
  if(i>=0&&got.indexOf(i)<0){
@@ -268,6 +273,7 @@ if(record.protected)say('Your saved finds could not be read, so this visit will 
 window.KittySearch={
  snapshot:function(){return {scene:S().id,index:scene,little:!!S().little,found:found.map(function(a){return a.slice();}),zoom:zoom,dx:dx,dy:dy,width:W,height:H,ready:tabReady,hintAt:hintAt,won:won,protected:record.protected,cursor:cursor&&Object.assign({},cursor),view:Object.assign({},view),tapRadius:tapRadius()};},
  cats:function(){return S().cats.map(function(c){return Object.assign({},c);});},
+ catAt:function(x,y,r){return catAt(x,y,r===undefined?tapRadius():r);},
  pixel:function(x,y){var s=S(),a=artOf(s);if(!a||!a.mask)return -1;var ox=s.crop?s.crop[0]:0,oy=s.crop?s.crop[1]:0,FW=D.PICTURES[s.little?s.source:scene].w;return a.mask[(Math.floor(y)+oy)*FW+Math.floor(x)+ox];}
 };
 })();

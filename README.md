@@ -120,8 +120,8 @@ python tools/run_tests.py bakery_piping car_wash_garage pong_practice finishing_
 node tools/test_bakery_piping_model.cjs
 node tools/test_car_wash_garage_model.cjs
 node tools/test_pong_practice_model.cjs
-python tools/run_tests.py little_search memory_decks balloon_workshop picture_review
-node tools/test_little_search_model.cjs
+python tools/run_tests.py wheres_kitty memory_decks balloon_workshop picture_review
+node tools/test_wheres_kitty_model.cjs
 node tools/test_memory_decks_model.cjs
 node tools/test_balloon_workshop_model.cjs
 python tools/run_tests.py tower_landmarks wardrobe color_studio color_brushes
@@ -186,7 +186,7 @@ All selected suites run even if one fails; the runner exits nonzero if any fails
 | `car_wash_garage` | Actual saved-look thumbnails, read-only visits, deliberate clean reopening/fresh washing, exact decal coordinates, postcards, runoff and old/full storage across seven sizes in Chromium/WebKit |
 | `pong_practice` | Real cooperative returns, native touch/drag, retries, a complete original match, separate records, pause/cancel, saved-data preservation and seven sizes in Chromium/WebKit |
 | `picture_review` | Additional tablet-landscape flows, 36 original balloon rendering comparisons and eight handmade star attachment pixel checks in Chromium/WebKit |
-| `little_search` | Focused original-art searches, pictured gradual hints, real taps/keys, canceled contacts, independent protected progress and responsive Chromium/WebKit |
+| `wheres_kitty` | Dec 2026 coloring-page pictures: pixel-exact kitty fills, 44px tap forgiveness that never picks a farther kitty, layout fit (no kitty under a button panel), in-game restart card, little looks, v2 progress, protected/full storage and byte-exact older records in Chromium/WebKit |
 | `memory_decks` | Actual wins in every theme, original levels/records, optional previews and missed-pair peeks, hidden timing, save/reload and responsive Chromium/WebKit |
 | `balloon_workshop` | Genuine held/tap/keyboard pumping, design choices, floating and freeze-under-finger, canceled pops, pause/rotation, old/future/full records and responsive Chromium/WebKit |
 | `tower_landmarks` | Separate full-width Practice, pictured goals and continuation, visible building transformations, original mode records, real play, bounded art and six-size Chromium/WebKit checks |
