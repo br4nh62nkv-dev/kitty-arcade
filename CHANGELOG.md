@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 — Jetpack Kitty (feature branch feature/jetpack-kitty; hosted branch preview only)
+
+- New Action game Jetpack Kitty: tap to fly the orange tabby through cat trees and box stacks. Fly to bed (15 gaps to a cozy bed, sticker) and Endless sky (best score saved on the device), 3 hearts with Grown-up one-bump mode, fish treat bonus, chiptune sounds that follow the arcade mute, pause, safe-area layout. See [the guide](docs/jetpack-kitty.md).
+- Registered in games.js (22 games), Home mapping, two stickers, version marker `2026-12-05-jetpack-kitty-preview`. Home links on folder-style game URLs now use the game map, so `/jetpack-kitty/` returns to the arcade.
+- Hosted on its own Cloudflare Pages branch alias for review; not merged and not in production.
+
 ## 2026-12-03 — Approved sharing/icon publication preparation
 
 - Owner approved PR #43: “Looks good, go live.” Prepared `2026-12-03-sharing-icons` on the feature branch so open screens can detect the update. Reviewed icons, sharing card, homepage metadata and game runtime remain unchanged.
