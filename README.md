@@ -128,6 +128,9 @@ python tools/run_tests.py tower_landmarks wardrobe color_studio color_brushes
 node tools/test_tower_landmarks_model.cjs
 node tools/test_wardrobe_model.cjs
 node tools/test_color_studio_model.cjs
+python tools/run_tests.py jetpack_kitty
+node tools/test_jetpack_kitty_model.cjs
+python tools/run_tests.py kitty_dash
 python tools/run_tests.py pond
 node tools/test_pond_model.cjs
 python tools/run_tests.py feed_care

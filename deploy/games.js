@@ -18,6 +18,7 @@ var GAMES=[
   {id:'dressup',name:'Kitty Dress-Up',url:'kitty-dressup/index.html',cover:'assets/covers/dressup.webp',category:'create',tag:'Create',alt:'Kitty Dress-Up'},
   {id:'feed',name:'Feed the Kitty',url:'kitty-feed/index.html',cover:'assets/covers/feed.webp',category:'create',tag:'Create',alt:'Feed the Kitty',description:'Make a little meal. Care for your kitty'},
   {id:'wheres',name:"Where's Kitty?",url:'wheres-kitty/index.html',cover:'assets/covers/wheres.webp',category:'create',tag:'Create',alt:"Where's Kitty?"},
+  {id:'jetpack',name:'Jetpack Kitty',url:'jetpack-kitty/index.html',cover:'assets/covers/jetpack.webp',category:'action',tag:'Action',alt:'Jetpack Kitty',description:'Tap to fly. Zoom through the gaps to a cozy bed'},
   {id:'yarn',name:'Yarn Breaker',url:'classic-yarn/index.html',cover:'assets/covers/yarn.webp',category:'classic',tag:'Classic',alt:'Yarn Breaker',description:'Bounce yarn. Revisit your favorite pictures'},
   {id:'pong',name:'Paw Pong',url:'classic-pong/index.html',cover:'assets/covers/pong.webp',category:'classic',tag:'Classic',alt:'Paw Pong'},
   {id:'blocks',name:'Kitty Blocks',url:'classic-blocks/index.html',cover:'assets/covers/blocks.webp',category:'classic',tag:'Classic',alt:'Kitty Blocks',description:'Stack kitty blocks or solve a little row puzzle'},

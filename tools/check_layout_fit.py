@@ -21,7 +21,7 @@ PAGES = [
     ('memory', '/kitty-memory/'), ('dressup', '/kitty-dressup/'), ('feed', '/kitty-feed/'),
     ('wheres', '/wheres-kitty/'), ('dash', '/kitty-dash/'), ('yarn', '/classic-yarn/'), ('pong', '/classic-pong/'),
     ('blocks', '/classic-blocks/'), ('invaders', '/classic-invaders/'), ('mazecat', '/classic-maze/'),
-    ('parade', '/classic-parade/'),
+    ('parade', '/classic-parade/'), ('jetpack', '/jetpack-kitty/'),
 ]
 UA_PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
 VIEWS = {

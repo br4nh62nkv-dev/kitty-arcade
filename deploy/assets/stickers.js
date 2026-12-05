@@ -54,14 +54,16 @@ var CATALOG=[
   {id:'rescue-all',game:'rescue',title:'Kind Paws',hint:'Finish every little Kitty Rescue adventure'},
   {id:'dash-goal',game:'dash',title:'Dinner Time',hint:'Run to the food bowl in Kitty Dash'},
   {id:'dash-night',game:'dash',title:'Night Runner',hint:'Run until night falls in Kitty Dash Endless'},
-  {id:'dash-fish',game:'dash',title:'Fish Feast',hint:'Catch 15 fish treats in one Kitty Dash run'}
+  {id:'dash-fish',game:'dash',title:'Fish Feast',hint:'Catch 15 fish treats in one Kitty Dash run'},
+  {id:'jetpack-goal',game:'jetpack',title:'Cozy Landing',hint:'Fly Jetpack Kitty to the cozy bed'},
+  {id:'jetpack-twenty',game:'jetpack',title:'Sky High',hint:'Fly through 20 gaps in Endless sky'}
 ];
 var GAME_NAMES={rescue:'Kitty Rescue',bakery:'Kitty Bakery',balloons:'Kitty Balloon Pop',carwash:'Kitty Car Wash',
   color:'Color Kitty',racing:'Kitty Racing',maze:'Kitty Maze',
   catch:'Kitty Fish Catch',memory:'Kitty Memory',dressup:'Kitty Dress-Up',
   feed:'Feed the Kitty',wheres:"Where's Kitty?",yarn:'Yarn Breaker',
   pong:'Paw Pong',blocks:'Kitty Blocks',invaders:'Kitty Invaders',mazecat:'Maze Cat',
-  tower:'Kitty Tower',builder:'Kitty Builder',claw:'Kitty Claw',parade:'Kitten Parade',dash:'Kitty Dash'
+  tower:'Kitty Tower',builder:'Kitty Builder',claw:'Kitty Claw',parade:'Kitten Parade',dash:'Kitty Dash',jetpack:'Jetpack Kitty'
 };
 /* Unique inner pictures. All sit in a 64x64 viewBox, roughly 16-48. */
 var ICONS={
@@ -70,6 +72,8 @@ var ICONS={
   'dash-fish':{bg:'#d5faff',shape:'scallop',svg:'<path d="M12 32c8-12 24-12 32 0-8 12-24 12-32 0z" fill="#ffa300" stroke="#ab5236" stroke-width="1.6"/><path d="m44 32 10-9v18z" fill="#ffa300" stroke="#ab5236" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="30" r="2.2" fill="#3b2a20"/><path d="M28 24q4 8 0 16" fill="none" stroke="#ab5236" stroke-width="1.4"/><path d="m46 12 2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#ffec27"/>'},
   'rescue-first':{bg:'#e0f8e1',shape:'scallop',svg:'<path d="m12 31 20-19 20 19v23H12z" fill="#eac398" stroke="#c59465" stroke-width="1.5"/><path d="M8 31 32 9l24 22" fill="none" stroke="#a075d8" stroke-width="5" stroke-linecap="round"/><path d="M32 48C10 34 20 22 32 31 45 21 54 35 32 48" fill="#f280b3"/>'},
   'rescue-all':{bg:'#fff1ca',shape:'circle',svg:'<path d="M32 54C0 34 12 5 32 21 53 5 64 34 32 54" fill="#f6a1c0" stroke="#d879a5" stroke-width="1.5"/><ellipse cx="32" cy="38" rx="10" ry="7" fill="#fff6dd"/><ellipse cx="21" cy="27" rx="4" ry="5" fill="#fff6dd"/><ellipse cx="32" cy="23" rx="4" ry="5" fill="#fff6dd"/><ellipse cx="43" cy="27" rx="4" ry="5" fill="#fff6dd"/>'},
+  'jetpack-goal':{bg:'#dff3ff',shape:'circle',svg:'<ellipse cx="32" cy="42" rx="22" ry="11" fill="#e2343f" stroke="#8a1f2b" stroke-width="1.6"/><ellipse cx="32" cy="38" rx="15" ry="6" fill="#fff1e8"/><path d="M22 34c-2-9 4-15 10-15s12 6 10 15" fill="#f39a2b" stroke="#8a4a14" stroke-width="1.5"/><path d="m23 22-1-8 6 5m14 3 1-8-6 5" fill="#f39a2b" stroke="#8a4a14" stroke-width="1.5" stroke-linejoin="round"/><path d="M27 29q2 2 4 0m2 0q2 2 4 0" fill="none" stroke="#3b2a20" stroke-width="1.6" stroke-linecap="round"/><path d="M28 47l4 3 4-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="m50 14 1.5 3 3.5.5-2.5 2.4.6 3.5-3.1-1.6-3.1 1.6.6-3.5-2.5-2.4 3.5-.5z" fill="#ffd84a"/>'},
+  'jetpack-twenty':{bg:'#fff1d6',shape:'scallop',svg:'<path d="M14 50c4-4 10-5 14-2" fill="none" stroke="#9ad8f0" stroke-width="4" stroke-linecap="round"/><path d="M20 44l-6 10 9-5" fill="#ffa300" stroke="#c45a10" stroke-width="1.3" stroke-linejoin="round"/><rect x="18" y="30" width="9" height="15" rx="3" fill="#a5a7ad" stroke="#5f574f" stroke-width="1.4"/><circle cx="36" cy="30" r="12" fill="#f39a2b" stroke="#8a4a14" stroke-width="1.6"/><path d="m27 22-1-9 7 5m12 4 1-9-7 5" fill="#f39a2b" stroke="#8a4a14" stroke-width="1.5" stroke-linejoin="round"/><circle cx="32" cy="29" r="2.6" fill="#1f8a3a"/><circle cx="41" cy="29" r="2.6" fill="#1f8a3a"/><circle cx="31.4" cy="28.2" r=".9" fill="#fff"/><circle cx="40.4" cy="28.2" r=".9" fill="#fff"/><path d="M34 35q2 2 4 0" fill="none" stroke="#3b2a20" stroke-width="1.4" stroke-linecap="round"/><path d="m50 44 2 4 4 .6-3 2.8.8 4.2-3.8-2-3.8 2 .8-4.2-3-2.8 4-.6z" fill="#ffd84a"/>'},
   'bakery-first':{bg:'#ffe4f0',shape:'scallop',svg:'<path d="m17 34 6 20h19l6-20" fill="#ffc557" stroke="#d69935" stroke-width="1.5"/><path d="M15 34c-6-11 6-12 9-18 7 5 8-6 13 2 13-3 20 13 9 18H23" fill="#f879b5" stroke="#cd5397" stroke-width="1.5"/><path d="m25 39 2 10m8-10v11" stroke="#ffedbb" stroke-width="3"/><circle cx="33" cy="13" r="5" fill="#ed4b68"/>'},
   'bakery-artist':{bg:'#def8f2',shape:'circle',svg:'<ellipse cx="32" cy="48" rx="24" ry="6" fill="#b7c9d4"/><path d="M12 29v17c2 10 38 10 40 0V29" fill="#ae81de" stroke="#8455b2" stroke-width="1.5"/><ellipse cx="32" cy="29" rx="20" ry="10" fill="#cba4f0"/><path d="m32 13 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffdc51"/><circle cx="18" cy="29" r="3" fill="#f57bad"/><circle cx="44" cy="30" r="3" fill="#62c8ef"/><path d="M14 41q18 8 36 0" fill="none" stroke="#fff0b7" stroke-width="4"/>'},
   'balloons-five':{bg:'#d5faff',shape:'circle',svg:'<path d="M22 33q8 9 0 20m18-20q-7 9 1 20" stroke="#9784b5" fill="none" stroke-width="1.4"/><ellipse cx="21" cy="23" rx="12" ry="15" fill="#1eacf0" stroke="#207abb"/><ellipse cx="41" cy="26" rx="11" ry="14" fill="#f35caa" stroke="#c53783"/><ellipse cx="17" cy="17" rx="3" ry="5" fill="#fff9"/><path d="m40 18 2 4 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z" fill="#ffdd55"/>'},

@@ -99,7 +99,9 @@ def main():
         # ---- Homepage cards ----
         ctx, page, errs, bad = new_page(browser, 390, 844, True)
         page.goto(BASE + '/', wait_until='networkidle')
-        rec('home has every registered game', page.locator('#grid .game').count() == page.evaluate('KITTY_GAMES.length') >= 22, str(page.locator('#grid .game').count()))
+        rec('home has every registered game', page.locator('#grid .game').count() == page.evaluate('KITTY_GAMES.length') >= 23, str(page.locator('#grid .game').count()))
+        rec('home has Kitty Dash card', page.locator('.game[data-id="dash"]').count() == 1)
+        rec('home has Jetpack Kitty card', page.locator('.game[data-id="jetpack"]').count() == 1)
         rec('home has Kitty Claw card', page.locator('.game[data-id="claw"]').count() == 1)
         rec('home has Kitten Parade card', page.locator('.game[data-id="parade"]').count() == 1)
         rec('claw cover loads', page.evaluate("() => { const img=document.querySelector('.game[data-id=\"claw\"] img'); return !!(img && img.complete && img.naturalWidth>0); }"))

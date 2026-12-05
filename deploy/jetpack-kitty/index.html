@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#a8dcf7">
+<meta name="description" content="Tap to fly! Help a little orange kitty with a jet pack fly through the gaps to a cozy bed.">
+<title>Jetpack Kitty | Kitty Arcade</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+<nav class="ka-nav" aria-label="Game controls">
+<a class="ka-home" href="../index.html">&larr; Kitty Arcade</a>
+<div class="ka-nav-actions"><button type="button" data-sfx-toggle></button><button type="button" id="pause" class="ka-btn" hidden>Pause</button></div>
+</nav>
+<div class="stage" id="stage" data-nosfx>
+<div class="board" id="board">
+<canvas id="game" width="270" height="480" tabindex="0" aria-label="Jetpack Kitty. Tap, click, or press Space to fly up with the jet pack. Fly through the gaps." aria-describedby="liveStatus"></canvas>
+<div class="ready-tip" id="readyTip" hidden><strong>Get ready!</strong><span>Tap to fly</span></div>
+</div>
+<p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+
+<div class="card-wrap" id="startCard">
+<section class="card" aria-labelledby="startTitle">
+<span class="sprite kitty-front" aria-hidden="true"></span>
+<p class="kicker">TAP TO FLY. FIND THE GAPS.</p>
+<h1 id="startTitle">Jetpack Kitty</h1>
+<div class="modes" role="group" aria-label="Choose a way to play">
+<button type="button" class="mode" data-mode="goal"><span class="sprite bed-art" aria-hidden="true"></span><span><strong>Fly to bed</strong><small>Fly through 15 gaps to the cozy bed.</small></span></button>
+<button type="button" class="mode" data-mode="endless"><span class="sprite fish-art" aria-hidden="true"></span><span><strong>Endless sky</strong><small id="bestLine">How far can you fly?</small></span></button>
+</div>
+<button type="button" class="toggle" id="grownToggle" aria-pressed="false"><span class="switch" aria-hidden="true"></span><span><strong>Grown-up mode</strong><small>Faster. One bump ends the flight.</small></span></button>
+<p class="note">Tap, click, or press Space to fly. Kitty has 3 hearts.</p>
+</section>
+</div>
+
+<div class="card-wrap" id="pauseCard" hidden>
+<section class="card small" aria-labelledby="pauseTitle">
+<p class="kicker">A LITTLE BREATHER</p>
+<h2 id="pauseTitle">Paused</h2>
+<button type="button" class="primary" id="resumeBtn">Keep flying</button>
+<button type="button" class="ka-btn alt wide" id="restartBtn">Start over</button>
+<button type="button" class="secondary" id="pauseModes">Choose a way to play</button>
+</section>
+</div>
+
+<div class="card-wrap" id="endCard" hidden>
+<section class="card small" aria-labelledby="endTitle">
+<canvas id="endArt" width="72" height="64" aria-hidden="true"></canvas>
+<p class="kicker" id="endKicker">NICE FLYING</p>
+<h2 id="endTitle">Bonk!</h2>
+<p id="endText"></p>
+<div class="stats"><div><strong id="endScore">0</strong><span id="endScoreLabel">GAPS</span></div><div><strong id="endFish">0</strong><span>FISH TREATS</span></div><div id="endBestBox"><strong id="endBest">0</strong><span>BEST</span></div></div>
+<button type="button" class="primary" id="againBtn">Fly again</button>
+<button type="button" class="ka-btn alt wide" id="otherBtn">Try Endless sky</button>
+<button type="button" class="secondary" id="endModes">Choose a way to play</button>
+</section>
+</div>
+</div>
+</main>
+<script src="../games.js"></script><script src="../assets/sfx.js" data-autotap="on"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/stickers.js"></script><script src="art/atlas.js"></script><script src="model.js"></script><script src="game.js"></script>
+</body>
+</html>

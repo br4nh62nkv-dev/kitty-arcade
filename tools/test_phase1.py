@@ -387,7 +387,7 @@ def main():
             test_classic_pause_and_fit(page, g, 'desk')
         # portrait-ish desktop also load homepage quickly
         page.goto(BASE + '/index.html', wait_until='domcontentloaded')
-        rec('desk homepage shows every registered game', page.locator('#grid .game').count() == page.evaluate('KITTY_GAMES.length') >= 22)
+        rec('desk homepage shows every registered game', page.locator('#grid .game').count() == page.evaluate('KITTY_GAMES.length') >= 23)
         rec('desk no console errors', not errs, '; '.join(errs[:8]))
         ctx.close()
 
