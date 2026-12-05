@@ -206,7 +206,7 @@ function nextIndex(){var s=S(),start=s.little?BIG:0,end=s.little?SCENES.length:B
 function showWin(){
  $('headline').textContent='You found them all!';
  $('message').textContent='Every kitty in '+S().name+' is found, and the whole page is colored in.';
- $('play').textContent='Look at the picture';$('next').hidden=false;openCard('overlay');sfx('fanfare');
+ $('play').textContent='Look at the picture';$('next').hidden=false;openCard('overlay');sfx('fanfare');say('All '+S().cats.length+' kitties found!');
 }
 $('play').onclick=function(){closeCards();sfx('click');queuePaint();};
 $('next').onclick=function(){closeCards();choose(nextIndex());sfx('flip');};
