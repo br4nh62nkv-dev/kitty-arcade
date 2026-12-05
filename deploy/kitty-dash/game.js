@@ -91,6 +91,23 @@ function layout(){
   draw();
 }
 function groundY(){return H-34;}
+/* Run animation speed: the paws push the ground back, so the cycle rate follows the ground speed. */
+function gallopRate(speed){return 1.4+speed/120;} // cycles per second (about 2.6 at the start, 3.7 flat out)
+var GALLOP_FRAMES=8;
+/* Backyard (house, fence, trees) scrolls slower than the path in front of it. */
+var BACK_RATE=0.55,SLOT=300;
+function hash01(i){i=Math.imul(i^61,0x9e3779b1);i^=i>>>15;i=Math.imul(i,0x85ebca6b);i^=i>>>13;i=Math.imul(i,0xc2b2ae35);i^=i>>>16;return (i>>>0)/4294967296;}
+/* Deterministic scenery: each slot of the backyard holds a tree, a house or nothing. Never mirrored as a whole. */
+function slotItem(i){
+  if(i<0)return null;
+  if(i===0)return {type:'tree',flip:false,off:16};
+  if(i===1)return null;
+  if(i===2)return {type:'house',off:30};
+  var r=hash01(i*7+3),r2=hash01(i*13+5),prev=slotItem(i-1);
+  if(r<0.46)return {type:'tree',flip:r2>0.5,off:Math.floor(hash01(i*17+1)*150)};
+  if(r<0.66&&!(prev&&prev.type==='house'))return {type:'house',off:Math.floor(hash01(i*19+2)*70)};
+  return null;
+}
 
 /* ---------- Game state ---------- */
 var S={
@@ -98,9 +115,9 @@ var S={
   mode:'goal', grown:save.grownUp,
   t:0, dist:0, speed:T.startSpeed, score:0, fish:0, bumps:0,
   hearts:3, maxHearts:3,
-  k:{y:0,vy:0,air:false,duck:false,holding:false,holdT:0,bumpT:0,invT:0,anim:0},
+  k:{y:0,vy:0,air:false,duck:false,holding:false,holdT:0,bumpT:0,invT:0,anim:0,cyc:0,landT:0,takeT:0},
   obs:[], treats:[], pops:[], nextSpawn:0, bowl:null,
-  midX:0, groundX:0, cloudX:0, shake:0, nightAwarded:false, endT:0
+  backX:0, groundX:0, cloudX:0, shake:0, nightAwarded:false, endT:0
 };
 var duckKeys=0,duckBtnDown=false,duckSwipe=false,raf=0,lastTs=0;
 
@@ -108,7 +125,7 @@ function resetRun(mode){
   S.mode=mode||S.mode;S.grown=!!$('grownUp').checked;
   S.t=0;S.dist=0;S.speed=T.startSpeed;S.score=0;S.fish=0;S.bumps=0;
   S.maxHearts=S.grown?1:3;S.hearts=S.maxHearts;
-  S.k={y:0,vy:0,air:false,duck:false,holding:false,holdT:0,bumpT:0,invT:0,anim:0};
+  S.k={y:0,vy:0,air:false,duck:false,holding:false,holdT:0,bumpT:0,invT:0,anim:0,cyc:0,landT:0,takeT:0};
   S.obs=[];S.treats=[];S.pops=[];S.bowl=null;S.nextSpawn=T.startSpeed*2.2;S.nightAwarded=false;S.endT=0;S.shake=0;
   duckKeys=0;duckBtnDown=false;duckSwipe=false;
 }
@@ -151,7 +168,7 @@ function jumpPress(){
   if(S.phase==='ready'){begin();return;}
   if(S.phase!=='play')return;
   var k=S.k;k.holding=true;
-  if(!k.air&&k.bumpT<=0){k.air=true;k.vy=T.jumpV;k.holdT=0;k.duck=false;sfx('jump');}
+  if(!k.air&&k.bumpT<=0){k.air=true;k.takeT=0.07;k.landT=0;k.vy=T.jumpV;k.holdT=0;k.duck=false;sfx('jump');}
 }
 function jumpRelease(){S.k.holding=false;}
 function ducking(){return duckKeys>0||duckBtnDown||duckSwipe;}
@@ -179,7 +196,7 @@ function step(dt){
   S.speed+=(target-S.speed)*Math.min(1,dt*3);
   var dx=S.speed*dt;
   S.dist+=dx;
-  S.midX=(S.midX+dx*0.4)%F.mid.w;S.groundX=(S.groundX+dx)%F.ground.w;S.cloudX=(S.cloudX+dx*0.08)%(W+200);
+  S.backX+=dx*BACK_RATE;S.groundX=(S.groundX+dx)%F.ground.w;S.cloudX=(S.cloudX+dx*0.08)%(W+200);
   S.score+=dx/10;
   // Kitty physics
   var g=T.gravity;
@@ -187,10 +204,11 @@ function step(dt){
     if(k.holding&&k.vy>0&&k.holdT<T.holdMax){g*=T.holdGravity;k.holdT+=dt;}
     if(ducking())g*=T.fastFall;
     k.vy-=g*dt;k.y+=k.vy*dt;
-    if(k.y<=0){k.y=0;k.vy=0;k.air=false;}
+    if(k.y<=0){if(k.vy<-160)k.landT=0.11;k.y=0;k.vy=0;k.air=false;}
   }
   k.duck=!k.air&&ducking()&&k.bumpT<=0;
-  k.anim+=dt*(S.speed/14);
+  k.cyc=(k.cyc+dt*gallopRate(S.speed))%1; // gallop cycle position 0..1, tied to how fast the yard is moving
+  k.landT=Math.max(0,k.landT-dt);k.takeT=Math.max(0,k.takeT-dt);
   k.bumpT=Math.max(0,k.bumpT-dt);k.invT=Math.max(0,k.invT-dt);
   S.shake=Math.max(0,S.shake-dt);
   // Spawning
@@ -364,14 +382,17 @@ function draw(){
   ctx.globalAlpha=1-sky.night*0.6;
   spr('cloud1',cx1,14+Math.max(0,yOff*0));spr('cloud2',cx2,30);
   ctx.globalAlpha=1;
-  // Mid layer (fence, trees, house) and ground (path)
-  // Scenery goes through a small offscreen canvas so the sunset/night tint only lands on the yard, not the sky.
+  // Backyard (house, fence, trees) and ground (grass + path). Both go through a small offscreen canvas so the
+  // sunset/night tint only lands on the yard, not the sky. The path, grass and fence base are drawn as one scene.
   var sc=sceneCanvas(),sx=sc.getContext('2d');
   sx.globalCompositeOperation='source-over';sx.clearRect(0,0,W,H);
-  var mw=F.mid.w,mx0=-Math.floor(S.midX);
-  for(var x=mx0;x<W;x+=mw)blitTo(sx,'mid',x+shakeX,yOff);
+  var yd=ART.yard,yG=yOff+yd.groundTop,bx=Math.floor(S.backX),i0=Math.floor(bx/SLOT)-1,i1=Math.floor((bx+W)/SLOT)+1,si,it,ix;
+  for(si=i0;si<=i1;si++){it=slotItem(si);if(it&&it.type==='house')blitTo(sx,'house',si*SLOT+it.off-bx+shakeX,yG-(yd.groundTop-yd.houseTop));}
+  var fw=F.fence.w,fx0=-(bx%fw);
+  for(var x=fx0;x<W;x+=fw)blitTo(sx,'fence',x+shakeX,yG-(yd.groundTop-yd.fenceTop));
+  for(si=i0;si<=i1;si++){it=slotItem(si);if(it&&it.type==='tree')blitTo(sx,it.flip?'treeF':'tree',si*SLOT+it.off-bx+shakeX,yG-(yd.groundTop-yd.treeTop));}
   var gw=F.ground.w,gx0=-Math.floor(S.groundX);
-  for(x=gx0;x<W;x+=gw)blitTo(sx,'ground',x+shakeX,yOff+ART.yard.split);
+  for(x=gx0;x<W;x+=gw)blitTo(sx,'ground',x+shakeX,yG-yd.tuft);
   var tintA=0,tintC='#ff6c24';
   if(sky.night>0){tintA=0.45*sky.night;tintC='#0d1638';}
   else if(sky.sunset>0){tintA=0.2*sky.sunset;}
@@ -391,9 +412,9 @@ function draw(){
   var k=S.k,frame;
   if(S.phase==='over'||k.bumpT>0)frame='bump';
   else if(S.phase==='won')frame=S.endT>0.3?'run1':'jump';
-  else if(k.air)frame='jump';
+  else if(k.air)frame=k.takeT>0&&k.y<12?'takeoff':'jump';
   else if(k.duck)frame='duck';
-  else if(S.phase==='play')frame='run'+(1+Math.floor(k.anim)%4);
+  else if(S.phase==='play')frame=k.landT>0?'land':'gallop'+(1+Math.floor(k.cyc*GALLOP_FRAMES)%GALLOP_FRAMES);
   else frame='run1';
   var blink=k.invT>0&&S.phase==='play'&&Math.floor(k.invT*10)%2===0;
   if(!blink)spr(frame,T.kittyX,gy-64-Math.round(k.y));
