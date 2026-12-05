@@ -11,6 +11,7 @@ var GAMES=[
   {id:'racing',name:'Kitty Racing',url:'kitty-racing/index.html',cover:'assets/covers/racing.webp',category:'action',tag:'Action',alt:'Kitty Racing'},
   {id:'maze',name:'Kitty Maze',url:'kitty-maze/index.html',cover:'assets/covers/maze.webp',category:'puzzles',tag:'Puzzles',alt:'Kitty Maze'},
   {id:'catch',name:'Kitty Fish Catch',url:'kitty-catch/index.html',cover:'assets/covers/catch.webp',category:'action',tag:'Action',alt:'Kitty Fish Catch'},
+  {id:'dash',name:'Kitty Dash',url:'kitty-dash/index.html',cover:'assets/covers/dash.webp',category:'action',tag:'Action',alt:'Kitty Dash',description:'Run, jump, and duck to the food bowl'},
   {id:'tower',name:'Kitty Tower',url:'kitty-tower/index.html',cover:'assets/covers/tower.webp',category:'action',tag:'Action',alt:'Kitty Tower'},
   {id:'claw',name:'Kitty Claw',url:'kitty-claw/index.html',cover:'assets/covers/claw-a3e8a4de.webp',category:'action',tag:'Action',alt:'Kitty Claw'},
   {id:'memory',name:'Kitty Memory',url:'kitty-memory/index.html',cover:'assets/covers/memory.webp',category:'puzzles',tag:'Puzzles',alt:'Kitty Memory'},

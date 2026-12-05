@@ -19,7 +19,7 @@ PAGES = [
     ('builder', '/kitty-builder-isometric/'), ('builder-v1', '/kitty-builder/'), ('racing', '/kitty-racing/'),
     ('maze', '/kitty-maze/'), ('catch', '/kitty-catch/'), ('tower', '/kitty-tower/'), ('claw', '/kitty-claw/'),
     ('memory', '/kitty-memory/'), ('dressup', '/kitty-dressup/'), ('feed', '/kitty-feed/'),
-    ('wheres', '/wheres-kitty/'), ('yarn', '/classic-yarn/'), ('pong', '/classic-pong/'),
+    ('wheres', '/wheres-kitty/'), ('dash', '/kitty-dash/'), ('yarn', '/classic-yarn/'), ('pong', '/classic-pong/'),
     ('blocks', '/classic-blocks/'), ('invaders', '/classic-invaders/'), ('mazecat', '/classic-maze/'),
     ('parade', '/classic-parade/'),
 ]
@@ -30,7 +30,7 @@ VIEWS = {
     'skylight-1280': dict(viewport={'width': 1280, 'height': 800}, device_scale_factor=1, has_touch=True),
     'skylight-1920': dict(viewport={'width': 1920, 'height': 1080}, device_scale_factor=1, has_touch=True),
 }
-START = ['Easy', 'Start', 'Free pop', 'Start a New Maze', "Let's Look!"]
+START = ['Easy', 'Start', 'Free pop', 'Start a New Maze', "Let's Look!", 'Goal run', 'Tap to start']
 
 MEASURE = r'''() => {
   const vw = innerWidth, vh = innerHeight;

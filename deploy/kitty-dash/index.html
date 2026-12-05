@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#29adff">
+<meta name="description" content="Run, jump, and duck through the backyard with an orange tabby kitty. Race to the food bowl or see how far you can go.">
+<title>Kitty Dash | Kitty Arcade</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="dash-app" id="app">
+<div class="stage" id="stage" data-nosfx>
+  <canvas id="game" tabindex="0" aria-label="Kitty Dash. Tap or press Space to jump. Hold for a higher jump. Swipe down, press the down arrow, or use the Duck button to duck." aria-describedby="howto"></canvas>
+  <header class="hud" id="hud">
+    <a class="dash-home" id="homeBtn" href="../index.html" aria-label="Back to Kitty Arcade"><svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M8 1 1 7h2v8h4v-5h2v5h4V7h2z" fill="#ab5236"/><path d="M8 3 3 7.5V14h3V9h4v5h3V7.5z" fill="#ffccaa"/><path d="M6 9h4v5H6z" fill="#7e2553"/></svg></a>
+    <button type="button" class="dash-pause" id="pauseBtn" hidden>Pause</button>
+  </header>
+  <button type="button" class="duck-btn" id="duckBtn" hidden aria-label="Duck"><svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M3 4h10v2l-5 5-5-5z" fill="#3b2a20"/><path d="M4 5h8v.6L8 9.6 4 5.6z" fill="#ffa300"/><path d="M3 12h10v2H3z" fill="#3b2a20"/></svg><span>Duck</span></button>
+  <div class="toast-line" id="toast" role="status" aria-live="polite"></div>
+
+  <section class="card-wrap" id="startCard">
+    <div class="card start">
+      <h1>Kitty Dash</h1>
+      <p class="sub">Run through the backyard, hop over cucumbers, and duck under birds.</p>
+      <div class="modes">
+        <button type="button" class="mode goal" id="goalBtn"><strong>Goal run</strong><small>Race to the food bowl</small></button>
+        <button type="button" class="mode endless" id="endlessBtn"><strong>Endless run</strong><small id="endlessBest">How far can you go?</small></button>
+      </div>
+      <label class="grown"><input type="checkbox" id="grownUp"><span class="switch" aria-hidden="true"></span><span>Grown-up mode <small>(one bump and it's over)</small></span></label>
+      <p class="howto" id="howto">Tap to jump. Hold for a higher jump. Swipe down or tap Duck to duck.</p>
+      <div class="row"><button type="button" data-sfx-toggle></button></div>
+    </div>
+  </section>
+
+  <section class="card-wrap" id="readyCard" hidden>
+    <div class="card ready">
+      <h2 id="readyTitle">Goal run</h2>
+      <p id="readyText">Reach the food bowl at the end of the path.</p>
+      <button type="button" class="big" id="tapStart">Tap to start</button>
+      <p class="hint">Jump: tap, Space, or Up. Duck: swipe down, Down arrow, or the Duck button.</p>
+    </div>
+  </section>
+
+  <section class="card-wrap" id="pauseCard" hidden>
+    <div class="card">
+      <h2>Paused</h2>
+      <div class="row stack">
+        <button type="button" class="big" id="resumeBtn">Keep running</button>
+        <button type="button" class="alt" id="restartBtn">Start over</button>
+        <button type="button" class="alt" id="modesBtn">Choose a mode</button>
+      </div>
+      <div class="row"><button type="button" data-sfx-toggle></button></div>
+    </div>
+  </section>
+
+  <section class="card-wrap" id="endCard" hidden>
+    <div class="card end">
+      <h2 id="endTitle">Dinner time!</h2>
+      <p id="endText"></p>
+      <p class="best" id="endBest"></p>
+      <div class="row stack">
+        <button type="button" class="big" id="againBtn">Play again</button>
+        <button type="button" class="alt" id="otherBtn">Try Endless</button>
+        <button type="button" class="alt" id="endModesBtn">Choose a mode</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card-wrap rotate" id="rotateCard" hidden>
+    <div class="card">
+      <svg class="rotate-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 9h14v20H4z" fill="#3b2a20"/><path d="M6 11h10v14H6z" fill="#29adff"/><path d="M9 26h4v1H9z" fill="#c2c3c7"/><path d="M14 4h10v2h2v2h2v8h-2v-6h-2V8h-2V6h-8z" fill="#ffa300"/><path d="M24 14h6l-3 4z" fill="#ffa300"/></svg>
+      <h2>Turn your phone sideways</h2>
+      <p>Kitty Dash is easiest to see with the phone held sideways.</p>
+      <button type="button" class="alt" id="rotateOk">Play this way</button>
+    </div>
+  </section>
+</div>
+</main>
+<script src="../games.js"></script><script src="../assets/sfx.js"></script><script src="../assets/kitty-ui.js"></script><script src="../assets/stickers.js"></script><script src="art/sheet.js"></script><script src="game.js"></script>
+</body>
+</html>

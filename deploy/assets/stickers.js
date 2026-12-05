@@ -51,17 +51,23 @@ var CATALOG=[
   {id:'bakery-first',game:'bakery',title:'Little Baker',hint:'Serve your first treat in Kitty Bakery'},
   {id:'bakery-artist',game:'bakery',title:'Sweet Creation',hint:'Serve a treat with your own frosting or toppings'},
   {id:'rescue-first',game:'rescue',title:'Home Together',hint:'Bring your first kitten home in Kitty Rescue'},
-  {id:'rescue-all',game:'rescue',title:'Kind Paws',hint:'Finish every little Kitty Rescue adventure'}
+  {id:'rescue-all',game:'rescue',title:'Kind Paws',hint:'Finish every little Kitty Rescue adventure'},
+  {id:'dash-goal',game:'dash',title:'Dinner Time',hint:'Run to the food bowl in Kitty Dash'},
+  {id:'dash-night',game:'dash',title:'Night Runner',hint:'Run until night falls in Kitty Dash Endless'},
+  {id:'dash-fish',game:'dash',title:'Fish Feast',hint:'Catch 15 fish treats in one Kitty Dash run'}
 ];
 var GAME_NAMES={rescue:'Kitty Rescue',bakery:'Kitty Bakery',balloons:'Kitty Balloon Pop',carwash:'Kitty Car Wash',
   color:'Color Kitty',racing:'Kitty Racing',maze:'Kitty Maze',
   catch:'Kitty Fish Catch',memory:'Kitty Memory',dressup:'Kitty Dress-Up',
   feed:'Feed the Kitty',wheres:"Where's Kitty?",yarn:'Yarn Breaker',
   pong:'Paw Pong',blocks:'Kitty Blocks',invaders:'Kitty Invaders',mazecat:'Maze Cat',
-  tower:'Kitty Tower',builder:'Kitty Builder',claw:'Kitty Claw',parade:'Kitten Parade'
+  tower:'Kitty Tower',builder:'Kitty Builder',claw:'Kitty Claw',parade:'Kitten Parade',dash:'Kitty Dash'
 };
 /* Unique inner pictures. All sit in a 64x64 viewBox, roughly 16-48. */
 var ICONS={
+  'dash-goal':{bg:'#fff0c8',shape:'scallop',svg:'<ellipse cx="32" cy="46" rx="20" ry="7" fill="#ab5236"/><path d="M12 38h40l-4 12H16z" fill="#c2c3c7" stroke="#5f574f" stroke-width="1.5"/><ellipse cx="32" cy="38" rx="20" ry="6" fill="#ab5236" stroke="#5f574f" stroke-width="1.5"/><circle cx="25" cy="36" r="3" fill="#7e2553"/><circle cx="33" cy="35" r="3" fill="#ffa300"/><circle cx="40" cy="37" r="3" fill="#7e2553"/><path d="M22 22l3-9 5 6h4l5-6 3 9c3 4 1 10-10 10S19 26 22 22z" fill="#ffa300" stroke="#3b2a20" stroke-width="1.5"/><circle cx="28" cy="23" r="1.6" fill="#3b2a20"/><circle cx="36" cy="23" r="1.6" fill="#3b2a20"/><path d="M31 27h2l-1 1z" fill="#ff77a8"/>'},
+  'dash-night':{bg:'#d8dcff',shape:'circle',svg:'<circle cx="32" cy="32" r="22" fill="#1d2b53"/><path d="M38 14a14 14 0 1 0 10 22 12 12 0 1 1-10-22z" fill="#fff1e8"/><circle cx="18" cy="22" r="1.6" fill="#fff"/><circle cx="24" cy="44" r="1.3" fill="#fff"/><circle cx="16" cy="34" r="1" fill="#fff"/><path d="m22 16 1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#ffec27"/>'},
+  'dash-fish':{bg:'#d5faff',shape:'scallop',svg:'<path d="M12 32c8-12 24-12 32 0-8 12-24 12-32 0z" fill="#ffa300" stroke="#ab5236" stroke-width="1.6"/><path d="m44 32 10-9v18z" fill="#ffa300" stroke="#ab5236" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="30" r="2.2" fill="#3b2a20"/><path d="M28 24q4 8 0 16" fill="none" stroke="#ab5236" stroke-width="1.4"/><path d="m46 12 2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#ffec27"/>'},
   'rescue-first':{bg:'#e0f8e1',shape:'scallop',svg:'<path d="m12 31 20-19 20 19v23H12z" fill="#eac398" stroke="#c59465" stroke-width="1.5"/><path d="M8 31 32 9l24 22" fill="none" stroke="#a075d8" stroke-width="5" stroke-linecap="round"/><path d="M32 48C10 34 20 22 32 31 45 21 54 35 32 48" fill="#f280b3"/>'},
   'rescue-all':{bg:'#fff1ca',shape:'circle',svg:'<path d="M32 54C0 34 12 5 32 21 53 5 64 34 32 54" fill="#f6a1c0" stroke="#d879a5" stroke-width="1.5"/><ellipse cx="32" cy="38" rx="10" ry="7" fill="#fff6dd"/><ellipse cx="21" cy="27" rx="4" ry="5" fill="#fff6dd"/><ellipse cx="32" cy="23" rx="4" ry="5" fill="#fff6dd"/><ellipse cx="43" cy="27" rx="4" ry="5" fill="#fff6dd"/>'},
   'bakery-first':{bg:'#ffe4f0',shape:'scallop',svg:'<path d="m17 34 6 20h19l6-20" fill="#ffc557" stroke="#d69935" stroke-width="1.5"/><path d="M15 34c-6-11 6-12 9-18 7 5 8-6 13 2 13-3 20 13 9 18H23" fill="#f879b5" stroke="#cd5397" stroke-width="1.5"/><path d="m25 39 2 10m8-10v11" stroke="#ffedbb" stroke-width="3"/><circle cx="33" cy="13" r="5" fill="#ed4b68"/>'},
