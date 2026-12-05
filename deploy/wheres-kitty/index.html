@@ -1,92 +1,58 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#7357ec"><meta name="description" content="Find hidden kitties in busy picture-book scenes.">
+<meta name="theme-color" content="#7357ec"><meta name="description" content="Find the little kitties hiding in hand-drawn coloring pages. Each kitty you find colors in.">
 <title>Where's Kitty? | Kitty Arcade</title>
-<style>
-:root{--purple:#7357ec;--ink:#2c294d}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
-body{font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 9% 0%,#ffe7c5 0,transparent 34%),radial-gradient(circle at 92% 90%,#e8deff 0,transparent 44%),#f7f4ff;color:var(--ink)}
-.app{height:100svh;margin:auto;max-width:700px;display:flex;flex-direction:column;gap:7px;padding:calc(8px + env(safe-area-inset-top)) 9px calc(8px + env(safe-area-inset-bottom));min-height:0}
-header,.hud,.actions,.scenes,.found{display:flex;justify-content:center;align-items:center;gap:7px}
-header{justify-content:space-between}
-a.back{background:#fff;border:2px solid #e8e3fa;text-decoration:none;color:#5549a7;border-radius:13px;padding:9px 11px;min-height:40px;font-size:13px;font-weight:900;white-space:nowrap}
-h1{color:#7153e6;font-size:clamp(18px,5vw,28px);letter-spacing:-1px;text-align:center;margin:0;text-shadow:1px 2px #ddd6ff}
-button{font-family:inherit;font-weight:850;cursor:pointer;touch-action:manipulation}
-.scenes{flex-wrap:wrap}
-.tab,.btn{border:2px solid #ded7f7;background:#fff;color:#54497f;padding:8px 10px;border-radius:13px;min-height:38px;font-size:13px}
-.tab.active{background:#7357ec;border-color:#7357ec;color:#fff}
-.hud{justify-content:space-between;background:#fff;border-radius:14px;padding:5px 9px;font-size:13px;font-weight:850;box-shadow:0 3px 10px #463c8b12;gap:8px}
-.hud strong{color:#7357ec}
-.actions{justify-content:flex-end;flex-wrap:wrap}
-.btn{min-height:37px;padding:6px 10px}
-#zoomIn,#zoomOut{min-width:44px;min-height:44px;padding:0;font-size:22px;line-height:1}
-.btn.primary{background:#7357ec;color:#fff;border-color:#7357ec;box-shadow:0 3px 0 #4d39af}
-.btn:disabled{opacity:.45}
-.sceneFrame{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
-.frameBorder{display:flex;align-items:center;justify-content:center;max-height:100%;max-width:100%;aspect-ratio:864/1152;border:4px solid #fff;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 7px 0 #7066b929,0 13px 25px #433a821c;box-sizing:content-box}
-#board{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
-.found{gap:5px;flex-wrap:nowrap;justify-content:space-around;border-radius:14px;padding:7px 5px;background:#fff;box-shadow:0 3px 10px #463c8b12;overflow:hidden}
-.kitty{position:relative;flex:1;min-width:0;max-width:52px;aspect-ratio:1;border:2px solid #ddd5ef;border-radius:50%;background:#fff8e8;overflow:hidden}
-.kitty canvas{width:100%;height:100%;display:block}
-.kitty.done{background:#d8f9e9;border-color:#8fd0b2}
-.kitty.done:after{content:'';position:absolute;right:3px;bottom:5px;width:6px;height:11px;border:solid #1c8a4a;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none;filter:drop-shadow(0 0 1px #fff)}
-.hint{text-align:center;margin:0;color:#78708f;font-size:11px;font-weight:750;min-height:15px}
-.overlay{position:absolute;inset:0;background:#221e48bd;display:flex;align-items:center;justify-content:center;border-radius:18px;z-index:10;padding:15px}
-.overlay.hidden{display:none}
-.card{background:#fff;border:3px solid #fff;box-shadow:0 9px 0 #604bb15c;border-radius:22px;padding:20px;text-align:center;max-width:340px;width:94%}
-.card h2{color:#7357ec;margin:0 0 8px;font-size:28px}
-.card p{font-weight:750;line-height:1.4;margin:0 0 13px;font-size:14px}
-.card button{background:#7357ec;color:#fff;border:0;border-radius:13px;padding:12px 18px;font-size:16px}
-button:focus-visible,a:focus-visible{outline:3px solid #f3b536;outline-offset:2px}
-@media(max-height:690px){.app{gap:4px}.tab,.btn:not(#zoomIn):not(#zoomOut),.back{min-height:44px!important;padding:5px 8px!important}#zoomIn,#zoomOut{min-width:44px!important;min-height:44px!important;padding:0!important}.found{padding:4px 3px}.kitty{max-width:40px}.kitty.done:after{width:5px;height:9px;right:2px;bottom:4px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
-</style><link rel="stylesheet" href="../assets/kitty-ui.css">
-<style>
-/* Screen-size pass (Nov 2026): in landscape the buttons sit beside the picture so it stays big. */
-@media (orientation:landscape) and (min-aspect-ratio:5/4){
-  .app{max-width:1800px;display:grid;grid-template-columns:minmax(280px,min(34%,460px)) minmax(0,1fr);
-    grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:"head frame" "scenes frame" "hud frame" "gap frame" "found frame" "hint frame";column-gap:16px;row-gap:10px;
-    padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
-  header{grid-area:head}.scenes{grid-area:scenes}.hud{grid-area:hud;flex-wrap:wrap;justify-content:center}
-  .sceneFrame{grid-area:frame;height:100%}
-  .found{grid-area:found;flex-wrap:wrap;justify-content:center}
-  .kitty{flex:0 0 auto;width:calc(25% - 6px);max-width:64px}
-  .hint{grid-area:hint}
-}
-@media (orientation:landscape) and (min-aspect-ratio:5/4) and (max-height:520px){
-  .app{row-gap:5px;column-gap:10px}
-  h1{font-size:18px}
-  .kitty{max-width:38px}
-  .hint{display:none}
-}
-@media (orientation:landscape) and (min-aspect-ratio:5/4) and (min-height:760px){
-  .tab,.btn{min-height:48px;font-size:15px;padding:10px 14px}
-  .hud{font-size:16px;padding:10px 12px}
-  .hint{font-size:13px}
-}
-</style>
-<style>
-/* Keep scene, hint, and restart controls comfortable even on short phones. */
-.app button,.app .back{min-height:44px!important;min-width:44px}
-</style>
-<link rel="stylesheet" href="little-search.css">
+<link rel="stylesheet" href="../assets/kitty-ui.css">
+<link rel="stylesheet" href="wheres-kitty.css">
 </head><body>
-<div class="app">
-<header><a class="ka-home back" href="/index.html">&larr; Kitty Arcade</a><h1>Where's Kitty?</h1><button type="button" data-sfx-toggle></button></header>
-<div id="searchModes" role="group" aria-label="Search style"><button id="busyLooks" aria-pressed="true">Busy pictures</button><button id="littleLooks" aria-pressed="false">Little looks</button></div>
-<div class="scenes" id="scenes" aria-label="Choose picture"></div>
-<div class="hud"><div>Found <strong id="count">0 / 0</strong></div><div class="actions">
-<button class="btn" id="zoomOut" aria-label="Zoom out">−</button><button class="btn" id="zoomIn" aria-label="Zoom in">+</button>
-<button class="btn" id="hint">Hint</button><button class="btn" id="reset">Restart</button></div></div>
-<div class="sceneFrame" id="frame"><div class="frameBorder" id="border"><canvas id="board" width="864" height="1152" aria-label="Illustrated kitty search. Tap a kitty, or use arrows to move the cursor and Enter to find. Drag or pinch to explore." role="img" tabindex="0"></canvas></div>
-<div class="overlay" id="overlay"><div class="card"><h2 id="headline">Find the Kitties!</h2><p id="message">Little kitties are hiding in every picture. Look closely, then tap each one when you spot it. Found kitties will color in, and the whole picture fills with color when you find them all.</p><button id="play">Let's Look!</button></div></div></div>
-<div class="found" id="found" aria-label="Kitty search progress"></div>
-<p class="hint" id="status">Tap a kitty when you find it. Use + / − to zoom, drag to move, or pinch to zoom.</p>
+<div class="app" id="app">
+ <div class="rail left" id="railLeft">
+  <a class="ka-home back railbtn" href="/index.html" aria-label="Back to Kitty Arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></a>
+  <button type="button" class="railbtn" id="pictures" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 16.5 5-5 4 4 2.5-2.5 5 4.5"/><circle cx="15.5" cy="9.5" r="1.6"/></svg><span>Pictures</span></button>
+  <button type="button" class="railbtn" data-sfx-toggle></button>
+ </div>
+ <div class="rail right" id="railRight">
+  <div class="count" aria-live="polite"><span class="countLabel">Found</span><strong id="count">0 / 0</strong></div>
+  <button type="button" class="railbtn" id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg><span>Hint</span></button>
+  <button type="button" class="railbtn" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4v4.5h4.5"/></svg><span>Restart</span></button>
+  <button type="button" class="railbtn zoom" id="zoomIn" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button type="button" class="railbtn zoom" id="zoomOut" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+ </div>
+ <div class="stage" id="frame">
+  <canvas id="board" width="1920" height="1080" role="img" tabindex="0" aria-label="Coloring page with hidden kitties. Tap a kitty to color it in. Drag to look around, pinch or use plus and minus to zoom. Arrow keys move a pointer and Enter checks that spot."></canvas>
+ </div>
+ <div class="found" id="found" aria-label="Kitties to find"></div>
+ <p class="status" id="status" aria-live="polite">Find the hidden kitties. Tap one when you spot it!</p>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="headline">
+ <div class="card">
+  <h1 id="headline">Where's Kitty?</h1>
+  <p id="message">Little kitties are hiding on every coloring page. Tap a kitty when you spot it and it colors in. Find them all and the whole page fills with color.</p>
+  <div class="cardButtons"><button type="button" class="big" id="play">Let's Look!</button><button type="button" class="big alt" id="next" hidden>Next picture</button></div>
+ </div>
+</div>
+
+<div class="overlay hidden" id="restartCard" role="dialog" aria-modal="true" aria-labelledby="restartTitle">
+ <div class="card">
+  <h2 id="restartTitle">Start this picture again?</h2>
+  <p>The kitties you found in this picture will hide again. Your other pictures stay the same.</p>
+  <div class="cardButtons"><button type="button" class="big alt" id="restartNo">Keep looking</button><button type="button" class="big" id="restartYes">Start over</button></div>
+ </div>
+</div>
+
+<div class="overlay hidden" id="chooser" role="dialog" aria-modal="true" aria-labelledby="chooserTitle">
+ <div class="card wide">
+  <h2 id="chooserTitle">Pick a picture</h2>
+  <div class="pickRow" id="bigPicks" aria-label="Big pictures"></div>
+  <h3>Little looks <span>3 kitties, up close</span></h3>
+  <div class="pickRow" id="littlePicks" aria-label="Little looks"></div>
+  <div class="cardButtons"><button type="button" class="big alt" id="chooserClose">Back to my picture</button></div>
+ </div>
 </div>
 <script src="../games.js"></script>
 <script src="../assets/sfx.js"></script>
 <script src="../assets/kitty-ui.js"></script>
 <script src="../assets/stickers.js"></script>
-<script src="little-search.js"></script><script src="game.js"></script></body></html>
+<script src="search-data.js"></script><script src="game.js"></script></body></html>
