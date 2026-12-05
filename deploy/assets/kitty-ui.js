@@ -71,7 +71,7 @@ function homeHref(){
   var id=null;
   var map={
     'kitty-rescue':'rescue','kitty-bakery':'bakery','kitty-balloon-pop':'balloons','kitty-car-wash':'carwash','color-kitty':'color','kitty-builder':'builder','kitty-racing':'racing','kitty-maze':'maze','kitty-catch':'catch','kitty-tower':'tower',
-    'kitty-memory':'memory','kitty-dressup':'dressup','kitty-feed':'feed','wheres-kitty':'wheres','kitty-claw':'claw',
+    'kitty-memory':'memory','kitty-dressup':'dressup','kitty-feed':'feed','wheres-kitty':'wheres','kitty-claw':'claw','jetpack-kitty':'jetpack',
     'classic-yarn':'yarn','classic-pong':'pong','classic-blocks':'blocks',
     'classic-invaders':'invaders','classic-maze':'mazecat','classic-parade':'parade'
   };
@@ -79,7 +79,7 @@ function homeHref(){
   var hash='';
   if(window.KittyGames&&id)hash=KittyGames.homeHash(id)||'';
   var base='../index.html';
-  if(here==='/'||here==='/index.html'||/\/$/.test(here)&&here.indexOf('color-kitty')<0&&here.indexOf('wheres-kitty')<0&&here.indexOf('kitty-')<0&&here.indexOf('classic-')<0) base='index.html';
+  if(here==='/'||here==='/index.html'||/\/$/.test(here)&&!id&&here.indexOf('color-kitty')<0&&here.indexOf('wheres-kitty')<0&&here.indexOf('kitty-')<0&&here.indexOf('classic-')<0) base='index.html';
   // Color Kitty / Where's Kitty used a root-relative home link
   if(here.indexOf('color-kitty')>=0||here.indexOf('wheres-kitty')>=0){
     if(here.charAt(0)==='/'&&here.indexOf('/color-kitty')===0||here.indexOf('/wheres-kitty')===0) base='/index.html';

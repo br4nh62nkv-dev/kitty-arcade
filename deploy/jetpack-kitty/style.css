@@ -1,0 +1,86 @@
+/* Jetpack Kitty: portrait phone first, letterboxed everywhere else. */
+:root{font-family:var(--ka-font);color:#2c294d;font-synthesis:none}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#a8dcf7 0%,#bfe6fa 55%,#f6e9d7 100%);overflow:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:4px solid #ffb917;outline-offset:3px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:6px;
+  padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.ka-home{font-size:14px;padding:8px 12px}
+#pause{min-width:76px}
+.stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none}
+.board{position:relative;width:270px;height:480px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px #fff,0 6px 0 3px #8fb7d6,0 14px 30px #2c294d22;background:#a8dcf7}
+.board canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;outline-offset:-4px}
+.ready-tip{position:absolute;left:50%;top:60%;transform:translateX(-50%);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:10px 20px;border-radius:18px;background:#fffdf8f2;border:3px solid #3b2a20;box-shadow:0 4px 0 #3b2a20;color:#3b2a20;white-space:nowrap;animation:bob 1.2s ease-in-out infinite}
+.ready-tip strong{font-size:clamp(18px,5.5vw,26px);font-weight:950;color:#e2501e}
+.ready-tip span{font-size:clamp(14px,4vw,18px);font-weight:850}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-5px)}}
+
+.card-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;background:#2c294d33;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;z-index:5}
+.card{width:min(100%,360px);margin:auto;padding:18px 18px 14px;background:#fffdf8;border:3px solid #fff;border-radius:24px;text-align:center;box-shadow:0 8px 0 #5635ad30,0 16px 40px #26335b38}
+.kicker{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#8a6f5f;margin:4px 0 2px}
+.card h1,.card h2{margin:0 0 10px;font-size:32px;line-height:1.05;letter-spacing:-1px;color:#d9531e;font-weight:950}
+.card h2{font-size:28px}
+.card p{margin:0 0 10px;font-size:14px;line-height:1.4;color:#5d5170;font-weight:700}
+.card .note{font-size:12px;color:#86799a;margin:10px 0 0}
+.modes{display:flex;flex-direction:column;gap:10px}
+.mode{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:10px 12px;border:3px solid #3b2a20;border-radius:18px;background:#fff6e2;color:#3b2a20;text-align:left;box-shadow:0 4px 0 #3b2a20}
+.mode:active{transform:translateY(3px);box-shadow:0 1px 0 #3b2a20}
+.mode strong{display:block;font-size:19px;font-weight:950}
+.mode small{display:block;font-size:13px;font-weight:700;color:#6c5b52;margin-top:2px}
+.mode[data-mode=endless]{background:#e5f5ff}
+.toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:12px;padding:8px 12px;border:2px solid #e6dfef;border-radius:16px;background:#fff;color:#3e3460;text-align:left}
+.toggle strong{display:block;font-size:15px}
+.toggle small{display:block;font-size:12px;color:#756585}
+.switch{flex:none;width:46px;height:28px;border-radius:20px;background:#d9d2e8;position:relative;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:left .2s}
+.toggle[aria-pressed=true] .switch{background:#7357ec}
+.toggle[aria-pressed=true] .switch::after{left:21px}
+.primary{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:4px;border:0;border-radius:16px;background:linear-gradient(#8d5cf7,#7141e1);box-shadow:0 4px 0 #4d299f;color:#fff;font-size:19px;font-weight:950}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #4d299f}
+.ka-btn.wide{width:100%;margin-top:10px;font-size:16px;min-height:50px}
+.secondary{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:transparent;color:#6f55a3;font-size:14px;font-weight:850}
+.stats{display:flex;justify-content:center;gap:18px;margin:6px 0 12px}
+.stats strong{display:block;font-size:34px;font-weight:950;color:#7544d5;line-height:1.05}
+.stats span{font-size:10px;font-weight:850;letter-spacing:.5px;color:#8c7a9f}
+
+/* Pixel sprites cut from the shared atlas (600 x 301), scaled crisply. */
+.sprite{display:inline-block;background-image:url(art/sprites.png);background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;flex:none}
+.kitty-front{width:128px;height:128px;margin:-6px auto 0;display:block}
+.bed-art{width:57px;height:38px}
+.fish-art{width:50px;height:28px}
+#endArt{display:block;margin:0 auto;width:144px;height:128px;image-rendering:pixelated;image-rendering:crisp-edges}
+@media (max-height:640px){#endArt{width:108px;height:96px}}
+@media (max-height:460px){#endArt{width:72px;height:64px}}
+
+@media (max-height:640px){
+  .card{padding:12px 14px 10px}
+  .kitty-front{width:96px;height:96px}
+  .card h1{font-size:26px;margin-bottom:8px}
+  .mode{min-height:60px;padding:8px 10px}
+  .mode strong{font-size:16px}
+  .mode small{font-size:12px}
+  .toggle{min-height:48px;margin-top:8px}
+}
+@media (max-height:460px) and (min-width:600px){
+  .card{width:min(100%,640px);display:grid;grid-template-columns:110px 1fr;column-gap:14px;text-align:left;align-items:center}
+  .card.small{display:block;width:min(100%,420px);text-align:center}
+  .kitty-front{grid-row:1/5;width:110px;height:110px;margin:0}
+  .card h1{font-size:24px;margin-bottom:6px}
+  .card .kicker{margin-top:0}
+  .modes{flex-direction:row}
+  .mode{min-height:58px}
+  .toggle,.card .note{grid-column:2}
+  .card .note{margin-top:6px}
+  .card.small h2{font-size:22px;margin-bottom:4px}
+  .card.small p{margin-bottom:4px}
+  .stats{margin:2px 0 6px}
+  .stats strong{font-size:24px}
+  .ka-btn.wide{margin-top:6px;min-height:44px}
+  .primary{min-height:46px}
+}
+@media (prefers-reduced-motion:reduce){.ready-tip{animation:none}.switch,.switch::after{transition:none}}
