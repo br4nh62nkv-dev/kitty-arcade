@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 — Approved discovery/mobile publication preparation
+
+- Owner approved PR #44 for production. Prepared release marker `2026-12-12-discovery-mobile` on the feature branch; reviewed gameplay, artwork and saves are unchanged. Racing cache/client remain 12.
+- Merge and exact-source production deployment are authorized. Live verification will be recorded separately.
+
 ## 2026-12-12 — Game discovery and mobile polish (unpublished)
 
 - Added a pictured “Help me choose” dialog with creative, puzzle and action suggestions, deliberate Play links and different ideas before repeating. Classic remains separate; existing cover art and homepage filters, favorites, Surprise Me and stickers remain available.
