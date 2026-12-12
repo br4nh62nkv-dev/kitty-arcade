@@ -141,6 +141,8 @@ function bindPause(opts){
     });
     document.addEventListener('visibilitychange',function(){if(document.hidden)doPause();});
     window.addEventListener('blur',function(){doPause();});
+    window.addEventListener('pagehide',doPause);
+    window.addEventListener('pageshow',function(e){if(e.persisted)doPause();});
   }
   setLabel();
   return {pause:doPause,resume:doResume,toggle:toggle,refresh:setLabel};

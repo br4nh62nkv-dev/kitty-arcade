@@ -1,4 +1,4 @@
-"""Update a real released v7 client to v11, then finish a race without a network."""
+"""Update a real released v7 client to v12, then finish a race without a network."""
 import hashlib,json,re,socket,sys,time
 from urllib.request import urlopen
 from pathlib import Path
@@ -15,6 +15,10 @@ class Handler(SimpleHTTPRequestHandler):
         if unplugged:
             self.connection.shutdown(socket.SHUT_RDWR);self.connection.close();return
         pathname=urlsplit(self.path).path
+        shared=FIXTURE/'shared'/pathname.lstrip('/')
+        if old and shared.is_file():
+            data=shared.read_bytes();kind=self.guess_type(str(shared))
+            self.send_response(200);self.send_header('Content-Type',kind);self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data);return
         relative=pathname.removeprefix('/kitty-racing/')
         if pathname in ['/kitty-racing/','/kitty-racing']:relative='index.html'
         # Cloudflare Pages canonicalizes index.html. Reproduce that real
@@ -24,7 +28,7 @@ class Handler(SimpleHTTPRequestHandler):
         fixture=FIXTURE/relative
         if pathname.startswith('/kitty-racing') and (fixture.is_file() if old else relative=='app.js'):
             data=fixture.read_bytes() if old else (ROOT/'kitty-racing'/'app.js').read_bytes()
-            if relative=='app.js':data=('window.__offlineFixtureVersion='+('7' if old else '11')+';\n').encode()+data
+            if relative=='app.js':data=('window.__offlineFixtureVersion='+('7' if old else '12')+';\n').encode()+data
             kind='text/javascript' if relative.endswith('.js') else self.guess_type(str(fixture))
             self.send_response(200);self.send_header('Content-Type',kind);self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data)
         else:super().do_GET()
@@ -44,8 +48,8 @@ rec('previous client fixture matches released source',manifest['source']=='c01d1
 rec('previous unchanged artwork and shared files match released source',all(hashlib.sha256(((FIXTURE/'shared'/name) if (FIXTURE/'shared'/name).is_file() else ROOT/name).read_bytes()).hexdigest()==digest for name,digest in manifest['unchangedAssets'].items()))
 # Later published games expanded these shared catalogs; keep original fixture
 # bytes above and independently guard the current released catalogs below.
-released_shared={'assets/stickers.js':'fb178ee431960fa738a659117766178cef65951432be7e010f63cdcdab85ef87','games.js':'0029766c36085d1db3702aea7ed7c35cf3e6c645e4ef8ecafa509c99aba70b6a'}
-rec('current shared catalogs retain published fbc5379 bytes',all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest for name,digest in released_shared.items()))
+released_shared={'assets/stickers.js':'4373d22dffdc8602c58e9c3f2e2de627418d27a323e197cc43aca69113277233','games.js':'26913994ccb48e72b09520bccd004c27213cfd6e264ed2ad038ebeb0ddb3d3d6'}
+rec('current shared catalogs retain published 7646256 bytes',all(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest for name,digest in released_shared.items()))
 with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
     Thread(target=server.serve_forever,daemon=True).start();base='http://127.0.0.1:'+str(server.server_port)
     with sync_playwright() as p:
@@ -62,18 +66,20 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
             page.evaluate('async(beacon)=>{const c=await caches.open("kitty-racing-v8");const html=await (await fetch("index.html")).text();await c.put(new URL("index.html",location.href),new Response(html.replace("</body>",beacon+"</body>"),{headers:{"Content-Type":"text/html"}}));}', '<script src="https://static.cloudflareinsights.com/beacon.min.js"></script>')
             rec(engine+' legacy v8 HTML cache contains the old analytics script',page.evaluate('caches.open("kitty-racing-v8").then(c=>c.match(new URL("index.html",location.href))).then(r=>r.text()).then(t=>t.includes("static.cloudflareinsights.com"))'))
             page.locator('#start').click();page.wait_for_function('document.getElementById("top-status").textContent==="You steer. We zoom."');boot=page.evaluate('performance.timeOrigin')
-            old=False;page.evaluate('window.__previousRacingWorker=navigator.serviceWorker.controller;window.__racingControllerChanges=0;navigator.serviceWorker.addEventListener("controllerchange",()=>window.__racingControllerChanges++);navigator.serviceWorker.getRegistration().then(r=>{r.update().catch(e=>window.__racingUpdateError=String(e));})')
-            wait_async(page,'async()=>{const keys=await caches.keys();return navigator.serviceWorker.controller?.state==="activated"&&navigator.serviceWorker.controller!==window.__previousRacingWorker&&window.__racingControllerChanges>0&&keys.includes("kitty-racing-v11")&&!keys.includes("kitty-racing-v7");}')
+            page.evaluate('window.__previousRacingWorker=navigator.serviceWorker.controller;window.__racingControllerChanges=0;navigator.serviceWorker.addEventListener("controllerchange",()=>window.__racingControllerChanges++);')
+            old=False
+            page.evaluate('navigator.serviceWorker.getRegistration().then(r=>{r.update().catch(e=>window.__racingUpdateError=String(e));})')
+            wait_async(page,'async()=>{const keys=await caches.keys();return navigator.serviceWorker.controller?.state==="activated"&&navigator.serviceWorker.controller!==window.__previousRacingWorker&&window.__racingControllerChanges>0&&keys.includes("kitty-racing-v12")&&!keys.includes("kitty-racing-v7");}')
             rec(engine+' update leaves the open v7 race running without a reload',page.evaluate('performance.timeOrigin')==boot and page.evaluate('window.__offlineFixtureVersion')==7 and page.locator('#top-status').inner_text()=='You steer. We zoom.')
             page.reload(wait_until='networkidle');page.wait_for_function('!!window.__kittyRacing?.snapshot')
-            rec(engine+' deliberate reload runs the new version 11 client',page.evaluate('window.__offlineFixtureVersion')==11)
+            rec(engine+' deliberate reload runs the new version 12 client',page.evaluate('window.__offlineFixtureVersion')==12)
             rec(engine+' old analytics HTML cache is retired and new HTML is clean',page.evaluate('async()=>!(await caches.keys()).includes("kitty-racing-v8")&&!(await (await fetch("index.html")).text()).includes("static.cloudflareinsights.com")'))
             rec(engine+' Racing progress remains byte-exact through update',page.evaluate('localStorage.getItem("kitty-racing")')==seed)
             rec(engine+' other saved progress and caches remain intact',page.evaluate('localStorage.getItem("unrelated-record")==="keep"') and page.evaluate('caches.open("unrelated-cache").then(c=>c.match("/keep.txt")).then(r=>r.text())')=='keep')
-            cache=page.evaluate('caches.open("kitty-racing-v11").then(c=>c.keys()).then(rs=>rs.map(r=>new URL(r.url).pathname))')
+            cache=page.evaluate('caches.open("kitty-racing-v12").then(c=>c.keys()).then(rs=>rs.map(r=>new URL(r.url).pathname))')
             assets=json.loads(re.search(r'const ASSETS=(\[[^;]+\]);',(ROOT/'kitty-racing'/'sw.js').read_text()).group(1).replace("'",'"'))
             expected=[urlsplit(urljoin(base+'/kitty-racing/',asset)).path for asset in assets]
-            rec(engine+' every v11 dependency is cached before activation',sorted(cache)==sorted(expected))
+            rec(engine+' every v12 dependency is cached before activation',sorted(cache)==sorted(expected))
             rec(engine+' cache includes landscapes, new modules, shared UI and stickers',all(path in cache for path in ['/kitty-racing/assets/beach-landscape.webp','/kitty-racing/assets/desert-landscape.webp','/kitty-racing/assets/meadow-landscape.webp','/kitty-racing/preferences.js','/kitty-racing/icons.js','/kitty-racing/racing-refresh.css','/games.js','/assets/kitty-ui.css','/assets/kitty-ui.js','/assets/stickers.js']))
             # WebKit's Playwright offline emulation aborts service-worker
             # navigations internally. Drop the actual origin connections in

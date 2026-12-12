@@ -6,6 +6,7 @@ Kitty Arcade is a free, cat-themed browser game collection at https://playkittya
 
 - `deploy/`: static website served by Cloudflare Pages. Each game has its own folder.
 - `deploy/games.js`: homepage game catalog, IDs, covers, categories, and addresses.
+- [Game discovery and mobile polish](docs/arcade-discovery-and-mobile-polish.md): pictured game suggestions, device-local recent picks, description search, Memory fitting, interruption handling and review evidence (unpublished).
 - [Sharing previews and home-screen icons](docs/sharing-home-screen.md): static link-card metadata, reusable paw icons, asset generation, review images and iPhone testing notes.
 - `deploy/parents/` and `deploy/privacy/`: parent guide and privacy review draft, with links from the homepage and About. [Review and publication checklist](docs/privacy-and-parents.md); [confirmed privacy details and analytics removal](docs/privacy-details.md).
 - `deploy/about/`: family story, private feedback form and optional Ko-fi support; linked from the homepage footer. [Review and email setup](docs/about-feedback-support.md).
@@ -106,6 +107,9 @@ python tools/run_tests.py
 Run selected suites, or include the older Classic checks:
 
 ```sh
+node tools/test_discovery_model.cjs
+node tools/test_mobile_audio.cjs
+python tools/run_tests.py discovery mobile_reliability --screenshots /tmp/kitty-discovery-review
 node tools/test_classic_companions_model.cjs
 python tools/run_tests.py classic_companions
 node tools/test_classic_variety_model.cjs
