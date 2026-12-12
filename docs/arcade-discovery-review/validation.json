@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-12",
+  "branch": "codex/arcade-discovery-and-mobile-polish",
+  "base_sha": "7646256141b1bad80bde95db7ea936be8184e597",
+  "publication_status": "not merged or deployed; release marker unchanged",
+  "environment": {
+    "python": "3.12.14",
+    "node": "24.22.3",
+    "playwright": "1.62.0",
+    "chromium": "156.0.8078.79, system binary /usr/bin/chromium",
+    "webkit": "26.5, Playwright revision 2336",
+    "browser_environment": {
+      "PLAYWRIGHT_BROWSERS_PATH": "/workspace/playwright-browsers",
+      "PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS": "1",
+      "KITTY_CHROMIUM_EXECUTABLE": "/usr/bin/chromium"
+    },
+    "webkit_library_setup": "Missing Linux runtime libraries were downloaded from the existing signed Debian snapshot and extracted into user-owned workspace directories. Browser-bundled library directories were supplemented without replacing original files. No privileged/system package changes."
+  },
+  "checks": [
+    {
+      "command": "node tools/test_discovery_model.cjs",
+      "suite": "discovery model",
+      "passed": 27,
+      "total": 27,
+      "result": "passed",
+      "log_sha256": "498e3cdc7cb59ff5a4fd14d78c5c08c07ba0228fa801e882aa276312ac049f76"
+    },
+    {
+      "command": "node tools/test_mobile_audio.cjs",
+      "suite": "controlled audio",
+      "passed": 10,
+      "total": 10,
+      "result": "passed",
+      "log_sha256": "6628ed760d7283a45166d1548c61487d12babe3b8c503fc60dfc3261f9b636cb"
+    },
+    {
+      "command": "node tools/test_racing_model.cjs",
+      "suite": "Racing model",
+      "passed": 35,
+      "total": 35,
+      "result": "passed",
+      "log_sha256": "e917a9fa5730aa030997b3db1883258c241d5a6c266e5ee20516a972d88cfb0b"
+    },
+    {
+      "command": "node tools/test_racing_cache_redirects.cjs",
+      "suite": "Racing redirects",
+      "passed": 7,
+      "total": 7,
+      "result": "passed",
+      "log_sha256": "c83f9083676b4f67ccd3b8964e6ec1e20eb7c18b78f0d17c9b99dc84f006b642"
+    },
+    {
+      "command": "python tools/run_tests.py discovery --screenshots /tmp/arcade-chooser-verified",
+      "suite": "discovery browser",
+      "passed": 474,
+      "total": 474,
+      "result": "passed",
+      "log_sha256": "8b944e4790aa6c4fcd143b5aaed1bab3e6d460779560abed3ebae34235e4f342"
+    },
+    {
+      "command": "python tools/run_tests.py discovery homepage --screenshots /tmp/arcade-discovery-final",
+      "suite": "homepage",
+      "passed": 382,
+      "total": 382,
+      "result": "passed",
+      "log_sha256": "909e8aeb40430d3ba17b7d7fdc766026f2a94d949a266c0589d6321eae19d129",
+      "run_note": "Homepage passed within this mixed selection. Its earlier discovery setup failed; the final discovery result is listed separately."
+    },
+    {
+      "command": "python tools/run_tests.py mobile_reliability --screenshots /tmp/arcade-mobile-settled",
+      "suite": "mobile reliability",
+      "passed": 580,
+      "total": 580,
+      "result": "passed",
+      "log_sha256": "2b088af55b07057ef824640953c8de37f7520435d6d4b11cd8af2f9346273fd7"
+    },
+    {
+      "command": "python tools/run_tests.py mobile_reliability memory_decks racing_offline kitty_dash jetpack_kitty --screenshots /tmp/arcade-mobile-checks",
+      "suite": "Memory decks",
+      "passed": 360,
+      "total": 360,
+      "result": "passed",
+      "log_sha256": "8bf18773543e7dbb9b82c8842de9d04957e08e1c8c0138c70d0f1f8bbead0a09",
+      "run_note": "Memory and Jetpack passed within this mixed selection. Initial mobile/offline/Dash failures were corrected or rerun separately; see final results."
+    },
+    {
+      "command": "python tools/test_racing_offline.py http://127.0.0.1 /tmp/arcade-offline-verified",
+      "suite": "Racing offline",
+      "passed": 37,
+      "total": 37,
+      "result": "passed",
+      "log_sha256": "ca98ace3dc50adc668f6f08460dd7bff737a194d8175623524a6d58b90259128"
+    },
+    {
+      "command": "python tools/run_tests.py kid_safe classic arcade_progress --screenshots /tmp/arcade-shared-regressions",
+      "suite": "kid-safe collection",
+      "passed": 118,
+      "total": 118,
+      "result": "passed",
+      "log_sha256": "713d58f5b0c869dc478ad96ab07145403c0d29155193bfd2536baa71b1a3a590"
+    },
+    {
+      "command": "python tools/run_tests.py kid_safe classic arcade_progress --screenshots /tmp/arcade-shared-regressions",
+      "suite": "arcade progress",
+      "passed": 184,
+      "total": 184,
+      "result": "passed",
+      "log_sha256": "713d58f5b0c869dc478ad96ab07145403c0d29155193bfd2536baa71b1a3a590"
+    },
+    {
+      "command": "python tools/test_family_info.py --screenshots /tmp/arcade-family-final",
+      "suite": "family information",
+      "passed": 364,
+      "total": 364,
+      "result": "passed",
+      "log_sha256": "4a0ba5708b18592e8d86e860bc3acd3912aa2f9ea9e2157d5358d7ae58c8a80d"
+    },
+    {
+      "command": "python tools/test_about.py --screenshots /tmp/arcade-about-verified",
+      "suite": "mocked About/feedback",
+      "passed": 256,
+      "total": 256,
+      "result": "passed",
+      "log_sha256": "6289bf8d7c86042811f474216b03dc1738f2ba68c1115864dd5462dae3baadfb"
+    },
+    {
+      "command": "python tools/run_tests.py kitty_dash --screenshots /tmp/arcade-dash-isolated",
+      "suite": "Kitty Dash isolated",
+      "passed": 148,
+      "total": 148,
+      "result": "passed",
+      "log_sha256": "ccd223bc701cfef0d93fb084a92ab179fac895b8554ffb0ccd9640d0db5fe198"
+    },
+    {
+      "command": "python tools/run_tests.py mobile_reliability memory_decks racing_offline kitty_dash jetpack_kitty --screenshots /tmp/arcade-mobile-checks",
+      "suite": "Jetpack Kitty",
+      "passed": 102,
+      "total": 102,
+      "result": "passed",
+      "log_sha256": "8bf18773543e7dbb9b82c8842de9d04957e08e1c8c0138c70d0f1f8bbead0a09"
+    }
+  ],
+  "total_counted_assertions": 3084,
+  "additional_checks": [
+    "Classic maintained desktop/phone gameplay, scoring, pause, storage and console checks: ALL OK",
+    "JavaScript syntax checks for all changed runtime scripts; Python compilation for changed/new suites",
+    "git diff --check",
+    "16/16 final Chromium/WebKit native-dialog and unavailable-dialog-API fallback smoke checks after the closed-panel CSS safeguard"
+  ],
+  "preservation": {
+    "existing_art_files_byte_identical": 144,
+    "registry_and_sticker_catalogs_byte_identical": true,
+    "kitty_dash_and_jetpack_game_code_byte_identical": true,
+    "existing_game_save_formats_changed": false,
+    "new_storage_key": "kittyarcade-recent-games-v1",
+    "startup_recent_writes": false,
+    "new_home_asset_bytes": 17578,
+    "new_home_asset_gzip_bytes": 5805
+  },
+  "initial_attempts_and_resolutions": [
+    "Moved the original extra chooser panel into the existing hero after the maintained first-screen game-art check failed; kept the assertion.",
+    "Added explicit modal Tab wrapping and restored the actual opener for Safari; real navigation, Back, Escape and keyboard assertions now pass.",
+    "Discovery test now uses the already-visible desktop search input and waits for native dialog close/focus restoration.",
+    "Mobile checks now include the newer Home link and dismiss the existing Dash orientation and Where’s Kitty welcome screens through their real buttons.",
+    "A 100ms rotation snapshot saw Jetpack’s former canvas dimensions before WebKit resize delivery. The final sweep waits at most three seconds for responsive reflow, then retains the same overflow assertion.",
+    "Racing fixtures now archive original v7 shared helpers and pin current catalogs to latest main. The old controller identity is captured before switching server versions to avoid an automatic-update race; no preservation/offline assertion was removed.",
+    "Kitty Dash initially passed 140/148 during concurrent heavy browser work. An isolated run passed 148/148 with its test and game scripts unchanged. It uses real-time waits, not a simulated clock.",
+    "The About mock now waits for its scheduled post-send replacement token before the expiry probe; the expiry assertion and production feedback code are unchanged."
+  ],
+  "visual_review": [
+    "Phone and desktop chooser",
+    "Returning-player homepage",
+    "844x390 landscape chooser",
+    "375x667 Memory hard board and an actual matched pair"
+  ],
+  "limits": [
+    "No physical iPhone/iPad, screen reader, child playtest or real hardware audio interruption test",
+    "Synthetic lifecycle probes test handlers and do not establish physical iOS Back/Forward cache behavior",
+    "Selected affected suites were run; the full repository default selection was not run in this pass",
+    "Feedback/Turnstile/email are local mocks only; no real email was sent",
+    "No hosted preview, merge, production deployment or Cloudflare configuration change"
+  ],
+  "coordination": {
+    "chatgpt/color-kitty": "7845af3fcbe760bcf390f193566da3253cf02d6b",
+    "chatgpt/wheres-kitty": "cf19724f779325d93d5f0e688a60bd8ec635fcdf",
+    "codex/mobile-polish-reliability": "450976bf42f065ea8bd523fa4eea21a64b7fdd21",
+    "pr_39_status": "Unchanged and unmerged; reviewed runtime hunks carried forward onto current main with Racing cache/client 12. Do not replace with its older version 9."
+  }
+}

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-12 — Approved discovery/mobile publication preparation
+
+- Owner approved PR #44 for production. Prepared release marker `2026-12-12-discovery-mobile` on the feature branch; reviewed gameplay, artwork and saves are unchanged. Racing cache/client remain 12.
+- Merge and exact-source production deployment are authorized. Live verification will be recorded separately.
+
+## 2026-12-12 — Game discovery and mobile polish (unpublished)
+
+- Added a pictured “Help me choose” dialog with creative, puzzle and action suggestions, deliberate Play links and different ideas before repeating. Classic remains separate; existing cover art and homepage filters, favorites, Surprise Me and stickers remain available.
+- Added optional device-local recent picks and description search. The new bounded recent list contains only game IDs, writes only when a game is opened, protects unrecognized records and can be cleared without deleting progress, favorites or stickers. Updated parent/privacy information to describe it.
+- Brought the reviewed PR #39 mobile runtime repairs forward onto current main: responsive Memory cards with concealed faces in WebKit, safer interruption pause/input handling and Safari sound recovery. Kept Kitty Dash, Jetpack Kitty, current Home mappings and Racing’s canonical redirect repair; advanced Racing cache/client together from 11 to 12.
+- Review evidence and validation are in [the guide](docs/arcade-discovery-and-mobile-polish.md). Existing art and game-save formats are preserved. Feature branch only; no merge, deployment, live settings change or release-marker change.
+
 ## 2026-12-05 — Kitty Dash
 
 - New Action game Kitty Dash: run, jump and duck the orange tabby through a backyard path. Goal run (about 70 seconds to the food bowl, Dinner Time sticker) and Endless (speeds up, day to sunset to night, Night Runner sticker), 3 hearts with Grown-up one-bump mode, fish treats (Fish Feast sticker), chiptune sounds that follow the arcade mute, pause, safe-area landscape layout. See [the guide](docs/kitty-dash.md).

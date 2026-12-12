@@ -102,6 +102,9 @@ try:
                     page.wait_for_function('document.querySelector("#formStatus").dataset.state==="success"')
                     after=page.evaluate('async()=>await(await fetch("/__review__/messages")).json()')
                     rec(name+' double activation sends exactly once',len(after)==before+1)
+                    # Expire the newly issued token after the mock's pending
+                    # post-send reset completes, rather than racing that reset.
+                    page.wait_for_function('!document.querySelector("#sendFeedback").disabled')
                     page.evaluate('()=>reviewWidgetOptions["expired-callback"]()')
                     rec(name+' expired challenge disables sending',page.locator('#sendFeedback').is_disabled())
                     page.evaluate('()=>reviewWidgetOptions["error-callback"]()')

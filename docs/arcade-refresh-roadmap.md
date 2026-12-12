@@ -4,6 +4,8 @@ Approved for development on 26 November 2026 after the collection-wide review. T
 
 ## Released and current review
 
+- The December 12 improvement pass on `codex/arcade-discovery-and-mobile-polish` starts from current main `7646256`. It adds pictured game discovery, local recent picks and description search, and brings the reviewed mobile repairs in PR #39 forward without dropping newer games or Racing’s canonical redirect fix. See the [review guide](arcade-discovery-and-mobile-polish.md). This branch is unpublished; the older stacked branches and PRs remain untouched.
+
 - Controls/progress [PR #24](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/24) and cozy Feed [PR #25](https://github.com/br4nh62nkv-dev/kitty-arcade/pull/25) are merged and live following express user approval. See the [production release record](controls-feed-production-release-2026-11-26.md).
 - `codex/kitty-fish-catch-refresh` starts from released main `985149a`. It adds a detailed pond, relaxed net catching, fish collections and discoveries, with the original challenges and records preserved. See the [review guide](kitty-fish-catch-refresh.md). PR #26 is merged and live following user approval. See the [production record](fish-catch-production-release-2026-11-26.md).
 

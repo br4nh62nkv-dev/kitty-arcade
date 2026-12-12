@@ -29,6 +29,7 @@
 <title>Kitty Arcade | Let's Play!</title>
 <link rel="stylesheet" href="assets/home.css">
 <link rel="stylesheet" href="assets/family-info.css">
+<link rel="stylesheet" href="assets/discovery.css">
 </head>
 <body id="top">
 <svg class="icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -61,7 +62,11 @@
 <p id="heroLead">A world of kitty games, made for little imaginations.</p>
 </div>
 <img class="hero-art" src="assets/home/kitty-crew.webp" alt="" width="800" height="600" fetchpriority="high" decoding="async">
-<div class="hero-actions"><button type="button" class="surprise" id="surprise"><svg class="icon" aria-hidden="true"><use href="#icon-dice"/></svg>Surprise Me<svg class="icon arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button><a class="book-shortcut" href="#stickers"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>My sticker book</a></div>
+<div class="hero-actions"><button type="button" id="chooseGame" class="help-choose" aria-haspopup="dialog" aria-controls="playChooser" hidden><svg class="icon" aria-hidden="true"><use href="#icon-paw"/></svg><span>Help me choose</span></button><button type="button" class="surprise" id="surprise"><svg class="icon" aria-hidden="true"><use href="#icon-dice"/></svg>Surprise Me<svg class="icon arrow" aria-hidden="true"><use href="#icon-arrow"/></svg></button><a class="book-shortcut" href="#stickers"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>My sticker book</a></div>
+</section>
+<section id="recentGames" class="recent-games" aria-labelledby="recentTitle" hidden>
+<div class="recent-heading"><div><h2 id="recentTitle">Your recent picks</h2><p id="recentHint">A little shortcut back to the fun.</p></div><button id="clearRecent" type="button" aria-label="Clear recent picks only">Clear recent</button></div>
+<div id="recentList" class="recent-list"></div>
 </section>
 <div class="browse-tools">
 <div class="chips" role="group" aria-label="Filter games">
@@ -85,6 +90,19 @@
 </details>
 <noscript><p class="no-script">Turn on JavaScript to see the game collection and play.</p></noscript>
 <footer class="has-family-links"><span class="footer-brand"><svg class="icon" aria-hidden="true"><use href="#icon-paw"/></svg>Made for play. Made for everyone.</span><p>Favorites and stickers stay in this browser.</p><nav class="family-links" aria-label="For grown-ups"><a class="about-link" href="about/index.html">About &amp; contact</a><a href="parents/index.html">For parents</a><a href="privacy/index.html">Privacy</a></nav><button type="button" id="backToTop">Back to top <span aria-hidden="true">↑</span></button></footer>
+<dialog id="playChooser" class="play-chooser" aria-labelledby="chooseTitle" aria-describedby="chooseIntro">
+<div class="chooser-heading"><div><p class="chooser-eyebrow">A LITTLE INSPIRATION</p><h2 id="chooseTitle">What feels fun?</h2></div><button type="button" id="chooseClose" class="chooser-close" aria-label="Close game chooser"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></div>
+<p id="chooseIntro">Pick a kind of play. We’ll find a kitty adventure.</p>
+<div class="chooser-topics" role="group" aria-label="Choose a kind of play">
+<button type="button" data-topic="all" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#icon-dice"/></svg>Anything!</button>
+<button type="button" data-topic="create" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-create"/></svg>Make something</button>
+<button type="button" data-topic="puzzles" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-puzzle"/></svg>Find &amp; solve</button>
+<button type="button" data-topic="action" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-action"/></svg>Move &amp; play</button>
+</div>
+<div class="chooser-suggestion"><img id="chooseCover" alt="" width="400" height="300"><div aria-live="polite" aria-atomic="true"><span class="chooser-pick-label">How about…</span><h3 id="chooseName"></h3><p id="chooseDescription"></p></div></div>
+<div class="chooser-actions"><a id="choosePlay" class="chooser-play"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>Let’s play!</a><button type="button" id="chooseAgain">Another idea</button></div>
+<p class="chooser-note">Every game is yours to play. Pick as many as you like.</p>
+</dialog>
 <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
 </main>
 <script src="games.js"></script>
@@ -92,5 +110,7 @@
 <script src="assets/kitty-ui.js"></script>
 <script src="assets/stickers.js"></script>
 <script src="assets/home.js"></script>
+<script src="assets/discovery-model.js"></script>
+<script src="assets/discovery.js"></script>
 </body>
 </html>

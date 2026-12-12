@@ -24,7 +24,7 @@ function normalized(text){return String(text).toLowerCase().normalize('NFD').rep
 function matches(game){
   if(filter!=='all'&&(game.category||game.cat)!==filter)return false;
   const words=normalized(query).split(' ').filter(Boolean);
-  const haystack=normalized(game.name+' '+(game.category||game.cat)+' '+(HINTS[game.id]||''));
+  const haystack=normalized(game.name+' '+(game.category||game.cat)+' '+(HINTS[game.id]||'')+' '+(game.description||''));
   return words.every(word=>haystack.includes(word));
 }
 function visibleGames(){return GAMES.filter(matches);}
@@ -50,7 +50,7 @@ function toggleFavorite(game,fromFavorite,wasFocused){
 }
 function card(game,lazy=false,favoriteCopy=false){
   const el=document.createElement('article');el.className='game';el.dataset.id=game.id;el.dataset.cat=game.category||game.cat;
-  const a=document.createElement('a');a.href=game.url||game.href;a.setAttribute('aria-label','Open '+game.name);
+  const a=document.createElement('a');a.href=game.url||game.href;a.dataset.gameId=game.id;a.setAttribute('aria-label','Open '+game.name);
   const art=document.createElement('div');art.className='art';
   const img=document.createElement('img');img.src=game.cover;img.alt=game.alt||game.name;img.width=800;img.height=600;img.decoding='async';if(lazy)img.loading='lazy';
   const tag=document.createElement('span');tag.className='tag';tag.textContent=game.tag;
@@ -109,7 +109,7 @@ function render(){
   $('toggleSearch').setAttribute('aria-expanded',String(searchOpen));
   $('toggleSearch').setAttribute('aria-label',searchOpen?'Close search':'Find a game');
   $('toggleSearch').title=searchOpen?'Close search':'Find a game';$('resetFilters').textContent=filter==='classic'?'Show all classics':'Show all games';
-  $('surprise').disabled=surprisePool().length===0;renderFavorites();
+  $('surprise').disabled=surprisePool().length===0;renderFavorites();if(window.KittyDiscovery)KittyDiscovery.refresh();
 }
 function setFilter(next,fromHash=false){
   const changedArea=(filter==='classic')!==(next==='classic');filter=next;
@@ -142,7 +142,7 @@ $('toggleSearch').addEventListener('click',()=>{searchOpen=!searchOpen;if(!searc
 document.querySelector('.skip-link').addEventListener('click',event=>{event.preventDefault();$('collection').focus({preventScroll:true});$('collection').scrollIntoView({block:'start'});});
 $('clearSearch').addEventListener('click',()=>{query='';$('gameSearch').value='';render();$('gameSearch').focus();});
 $('resetFilters').addEventListener('click',()=>{query='';$('gameSearch').value='';setFilter(filter==='classic'?'classic':'all');$('gameSearch').focus();});
-$('surprise').addEventListener('click',()=>{const games=surprisePool();if(!games.length)return;sound('sparkle');const game=games[Math.floor(Math.random()*games.length)];location.href=game.url||game.href;});
+$('surprise').addEventListener('click',()=>{const games=surprisePool();if(!games.length)return;sound('sparkle');const game=games[Math.floor(Math.random()*games.length)];if(window.KittyDiscovery)KittyDiscovery.remember(game.id);location.href=game.url||game.href;});
 document.querySelector('.book-shortcut').addEventListener('click',event=>{event.preventDefault();if(location.hash!=='#stickers')history.pushState({kittyFilter:filter},'',location.pathname+location.search+'#stickers');openBook();});
 $('stickers').addEventListener('toggle',()=>{document.querySelector('.book-label').textContent=$('stickers').open?'Close sticker book':'Open sticker book';});
 $('backToTop').addEventListener('click',()=>{window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.querySelector('[data-area][aria-current=page]').focus({preventScroll:true});});
