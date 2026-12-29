@@ -102,6 +102,38 @@ def adjust_parents(html: str) -> str:
         "The separate feedback area is intended for grown-ups, and its reply-email field is optional. Please leave children’s names and other private details out of messages.",
         "The games never ask for a name or email.",
     )
+    html = html.replace(
+        "Free browser games for little imaginations. No game accounts, ads, or public chat.",
+        "Free games for little imaginations. No game accounts, ads, or public chat.",
+    )
+    html = html.replace(
+        "Open a browser. Pick a game.",
+        "Open the app. Pick a game.",
+    )
+    html = html.replace(
+        "That choice is shared across games in the same browser.",
+        "That choice is shared across games on this device.",
+    )
+    html = html.replace(
+        "Progress stays in this browser.",
+        "Progress stays on this device.",
+    )
+    html = html.replace(
+        "Stickers, favorites, records, and saved creations use your browser’s local storage. They are not tied to an account and do not automatically move between phones, tablets, computers, or browsers.",
+        "Stickers, favorites, records, and saved creations stay on this device. They are not tied to an account and do not automatically move between phones, tablets, or other devices.",
+    )
+    html = html.replace(
+        "Private browsing, storage limits, clearing website data, or changing the website address can affect saved information. Download any pictures you want to keep using the games’ picture-save options.",
+        "Deleting the app or clearing its data can remove saved information. Save any pictures you want to keep using the games’ picture-save options.",
+    )
+    html = html.replace(
+        "Try the same browser and website address you used before. Check that you are not in a private-browsing session. Some games, especially Builder, offer saved gardens or recovery choices. Please avoid clearing website data while trying to recover a save.",
+        "Open Kitty Arcade on this same device. Some games, especially Builder, offer saved gardens or recovery choices. Please avoid deleting the app while trying to recover a save.",
+    )
+    html = html.replace(
+        "You can remove Kitty Arcade’s website data in your browser settings. This also removes local progress, stickers, favorites, creations, and cached offline files for that website address.",
+        "You can delete Kitty Arcade from the device. This also removes local progress, stickers, favorites, and creations.",
+    )
     if "ko-fi.com" in html.lower() or "Ko-fi" in html:
         raise SystemExit("Parents page still mentions Ko-fi after adjustment")
     return html
@@ -135,6 +167,14 @@ def adjust_privacy(html: str) -> str:
     html = html.replace(
         "Saved game data stays in the browser. Website hosting and security services still process technical requests. If a grown-up sends feedback or chooses to support the project, those activities involve the services described below.",
         "Saved game data stays on this device. This app does not include a feedback form, donation link, or advertising.",
+    )
+    html = html.replace(
+        "Picture exports are created in the browser and downloaded to your device.",
+        "Picture exports are created on this device and saved to Photos or Files.",
+    )
+    html = html.replace(
+        "The homepage can keep a short list of recent game picks in this browser, with no names or visit times.",
+        "The homepage can keep a short list of recent game picks on this device, with no names or visit times.",
     )
     html = html.replace(
         "Games store progress, records, stickers, favorites, sound preferences, and some creations in your browser’s local storage.",
@@ -216,6 +256,32 @@ def adjust_privacy(html: str) -> str:
     return html
 
 
+COPY_REPLACEMENTS = (
+    ("About &amp; contact", "About"),
+    ("About & contact", "About"),
+    ("in this browser", "on this device"),
+    ("on this browser", "on this device"),
+    ("This browser", "This device"),
+    ("this browser", "this device"),
+    ("same browser", "same device"),
+    ("your browser’s local storage", "local storage on this device"),
+    ("your browser's local storage", "local storage on this device"),
+)
+
+
+def rewrite_browser_copy(root: pathlib.Path) -> None:
+    """Make bundled website copy read naturally in the offline iOS app."""
+    for path in root.rglob("*"):
+        if path.suffix.lower() not in {".html", ".js"} or not path.is_file():
+            continue
+        original = read(path)
+        updated = original
+        for old, new in COPY_REPLACEMENTS:
+            updated = updated.replace(old, new)
+        if updated != original:
+            write(path, updated)
+
+
 def main() -> int:
     about = WEB_ROOT / "about" / "index.html"
     parents = WEB_ROOT / "parents" / "index.html"
@@ -227,6 +293,16 @@ def main() -> int:
     write(about, adjust_about(read(about)))
     write(parents, adjust_parents(read(parents)))
     write(privacy, adjust_privacy(read(privacy)))
+    rewrite_browser_copy(WEB_ROOT)
+    leftover = []
+    for path in WEB_ROOT.rglob("*"):
+        if path.suffix.lower() not in {".html", ".js"} or not path.is_file():
+            continue
+        text = read(path)
+        if "in this browser" in text or "on this browser" in text or "About &amp; contact" in text:
+            leftover.append(str(path.relative_to(WEB_ROOT)))
+    if leftover:
+        raise SystemExit("iOS copy still mentions the browser or website contact: " + ", ".join(leftover))
     print("Applied iOS App Store adjustments to about, parents, and privacy pages")
     return 0
 

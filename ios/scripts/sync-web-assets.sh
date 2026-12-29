@@ -67,6 +67,20 @@ if grep -R -l -E 'ko-fi\.com|feedbackForm|challenges\.cloudflare\.com' \
   exit 1
 fi
 
+python3 - << PY
+from pathlib import Path
+root = Path("$WEB_DIR")
+leftover = []
+for path in root.rglob("*"):
+    if path.suffix.lower() not in {".html", ".js"} or not path.is_file():
+        continue
+    text = path.read_text(encoding="utf-8")
+    if "in this browser" in text or "on this browser" in text or "About &amp; contact" in text:
+        leftover.append(str(path.relative_to(root)))
+if leftover:
+    raise SystemExit("iOS bundle still contains browser-specific or website contact copy: " + ", ".join(leftover))
+PY
+
 GAME_COUNT="$(python3 - << PY
 from pathlib import Path
 text = Path("$WEB_DIR/games.js").read_text(encoding="utf-8")

@@ -9,7 +9,8 @@ This folder packages the existing static Kitty Arcade site as a native iOS app. 
 - Serves the bundled files from a stable loopback origin (`http://127.0.0.1`, preferred port `18770`) so root-relative URLs such as `/assets/...` and `/kitty-dash/...` resolve the same way they do on the website.
 - Keeps `localStorage` on that origin across launches, including the existing keys `kitty-racing`, `kittyarcade-favorites`, `kittyarcade-stickers`, and `kittyArcadeMuted`.
 - Supports iPhone and iPad in portrait and landscape, with inline audio, no pinch-zoom, and no rubber-band bounce during play.
-- Applies App Store adjustments only to the bundled iOS copy: no Ko-fi donation UI, no Turnstile feedback form or `about/about.js`, and a privacy page that stays readable offline without outbound links. Any remaining external navigation is held behind a grown-up math check.
+- Keeps web content inside the safe area so game controls stay clear of the status bar and home indicator. The native chrome matches each page’s background, and the status bar uses light or dark text for contrast.
+- Applies App Store adjustments only to the bundled iOS copy: no Ko-fi donation UI, no Turnstile feedback form or `about/about.js`, browser-specific save wording rewritten for the device, and a privacy page that stays readable offline without outbound links. Any remaining external navigation is held behind a grown-up math check.
 
 ## Sync website files
 
