@@ -1,0 +1,17 @@
+# Generated from deploy/ by scripts/sync-web-assets.sh
+/KittyArcade/Web/
+
+# Xcode / build products
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+DerivedData/
+build/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
