@@ -53,6 +53,8 @@ enum NativeWebScripts {
             document.querySelectorAll('audio,video').forEach(function (media) {
               if (media.dataset.kittyArcadeNativePaused === '1') {
                 delete media.dataset.kittyArcadeNativePaused;
+                var playPromise = media.play();
+                if (playPromise && playPromise.catch) playPromise.catch(function () {});
               }
             });
           }

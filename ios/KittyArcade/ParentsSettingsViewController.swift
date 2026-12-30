@@ -50,6 +50,9 @@ final class ParentsSettingsViewController: UITableViewController {
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         tableView.register(SwitchCell.self, forCellReuseIdentifier: "switch")
         view.tintColor = UIColor(red: 0.475, green: 0.314, blue: 0.890, alpha: 1)
+        view.backgroundColor = .systemGroupedBackground
+        tableView.backgroundColor = .systemGroupedBackground
+        tableView.isOpaque = true
     }
 
     @objc private func close() {

@@ -105,6 +105,11 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
         updateHomeBarVisibility()
     }
 
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        logger.error("Web content process terminated; reloading Kitty Arcade")
+        webView.reload()
+    }
+
     private func configureWebView() {
         let userContent = WKUserContentController()
         userContent.add(self, name: "kittyLog")
@@ -441,6 +446,14 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
         settings.delegate = self
         let navigation = UINavigationController(rootViewController: settings)
         navigation.modalPresentationStyle = .pageSheet
+        navigation.view.backgroundColor = .systemGroupedBackground
+        navigation.view.isOpaque = true
+        let appearance = UINavigationBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundColor = .systemGroupedBackground
+        navigation.navigationBar.standardAppearance = appearance
+        navigation.navigationBar.scrollEdgeAppearance = appearance
+        navigation.navigationBar.compactAppearance = appearance
         if let sheet = navigation.sheetPresentationController {
             sheet.detents = [.medium(), .large()]
             sheet.prefersGrabberVisible = true

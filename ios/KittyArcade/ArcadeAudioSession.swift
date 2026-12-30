@@ -21,7 +21,6 @@ final class ArcadeAudioSession {
 
     func handleBackground() {
         onPauseRequested?()
-        try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
     }
 
     func handleForeground() {

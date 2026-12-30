@@ -7,9 +7,7 @@ enum QuickActionsController {
     private static let maxItems = 4
 
     static func installDefaultsIfNeeded() {
-        if UIApplication.shared.shortcutItems?.isEmpty ?? true {
-            refreshShortcutItems()
-        }
+        refreshShortcutItems()
     }
 
     static func remember(recent: [String], favorites: [String]) {

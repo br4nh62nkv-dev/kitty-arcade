@@ -46,60 +46,6 @@
 			</array>
 		</dict>
 	</dict>
-	<key>UIApplicationShortcutItems</key>
-	<array>
-		<dict>
-			<key>UIApplicationShortcutItemType</key>
-			<string>com.playkittyarcade.app.game</string>
-			<key>UIApplicationShortcutItemTitle</key>
-			<string>Kitty Racing</string>
-			<key>UIApplicationShortcutItemSubtitle</key>
-			<string>Open this game</string>
-			<key>UIApplicationShortcutItemIconSymbolName</key>
-			<string>flag.checkered</string>
-			<key>UIApplicationShortcutItemUserInfo</key>
-			<dict>
-				<key>gameId</key>
-				<string>racing</string>
-				<key>path</key>
-				<string>kitty-racing/index.html</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>UIApplicationShortcutItemType</key>
-			<string>com.playkittyarcade.app.game</string>
-			<key>UIApplicationShortcutItemTitle</key>
-			<string>Feed the Kitty</string>
-			<key>UIApplicationShortcutItemSubtitle</key>
-			<string>Open this game</string>
-			<key>UIApplicationShortcutItemIconSymbolName</key>
-			<string>fork.knife</string>
-			<key>UIApplicationShortcutItemUserInfo</key>
-			<dict>
-				<key>gameId</key>
-				<string>feed</string>
-				<key>path</key>
-				<string>kitty-feed/index.html</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>UIApplicationShortcutItemType</key>
-			<string>com.playkittyarcade.app.game</string>
-			<key>UIApplicationShortcutItemTitle</key>
-			<string>Kitty Dash</string>
-			<key>UIApplicationShortcutItemSubtitle</key>
-			<string>Open this game</string>
-			<key>UIApplicationShortcutItemIconSymbolName</key>
-			<string>hare</string>
-			<key>UIApplicationShortcutItemUserInfo</key>
-			<dict>
-				<key>gameId</key>
-				<string>dash</string>
-				<key>path</key>
-				<string>kitty-dash/index.html</string>
-			</dict>
-		</dict>
-	</array>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
