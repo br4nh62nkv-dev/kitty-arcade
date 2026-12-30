@@ -2,7 +2,7 @@ import UIKit
 import WebKit
 import os.log
 
-final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, ParentsSettingsDelegate {
     private let logger = Logger(subsystem: "com.playkittyarcade.app", category: "web")
     private var webView: WKWebView!
     private var server: LocalWebServer?
@@ -11,6 +11,15 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
     private var statusBarStyle: UIStatusBarStyle = .darkContent
     private var chromeRefreshScheduled = false
     private let homeChrome = UIColor(red: 249 / 255, green: 248 / 255, blue: 254 / 255, alpha: 1)
+    private let audioSession = ArcadeAudioSession()
+    private let homeBar = UIView()
+    private let parentsButton = UIButton(type: .system)
+    private var homeBarHeightConstraint: NSLayoutConstraint?
+    private var webViewTopToSafeArea: NSLayoutConstraint?
+    private var webViewTopToHomeBar: NSLayoutConstraint?
+    private var pendingGamePath: String?
+    private var allowFamilyPageNavigation = false
+    private var arcadeReady = false
 
     override var preferredStatusBarStyle: UIStatusBarStyle { statusBarStyle }
     override var prefersHomeIndicatorAutoHidden: Bool { true }
@@ -19,6 +28,8 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
         super.viewDidLoad()
         view.backgroundColor = homeChrome
         configureStatusLabel()
+        configureHomeBar()
+        configureAudioSession()
         startArcade()
     }
 
@@ -71,22 +82,37 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
         self.server = server
         configureWebView()
         statusLabel.isHidden = true
-        webView.load(URLRequest(url: server.origin))
+        arcadeReady = true
+        if let pendingGamePath {
+            self.pendingGamePath = nil
+            openGame(path: pendingGamePath)
+        } else {
+            webView.load(URLRequest(url: server.origin))
+        }
         logger.info("Loading Kitty Arcade from \(server.origin.absoluteString, privacy: .public)")
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        updateHomeBarVisibility()
         refreshPageChrome()
+        webView.evaluateJavaScript("window.__kittyArcadeReportLibrary && window.__kittyArcadeReportLibrary()", completionHandler: nil)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
             self?.refreshPageChrome()
         }
+    }
+
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        updateHomeBarVisibility()
     }
 
     private func configureWebView() {
         let userContent = WKUserContentController()
         userContent.add(self, name: "kittyLog")
         userContent.add(self, name: "kittyChrome")
+        userContent.add(self, name: "kittyNative")
         userContent.addUserScript(WKUserScript(source: Self.bootstrapScript, injectionTime: .atDocumentStart, forMainFrameOnly: false))
+        userContent.addUserScript(WKUserScript(source: NativeWebScripts.bridge, injectionTime: .atDocumentStart, forMainFrameOnly: false))
+        logger.info("Registered native JS bridge kittyNative")
 
         let config = WKWebViewConfiguration()
         config.userContentController = userContent
@@ -119,13 +145,19 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
         #endif
 
         view.addSubview(webView)
+        let topToSafeArea = webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor)
+        let topToHomeBar = webView.topAnchor.constraint(equalTo: homeBar.bottomAnchor)
+        webViewTopToSafeArea = topToSafeArea
+        webViewTopToHomeBar = topToHomeBar
         NSLayoutConstraint.activate([
-            webView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            topToSafeArea,
             webView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
             webView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
             webView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
         ])
         self.webView = webView
+        view.bringSubviewToFront(homeBar)
+        updateHomeBarVisibility()
     }
 
     private func refreshPageChrome() {
@@ -142,6 +174,10 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
         if message.name == "kittyChrome" {
             applyChrome(from: message.body)
+            return
+        }
+        if message.name == "kittyNative" {
+            handleNativeMessage(message.body)
             return
         }
         guard message.name == "kittyLog" else { return }
@@ -165,6 +201,7 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
 
     private func applyChrome(top: UIColor, bottom: UIColor) {
         view.backgroundColor = top
+        homeBar.backgroundColor = top
         webView?.backgroundColor = top
         webView?.scrollView.backgroundColor = bottom
         view.window?.backgroundColor = top
@@ -252,6 +289,12 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
             return
         }
         if isLocalArcadeURL(url) || url.scheme == "about" {
+            if isParentsGuideURL(url), !allowFamilyPageNavigation {
+                decisionHandler(.cancel)
+                presentParentsSheet()
+                return
+            }
+            allowFamilyPageNavigation = false
             decisionHandler(.allow)
             return
         }
@@ -266,7 +309,12 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         if let url = navigationAction.request.url {
             if isLocalArcadeURL(url) {
-                webView.load(URLRequest(url: url))
+                if isParentsGuideURL(url), !allowFamilyPageNavigation {
+                    presentParentsSheet()
+                } else {
+                    allowFamilyPageNavigation = false
+                    webView.load(URLRequest(url: url))
+                }
             } else if isExternalURL(url) {
                 presentParentalGate(for: url)
             }
@@ -309,7 +357,169 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
             }
             self.pendingExternalURL = nil
         })
-        present(alert, animated: true)
+        topPresenter().present(alert, animated: true)
+    }
+
+    private func configureAudioSession() {
+        audioSession.onPauseRequested = { [weak self] in
+            self?.setWebAudioSuspended(true)
+        }
+        audioSession.onResumeRequested = { [weak self] in
+            self?.setWebAudioSuspended(false)
+        }
+        audioSession.configure()
+    }
+
+    func handleSceneBackground() {
+        audioSession.handleBackground()
+    }
+
+    func handleSceneForeground() {
+        audioSession.handleForeground()
+        refreshPageChrome()
+    }
+
+    func handleShortcut(_ shortcut: UIApplicationShortcutItem) -> Bool {
+        guard let game = QuickActionsController.game(from: shortcut) else { return false }
+        openGame(path: game.path)
+        return true
+    }
+
+    func openGame(path: String) {
+        guard arcadeReady, let server, webView != nil else {
+            pendingGamePath = path
+            return
+        }
+        let trimmed = path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        guard let url = URL(string: trimmed, relativeTo: server.origin)?.absoluteURL else { return }
+        allowFamilyPageNavigation = true
+        webView.load(URLRequest(url: url))
+    }
+
+    private func configureHomeBar() {
+        homeBar.translatesAutoresizingMaskIntoConstraints = false
+        homeBar.backgroundColor = homeChrome
+        homeBar.isHidden = true
+
+        var configuration = UIButton.Configuration.plain()
+        configuration.title = "Parents"
+        configuration.image = UIImage(systemName: "person.2")
+        configuration.imagePadding = 6
+        configuration.baseForegroundColor = UIColor(red: 0.29, green: 0.22, blue: 0.55, alpha: 1)
+        configuration.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 10, bottom: 8, trailing: 10)
+        parentsButton.configuration = configuration
+        parentsButton.translatesAutoresizingMaskIntoConstraints = false
+        parentsButton.accessibilityLabel = "Parents and settings"
+        parentsButton.addTarget(self, action: #selector(parentsButtonTapped), for: .touchUpInside)
+
+        homeBar.addSubview(parentsButton)
+        view.addSubview(homeBar)
+        let height = homeBar.heightAnchor.constraint(equalToConstant: 0)
+        homeBarHeightConstraint = height
+        NSLayoutConstraint.activate([
+            homeBar.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            homeBar.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            homeBar.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor),
+            height,
+            parentsButton.trailingAnchor.constraint(equalTo: homeBar.trailingAnchor, constant: -8),
+            parentsButton.centerYAnchor.constraint(equalTo: homeBar.centerYAnchor),
+            parentsButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44)
+        ])
+    }
+
+    @objc private func parentsButtonTapped() {
+        HapticsController.playImpact(.light)
+        presentParentsSheet()
+    }
+
+    private func presentParentsSheet() {
+        if presentedViewController is UINavigationController,
+           (presentedViewController as? UINavigationController)?.viewControllers.first is ParentsSettingsViewController {
+            return
+        }
+        let settings = ParentsSettingsViewController()
+        settings.delegate = self
+        let navigation = UINavigationController(rootViewController: settings)
+        navigation.modalPresentationStyle = .pageSheet
+        if let sheet = navigation.sheetPresentationController {
+            sheet.detents = [.medium(), .large()]
+            sheet.prefersGrabberVisible = true
+            sheet.preferredCornerRadius = 20
+        }
+        present(navigation, animated: true)
+    }
+
+    private func handleNativeMessage(_ body: Any) {
+        guard let payload = body as? [String: Any], let type = payload["type"] as? String else { return }
+        switch type {
+        case "haptic":
+            let kind = payload["kind"] as? String ?? "impact"
+            let style = payload["style"] as? String
+            HapticsController.play(kind: kind, style: style)
+        case "library":
+            let recent = payload["recent"] as? [String] ?? []
+            let favorites = payload["favorites"] as? [String] ?? []
+            QuickActionsController.remember(recent: recent, favorites: favorites)
+            logger.info("Native bridge library recent=\(recent.joined(separator: ","), privacy: .public) favorites=\(favorites.joined(separator: ","), privacy: .public) shortcuts=\(UIApplication.shared.shortcutItems?.count ?? 0, privacy: .public)")
+        case "openParents":
+            presentParentsSheet()
+        default:
+            break
+        }
+    }
+
+    private func updateHomeBarVisibility() {
+        let showHomeBar = isHomePage(webView?.url)
+        homeBar.isHidden = !showHomeBar
+        homeBarHeightConstraint?.constant = showHomeBar ? 48 : 0
+        homeBar.backgroundColor = view.backgroundColor
+        if showHomeBar {
+            webViewTopToSafeArea?.isActive = false
+            webViewTopToHomeBar?.isActive = true
+        } else {
+            webViewTopToHomeBar?.isActive = false
+            webViewTopToSafeArea?.isActive = true
+        }
+    }
+
+    private func isHomePage(_ url: URL?) -> Bool {
+        guard let url else { return true }
+        let path = url.path
+        return path.isEmpty || path == "/" || path == "/index.html"
+    }
+
+    private func isParentsGuideURL(_ url: URL) -> Bool {
+        let path = url.path.lowercased()
+        return path == "/parents" || path == "/parents/" || path.hasSuffix("/parents/index.html")
+    }
+
+    private func setWebAudioSuspended(_ suspended: Bool) {
+        if #available(iOS 15.0, *) {
+            webView?.setAllMediaPlaybackSuspended(suspended, completionHandler: nil)
+        }
+        let flag = suspended ? "true" : "false"
+        webView?.evaluateJavaScript("window.__kittyArcadeSetAudioSuspended && window.__kittyArcadeSetAudioSuspended(\(flag))", completionHandler: nil)
+    }
+
+    private func topPresenter() -> UIViewController {
+        var presenter: UIViewController = self
+        while let next = presenter.presentedViewController {
+            presenter = next
+        }
+        return presenter
+    }
+
+    func parentsSettingsDidChangeHaptics(_ enabled: Bool) {
+        logger.info("Haptics \(enabled ? "enabled" : "disabled", privacy: .public)")
+    }
+
+    func parentsSettingsOpenLocalPage(_ path: String) {
+        allowFamilyPageNavigation = true
+        openGame(path: path)
+    }
+
+    func parentsSettingsOpenExternal(_ url: URL) {
+        presentParentalGate(for: url)
     }
 
     private static let bootstrapScript = """
