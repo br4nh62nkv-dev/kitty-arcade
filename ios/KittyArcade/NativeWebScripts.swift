@@ -32,10 +32,9 @@ enum NativeWebScripts {
       window.__kittyArcadeSetAudioSuspended = function (suspended) {
         try {
           if (suspended) {
-            suspendedByNative = [];
             trackedContexts.forEach(function (ctx) {
               if (ctx && ctx.state === 'running') {
-                suspendedByNative.push(ctx);
+                if (suspendedByNative.indexOf(ctx) === -1) suspendedByNative.push(ctx);
                 if (ctx.suspend) ctx.suspend();
               }
             });
@@ -60,6 +59,23 @@ enum NativeWebScripts {
           }
         } catch (e) {}
       };
+
+      // Existing creative games generate a PNG and click a temporary download
+      // anchor. In WKWebView, route the generated image to the native Files
+      // picker rather than navigating to a data URL or silently dropping it.
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest && event.target.closest('a[download]');
+        if (!link) return;
+        var href = link.getAttribute('href') || '';
+        var prefix = 'data:image/png;base64,';
+        if (href.indexOf(prefix) !== 0) return;
+        event.preventDefault();
+        post({
+          type: 'exportPNG',
+          filename: link.getAttribute('download') || 'kitty-art.png',
+          data: href.slice(prefix.length)
+        });
+      }, true);
 
       function readRecent() {
         try {

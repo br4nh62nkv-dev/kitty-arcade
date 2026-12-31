@@ -23,12 +23,14 @@ final class LocalWebServer {
     func start() throws {
         if listener != nil { return }
 
-        let saved = UInt16(UserDefaults.standard.integer(forKey: Self.portDefaultsKey))
-        var candidates: [UInt16] = []
-        if saved >= 1024 { candidates.append(saved) }
-        if !candidates.contains(Self.preferredPort) { candidates.append(Self.preferredPort) }
-        for offset in 1...20 {
-            candidates.append(Self.preferredPort + UInt16(offset))
+        // A different port is a different WebKit storage origin. Once a
+        // port has been used, do not silently make existing saves inaccessible.
+        let saved = UInt16(exactly: UserDefaults.standard.integer(forKey: Self.portDefaultsKey))
+        let candidates: [UInt16]
+        if let saved, saved >= 1024 {
+            candidates = [saved]
+        } else {
+            candidates = (0...20).map { Self.preferredPort + UInt16($0) }
         }
 
         var lastError: Error?
@@ -226,6 +228,11 @@ final class LocalWebServer {
         header += "Content-Type: \(contentType)\r\n"
         header += "Content-Length: \(length)\r\n"
         header += "Cache-Control: no-cache\r\n"
+        // Navigation policy alone does not stop a page's fetches or subresources.
+        // Inline game scripts/styles, local ES modules, canvas data and blobs
+        // are expected; internet resources, embeds and form posts are not.
+        header += "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'\r\n"
+        header += "X-Content-Type-Options: nosniff\r\n"
         header += "Connection: close\r\n"
         header += "\r\n"
         var payload = Data(header.utf8)
