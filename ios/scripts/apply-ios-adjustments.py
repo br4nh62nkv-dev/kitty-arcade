@@ -22,14 +22,6 @@ def write(path: pathlib.Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def strip_external_anchors(html: str) -> str:
-    """Keep link text, drop outbound http(s) anchors so kids cannot tap out."""
-    return re.sub(
-        r'<a\s+[^>]*href=["\']https?://[^"\']+["\'][^>]*>(.*?)</a>',
-        r"\1",
-        html,
-        flags=re.IGNORECASE | re.DOTALL,
-    )
 
 
 def adjust_about(html: str) -> str:
@@ -58,8 +50,8 @@ def adjust_about(html: str) -> str:
 <div class="contact-layout">
 <section class="panel" aria-labelledby="offlineTitle">
 <h2 id="offlineTitle">Play stays on this device.</h2>
-<p class="section-lead">Kitty Arcade for iPhone and iPad does not send messages or open other websites from this page.</p>
-<p>Favorites, stickers, and game saves use local storage on this device. A grown-up can read more in the parent guide and privacy pages.</p>
+<p class="section-lead">Kitty Arcade for iPhone and iPad plays offline. Grown-ups can contact us through the app support page.</p>
+<p>Favorites, stickers, and game saves use local storage on this device. A grown-up can read more in the parent guide and privacy pages, or <a class="text-link" href="/app/support/index.html">contact app support</a>.</p>
 <p><a class="text-link" href="../parents/index.html">For parents</a> · <a class="text-link" href="../privacy/index.html">Privacy</a></p>
 </section>
 <aside class="support-column">
@@ -96,7 +88,7 @@ def adjust_parents(html: str) -> str:
     )
     html = html.replace(
         """<section class="family-contact" aria-labelledby="helloTitle"><div><p class="eyebrow">QUESTIONS, COMMENTS, OR SNIDE REMARKS?</p><h2 id="helloTitle">We’re listening. Kitty ears and all.</h2><p>Grown-ups can report a problem, share an idea, or ask a privacy question through the private contact form. Nothing is posted publicly.</p></div><a class="button family-primary" href="../about/index.html#feedback">Contact Kitty Arcade</a></section>""",
-        """<section class="family-contact" aria-labelledby="helloTitle"><div><p class="eyebrow">FOR GROWN-UPS</p><h2 id="helloTitle">A little guide for families.</h2><p>Read our family story and the privacy information for how this offline app keeps play on the device.</p></div><a class="button family-primary" href="../about/index.html">Read our story</a></section>""",
+        """<section class="family-contact" aria-labelledby="helloTitle"><div><p class="eyebrow">FOR GROWN-UPS</p><h2 id="helloTitle">A little guide for families.</h2><p>Read our privacy information or contact us for help with the offline app.</p></div><a class="button family-primary" href="/app/support/index.html">App support</a></section>""",
     )
     html = html.replace(
         "The separate feedback area is intended for grown-ups, and its reply-email field is optional. Please leave children’s names and other private details out of messages.",
@@ -139,121 +131,6 @@ def adjust_parents(html: str) -> str:
     return html
 
 
-def adjust_privacy(html: str) -> str:
-    html = html.replace(
-        'content="Privacy information for Kitty Arcade: browser saves, hosting and analytics, private feedback, optional support, and parent requests."',
-        'content="Privacy information for the Kitty Arcade iPhone and iPad app: local saves and parent requests."',
-    )
-    html = html.replace(
-        "<title>Privacy information — review draft | Kitty Arcade</title>",
-        "<title>Privacy information | Kitty Arcade</title>",
-    )
-    html = html.replace(
-        "How Kitty Arcade handles local saves, website requests, feedback, and optional support.",
-        "How the Kitty Arcade app handles local saves on this device.",
-    )
-    html = html.replace(
-        """<aside class="draft-notice" aria-labelledby="draftTitle"><strong id="draftTitle">Draft for review</strong><p>Additional public contact disclosures are awaiting confirmation, and privacy review is still to be completed. The operator, feedback retention, and current payment provider are described below. This remains a review draft.</p><span>Draft updated December 12, 2026</span></aside>""",
-        """<aside class="draft-notice" aria-labelledby="draftTitle"><strong id="draftTitle">App privacy</strong><p>This page describes the offline iPhone and iPad app. Games do not use ads, accounts, chat, or tracking. Progress stays on this device.</p></aside>""",
-    )
-    html = html.replace(
-        '<a href="#hosting">Hosting &amp; analytics</a><a href="#feedback-data">Private feedback</a><a href="#support-data">Optional support</a>',
-        '<a href="#hosting">This app</a><a href="#feedback-data">Messages</a><a href="#support-data">Purchases</a>',
-    )
-    html = html.replace(
-        "Kitty Arcade is a family-made collection of browser games.",
-        "Kitty Arcade is a family-made collection of games.",
-    )
-    html = html.replace(
-        "Saved game data stays in the browser. Website hosting and security services still process technical requests. If a grown-up sends feedback or chooses to support the project, those activities involve the services described below.",
-        "Saved game data stays on this device. This app does not include a feedback form, donation link, or advertising.",
-    )
-    html = html.replace(
-        "Picture exports are created in the browser and downloaded to your device.",
-        "Picture exports are created on this device and saved to Photos or Files.",
-    )
-    html = html.replace(
-        "The homepage can keep a short list of recent game picks in this browser, with no names or visit times.",
-        "The homepage can keep a short list of recent game picks on this device, with no names or visit times.",
-    )
-    html = html.replace(
-        "Games store progress, records, stickers, favorites, sound preferences, and some creations in your browser’s local storage.",
-        "Games store progress, records, stickers, favorites, sound preferences, and some creations in local storage on this device.",
-    )
-    html = html.replace(
-        "Local data can remain until you remove it, the browser clears it, or a game’s own save/reset choices replace it. It is specific to the browser, device, and website address you used. Private browsing and browser storage limits can make saves temporary or unavailable.",
-        "Local data can remain until you delete the app, a game’s own save/reset choices replace it, or the device clears app data. Saves stay on this device.",
-    )
-    html = html.replace(
-        """<h3>To remove local information</h3><ol><li>Open your browser’s settings and find its website data or site-storage controls.</li><li>Find <strong>playkittyarcade.com</strong>. If you used <strong>www.playkittyarcade.com</strong>, check that address too.</li><li>Remove that website’s data. Menu names differ between browsers; you do not need to clear every website’s history.</li></ol>""",
-        """<h3>To remove local information</h3><ol><li>Delete Kitty Arcade from the device, or use a game’s own reset choices where offered.</li><li>Reinstalling the app starts with empty local saves.</li></ol>""",
-    )
-    html = html.replace(
-        "It can also remove stickers, favorites, sound preferences, and Racing’s cached offline files. Download pictures you want to keep first. We cannot restore deleted browser saves from a server account.",
-        "It can also remove stickers, favorites, and sound preferences. Save pictures you want to keep first. We cannot restore deleted local saves from a server account.",
-    )
-    html = html.replace(
-        "Clearing website data does not delete pictures already saved in Photos or Files, messages already sent to us, or records held by an external payment service. Contact us about information sent to the project.",
-        "Deleting the app does not delete pictures already saved in Photos or Files.",
-    )
-    html = html.replace(
-        "<h2>Hosting, security, and current analytics</h2>",
-        "<h2>This offline app</h2>",
-    )
-    html = html.replace(
-        """<p>Cloudflare hosts and delivers Kitty Arcade. Serving requests and protecting the website can involve technical information such as an IP address, browser/device details, requested URLs, request times, and security signals. These requests occur even without a game account.</p><p><strong>Cloudflare Web Analytics is disabled.</strong> New online page loads do not receive its optional visitor-analytics script. An already open page or an older offline copy can still contain the previous script until you reconnect and reload. Racing refreshes its offline files after an online visit without deleting your saved progress.</p><p>Disabling optional analytics does not disable hosting, security, or contact-form spam protection, and does not erase measurements already collected. Cloudflare’s processing and retention of earlier analytics and hosting/security information are described in its policies.</p><p><a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Cloudflare privacy policy</a> · <a href="https://developers.cloudflare.com/web-analytics/faq/" rel="noreferrer">Cloudflare analytics details</a></p>""",
-        """<p>The iPhone and iPad app includes the games on the device and does not need a network connection to play. It does not load advertising, analytics, or third-party game services.</p>""",
-    )
-    html = html.replace(
-        "<h2>Private feedback from grown-ups</h2>",
-        "<h2>Messages</h2>",
-    )
-    html = html.replace(
-        """<p>The contact form asks for a message and optionally a reply email and game choice. Please do not send children’s names, school details, addresses, photos, or other private information. Feedback is intended for grown-ups.</p><p>Cloudflare Turnstile processes technical signals such as an IP address and browser information for spam protection. Cloudflare also describes using these signals to improve its bot detection. After verification, Cloudflare’s Email Sending service delivers your message to our private Gmail inbox. A supplied reply email becomes the message’s Reply-To address. We use feedback to respond and address problems or ideas; it is not published on the website or added to a mailing list.</p><p>The form keeps unfinished text in the open page while you edit or retry; it does not save a feedback draft in local storage. Reloading or closing the page can discard it. Sending a message creates an email record outside your device.</p><p class="choice-note retention-policy"><strong>Feedback retention:</strong> we keep feedback while addressing it and delete the message and related correspondence within <strong>30 days after the matter is resolved</strong>. You can use the contact form to request earlier removal. This is our inbox-management practice; the form does not automatically delete email.</p><p>Cloudflare and Google process delivery and mailbox data under their own service policies. If you send information about a child by mistake, use the contact form to request review or removal without repeating the sensitive details.</p><p><a href="https://www.cloudflare.com/privacypolicy/" rel="noreferrer">Cloudflare privacy policy</a> · <a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noreferrer">Turnstile privacy addendum</a> · <a href="https://policies.google.com/privacy" rel="noreferrer">Google privacy policy</a></p>""",
-        """<p>This app does not include a contact form and does not send messages from the device. Games do not ask for a name, email, or other personal information.</p>""",
-    )
-    html = html.replace(
-        "<h2>Optional Ko-fi support</h2>",
-        "<h2>Purchases</h2>",
-    )
-    html = html.replace(
-        """<p>Support is optional and intended for grown-ups. The link opens Ko-fi on a separate website; there is no embedded payment widget in the games. Every game remains available without contributing.</p><p>Ko-fi and its payment providers process support transactions. The project can receive supporter information made available to creators, such as a chosen name, email, message, and transaction details. We do not receive payment-card numbers through the Kitty Arcade website.</p><p>Payments through our Ko-fi page are currently processed by <strong>Stripe</strong>. We do not download supporter records or maintain a separate supporter database. We can access information available in our Ko-fi and Stripe accounts to address payment questions. Records held in those accounts are subject to Ko-fi’s and Stripe’s retention and deletion practices, including transaction record requirements; the feedback-email period above is not a promise to delete payment-provider records after 30 days. Clearing browser game data does not remove those records.</p><p>If we add another payment provider, we will update this information.</p><p><a href="https://more.ko-fi.com/privacy" rel="noreferrer">Ko-fi privacy policy</a> · <a href="https://help.ko-fi.com/hc/en-us/articles/360009392953-What-information-do-supporters-share-Public-private-options" rel="noreferrer">Information Ko-fi shares with creators</a> · <a href="https://stripe.com/privacy" rel="noreferrer">Stripe privacy policy</a></p>""",
-        """<p>Every game in this app is included. There are no in-app purchases, donation links, or paid upgrades.</p>""",
-    )
-    html = html.replace(
-        "A parent or guardian can contact us to ask what information was sent to the project, request access or correction, ask for deletion, or ask that it no longer be used. Include only the information needed to locate the message or transaction, such as the approximate date and the reply address used.",
-        "A parent or guardian can review local saves on the device. This app does not send children’s information to Kitty Arcade.",
-    )
-    html = html.replace(
-        "We may need to confirm that a request comes from the appropriate person. Please do not send identity documents or a child’s private details through the form. We will discuss an appropriate next step if more information is needed.",
-        "Please do not include a child’s private details in any note a grown-up keeps outside the app.",
-    )
-    html = html.replace(
-        "Browser saves are held on your device, so removal uses the browser settings described above. Information held by Cloudflare, Google, Ko-fi, or payment providers is also subject to those services’ policies.",
-        "Saves are held on this device, so removal uses the steps described above.",
-    )
-    html = html.replace(
-        '<a class="text-link" href="../about/index.html#feedback">Send a privacy request</a>',
-        '<a class="text-link" href="../about/index.html">Read our family story</a>',
-    )
-    html = html.replace(
-        "The contact form sends privately to the operator and can be used for feedback or privacy requests. The recipient’s personal email address is kept private. A dedicated public email address has not yet been set up, so no unverified address is listed here. Additional public contact disclosures and applicable privacy review remain to be completed before this policy is finalized.",
-        "The iPhone and iPad app is an offline copy of the games. It does not include a contact form.",
-    )
-    html = html.replace(
-        '<a class="text-link" href="../about/index.html#feedback">Contact the operator</a>',
-        '<a class="text-link" href="../about/index.html">Read our family story</a>',
-    )
-    html = html.replace(
-        "When the project’s information practices change, this page should be updated to describe those practices. A publication date will be added when the final version is approved.",
-        "When the app’s information practices change, this page should be updated to describe those practices.",
-    )
-    html = strip_external_anchors(html)
-    if re.search(r'href=["\']https?://', html, flags=re.IGNORECASE):
-        raise SystemExit("Privacy page still contains outbound links after adjustment")
-    if "Ko-fi" in html or "Turnstile" in html or "ko-fi.com" in html.lower():
-        raise SystemExit("Privacy page still mentions Ko-fi or Turnstile after adjustment")
-    return html
 
 
 COPY_REPLACEMENTS = (
@@ -286,13 +163,30 @@ def main() -> int:
     about = WEB_ROOT / "about" / "index.html"
     parents = WEB_ROOT / "parents" / "index.html"
     privacy = WEB_ROOT / "privacy" / "index.html"
-    for path in (about, parents, privacy):
+    app_privacy = WEB_ROOT / "app" / "privacy" / "index.html"
+    app_support = WEB_ROOT / "app" / "support" / "index.html"
+    for path in (about, parents, privacy, app_privacy, app_support):
         if not path.is_file():
             raise SystemExit(f"Missing synced file: {path}")
 
     write(about, adjust_about(read(about)))
     write(parents, adjust_parents(read(parents)))
-    write(privacy, adjust_privacy(read(privacy)))
+    # Keep legacy privacy links working with the same app-specific policy.
+    write(privacy, read(app_privacy))
+    # The app bundle is already offline. Do not let Racing install a web
+    # service worker that could serve old code after an App Store update.
+    racing = WEB_ROOT / "kitty-racing" / "app.js"
+    original = read(racing)
+    marker = "if('serviceWorker' in navigator){window.addEventListener('load',"
+    lines = original.splitlines(keepends=True)
+    matches = [i for i, line in enumerate(lines) if line.startswith(marker)]
+    if len(matches) != 1:
+        raise SystemExit("Racing service-worker registration changed; review the iOS adjustment")
+    lines[matches[0]] = "document.getElementById('offline-status').textContent='Game files are included in this app. Play offline any time.';\n"
+    write(racing, "".join(lines))
+    # This page is outside Racing's worker scope. On app launch the native
+    # shell removes only the old Racing registration/caches before gameplay.
+    write(WEB_ROOT / "ios-prepare.html", "<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Preparing Kitty Arcade</title></head><body>Preparing the games…</body></html>\n")
     rewrite_browser_copy(WEB_ROOT)
     leftover = []
     for path in WEB_ROOT.rglob("*"):

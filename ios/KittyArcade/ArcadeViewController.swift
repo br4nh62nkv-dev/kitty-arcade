@@ -1,12 +1,22 @@
 import UIKit
 import WebKit
+import ImageIO
+import UniformTypeIdentifiers
 import os.log
 
-final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, ParentsSettingsDelegate {
+final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler, ParentsSettingsDelegate, UIDocumentPickerDelegate, UIAdaptivePresentationControllerDelegate {
     private let logger = Logger(subsystem: "com.playkittyarcade.app", category: "web")
     private var webView: WKWebView!
     private var server: LocalWebServer?
-    private var pendingExternalURL: URL?
+    private var gateInProgress = false
+    private var exportDirectory: URL?
+    private var serverStarting = false
+    private var preparationAttempt = 0
+    private var preparingBundledWeb = false
+    private let retryButton = UIButton(type: .system)
+    private static var exportRoot: URL {
+        FileManager.default.temporaryDirectory.appendingPathComponent("KittyArcadeExports", isDirectory: true)
+    }
     private let statusLabel = UILabel()
     private var statusBarStyle: UIStatusBarStyle = .darkContent
     private var chromeRefreshScheduled = false
@@ -27,6 +37,7 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = homeChrome
+        try? FileManager.default.removeItem(at: Self.exportRoot)
         configureStatusLabel()
         configureHomeBar()
         configureAudioSession()
@@ -51,48 +62,145 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
 
     private func configureStatusLabel() {
         statusLabel.translatesAutoresizingMaskIntoConstraints = false
-        statusLabel.textColor = .white
+        statusLabel.textColor = UIColor(red: 0.29, green: 0.22, blue: 0.55, alpha: 1)
         statusLabel.font = .preferredFont(forTextStyle: .headline)
         statusLabel.textAlignment = .center
         statusLabel.numberOfLines = 0
-        statusLabel.text = "Kitty Arcade"
+        statusLabel.text = "Getting the games ready…"
         view.addSubview(statusLabel)
+        retryButton.translatesAutoresizingMaskIntoConstraints = false
+        retryButton.setTitle("Try Again", for: .normal)
+        retryButton.titleLabel?.font = .preferredFont(forTextStyle: .headline)
+        retryButton.isHidden = true
+        retryButton.addTarget(self, action: #selector(retryArcade), for: .touchUpInside)
+        view.addSubview(retryButton)
         NSLayoutConstraint.activate([
             statusLabel.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),
             statusLabel.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),
-            statusLabel.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+            statusLabel.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            retryButton.topAnchor.constraint(equalTo: statusLabel.bottomAnchor, constant: 12),
+            retryButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            retryButton.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+            retryButton.widthAnchor.constraint(greaterThanOrEqualToConstant: 100)
         ])
     }
 
+    @objc private func retryArcade() {
+        startArcade()
+    }
+
     private func startArcade() {
+        guard !serverStarting, !arcadeReady else { return }
+        retryButton.isHidden = true
+        statusLabel.text = "Getting the games ready…"
+        if server != nil, webView != nil {
+            prepareBundledWeb()
+            return
+        }
         guard let webRoot = Bundle.main.url(forResource: "Web", withExtension: nil) else {
-            statusLabel.text = "Kitty Arcade could not find its game files."
+            showStartupError("Kitty Arcade could not find its game files. Please reopen the app.")
             logger.error("Missing bundled Web folder")
             return
         }
+        serverStarting = true
+        let localServer = LocalWebServer(webRoot: webRoot)
+        // Network.framework waits for its listener on a separate queue;
+        // never perform those potentially slow port attempts on UIKit's thread.
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            do {
+                try localServer.start()
+                DispatchQueue.main.async {
+                    guard let self else { localServer.stop(); return }
+                    self.serverStarting = false
+                    self.server = localServer
+                    self.configureWebView()
+                    self.prepareBundledWeb()
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    guard let self else { return }
+                    self.serverStarting = false
+                    self.showStartupError("Kitty Arcade could not start offline play. Your saved games have not been removed.")
+                    self.logger.error("Local server failed: \(String(describing: error), privacy: .public)")
+                }
+            }
+        }
+    }
 
-        let server = LocalWebServer(webRoot: webRoot)
-        do {
-            try server.start()
-        } catch {
-            statusLabel.text = "Kitty Arcade could not start offline play."
-            logger.error("Local server failed: \(String(describing: error), privacy: .public)")
-            return
+    private func showStartupError(_ message: String) {
+        statusLabel.text = message
+        statusLabel.isHidden = false
+        retryButton.isHidden = false
+        UIAccessibility.post(notification: .announcement, argument: message)
+    }
+
+    private func prepareBundledWeb() {
+        guard let server, let url = URL(string: "ios-prepare.html", relativeTo: server.origin) else { return }
+        preparationAttempt += 1
+        preparingBundledWeb = true
+        let attempt = preparationAttempt
+        webView.isHidden = true
+        homeBar.isHidden = true
+        statusLabel.isHidden = false
+        view.bringSubviewToFront(statusLabel)
+        view.bringSubviewToFront(retryButton)
+        webView.load(URLRequest(url: url.absoluteURL, cachePolicy: .reloadIgnoringLocalCacheData))
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in
+            guard let self, self.preparationAttempt == attempt, !self.arcadeReady else { return }
+            self.preparationAttempt += 1
+            self.preparingBundledWeb = false
+            self.webView.stopLoading()
+            self.showStartupError("Kitty Arcade could not prepare its offline games. Please try again.")
         }
-        self.server = server
-        configureWebView()
-        statusLabel.isHidden = true
-        arcadeReady = true
-        if let pendingGamePath {
-            self.pendingGamePath = nil
-            openGame(path: pendingGamePath)
-        } else {
-            webView.load(URLRequest(url: server.origin))
+    }
+
+    private func finishPreparingBundledWeb() {
+        let attempt = preparationAttempt
+        // The preparation document is outside the former Racing worker scope.
+        // Retire only Racing's old site-style cache; leave localStorage and
+        // unrelated data intact. This runs before any game / Quick Action.
+        webView.callAsyncJavaScript("""
+            if ('serviceWorker' in navigator) {
+              const registrations = await navigator.serviceWorker.getRegistrations();
+              const racingScope = new URL('/kitty-racing/', location.href).href;
+              for (const registration of registrations) {
+                if (registration.scope === racingScope) await registration.unregister();
+              }
+            }
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              for (const key of keys) {
+                if (key.startsWith('kitty-racing-')) await caches.delete(key);
+              }
+            }
+            return true;
+            """, arguments: [:], in: nil, in: .page) { [weak self] result in
+            guard let self, self.preparationAttempt == attempt, !self.arcadeReady else { return }
+            self.preparationAttempt += 1
+            self.preparingBundledWeb = false
+            switch result {
+            case .success:
+                self.arcadeReady = true
+                self.statusLabel.isHidden = true
+                self.retryButton.isHidden = true
+                self.webView.isHidden = false
+                if let path = self.pendingGamePath {
+                    self.pendingGamePath = nil
+                    self.openGame(path: path)
+                } else if let server = self.server {
+                    self.webView.load(URLRequest(url: server.origin, cachePolicy: .reloadIgnoringLocalCacheData))
+                }
+            case .failure:
+                self.showStartupError("Kitty Arcade could not prepare its offline games. Please try again.")
+            }
         }
-        logger.info("Loading Kitty Arcade from \(server.origin.absoluteString, privacy: .public)")
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        if webView.url?.path == "/ios-prepare.html", preparingBundledWeb, !arcadeReady {
+            finishPreparingBundledWeb()
+            return
+        }
         updateHomeBarVisibility()
         refreshPageChrome()
         webView.evaluateJavaScript("window.__kittyArcadeReportLibrary && window.__kittyArcadeReportLibrary()", completionHandler: nil)
@@ -102,6 +210,7 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        if !arcadeReady { return }
         updateHomeBarVisibility()
     }
 
@@ -115,8 +224,8 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
         userContent.add(self, name: "kittyLog")
         userContent.add(self, name: "kittyChrome")
         userContent.add(self, name: "kittyNative")
-        userContent.addUserScript(WKUserScript(source: Self.bootstrapScript, injectionTime: .atDocumentStart, forMainFrameOnly: false))
-        userContent.addUserScript(WKUserScript(source: NativeWebScripts.bridge, injectionTime: .atDocumentStart, forMainFrameOnly: false))
+        userContent.addUserScript(WKUserScript(source: Self.bootstrapScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        userContent.addUserScript(WKUserScript(source: NativeWebScripts.bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         logger.info("Registered native JS bridge kittyNative")
 
         let config = WKWebViewConfiguration()
@@ -177,6 +286,9 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        // Only our own bundled main-frame documents may call native features.
+        guard arcadeReady, message.frameInfo.isMainFrame,
+              let url = message.frameInfo.request.url, isLocalArcadeURL(url) else { return }
         if message.name == "kittyChrome" {
             applyChrome(from: message.body)
             return
@@ -305,7 +417,9 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
         }
         if isExternalURL(url) {
             decisionHandler(.cancel)
-            presentParentalGate(for: url)
+            if navigationAction.navigationType == .linkActivated, navigationAction.sourceFrame.isMainFrame {
+                presentParentalGate(for: url)
+            }
             return
         }
         decisionHandler(.cancel)
@@ -320,7 +434,7 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
                     allowFamilyPageNavigation = false
                     webView.load(URLRequest(url: url))
                 }
-            } else if isExternalURL(url) {
+            } else if isExternalURL(url), navigationAction.navigationType == .linkActivated, navigationAction.sourceFrame.isMainFrame {
                 presentParentalGate(for: url)
             }
         }
@@ -328,41 +442,145 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
     }
 
     private func isLocalArcadeURL(_ url: URL) -> Bool {
-        guard let host = url.host, host == "127.0.0.1" || host == "localhost" else { return false }
+        guard url.scheme == "http", let host = url.host, host == "127.0.0.1" else { return false }
         guard let server else { return false }
         return url.port == Int(server.port) || (url.port == nil && server.port == 80)
     }
 
     private func isExternalURL(_ url: URL) -> Bool {
-        guard let scheme = url.scheme?.lowercased() else { return false }
-        return scheme == "http" || scheme == "https" || scheme == "mailto" || scheme == "tel"
+        guard url.scheme == "https", url.host?.lowercased() == "playkittyarcade.com",
+              url.port == nil, url.user == nil, url.password == nil else { return false }
+        return ["/", "/index.html", "/about/index.html", "/app/support/index.html",
+                "/app/privacy/index.html"].contains(url.path)
     }
 
     private func presentParentalGate(for url: URL) {
-        pendingExternalURL = url
-        let first = Int.random(in: 6...12)
-        let second = Int.random(in: 6...12)
+        guard isExternalURL(url) else { return }
+        authorizeAdult(action: "open the website", approved: {
+            UIApplication.shared.open(url)
+        })
+    }
+
+    // Each sensitive action receives its own one-time challenge. No persistent
+    // unlock or shared pending URL can be accidentally reused by another tap.
+    private func authorizeAdult(action: String, approved: @escaping () -> Void) {
+        guard !gateInProgress, !(topPresenter() is UIAlertController),
+              exportDirectory == nil else { return }
+        gateInProgress = true
+        let first = Int.random(in: 13...19)
+        let second = Int.random(in: 3...8)
+        let third = Int.random(in: 12...27)
+        let expected = first * second + third
         let alert = UIAlertController(
             title: "Grown-ups only",
-            message: "Ask a grown-up to answer \(first) + \(second) to open this link.",
+            message: "Ask a grown-up to multiply \(first) by \(second), then add \(third), to \(action).",
             preferredStyle: .alert
         )
         alert.addTextField { field in
             field.keyboardType = .numberPad
             field.placeholder = "Answer"
+            field.accessibilityLabel = "Grown-up answer"
         }
         alert.addAction(UIAlertAction(title: "Cancel", style: .cancel) { [weak self] _ in
-            self?.pendingExternalURL = nil
+            self?.gateInProgress = false
         })
-        alert.addAction(UIAlertAction(title: "Continue", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: "Continue", style: .default) { [weak self, weak alert] _ in
             guard let self else { return }
-            let answer = Int(alert.textFields?.first?.text ?? "")
-            if answer == first + second, let pending = self.pendingExternalURL {
-                UIApplication.shared.open(pending)
+            let answer = Int(alert?.textFields?.first?.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "")
+            // UIAlertController dismisses automatically. Wait until that modal
+            // is gone before presenting a file picker or a retry message.
+            self.afterAlertDismisses {
+                self.gateInProgress = false
+                if answer == expected {
+                    approved()
+                } else {
+                    self.showNotice(title: "Not quite", message: "Please ask a grown-up to try again.")
+                }
             }
-            self.pendingExternalURL = nil
         })
         topPresenter().present(alert, animated: true)
+    }
+
+    private func afterAlertDismisses(attempts: Int = 20, _ work: @escaping () -> Void) {
+        guard attempts > 0 else { gateInProgress = false; return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.10) { [weak self] in
+            guard let self else { return }
+            if self.topPresenter() is UIAlertController || self.topPresenter().isBeingDismissed {
+                self.afterAlertDismisses(attempts: attempts - 1, work)
+            } else {
+                work()
+            }
+        }
+    }
+
+    private func showNotice(title: String, message: String) {
+        guard !(topPresenter() is UIAlertController) else { return }
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        topPresenter().present(alert, animated: true)
+    }
+
+    private func requestPictureExport(_ payload: [String: Any]) {
+        // No URLs, file paths or arbitrary types are accepted from web content.
+        guard let encoded = payload["data"] as? String, encoded.utf8.count <= 24 * 1024 * 1024,
+              let filename = payload["filename"] as? String, filename.utf8.count <= 100,
+              filename.range(of: "^[A-Za-z0-9_-]+[.]png$", options: .regularExpression) != nil else {
+            showNotice(title: "Picture not saved", message: "This picture could not be prepared. Please try again.")
+            return
+        }
+        authorizeAdult(action: "save this picture in Files") { [weak self] in
+            self?.exportPicture(encoded: encoded, filename: filename)
+        }
+    }
+
+    private func exportPicture(encoded: String, filename: String) {
+        guard exportDirectory == nil else { return }
+        guard let data = Data(base64Encoded: encoded),
+              let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let type = CGImageSourceGetType(source), type as String == UTType.png.identifier,
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any],
+              let width = properties[kCGImagePropertyPixelWidth as String] as? Int,
+              let height = properties[kCGImagePropertyPixelHeight as String] as? Int,
+              width > 0, height > 0, width <= 4096, height <= 4096 else {
+            showNotice(title: "Picture not saved", message: "This picture could not be prepared. Please try again.")
+            return
+        }
+        let directory = Self.exportRoot.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let file = directory.appendingPathComponent(filename, isDirectory: false)
+        do {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            try data.write(to: file, options: .atomic)
+            exportDirectory = directory
+            let picker = UIDocumentPickerViewController(forExporting: [file], asCopy: true)
+            picker.delegate = self
+            picker.presentationController?.delegate = self
+            topPresenter().present(picker, animated: true)
+            picker.presentationController?.delegate = self
+        } catch {
+            try? FileManager.default.removeItem(at: directory)
+            showNotice(title: "Picture not saved", message: "Kitty Arcade could not create the picture. Please try again.")
+        }
+    }
+
+    private func cleanExport() {
+        if let directory = exportDirectory {
+            try? FileManager.default.removeItem(at: directory)
+        }
+        exportDirectory = nil
+    }
+
+    func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        cleanExport()
+    }
+
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        cleanExport()
+    }
+
+    func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        if presentationController.presentedViewController is UIDocumentPickerViewController {
+            cleanExport()
+        }
     }
 
     private func configureAudioSession() {
@@ -473,9 +691,11 @@ final class ArcadeViewController: UIViewController, WKNavigationDelegate, WKUIDe
             let recent = payload["recent"] as? [String] ?? []
             let favorites = payload["favorites"] as? [String] ?? []
             QuickActionsController.remember(recent: recent, favorites: favorites)
-            logger.info("Native bridge library recent=\(recent.joined(separator: ","), privacy: .public) favorites=\(favorites.joined(separator: ","), privacy: .public) shortcuts=\(UIApplication.shared.shortcutItems?.count ?? 0, privacy: .public)")
+            logger.debug("Native shortcuts refreshed")
         case "openParents":
             presentParentsSheet()
+        case "exportPNG":
+            requestPictureExport(payload)
         default:
             break
         }

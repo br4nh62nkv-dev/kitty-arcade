@@ -28,6 +28,7 @@ final class ParentsSettingsViewController: UITableViewController {
         case about
         case privacy
         case guide
+        case support
         case website
     }
 
@@ -88,7 +89,7 @@ final class ParentsSettingsViewController: UITableViewController {
         case .app:
             return "Every game is included on this device and can be played offline. Progress stays here."
         case .grownUps:
-            return "About and Privacy stay in the app. Opening the Kitty Arcade website asks a grown-up to answer a short math question first."
+            return "About, Privacy, and App support stay in the app. Opening the online contact form or website requires a grown-up check."
         case .none:
             return nil
         }
@@ -133,6 +134,9 @@ final class ParentsSettingsViewController: UITableViewController {
             case .guide:
                 content.text = "Parent guide"
                 content.image = UIImage(systemName: "person.2")
+            case .support:
+                content.text = "App support"
+                content.image = UIImage(systemName: "questionmark.circle")
             case .website:
                 content.text = "Kitty Arcade website"
                 content.secondaryText = "Grown-ups only"
@@ -155,16 +159,20 @@ final class ParentsSettingsViewController: UITableViewController {
         HapticsController.playSelection()
         switch GrownUpRow(rawValue: indexPath.row) {
         case .about:
-            dismiss(animated: true) { [weak self] in
-                self?.delegate?.parentsSettingsOpenLocalPage("about/index.html")
+            dismiss(animated: true) { [weak delegate = self.delegate] in
+                delegate?.parentsSettingsOpenLocalPage("about/index.html")
             }
         case .privacy:
-            dismiss(animated: true) { [weak self] in
-                self?.delegate?.parentsSettingsOpenLocalPage("privacy/index.html")
+            dismiss(animated: true) { [weak delegate = self.delegate] in
+                delegate?.parentsSettingsOpenLocalPage("app/privacy/index.html")
             }
         case .guide:
-            dismiss(animated: true) { [weak self] in
-                self?.delegate?.parentsSettingsOpenLocalPage("parents/index.html")
+            dismiss(animated: true) { [weak delegate = self.delegate] in
+                delegate?.parentsSettingsOpenLocalPage("parents/index.html")
+            }
+        case .support:
+            dismiss(animated: true) { [weak delegate = self.delegate] in
+                delegate?.parentsSettingsOpenLocalPage("app/support/index.html")
             }
         case .website:
             if let url = URL(string: "https://playkittyarcade.com/") {
